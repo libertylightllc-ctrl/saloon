@@ -80,7 +80,7 @@ export const CUSTOMERS_ARTICLES: HelpArticle[] = [
           },
           {
             q: "Why can't I search by phone?",
-            a: "A staff member searches by name only, unless the owner lets staff see their clients' phone numbers in More → [[more.rows.controls]].",
+            a: "A staff member searches by name only, unless the owner lets staff see their clients' phone numbers in More → [[more.rows.settings]] → [[more.rows.controls]].",
           },
         ],
         searchWords: [

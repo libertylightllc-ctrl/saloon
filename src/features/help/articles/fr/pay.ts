@@ -221,7 +221,7 @@ export const FR_PAY: HelpTexts = {
       'Touchez [[leave.approve]] ou [[leave.decline]]. La personne reçoit une alerte.',
       'Si elle a des réservations ces jours-là, touchez [[leave.bookingsButton]] et déplacez-les une par une.',
       'Pour ajouter vous-même un congé, touchez [[leave.tabs.branch]], puis [[leave.add]].',
-      'Propriétaire : pour régler les types, ouvrez [[tabs.more]], touchez [[more.rows.leaveTypes]], puis [[leave.settings.add]] ou touchez un type.',
+      'Propriétaire : pour régler les types, ouvrez [[tabs.more]] → [[more.rows.settings]], touchez [[more.rows.leaveTypes]], puis [[leave.settings.add]] ou touchez un type.',
       'Propriétaire : pour régler les jours par an, ouvrez [[more.rows.staff]], touchez la personne et touchez [[leave.allowance.button]].',
     ],
     problems: [
@@ -268,7 +268,7 @@ export const FR_PAY: HelpTexts = {
       },
       {
         q: 'Pourquoi il est écrit que personne ici ne peut valider ?',
-        a: 'Le propriétaire ou un gérant de l’établissement doit d’abord créer un PIN de changement rapide dans Plus → [[more.rows.pin]].',
+        a: 'Le propriétaire ou un gérant de l’établissement doit d’abord créer un PIN de changement rapide dans Plus → [[more.yourAccount]] → [[more.rows.pin]].',
       },
       {
         q: 'Pourquoi je ne vois pas Validations ?',

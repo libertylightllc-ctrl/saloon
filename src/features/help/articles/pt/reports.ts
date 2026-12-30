@@ -131,7 +131,7 @@ export const PT_REPORTS: HelpTexts = {
     steps: [
       'Em [[tabs.home]], toque no sino no topo para abrir [[notifications.title]].',
       'Toque em um alerta para abrir, ou toque em [[notifications.markAll]].',
-      'No site: abra [[tabs.more]] e toque em [[webPush.title]].',
+      'No site: abra [[tabs.more]] → [[more.yourAccount]] e toque em [[webPush.title]].',
       'Toque em [[webPush.turnOn]] e permita as notificações quando o navegador perguntar.',
       'Toque em [[webPush.sendTest]] para conferir se funciona.',
       'No iPhone, adicione primeiro o Saloqo à tela de início ([[addToPhone.title]]) e depois abra por ali.',
@@ -171,7 +171,7 @@ export const PT_REPORTS: HelpTexts = {
     short:
       'O proprietário pode baixar todos os dados do salão em um arquivo ZIP de planilhas (CSV). Guarde em um lugar privado.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.backup]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.backup]].',
       'Toque em [[backup.download]].',
       'Espere enquanto ele lê cada lista.',
       'Salve ou compartilhe o arquivo ZIP em um lugar seguro.',

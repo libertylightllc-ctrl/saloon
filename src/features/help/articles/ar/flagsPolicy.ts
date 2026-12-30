@@ -7,7 +7,7 @@ export const AR_FLAGS: HelpTexts = {
     short: 'يمكن للمالك أو المدير وضع علامة على عميل لا يحضر مواعيده. يرى الاستقبال العلامة ولا يرى السبب. وتبقى العلامة حتى يزيلها أحد.',
     steps: [
       'افتح [[tabs.customers]] واضغط على العميل.',
-      'تحت [[flags.title]]، اضغط [[flags.set.deposit]] أو [[flags.set.blocked]].',
+      'تحت [[customers.selling]] ← [[flags.title]]، اضغط [[flags.set.deposit]] أو [[flags.set.blocked]].',
       'اكتب سببًا قصيرًا واحفظ.',
       'لإزالتها، افتح العميل مرة أخرى واضغط [[common.remove]].',
     ],
@@ -57,7 +57,7 @@ export const AR_FLAGS: HelpTexts = {
     title: 'سياسة الإلغاء: يوافق العملاء على نصك قبل الحجز عبر الإنترنت',
     short: 'اكتب سياسة الإلغاء بكلماتك. في صفحة الحجز يقرؤها العميل ويضع علامة الموافقة قبل الحجز. ويحتفظ الحجز بنص ذلك اليوم ووقت الموافقة.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.branch]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.branch]].',
       'تحت [[booking.owner.title]]، اضغط [[bookingRules.title]].',
       'شغّل [[policy.title]].',
       'اختر لغة واكتب نصك. وكرر ذلك للغات أخرى إن أردت.',

@@ -133,7 +133,7 @@ export const PT_PET_CARE: HelpTexts = {
     short:
       'Um salão de pets também pode usar o atendimento em domicílio. Uma visita pode ser para vários pets de uma família: uma pessoa atende um depois do outro e o deslocamento é cobrado uma vez.',
     steps: [
-      'O proprietário liga em [[tabs.more]] → [[more.rows.homeService]] e adiciona as áreas aonde vocês vão.',
+      'O proprietário liga em [[tabs.more]] → [[more.rows.settings]] → [[more.rows.homeService]] e adiciona as áreas aonde vocês vão.',
       'Em cada serviço de pets, escolha onde ele é feito. Cada porte pode ter o seu [[pets.prices.homePrice]] e os seus [[pets.prices.homeMinutes]].',
       'Em um novo agendamento escolha [[homeVisits.places.home]], depois os pets, o endereço, o dia e um horário livre. Os clientes podem fazer o mesmo na sua página de agendamento.',
       'Quem dirige abre [[more.rows.homeVisits]]. [[homeVisits.steps.on_my_way]], [[homeVisits.steps.arrived]] e [[homeVisits.steps.done]] valem para todos os pets da visita.',

@@ -7,7 +7,7 @@ export const UR_RULES: HelpTexts = {
     short:
       'مالک طے کرتا ہے کہ وزٹ سے کتنی دیر پہلے تک اور کتنے دن آگے تک گاہک آن لائن بک کر سکتے ہیں۔ اصول صرف آپ کے بکنگ پیج کے لیے ہیں: آپ کی ٹیم ہمیشہ کوئی بھی وقت بک کر سکتی ہے۔',
     steps: [
-      '[[tabs.more]] کھولیں اور [[more.rows.branch]] ٹیپ کریں۔',
+      '[[tabs.more]] ← [[more.rows.settings]] کھولیں اور [[more.rows.branch]] ٹیپ کریں۔',
       '[[booking.owner.title]] کے نیچے [[bookingRules.title]] ٹیپ کریں۔',
       '[[bookingRules.notice]] چنیں۔ 2 گھنٹے رکھنے پر، 10:00 بجے گاہک کو 12:00 سے آگے کے اوقات نظر آتے ہیں۔',
       '[[bookingRules.ahead]] چنیں، 180 دن تک۔',

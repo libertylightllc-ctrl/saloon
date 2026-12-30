@@ -8,7 +8,7 @@ import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { expectFits, ok } from './support/petSalon';
 import { openPage, salon7, visitorDetails } from './support/salon7';
-import { id, ownerOn, queueView, staffOn, tab } from './support/ui';
+import { customerRules, id, ownerOn, queueView, staffOn, tab } from './support/ui';
 
 const LANGS = ['en', 'ar', 'ur', 'es', 'pt'] as const;
 const WIDTHS = [390, 320] as const;
@@ -86,6 +86,7 @@ for (const lang of LANGS) {
 
     // The owner: the flags on the customer's page.
     await page.goto(`/customers/${customer}`);
+    await customerRules(page);
     await expect(id(page, 'flag-suggest')).toBeVisible({ timeout: 30_000 });
     await seen(page, 'flags-suggest', 'customer-flags');
     await id(page, 'flag-set-blocked').click();
@@ -103,6 +104,7 @@ for (const lang of LANGS) {
     // Someone without a phone number: the block cannot work yet, in the window and on the card.
     const quiet = ok(await admin.from('customers').insert({ business_id: s.owner.businessId, name: 'Walk-In Guest' }).select('id').single())!.id as string;
     await page.goto(`/customers/${quiet}`);
+    await customerRules(page);
     await id(page, 'flag-set-blocked').click();
     await expect(id(page, 'flag-no-number')).toBeVisible();
     await id(page, 'flag-reason').fill('3 missed visits');

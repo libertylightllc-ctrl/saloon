@@ -15,7 +15,7 @@ export const REMIND_ARTICLES: HelpArticle[] = [
         short: 'Choose the services and the person, and WhatsApp opens with a ready message in the customer\'s language. The customer opens your booking page with your choice filled in and picks the time.',
         steps: [
           'Open [[tabs.customers]] and tap the customer.',
-          'Tap [[bookLink.title]].',
+          'Tap [[customers.selling]] → [[bookLink.title]].',
           'Choose services, and a person if you like. You can also leave both open.',
           'Tap [[sale.sendWhatsApp]] and send the message in WhatsApp. Or tap [[bookingMessage.copy]].',
         ],

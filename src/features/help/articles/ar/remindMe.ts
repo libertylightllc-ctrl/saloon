@@ -7,7 +7,7 @@ export const AR_REMIND: HelpTexts = {
     short: 'اختر الخدمات والموظف، فيفتح واتساب برسالة جاهزة بلغة العميل. يفتح العميل صفحة الحجز واختيارك موجود فيها، ثم يختار الوقت.',
     steps: [
       'افتح [[tabs.customers]] واضغط على العميل.',
-      'اضغط [[bookLink.title]].',
+      'اضغط [[customers.selling]] ← [[bookLink.title]].',
       'اختر الخدمات، والموظف إن أردت. ويمكنك ترك الاثنين دون اختيار.',
       'اضغط [[sale.sendWhatsApp]] وأرسل الرسالة من واتساب. أو اضغط [[bookingMessage.copy]].',
     ],

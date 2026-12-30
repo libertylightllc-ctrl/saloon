@@ -12,7 +12,7 @@ import { admin, createOwner, createStaff, makePlatformAdmin } from './support/ap
 import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { consoleTab, id, ownerOn, staffOn, tab, text } from './support/ui';
+import { consoleTab, id, openMore, ownerOn, staffOn, tab, text } from './support/ui';
 
 const daysFromToday = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
 
@@ -71,7 +71,7 @@ test('a new salon is free to start; the last 14 days are counted down; a pilot c
   const office = await device();
   await ownerOn(office, mode, platform.email, platform.password);
   await tab(office, 'more');
-  await id(office, 'more-admin').click();
+  await openMore(office, 'admin');
   await consoleTab(office, 'salons');
   // The list draws 50 salons at a time; search finds this one wherever it is.
   await id(office, 'console-salon-search').fill(owner.code);

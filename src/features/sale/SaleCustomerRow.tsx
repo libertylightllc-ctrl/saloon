@@ -11,7 +11,7 @@ import { customerNo } from '@/features/customers/number';
 import { useTerms } from '@/features/mode/useTerms';
 import { can } from '@/lib/permissions';
 import { useTheme } from '@/theme';
-import { BottomSheet, Icon, IconButton, ListRow } from '@/ui';
+import { Avatar, BottomSheet, Icon, IconButton, ListRow } from '@/ui';
 
 export function SaleCustomerRow({
   customer,
@@ -29,13 +29,11 @@ export function SaleCustomerRow({
   return (
     <>
       <ListRow
-        leading={<Icon name="user" size={20} color={theme.colors.primaryText} />}
+        leading={customer ? <Avatar name={customer.name} size={40} /> : <Icon name="user" size={20} color={theme.colors.primaryText} />}
         title={customer ? customer.name : terms.chooseCustomer}
         meta={
           customer
-            ? customer.number
-              ? [customerNo(customer.number)]
-              : []
+            ? [[customer.number ? customerNo(customer.number) : '', customer.visits === undefined ? '' : t('repeat.visitsCount', { count: customer.visits })].filter(Boolean).join(' · ')].filter(Boolean)
             : [t('sale.chooseCustomerHint')]
         }
         action={

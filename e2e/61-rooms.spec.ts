@@ -4,13 +4,13 @@
  */
 import { createOwner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { back, id, ownerOn, tab, text } from './support/ui';
+import { back, id, openMore, ownerOn, tab, text } from './support/ui';
 
 test('a studio owner adds, renames and stops using rooms; bookings offer the rooms in use', async ({ page }) => {
   const owner = await createOwner('wellness');
   await ownerOn(page, 'wellness', owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await expect(id(page, 'rooms')).toBeVisible();
   await expect(id(page, 'room-Treatment room 1')).toBeVisible();
 
@@ -30,6 +30,8 @@ test('a studio owner adds, renames and stops using rooms; bookings offer the roo
   await expect(text(page, 'Room no longer used for bookings')).toBeVisible();
   await expect(id(page, 'room-Treatment room 2')).toContainText('Not in use');
 
+  // Branch settings, then Settings, then More.
+  await back(page);
   await back(page);
   await tab(page, 'queue');
   await id(page, 'queue-new').click();
@@ -44,7 +46,7 @@ test('a barber shop has no Rooms section', async ({ page }) => {
   const owner = await createOwner('gents');
   await ownerOn(page, 'gents', owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await expect(id(page, 'branch-save')).toBeVisible();
   await expect(id(page, 'rooms')).toHaveCount(0);
 });

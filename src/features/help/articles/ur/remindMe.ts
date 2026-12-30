@@ -7,7 +7,7 @@ export const UR_REMIND: HelpTexts = {
     short: 'سروسز اور شخص چنیں، اور WhatsApp گاہک کی زبان میں تیار پیغام کے ساتھ کھلتا ہے۔ گاہک کا بکنگ پیج آپ کی پسند کے ساتھ کھلتا ہے اور وہ وقت چنتا ہے۔',
     steps: [
       '[[tabs.customers]] کھولیں اور گاہک پر ٹیپ کریں۔',
-      '[[bookLink.title]] پر ٹیپ کریں۔',
+      '[[customers.selling]] ← [[bookLink.title]] پر ٹیپ کریں۔',
       'سروسز چنیں، اور چاہیں تو شخص بھی۔ دونوں خالی بھی چھوڑ سکتے ہیں۔',
       '[[sale.sendWhatsApp]] پر ٹیپ کریں اور WhatsApp میں پیغام بھیجیں۔ یا [[bookingMessage.copy]] پر ٹیپ کریں۔',
     ],

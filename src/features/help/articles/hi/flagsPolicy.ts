@@ -7,7 +7,7 @@ export const HI_FLAGS: HelpTexts = {
     short: 'जो ग्राहक बुकिंग पर नहीं आता, उस पर मालिक या मैनेजर निशान लगा सकता है। फ्रंट डेस्क को निशान दिखता है, वजह नहीं। निशान तब तक रहता है जब तक कोई उसे न हटाए।',
     steps: [
       '[[tabs.customers]] खोलें और ग्राहक पर टैप करें।',
-      '[[flags.title]] के नीचे [[flags.set.deposit]] या [[flags.set.blocked]] पर टैप करें।',
+      '[[customers.selling]] → [[flags.title]] के नीचे [[flags.set.deposit]] या [[flags.set.blocked]] पर टैप करें।',
       'छोटी सी वजह लिखें और सेव करें।',
       'हटाने के लिए ग्राहक को फिर खोलें और [[common.remove]] पर टैप करें।',
     ],
@@ -55,7 +55,7 @@ export const HI_FLAGS: HelpTexts = {
     title: 'रद्द करने की नीति: ऑनलाइन बुक करने से पहले ग्राहक आपके शब्दों से सहमत होते हैं',
     short: 'रद्द करने की अपनी नीति लिखें। आपके बुकिंग पेज पर ग्राहक इसे पढ़कर बुक करने से पहले टिक करता है। बुकिंग उस दिन के शब्द और टिक का समय रखती है।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.branch]] पर टैप करें।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.branch]] पर टैप करें।',
       '[[booking.owner.title]] के नीचे [[bookingRules.title]] पर टैप करें।',
       '[[policy.title]] चालू करें।',
       'भाषा चुनें और अपने शब्द लिखें। चाहें तो दूसरी भाषाओं में भी लिखें।',

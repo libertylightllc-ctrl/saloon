@@ -7,7 +7,7 @@ export const UR_BOOKINGS: HelpTexts = {
     short:
       'ہر برانچ کا اپنا مفت بکنگ صفحہ ہو سکتا ہے، جہاں گاہک آپ کی سروسز، قیمتیں اور خالی اوقات دیکھ کر بکنگ کرتے ہیں۔ مالک اسے "برانچ کی ترتیبات" میں چالو کرتا ہے اور لنک شیئر کرتا ہے۔ کوئی کمیشن نہیں۔',
     steps: [
-      '[[tabs.more]] کھولیں اور [[more.rows.branch]] پر ٹیپ کریں۔',
+      '[[tabs.more]] ← [[more.rows.settings]] کھولیں اور [[more.rows.branch]] پر ٹیپ کریں۔',
       'نیچے [[booking.owner.title]] تک جائیں۔',
       '[[booking.owner.switch]] چالو کریں۔ آپ کا لنک اس کے نیچے دکھتا ہے۔',
       '[[booking.owner.copy]] (یا فون پر [[booking.owner.share]]) پر ٹیپ کریں اور لنک Instagram، WhatsApp یا Google پر لگائیں۔',
@@ -63,7 +63,7 @@ export const UR_BOOKINGS: HelpTexts = {
     short:
       'Saloqo سے اپنے بکنگ صفحے کا لنک کاپی کریں اور اپنے سیلون کے Google بزنس پروفائل میں بکنگ یا ویب سائٹ لنک کے طور پر لگا دیں۔ یہ مفت ہے۔ Saloqo، Google کی اپنی بکنگ (ریزرو وِد Google) سے جڑا ہوا نہیں، اس لیے گاہک آپ کے لنک پر ٹیپ کر کے آپ کے Saloqo صفحے پر بکنگ کرتے ہیں۔',
     steps: [
-      '[[tabs.more]] کھولیں اور [[more.rows.branch]] پر ٹیپ کریں۔',
+      '[[tabs.more]] ← [[more.rows.settings]] کھولیں اور [[more.rows.branch]] پر ٹیپ کریں۔',
       '[[booking.owner.title]] کے نیچے دیکھ لیں کہ [[booking.owner.switch]] چالو ہے۔',
       '[[booking.owner.copy]] پر ٹیپ کریں۔',
       'اپنا Google بزنس پروفائل کھولیں (سائن اِن ہو کر Google پر اپنے سیلون کا نام تلاش کریں، یا Google بزنس پروفائل ایپ استعمال کریں)۔',
@@ -119,7 +119,7 @@ export const UR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'عملے کا رکن بکنگ کیوں نہیں کر سکتا؟',
-        a: 'عملے کے رکن صرف اپنے لیے بکنگ کرتے ہیں، اور صرف تب جب مالک مزید ← [[more.rows.controls]] میں اجازت دے۔',
+        a: 'عملے کے رکن صرف اپنے لیے بکنگ کرتے ہیں، اور صرف تب جب مالک مزید ← [[more.rows.settings]] ← [[more.rows.controls]] میں اجازت دے۔',
       },
       {
         q: 'پیٹ سیلون میں بکنگ کیسے کروں؟',
@@ -209,7 +209,7 @@ export const UR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'مجھے "مکمل کریں" کیوں نظر نہیں آ رہا؟',
-        a: '"مکمل کریں" چیک آؤٹ کھولتا ہے، اس لیے یہ صرف انہیں دکھتا ہے جو ادائیگی لے سکتے ہیں۔ عملے کے رکن صرف تب ادائیگی لیتے ہیں جب مالک مزید ← [[more.rows.controls]] میں اجازت دے۔',
+        a: '"مکمل کریں" چیک آؤٹ کھولتا ہے، اس لیے یہ صرف انہیں دکھتا ہے جو ادائیگی لے سکتے ہیں۔ عملے کے رکن صرف تب ادائیگی لیتے ہیں جب مالک مزید ← [[more.rows.settings]] ← [[more.rows.controls]] میں اجازت دے۔',
       },
       {
         q: '[[pets.steps.ready]] اور [[pets.steps.pickedUp]] کیا ہیں؟',
@@ -260,7 +260,7 @@ export const UR_BOOKINGS: HelpTexts = {
     steps: [
       'دیکھ لیں کہ جسے بھی الرٹ ملنے چاہئیں اس کا اس برانچ میں اپنا لاگ اِن ہو۔',
       'اس ڈیوائس پر بھی الرٹ پانے کے لیے [[tabs.home]] پر [[webPush.card.title]] کارڈ میں [[webPush.card.turnOn]] پر ٹیپ کریں۔',
-      'یا [[tabs.more]] کھولیں، [[webPush.title]] پر ٹیپ کریں اور الرٹ چالو کریں۔',
+      'یا [[tabs.more]] ← [[more.yourAccount]] کھولیں، [[webPush.title]] پر ٹیپ کریں اور الرٹ چالو کریں۔',
       'جو الرٹ آ چکے ہیں انہیں دیکھنے کے لیے [[tabs.home]] پر گھنٹی پر ٹیپ کریں۔',
     ],
     problems: [
@@ -274,7 +274,7 @@ export const UR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'میرے فون پر الرٹ کیوں نہیں آیا؟',
-        a: 'اس ڈیوائس پر مزید ← [[webPush.title]] میں الرٹ چالو کریں۔ iPhone پر الرٹ تب کام کرتے ہیں جب Saloqo آپ کی ہوم اسکرین پر ہو۔',
+        a: 'اس ڈیوائس پر مزید ← [[more.yourAccount]] ← [[webPush.title]] میں الرٹ چالو کریں۔ iPhone پر الرٹ تب کام کرتے ہیں جب Saloqo آپ کی ہوم اسکرین پر ہو۔',
       },
       {
         q: 'ایپ میں بنائی گئی بکنگز کی خبر کس کو ملتی ہے؟',
@@ -302,7 +302,7 @@ export const UR_BOOKINGS: HelpTexts = {
       'بکنگ کرتے یا واک اِن شامل کرتے وقت [[queue.book]] پر ٹیپ کرنے سے پہلے [[queue.notes]] میں نوٹ لکھیں۔',
       'آن لائن بکنگ کرنے والے گاہک [[booking.fields.notes]] لکھ سکتے ہیں (300 حروف تک)۔',
       'ٹیبلیٹ یا کمپیوٹر پر نوٹ پڑھنے کے لیے [[tabs.queue]] کھولیں اور وزٹ پر ٹیپ کریں: نوٹ [[queue.notes]] کے نیچے دکھتا ہے۔',
-      'ہر بکنگ پیغام کے آخر میں نوٹ کے لیے (مثلاً گاڑی کہاں کھڑی کریں)، مالک [[tabs.more]] ← [[more.rows.branch]] کھولتا ہے اور اسے [[branch.fields.reminderNote]] میں لکھتا ہے، پھر [[common.save]] پر ٹیپ کرتا ہے۔',
+      'ہر بکنگ پیغام کے آخر میں نوٹ کے لیے (مثلاً گاڑی کہاں کھڑی کریں)، مالک [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.branch]] کھولتا ہے اور اسے [[branch.fields.reminderNote]] میں لکھتا ہے، پھر [[common.save]] پر ٹیپ کرتا ہے۔',
     ],
     problems: [
       {
@@ -332,7 +332,7 @@ export const UR_BOOKINGS: HelpTexts = {
     short:
       'ہوم سروس آن کریں، نقشے پر سیلون کا پن لگائیں، جن علاقوں میں جاتے ہیں انہیں سفر کی فیس کے ساتھ شامل کریں، اور چنیں کہ گھر پر کون سی سروسز کرتے ہیں۔ تب گاہک اپنے گھر پر وزٹ بک کر سکتے ہیں۔',
     steps: [
-      '[[tabs.more]] کھولیں اور [[more.rows.homeService]] پر ٹیپ کریں۔',
+      '[[tabs.more]] ← [[more.rows.settings]] کھولیں اور [[more.rows.homeService]] پر ٹیپ کریں۔',
       '[[homeVisits.setup.on]] آن کریں۔',
       '[[homeVisits.setup.place]] میں نقشے پر سیلون کی جگہ ٹیپ کریں، پھر [[common.save]] پر ٹیپ کریں۔',
       '[[homeVisits.areas.add]] پر ٹیپ کریں۔ نام دیں، [[homeVisits.areas.radius]] یا [[homeVisits.areas.drawn]] چنیں، اور سفر کی فیس لکھیں: مقررہ، یا فاصلے کے حساب سے۔',
@@ -419,11 +419,11 @@ export const UR_BOOKINGS: HelpTexts = {
     problems: [
       {
         q: '«راستے میں ہوں» کے بعد بھیجنے کا پیغام کیوں نہیں آتا؟',
-        a: 'پیغام کے لیے گاہک کا نمبر چاہیے۔ مالک [[tabs.more]] ← [[more.rows.controls]] میں ٹیم کو نمبر دیکھنے کی اجازت دیتا ہے۔',
+        a: 'پیغام کے لیے گاہک کا نمبر چاہیے۔ مالک [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.controls]] میں ٹیم کو نمبر دیکھنے کی اجازت دیتا ہے۔',
       },
       {
         q: 'مجھے «ادائیگی لیں» کیوں نہیں دکھتا؟',
-        a: 'یہ مالک مزید ← [[more.rows.homeService]] میں طے کرتے ہیں۔ یہ صرف آپ کے اپنے وزٹ کے لیے چلتا ہے۔',
+        a: 'یہ مالک مزید ← [[more.rows.settings]] ← [[more.rows.homeService]] میں طے کرتے ہیں۔ یہ صرف آپ کے اپنے وزٹ کے لیے چلتا ہے۔',
       },
       {
         q: 'پتہ کیوں غائب ہو گیا؟',

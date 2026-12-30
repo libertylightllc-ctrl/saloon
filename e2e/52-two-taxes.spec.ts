@@ -8,7 +8,7 @@ import { admin, createOwner, latestSale, type Country, type Mode } from './suppo
 import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { chooseType, field, id, ownerOn, printedText, snap, tab, text } from './support/ui';
+import { chooseType, field, id, openMore, ownerOn, printedText, snap, tab, text } from './support/ui';
 
 /** A Canadian salon set up before provinces were asked: the country's GST/HST 5%, added at the till. */
 const CANADA: Country = {
@@ -30,7 +30,7 @@ test('a British Columbia salon picks its province: GST 5% on all, PST 7% on prod
   const owner = await createOwner(mode, { vat: true, country: CANADA });
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await id(page, 'branch-tax').click();
 
   // Tax by country (global tax brief B7): its tax depends on the province, so saving asks for one.

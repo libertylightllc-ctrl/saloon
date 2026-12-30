@@ -82,7 +82,7 @@ export const ES_PETS: HelpTexts = {
     short:
       'El dueño decide hasta qué peso llega cada tamaño de perro, qué vacunas pides y si se puede registrar la llegada de una mascota sin ellas.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.petSettings]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.petSettings]].',
       'Elige kilos o libras y escribe el peso máximo de pequeño, mediano y grande. [[pets.settings.giant]]',
       'En [[pets.settings.requiredDog]] y [[pets.settings.requiredCat]], toca las vacunas que pides o escribe otra.',
       'Si quieres, activa [[pets.settings.block]].',

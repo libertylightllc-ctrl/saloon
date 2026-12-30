@@ -5,9 +5,9 @@ export const AR_PLAN: HelpTexts = {
   'plan-billing': {
     title: 'خطتك ودفع اشتراكها',
     short:
-      'يرى المالك الخطة ويدفع اشتراكها وينزّل الفواتير من المزيد ← الخطة والفوترة. لكل فرع سعر شهري يشمل عددًا من الأشخاص الذين يسجّلون الدخول.',
+      'يرى المالك الخطة ويدفع اشتراكها وينزّل الفواتير من المزيد ← الإعدادات ← الخطة والفوترة. لكل فرع سعر شهري يشمل عددًا من الأشخاص الذين يسجّلون الدخول.',
     steps: [
-      'على الموقع (www.saloqo.com)، افتح [[tabs.more]] واضغط [[more.rows.plan]].',
+      'على الموقع (www.saloqo.com)، افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.plan]].',
       'راجع خطتك ومدتها، تحت [[plan.name]].',
       'اختر خطتك و3 أو 6 أو 12 شهرًا.',
       'للدفع بالبطاقة، اضغط [[plan.card.action]]. تتفعّل الخطة فور نجاح الدفع.',
@@ -47,9 +47,9 @@ export const AR_PLAN: HelpTexts = {
       'عندما تنتهي الفترة المجانية أو لا تُدفع الخطة، لا يمكن حفظ أي شيء جديد. كل ما حُفظ يبقى ويمكن الاطلاع عليه. المالك وحده يستطيع تفعيل الخطة.',
     steps: [
       'إذا لم تكن المالك، اطلب من المالك تفعيل الخطة.',
-      'المالك: افتح www.saloqo.com، ثم [[tabs.more]] ← [[more.rows.plan]].',
+      'المالك: افتح www.saloqo.com، ثم [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.plan]].',
       'اختر خطة وعدد الأشهر وادفع بالبطاقة أو بتحويل بنكي.',
-      'إذا دفعت بالفعل وما زالت غير مفعّلة، افتح [[tabs.more]] ← [[support.title]] وراسلنا.',
+      'إذا دفعت بالفعل وما زالت غير مفعّلة، افتح [[tabs.more]] ← [[more.yourAccount]] ← [[support.title]] وراسلنا.',
     ],
     problems: [
       {
@@ -84,7 +84,7 @@ export const AR_PLAN: HelpTexts = {
       'اكتب [[auth.fields.code]]، و[[auth.fields.newPassword]] مرتين، واضغط [[auth.forgot.reset]].',
       'الموظفون: اضغط [[auth.signIn.staff]] واكتب [[auth.fields.salonCode]] و[[auth.fields.username]] و[[auth.fields.password]].',
       'الموظف الذي نسي كلمة المرور: اطلب من المالك أو مديرك وضع كلمة مرور جديدة.',
-      'مسجّل الدخول بالفعل؟ غيّر كلمة مرورك من [[tabs.more]] ← اسمك ← [[profile.password]].',
+      'مسجّل الدخول بالفعل؟ غيّر كلمة مرورك من [[tabs.more]] ← [[more.yourAccount]] ← اسمك ← [[profile.password]].',
     ],
     problems: [
       {
@@ -118,7 +118,7 @@ export const AR_PLAN: HelpTexts = {
     short:
       'المالك وحده يستطيع حذف الحساب. يُغلق ذلك الصالون: يتوقف كل حساب دخول، بما فيها حسابات فريقك. تُحفظ السجلات التي يشترطها قانون الضرائب خمس سنوات على الأقل.',
     steps: [
-      'افتح [[tabs.more]].',
+      'افتح [[tabs.more]] ← [[more.yourAccount]].',
       'تحت [[more.account]]، اضغط [[account.delete.row]].',
       'اقرأ ما سيحدث. للاحتفاظ بنسخة من بياناتك، اضغط [[account.delete.backupFirst]] أولًا.',
       'اكتب كلمة [[account.delete.word]] في الخانة.',
@@ -154,14 +154,14 @@ export const AR_PLAN: HelpTexts = {
       'اضغط «؟» أعلى الشاشة. ترى المساعدة [[help.forThisScreen]] أولًا.',
       'للبحث عن شيء آخر، اكتب في [[help.search]].',
       'في المقال، اضغط [[help.takeMeThere]] لفتح الشاشة الصحيحة. إذا ظهر [[help.inYourSalon]]، فهو يعرض ما لم يُجهَّز بعد في صالونك؛ واضغط [[help.checkFix]] لفتحه.',
-      'ما زلت عالقًا؟ اضغط [[help.askTeam]]، أو افتح [[tabs.more]] ← [[support.title]].',
+      'ما زلت عالقًا؟ اضغط [[help.askTeam]]، أو افتح [[tabs.more]] ← [[more.yourAccount]] ← [[support.title]].',
       'اكتب سؤالك تحت [[support.message]] واضغط [[support.send]]. يجيبك مساعدنا فورًا، ويتدخل شخص من الفريق عند الحاجة.',
       'يمكنك أيضًا الضغط على [[support.whatsapp]].',
     ],
     problems: [
       {
         q: 'أين أرى الرد؟',
-        a: 'في المزيد ← [[support.title]]. ويصلك أيضًا إشعار بكل رد.',
+        a: 'في المزيد ← [[more.yourAccount]] ← [[support.title]]. ويصلك أيضًا إشعار بكل رد.',
       },
       {
         q: 'يقول إن المحادثة أُغلقت',
@@ -186,7 +186,7 @@ export const AR_PLAN: HelpTexts = {
     short:
       'هناك ثلاث خطط. يدفع كل فرع حسب عدد من يسجّلون الدخول فيه. تعرض صفحة الخطة والفوترة سعر صالونك قبل الدفع.',
     steps: [
-      'في الموقع (www.saloqo.com) افتح [[tabs.more]] واضغط [[more.rows.plan]].',
+      'في الموقع (www.saloqo.com) افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.plan]].',
       'اختر 3 أو 6 أو 12 شهرًا في الأعلى، فتتغيّر الأسعار معها.',
       'تشمل Starter حتى 5 أشخاص يسجّلون الدخول في الفرع، وكل شخص إضافي يضيف سعرًا صغيرًا. أما Advanced فللفروع التي فيها حتى 5 أشخاص.',
       'Team للفرع الذي فيه من 6 إلى 10 أشخاص. كل شخص فوق 10 يضيف سعرًا صغيرًا.',
@@ -213,7 +213,7 @@ export const AR_PLAN: HelpTexts = {
     short:
       'تدفع مقدمًا لمدة 3 أو 6 أو 12 شهرًا. مدة 6 أشهر أقل بنسبة 10% و12 شهرًا أقل بنسبة 20%. لا شيء يتجدد تلقائيًا.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.plan]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.plan]].',
       'اختر [[plan.length.3]] أو 6 أو 12 شهرًا.',
       'راجع المجموع وتاريخ الانتهاء.',
       'ادفع عبر [[plan.card.action]]، أو أرسل تحويلًا بنكيًا واضغط [[plan.requestAction]].',
@@ -270,7 +270,7 @@ export const AR_PLAN: HelpTexts = {
     short:
       'الانتقال إلى أعلى يبدأ اليوم وتُخصم أيامك غير المستخدمة من السعر. والانتقال إلى أقل يبدأ عند انتهاء مدتك المدفوعة.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.plan]]، أو اضغط [[plan.locked.action]] في شاشة مقفلة.',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.plan]]، أو اضغط [[plan.locked.action]] في شاشة مقفلة.',
       'اختر الخطة و3 أو 6 أو 12 شهرًا.',
       'اقرأ السطر تحت السعر: يوضح ما يُخصم وتاريخ الانتهاء الجديد.',
       'ادفع بالبطاقة، أو بتحويل بنكي ثم اضغط [[plan.requestAction]].',
@@ -303,7 +303,7 @@ export const AR_PLAN: HelpTexts = {
     short: 'سعر Saloqo أقل في 20 دولة. يتبع سعرك دولة صالونك، وليس مكانك عند الدفع.',
     steps: [
       'شاهد الدول والأسعار في www.saloqo.com/lower-prices.',
-      'افتح [[tabs.more]] واضغط [[more.rows.plan]] لترى سعر صالونك.',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.plan]] لترى سعر صالونك.',
       'للدفع بسعر أقل يجب أن يكون رقم جوالك من الدولة نفسها. إذا طلبه التطبيق فاكتبه واضغط [[plan.choose.addPhone]].',
     ],
     problems: [

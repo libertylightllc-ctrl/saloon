@@ -100,7 +100,7 @@ export const AR_STAFF: HelpTexts = {
       },
       {
         q: 'لماذا لا يستطيع الموظف استلام المدفوعات؟',
-        a: 'يستلم الموظفون المدفوعات فقط عندما يشغّل المالك ذلك من المزيد ← [[more.rows.controls]].',
+        a: 'يستلم الموظفون المدفوعات فقط عندما يشغّل المالك ذلك من المزيد ← [[more.rows.settings]] ← [[more.rows.controls]].',
       },
     ],
     searchWords: [
@@ -121,7 +121,7 @@ export const AR_STAFF: HelpTexts = {
     short:
       'يعمل حساب الدخول في الفرع الذي أُنشئ فيه. لإضافة شخص إلى فرع آخر، افتح ذلك الفرع أولًا، ثم أضفه هناك.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.branches]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.branches]].',
       'اضغط [[branches.open]] بجانب الفرع.',
       'افتح [[tabs.more]] ← [[more.rows.staff]] واضغط [[staff.add]].',
       'املأ بياناته، وشغّل [[staff.canLogin]] إذا كان سيستخدم التطبيق، واضغط [[common.save]].',
@@ -129,11 +129,11 @@ export const AR_STAFF: HelpTexts = {
     problems: [
       {
         q: 'هل يمكن لشخص واحد العمل في فرعين بحساب دخول واحد؟',
-        a: 'لا يوجد زر لذلك في التطبيق بعد. راسلنا من المزيد ← [[support.title]] وسنساعدك.',
+        a: 'لا يوجد زر لذلك في التطبيق بعد. راسلنا من المزيد ← [[more.yourAccount]] ← [[support.title]] وسنساعدك.',
       },
       {
         q: 'لماذا لا أستطيع التبديل بين الفروع؟',
-        a: 'المالك وحده يرى كل الفروع ويفتح فرعًا آخر من المزيد ← [[more.rows.branches]].',
+        a: 'المالك وحده يرى كل الفروع ويفتح فرعًا آخر من المزيد ← [[more.rows.settings]] ← [[more.rows.branches]].',
       },
     ],
     searchWords: [
@@ -156,7 +156,7 @@ export const AR_STAFF: HelpTexts = {
       'تحت [[staff.loginTitle]]، اضغط [[staff.manageLogin]].',
       'اكتب [[team.newPassword]] من 8 أحرف على الأقل.',
       'اضغط [[team.resetPassword]].',
-      'أخبره بكلمة المرور الجديدة. يستطيع تغييرها لاحقًا من ملفه الشخصي: [[tabs.more]] ← اسمه ← [[profile.password]].',
+      'أخبره بكلمة المرور الجديدة. يستطيع تغييرها لاحقًا من ملفه الشخصي: [[tabs.more]] ← [[more.yourAccount]] ← اسمه ← [[profile.password]].',
     ],
     problems: [
       {
@@ -190,7 +190,7 @@ export const AR_STAFF: HelpTexts = {
     short:
       'على هاتف الكاونتر المشترك، يضع كل شخص رمز PIN من 4 أرقام مرة واحدة. بعدها يستطيع أي شخص التبديل إلى حسابه برمز PIN بدل كلمة المرور.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.pin]].',
+      'افتح [[tabs.more]] ← [[more.yourAccount]] واضغط [[more.rows.pin]].',
       'اكتب [[quickSwitch.pin]] ثم اكتبه مرة أخرى تحت [[quickSwitch.pinAgain]].',
       'اضغط [[quickSwitch.savePin]].',
       'للتبديل، افتح [[tabs.more]] واضغط [[more.rows.switch]].',
@@ -229,7 +229,7 @@ export const AR_STAFF: HelpTexts = {
     short:
       'تحدد الضوابط لكل فرع حدود الخصم والمصروفات النثرية بدون رمز PIN من المدير، وقواعد إغلاق الصندوق، وما يُسمح لموظفي الصالة به.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.controls]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.controls]].',
       'حدّد [[controls.discountLimit]]. فوق هذا الحد، يوافق المدير أو المالك برمز PIN.',
       'حدّد [[controls.pettyCashLimit]] لموظفي الاستقبال.',
       'تحت [[controls.cash]]، حدّد الفرق الذي يحتاج إلى سبب، والفرق الذي ينبّه المالك، و[[controls.blindCount]]. حدّد أيضًا الفرق الذي يُعدّ الدرج عنده مرتين ولا يعتمده إلا المالك.',
@@ -247,7 +247,7 @@ export const AR_STAFF: HelpTexts = {
       },
       {
         q: 'لماذا يقول إنه لا أحد هنا يستطيع الموافقة؟',
-        a: 'يضع المالك أو مدير هذا الفرع أولًا رمز تبديل سريع PIN من المزيد ← [[more.rows.pin]].',
+        a: 'يضع المالك أو مدير هذا الفرع أولًا رمز تبديل سريع PIN من المزيد ← [[more.yourAccount]] ← [[more.rows.pin]].',
       },
     ],
     searchWords: [

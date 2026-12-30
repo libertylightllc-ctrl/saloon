@@ -14,7 +14,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
         short:
           'Every branch can have its own free booking page, where customers see your services, prices and free times and book. The owner turns it on in Branch Settings and shares the link. There is no commission.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.branch]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.branch]].',
           'Scroll to [[booking.owner.title]].',
           'Turn on [[booking.owner.switch]]. Your link shows under it.',
           'Tap [[booking.owner.copy]] (or [[booking.owner.share]] on a phone) and paste the link on Instagram, WhatsApp or Google.',
@@ -76,7 +76,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
         short:
           "Copy your booking page link from Saloqo and paste it into your salon's Google Business Profile as its booking or website link. It is free. Saloqo is not connected to Google's own booking (Reserve with Google), so customers tap your link and book on your Saloqo page.",
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.branch]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.branch]].',
           'Under [[booking.owner.title]], make sure [[booking.owner.switch]] is on.',
           'Tap [[booking.owner.copy]].',
           "Open your Google Business Profile (search for your salon's name on Google while signed in, or use the Google Business Profile app).",
@@ -138,7 +138,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           },
           {
             q: "Why can't a staff member make bookings?",
-            a: 'Staff members book only for themselves, and only when the owner allows it in More → [[more.rows.controls]].',
+            a: 'Staff members book only for themselves, and only when the owner allows it in More → [[more.rows.settings]] → [[more.rows.controls]].',
           },
           {
             q: 'How do I book at a pet salon?',
@@ -239,7 +239,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           },
           {
             q: "Why don't I see Complete?",
-            a: 'Complete opens checkout, so it shows only to people who can take payment. Staff members take payment only when the owner allows it in More → [[more.rows.controls]].',
+            a: 'Complete opens checkout, so it shows only to people who can take payment. Staff members take payment only when the owner allows it in More → [[more.rows.settings]] → [[more.rows.controls]].',
           },
           {
             q: 'What are [[pets.steps.ready]] and [[pets.steps.pickedUp]]?',
@@ -293,7 +293,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
         steps: [
           'Make sure everyone who should get alerts has their own login at that branch.',
           'To get the alerts on this device too, tap [[webPush.card.turnOn]] on the [[webPush.card.title]] card on [[tabs.home]].',
-          'Or open [[tabs.more]], tap [[webPush.title]] and turn alerts on.',
+          'Or open [[tabs.more]] → [[more.yourAccount]], tap [[webPush.title]] and turn alerts on.',
           'Tap the bell on [[tabs.home]] to see the alerts you already have.',
         ],
         problems: [
@@ -307,7 +307,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           },
           {
             q: "Why didn't my phone show the alert?",
-            a: 'Turn on alerts on that device in More → [[webPush.title]]. On iPhone, alerts work once Saloqo is on your Home Screen.',
+            a: 'Turn on alerts on that device in More → [[more.yourAccount]] → [[webPush.title]]. On iPhone, alerts work once Saloqo is on your Home Screen.',
           },
           {
             q: 'Who hears about bookings made in the app?',
@@ -342,7 +342,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           'When you make a booking or add a walk-in, type the note in [[queue.notes]] before you tap [[queue.book]].',
           'Customers who book online can write a [[booking.fields.notes]] (up to 300 letters).',
           'To read a note on a tablet or computer, open [[tabs.queue]] and tap the visit: the note shows under [[queue.notes]].',
-          'For a note at the end of every booking message (for example where to park), the owner opens [[tabs.more]] → [[more.rows.branch]] and types it in [[branch.fields.reminderNote]], then taps [[common.save]].',
+          'For a note at the end of every booking message (for example where to park), the owner opens [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]] and types it in [[branch.fields.reminderNote]], then taps [[common.save]].',
         ],
         problems: [
           {
@@ -378,7 +378,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
         short:
           'Turn on Home Service, drop the salon’s pin on the map, add the areas you go to with their travel fee, and choose which services you do at home. Customers can then book a visit at their home.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.homeService]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.homeService]].',
           'Turn on [[homeVisits.setup.on]].',
           'Under [[homeVisits.setup.place]], tap the map where the salon is, then tap [[common.save]].',
           'Tap [[homeVisits.areas.add]]. Give it a name, choose [[homeVisits.areas.radius]] or [[homeVisits.areas.drawn]], and type the travel fee: fixed, or by distance.',
@@ -487,11 +487,11 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
         problems: [
           {
             q: 'Why is there no message to send after On My Way?',
-            a: 'The message needs the customer’s number. The owner lets stylists see it in [[tabs.more]] → [[more.rows.controls]].',
+            a: 'The message needs the customer’s number. The owner lets stylists see it in [[tabs.more]] → [[more.rows.settings]] → [[more.rows.controls]].',
           },
           {
             q: 'Why can’t I see Take Payment?',
-            a: 'The owner decides it in More → [[more.rows.homeService]]. It works only for your own visits.',
+            a: 'The owner decides it in More → [[more.rows.settings]] → [[more.rows.homeService]]. It works only for your own visits.',
           },
           {
             q: 'Why is the address gone?',

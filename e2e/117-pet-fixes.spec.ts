@@ -8,7 +8,7 @@ import { admin, createOwner, createStaff, dubaiDate, employeeOf, latestSale, sel
 import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { chooseType, field, id, idStarts, ownerOn, queueView, snap, tab, text } from './support/ui';
+import { chooseType, field, homeCard, id, idStarts, ownerOn, queueView, snap, tab, text } from './support/ui';
 
 /** A picture once a sheet has finished opening. */
 async function shot(page: Page, name: string, mode: Mode) {
@@ -83,7 +83,7 @@ test('setup asks for the hours, and staff booking, the calendar and the booking 
 test('a salon without usual hours is asked for them on Home and can fill the usual week', async ({ page, mode }) => {
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
-  await expect(id(page, 'home-hours-missing')).toBeVisible({ timeout: 30_000 });
+  await homeCard(page, 'home-hours-missing');
   await id(page, 'home-hours-missing').scrollIntoViewIfNeeded();
   await shot(page, 'pet-home-hours-missing', mode);
   await id(page, 'home-hours-missing-not-now').click();

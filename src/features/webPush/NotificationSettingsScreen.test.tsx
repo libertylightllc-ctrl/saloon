@@ -129,7 +129,7 @@ it('iPhone Safari outside the Home Screen: the guide, never a Turn On button', a
     'Scroll down and tap Add to Home Screen.',
     'Make sure Open as Web App is on, then tap Add.',
     'Open Saloqo from your Home Screen and sign in.',
-    'Go to More → Notifications and tap Turn On Notifications.',
+    'Go to More → Your Account → Notifications and tap Turn On Notifications.',
   ])
     expect(screen.getByText(step)).toBeTruthy();
   expect(screen.getByText('Needs iOS 16.4 or later.')).toBeTruthy();

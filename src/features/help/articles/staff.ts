@@ -123,7 +123,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Why can’t a staff member take payments?',
-            a: 'Staff take payments only when the owner turns this on in More → [[more.rows.controls]].',
+            a: 'Staff take payments only when the owner turns this on in More → [[more.rows.settings]] → [[more.rows.controls]].',
           },
         ],
         searchWords: [
@@ -151,7 +151,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
         short:
           'A login works in the branch where it was made. To add someone to another branch, open that branch first, then add them there.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.branches]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.branches]].',
           'Tap [[branches.open]] next to the branch.',
           'Open [[tabs.more]] → [[more.rows.staff]] and tap [[staff.add]].',
           'Fill in their details, turn on [[staff.canLogin]] if they will use the app, and tap [[common.save]].',
@@ -159,11 +159,11 @@ export const STAFF_ARTICLES: HelpArticle[] = [
         problems: [
           {
             q: 'Can one person work in two branches with one login?',
-            a: 'The app has no button for this yet. Write to us in More → [[support.title]] and we will help.',
+            a: 'The app has no button for this yet. Write to us in More → [[more.yourAccount]] → [[support.title]] and we will help.',
           },
           {
             q: "Why can't I switch branches?",
-            a: 'Only the owner sees every branch and opens another one in More → [[more.rows.branches]].',
+            a: 'Only the owner sees every branch and opens another one in More → [[more.rows.settings]] → [[more.rows.branches]].',
           },
         ],
         searchWords: [
@@ -193,7 +193,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
           'Under [[staff.loginTitle]], tap [[staff.manageLogin]].',
           'Type a [[team.newPassword]] of at least 8 characters.',
           'Tap [[team.resetPassword]].',
-          'Tell them the new password. They can change it later in their profile: [[tabs.more]] → their name → [[profile.password]].',
+          'Tell them the new password. They can change it later in their profile: [[tabs.more]] → [[more.yourAccount]] → their name → [[profile.password]].',
         ],
         problems: [
           {
@@ -232,7 +232,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
         short:
           'On a shared counter phone, each person sets a 4-digit PIN once. Then anyone can switch to themselves with their PIN instead of their password.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.pin]].',
+          'Open [[tabs.more]] → [[more.yourAccount]] and tap [[more.rows.pin]].',
           'Type your [[quickSwitch.pin]] and the same again under [[quickSwitch.pinAgain]].',
           'Tap [[quickSwitch.savePin]].',
           'To switch, open [[tabs.more]] and tap [[more.rows.switch]].',
@@ -277,7 +277,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
         short:
           'Controls set, per branch, the discount and petty-cash limits without a manager’s PIN, the cash-closing rules, and what floor staff may do.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.controls]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.controls]].',
           'Set the [[controls.discountLimit]]. Above it, a manager or the owner approves with their PIN.',
           'Set the [[controls.pettyCashLimit]] for the front desk.',
           'Under [[controls.cash]], set the difference that needs a reason, the difference that alerts the owner, and [[controls.blindCount]]. Also set from which difference the drawer is counted twice and only the owner approves.',
@@ -295,7 +295,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Why does it say nobody here can approve?',
-            a: 'The owner or a manager of this branch first sets a quick-switch PIN in More → [[more.rows.pin]].',
+            a: 'The owner or a manager of this branch first sets a quick-switch PIN in More → [[more.yourAccount]] → [[more.rows.pin]].',
           },
         ],
         searchWords: [

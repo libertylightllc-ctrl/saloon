@@ -65,7 +65,7 @@ export const AR_MONEY: HelpTexts = {
     short:
       'النقد الافتتاحي هو النقد الموجود في الدرج في اليوم الذي تبدأ فيه استخدام التطبيق. يحدده المالك مرة واحدة في «إعدادات الفرع». بعد ذلك، يبدأ كل يوم بما عُدّ في آخر إغلاق.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.branch]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.branch]].',
       'ابحث عن [[branch.openingCash]].',
       'عُدّ الدرج واكتب [[branch.fields.openingCash]].',
       'اضغط [[branch.setOpeningCash]]. يظهر كـ[[closing.opening]] في أول إغلاق للصندوق.',
@@ -152,7 +152,7 @@ export const AR_MONEY: HelpTexts = {
       },
       {
         q: 'لماذا يلزم رمز PIN؟',
-        a: 'المبلغ فوق حد المصروفات النثرية الذي حدده المالك في المزيد ← [[more.rows.controls]]. يوافق المدير أو المالك برمز التبديل السريع PIN.',
+        a: 'المبلغ فوق حد المصروفات النثرية الذي حدده المالك في المزيد ← [[more.rows.settings]] ← [[more.rows.controls]]. يوافق المدير أو المالك برمز التبديل السريع PIN.',
       },
       {
         q: 'لماذا يقول إنه لا يوجد نقد كافٍ في الدرج؟',

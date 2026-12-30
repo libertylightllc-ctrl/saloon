@@ -7,7 +7,7 @@ export const FR_BOOKINGS: HelpTexts = {
     short:
       'Chaque établissement peut avoir sa propre page de réservation gratuite, où les clients voient vos services, vos prix et les heures libres, et réservent. Le propriétaire l’active dans Paramètres de l’établissement et partage le lien. Aucune commission.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.branch]].',
       'Faites défiler jusqu’à [[booking.owner.title]].',
       'Activez [[booking.owner.switch]]. Votre lien s’affiche en dessous.',
       'Touchez [[booking.owner.copy]] (ou [[booking.owner.share]] sur un téléphone) et collez le lien sur Instagram, WhatsApp ou Google.',
@@ -63,7 +63,7 @@ export const FR_BOOKINGS: HelpTexts = {
     short:
       'Copiez le lien de votre page de réservation dans Saloqo et collez-le dans la fiche Google Business Profile de votre salon, comme lien de réservation ou de site web. C’est gratuit. Saloqo n’est pas relié à la réservation propre à Google (Reserve with Google) : les clients touchent votre lien et réservent sur votre page Saloqo.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.branch]].',
       'Sous [[booking.owner.title]], vérifiez que [[booking.owner.switch]] est activé.',
       'Touchez [[booking.owner.copy]].',
       'Ouvrez votre fiche Google Business Profile (cherchez le nom de votre salon sur Google en étant connecté, ou utilisez l’app Google Business Profile).',
@@ -117,7 +117,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Pourquoi un membre de l’équipe ne peut pas prendre de réservations ?',
-        a: 'L’équipe ne réserve que pour elle-même, et seulement si le propriétaire l’autorise dans Plus → [[more.rows.controls]].',
+        a: 'L’équipe ne réserve que pour elle-même, et seulement si le propriétaire l’autorise dans Plus → [[more.rows.settings]] → [[more.rows.controls]].',
       },
       {
         q: 'Comment prendre rendez-vous dans un salon de toilettage ?',
@@ -205,7 +205,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Pourquoi je ne vois pas Terminer ?',
-        a: 'Terminer ouvre l’encaissement : il n’apparaît donc qu’aux personnes qui peuvent encaisser. L’équipe encaisse seulement si le propriétaire l’autorise dans Plus → [[more.rows.controls]].',
+        a: 'Terminer ouvre l’encaissement : il n’apparaît donc qu’aux personnes qui peuvent encaisser. L’équipe encaisse seulement si le propriétaire l’autorise dans Plus → [[more.rows.settings]] → [[more.rows.controls]].',
       },
       {
         q: 'Que sont [[pets.steps.ready]] et [[pets.steps.pickedUp]] ?',
@@ -253,7 +253,7 @@ export const FR_BOOKINGS: HelpTexts = {
     steps: [
       'Vérifiez que chaque personne qui doit recevoir les alertes a son propre accès dans cet établissement.',
       'Pour recevoir aussi les alertes sur cet appareil, touchez [[webPush.card.turnOn]] sur la carte [[webPush.card.title]] dans [[tabs.home]].',
-      'Ou ouvrez [[tabs.more]], touchez [[webPush.title]] et activez les alertes.',
+      'Ou ouvrez [[tabs.more]] → [[more.yourAccount]], touchez [[webPush.title]] et activez les alertes.',
       'Touchez la cloche dans [[tabs.home]] pour voir les alertes déjà reçues.',
     ],
     problems: [
@@ -267,7 +267,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Pourquoi mon téléphone n’a pas affiché l’alerte ?',
-        a: 'Activez les alertes sur cet appareil dans Plus → [[webPush.title]]. Sur iPhone, les alertes fonctionnent une fois Saloqo ajouté à votre écran d’accueil.',
+        a: 'Activez les alertes sur cet appareil dans Plus → [[more.yourAccount]] → [[webPush.title]]. Sur iPhone, les alertes fonctionnent une fois Saloqo ajouté à votre écran d’accueil.',
       },
       {
         q: 'Qui est prévenu des réservations faites dans l’app ?',
@@ -295,7 +295,7 @@ export const FR_BOOKINGS: HelpTexts = {
       'Quand vous prenez une réservation ou ajoutez un client sans RDV, tapez la note dans [[queue.notes]] avant de toucher [[queue.book]].',
       'Les clients qui réservent en ligne peuvent écrire une [[booking.fields.notes]] (jusqu’à 300 caractères).',
       'Pour lire une note sur une tablette ou un ordinateur, ouvrez [[tabs.queue]] et touchez la visite : la note s’affiche sous [[queue.notes]].',
-      'Pour une note à la fin de chaque message de réservation (par exemple où se garer), le propriétaire ouvre [[tabs.more]] → [[more.rows.branch]], la tape dans [[branch.fields.reminderNote]], puis touche [[common.save]].',
+      'Pour une note à la fin de chaque message de réservation (par exemple où se garer), le propriétaire ouvre [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]], la tape dans [[branch.fields.reminderNote]], puis touche [[common.save]].',
     ],
     problems: [
       {
@@ -324,7 +324,7 @@ export const FR_BOOKINGS: HelpTexts = {
     short:
       'Activez le service à domicile, placez le repère du salon sur la carte, ajoutez les zones où vous allez avec leurs frais de déplacement, et choisissez les prestations faites à domicile. Les clients peuvent alors réserver une visite chez eux.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.homeService]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.homeService]].',
       'Activez [[homeVisits.setup.on]].',
       'Sous [[homeVisits.setup.place]], touchez l’emplacement du salon sur la carte, puis [[common.save]].',
       'Touchez [[homeVisits.areas.add]]. Donnez un nom, choisissez [[homeVisits.areas.radius]] ou [[homeVisits.areas.drawn]], et saisissez les frais : fixes ou selon la distance.',
@@ -411,11 +411,11 @@ export const FR_BOOKINGS: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi n’y a-t-il pas de message après « En route » ?',
-        a: 'Le message a besoin du numéro du client. Le propriétaire permet de le voir dans [[tabs.more]] → [[more.rows.controls]].',
+        a: 'Le message a besoin du numéro du client. Le propriétaire permet de le voir dans [[tabs.more]] → [[more.rows.settings]] → [[more.rows.controls]].',
       },
       {
         q: 'Pourquoi ne vois-je pas Encaisser ?',
-        a: 'Le propriétaire le décide dans Plus → [[more.rows.homeService]]. Cela ne marche que pour vos propres visites.',
+        a: 'Le propriétaire le décide dans Plus → [[more.rows.settings]] → [[more.rows.homeService]]. Cela ne marche que pour vos propres visites.',
       },
       {
         q: 'Pourquoi l’adresse a-t-elle disparu ?',

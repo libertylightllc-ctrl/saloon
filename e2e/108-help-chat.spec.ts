@@ -5,7 +5,7 @@
  */
 import { admin, createOwner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, tab } from './support/ui';
+import { id, openMore, ownerOn, tab } from './support/ui';
 
 test('an article answers without AI, is rated and opens; "not yet" asks for the feature; the backup AI gives a tip', async ({
   page,
@@ -14,7 +14,7 @@ test('an article answers without AI, is rated and opens; "not yet" asks for the 
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-support').click();
+  await openMore(page, 'support');
   const answers = id(page, 'support-message-assistant');
 
   // 1. An article, no AI: labelled as the help, rated, and opens the article.

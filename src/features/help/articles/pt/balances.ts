@@ -5,7 +5,7 @@ export const PT_BALANCES: HelpTexts = {
   'import-stock': {
     title: 'Traga seu estoque de outro app',
     short:
-      'Abra [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.stock]] e escolha o arquivo. Você vê o total antes de salvar qualquer coisa.',
+      'Abra [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.stock]] e escolha o arquivo. Você vê o total antes de salvar qualquer coisa.',
     steps: [
       'Abra [[more.rows.bringData]] e toque em [[bring.kind.stock]]. Se não tem uma lista, toque em [[bring.choose.blankFor]] e preencha.',
       'Escolha o arquivo e confira as colunas. [[bring.match.field.product]] e [[bring.match.field.qty]] são necessários.',
@@ -27,13 +27,13 @@ export const PT_BALANCES: HelpTexts = {
   'import-gift-cards': {
     title: 'Traga seus cartões-presente de outro app',
     short:
-      'Abra [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.gift_cards]] e escolha o arquivo com o saldo de cada cartão. Os códigos antigos continuam valendo no seu salão.',
+      'Abra [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.gift_cards]] e escolha o arquivo com o saldo de cada cartão. Os códigos antigos continuam valendo no seu salão.',
     steps: [
       'Abra [[more.rows.bringData]], toque em [[bring.kind.gift_cards]] e escolha o arquivo.',
       'Confira as colunas. Só [[bring.match.field.balance]] é necessário; [[bring.match.field.code]] é o código que seus clientes já têm.',
       'Diga de quem são os nomes do arquivo e se o imposto já foi cobrado na venda dos cartões.',
       'Compare o total com o app antigo e toque no botão de importar. Ninguém recebe mensagem.',
-      'Quando o cliente pagar, digite o código antigo em [[giftCard.payWith]] e toque em [[giftCard.check]].',
+      'Quando o cliente pagar, digite o código antigo em [[giftCard.name]] → [[giftCard.payWith]] e toque em [[giftCard.check]].',
     ],
     problems: [
       {
@@ -50,7 +50,7 @@ export const PT_BALANCES: HelpTexts = {
   'import-packages': {
     title: 'Traga pacotes com visitas restantes',
     short:
-      'Abra [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.packages]] e escolha o arquivo com cada cliente, serviço e visitas restantes.',
+      'Abra [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.packages]] e escolha o arquivo com cada cliente, serviço e visitas restantes.',
     steps: [
       'Abra [[more.rows.bringData]], toque em [[bring.kind.packages]], escolha o arquivo e confira as colunas.',
       'Responda às perguntas sobre o imposto e, com várias filiais, onde os pacotes podem ser usados.',

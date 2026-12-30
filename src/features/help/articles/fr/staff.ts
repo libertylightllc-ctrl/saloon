@@ -101,7 +101,7 @@ export const FR_STAFF: HelpTexts = {
       },
       {
         q: 'Pourquoi un membre de l’équipe ne peut pas encaisser ?',
-        a: 'L’équipe encaisse seulement si le propriétaire l’active dans Plus → [[more.rows.controls]].',
+        a: 'L’équipe encaisse seulement si le propriétaire l’active dans Plus → [[more.rows.settings]] → [[more.rows.controls]].',
       },
     ],
     searchWords: [
@@ -124,7 +124,7 @@ export const FR_STAFF: HelpTexts = {
     short:
       'Un accès fonctionne dans l’établissement où il a été créé. Pour ajouter quelqu’un à un autre établissement, ouvrez d’abord cet établissement, puis ajoutez la personne là.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.branches]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.branches]].',
       'Touchez [[branches.open]] à côté de l’établissement.',
       'Ouvrez [[tabs.more]] → [[more.rows.staff]] et touchez [[staff.add]].',
       'Remplissez ses détails, activez [[staff.canLogin]] si la personne utilisera l’app, et touchez [[common.save]].',
@@ -132,11 +132,11 @@ export const FR_STAFF: HelpTexts = {
     problems: [
       {
         q: 'Une personne peut-elle travailler dans deux établissements avec un seul accès ?',
-        a: 'L’app n’a pas encore de bouton pour cela. Écrivez-nous dans Plus → [[support.title]] et nous vous aiderons.',
+        a: 'L’app n’a pas encore de bouton pour cela. Écrivez-nous dans Plus → [[more.yourAccount]] → [[support.title]] et nous vous aiderons.',
       },
       {
         q: 'Pourquoi je ne peux pas changer d’établissement ?',
-        a: 'Seul le propriétaire voit tous les établissements et en ouvre un autre dans Plus → [[more.rows.branches]].',
+        a: 'Seul le propriétaire voit tous les établissements et en ouvre un autre dans Plus → [[more.rows.settings]] → [[more.rows.branches]].',
       },
     ],
     searchWords: [
@@ -160,7 +160,7 @@ export const FR_STAFF: HelpTexts = {
       'Sous [[staff.loginTitle]], touchez [[staff.manageLogin]].',
       'Tapez un [[team.newPassword]] d’au moins 8 caractères.',
       'Touchez [[team.resetPassword]].',
-      'Donnez-lui le nouveau mot de passe. Elle peut le changer plus tard dans son profil : [[tabs.more]] → son nom → [[profile.password]].',
+      'Donnez-lui le nouveau mot de passe. Elle peut le changer plus tard dans son profil : [[tabs.more]] → [[more.yourAccount]] → son nom → [[profile.password]].',
     ],
     problems: [
       {
@@ -194,7 +194,7 @@ export const FR_STAFF: HelpTexts = {
     short:
       'Sur un téléphone partagé au comptoir, chaque personne crée une fois un PIN à 4 chiffres. Ensuite, chacun passe sur son compte avec son PIN au lieu de son mot de passe.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.pin]].',
+      'Ouvrez [[tabs.more]] → [[more.yourAccount]] et touchez [[more.rows.pin]].',
       'Tapez votre [[quickSwitch.pin]], puis le même sous [[quickSwitch.pinAgain]].',
       'Touchez [[quickSwitch.savePin]].',
       'Pour changer, ouvrez [[tabs.more]] et touchez [[more.rows.switch]].',
@@ -231,7 +231,7 @@ export const FR_STAFF: HelpTexts = {
     short:
       'Les Contrôles fixent, par établissement, les limites de remise et de petite caisse sans PIN de gérant, les règles de clôture de caisse et ce que l’équipe peut faire.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.controls]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.controls]].',
       'Réglez [[controls.discountLimit]]. Au-delà, un gérant ou le propriétaire valide avec son PIN.',
       'Réglez [[controls.pettyCashLimit]] pour la réception.',
       'Sous [[controls.cash]], réglez l’écart qui demande un motif, l’écart qui alerte le propriétaire, et [[controls.blindCount]]. Fixez aussi à partir de quel écart le tiroir est compté deux fois et validé par le propriétaire seul.',
@@ -249,7 +249,7 @@ export const FR_STAFF: HelpTexts = {
       },
       {
         q: 'Pourquoi il est écrit que personne ici ne peut valider ?',
-        a: 'Le propriétaire ou un gérant de cet établissement doit d’abord créer un PIN de changement rapide dans Plus → [[more.rows.pin]].',
+        a: 'Le propriétaire ou un gérant de cet établissement doit d’abord créer un PIN de changement rapide dans Plus → [[more.yourAccount]] → [[more.rows.pin]].',
       },
     ],
     searchWords: [

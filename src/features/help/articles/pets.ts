@@ -111,7 +111,7 @@ export const PETS_ARTICLES: HelpArticle[] = [
         short:
           'The owner sets the weight where each dog size ends, which vaccinations you ask for, and whether a pet without them can be checked in.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.petSettings]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.petSettings]].',
           'Choose kilos or pounds, then type the heaviest weight for small, medium and large. [[pets.settings.giant]]',
           'Under [[pets.settings.requiredDog]] and [[pets.settings.requiredCat]], tap the vaccinations you ask for, or type another.',
           'If you want, turn on [[pets.settings.block]].',

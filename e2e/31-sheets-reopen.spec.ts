@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test';
 import { createOwner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, tab } from './support/ui';
+import { id, moreHolds, ownerOn, tab } from './support/ui';
 
 /** A real tap or click (waits until the target has stopped moving). */
 async function press(page: Page, testId: string, touch: boolean) {
@@ -44,6 +44,7 @@ for (const touch of [true, false]) {
       await id(page, 'new-sale').click();
 
       await tab(page, 'more');
+      await moreHolds(page, 'language');
       for (let i = 0; i < 2; i++) {
         await press(page, 'more-language', touch);
         await expect(page.getByRole('button', { name: 'العربية' })).toBeVisible();

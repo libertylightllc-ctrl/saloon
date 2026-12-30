@@ -2,7 +2,7 @@
 import { createOwner, createStaff, makePlatformAdmin } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { consoleTab, id, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { consoleTab, id, moreHolds, openMore, ownerOn, snap, staffOn, tab, text } from './support/ui';
 
 test('owner asks for the plan; the platform owner records the payment; the salon opens', async ({ page, mode, device }) => {
   const owner = await createOwner(mode, { plan: false });
@@ -26,6 +26,7 @@ test('owner asks for the plan; the platform owner records the payment; the salon
   await expect(id(till, 'plan-banner')).toContainText('Ask the owner');
   await tab(till, 'more');
   await expect(id(till, 'more-plan')).toHaveCount(0);
+  await expect(id(till, 'more-settings')).toHaveCount(0);
 
   // The owner asks for 6 months (10% off).
   await page.goto('/plan');
@@ -44,7 +45,7 @@ test('owner asks for the plan; the platform owner records the payment; the salon
   const office = await device();
   await ownerOn(office, mode, platform.email, platform.password);
   await tab(office, 'more');
-  await id(office, 'more-admin').click();
+  await openMore(office, 'admin');
   await consoleTab(office, 'salons');
   // The list draws 50 salons at a time; search finds this one wherever it is.
   await id(office, 'console-salon-search').fill(owner.code);
@@ -68,5 +69,7 @@ test('owner asks for the plan; the platform owner records the payment; the salon
 
   // Only the platform owner has the admin screen.
   await tab(page, 'more');
+  await moreHolds(page, 'admin');
+  await expect(id(page, 'more-plan')).toBeVisible();
   await expect(id(page, 'more-admin')).toHaveCount(0);
 });

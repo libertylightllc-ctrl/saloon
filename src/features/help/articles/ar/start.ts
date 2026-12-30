@@ -29,7 +29,7 @@ export const AR_START: HelpTexts = {
       },
       {
         q: 'لماذا لا أستطيع حفظ المبيعات أو الحجوزات بعد؟',
-        a: 'عندما تنتهي الفترة المجانية للصالون، لا يمكن حفظ أي شيء جديد حتى تُفعَّل الخطة. يفتح المالك المزيد ← [[more.rows.plan]].',
+        a: 'عندما تنتهي الفترة المجانية للصالون، لا يمكن حفظ أي شيء جديد حتى تُفعَّل الخطة. يفتح المالك المزيد ← [[more.rows.settings]] ← [[more.rows.plan]].',
       },
     ],
     searchWords: [
@@ -50,8 +50,8 @@ export const AR_START: HelpTexts = {
     short:
       'اسم الصالون موجود في «ملفك الشخصي». اسم الفرع وعنوانه وهاتفه وشعاره موجودة في «إعدادات الفرع»، للفرع المفتوح عندك.',
     steps: [
-      'لتغيير اسم الصالون: افتح [[tabs.more]] واضغط على اسمك في الأعلى. تحت [[profile.salon]]، اكتب [[profile.salonName]] الجديد واضغط [[profile.save]].',
-      'لتغيير بيانات الفرع: افتح [[tabs.more]] واضغط [[more.rows.branch]].',
+      'لتغيير اسم الصالون: افتح [[tabs.more]] ← [[more.yourAccount]] واضغط على اسمك في الأعلى. تحت [[profile.salon]]، اكتب [[profile.salonName]] الجديد واضغط [[profile.save]].',
+      'لتغيير بيانات الفرع: افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.branch]].',
       'تحت [[branch.details]]، غيّر [[branch.fields.name]] أو [[branch.fields.address]] أو [[branch.fields.phone]].',
       'للشعار: تحت [[branch.seller.title]]، اضغط [[branch.logo.add]] (أو [[branch.logo.change]]) واختر صورة. يُحفظ الشعار تلقائيًا.',
       'في المكان نفسه يمكنك إضافة [[branch.seller.legalName]] و[[branch.seller.licenceNumber]]. يُطبعان على الإيصالات.',
@@ -64,7 +64,7 @@ export const AR_START: HelpTexts = {
       },
       {
         q: 'لماذا لم تتغير بيانات فرعي الآخر؟',
-        a: '«إعدادات الفرع» تغيّر الفرع المفتوح عندك فقط. افتح الفرع الآخر من المزيد ← [[more.rows.branches]] ← [[branches.open]]، ثم غيّره.',
+        a: '«إعدادات الفرع» تغيّر الفرع المفتوح عندك فقط. افتح الفرع الآخر من المزيد ← [[more.rows.settings]] ← [[more.rows.branches]] ← [[branches.open]]، ثم غيّره.',
       },
       {
         q: 'لماذا لا يُحفظ رقم هاتفي؟',
@@ -87,14 +87,14 @@ export const AR_START: HelpTexts = {
   branches: {
     title: 'أضف فرعًا أو غيّر بياناته',
     short:
-      'أضف فرعًا من المزيد ← الفروع. لتغيير فرع، افتحه هناك أولًا؛ بعدها تغيّر «إعدادات الفرع» ذلك الفرع.',
+      'أضف فرعًا من المزيد ← الإعدادات ← الفروع. لتغيير فرع، افتحه هناك أولًا؛ بعدها تغيّر «إعدادات الفرع» ذلك الفرع.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.branches]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.branches]].',
       'اضغط [[branches.new]].',
       'اكتب [[branches.name]] و[[branch.fields.address]] و[[branch.fields.phone]]، واختر [[branch.mode]].',
       'اضغط [[branches.add]]. يبدأ الفرع الجديد بنفس إعدادات الضريبة والإيصال وأيام العمل الموجودة في فرعك الأول.',
       'للعمل في فرع، اضغط [[branches.open]] بجانبه. يعرض التطبيق كله الآن ذلك الفرع.',
-      'لتغيير بياناته، افتح [[tabs.more]] ← [[more.rows.branch]] واضغط [[common.save]] عند الانتهاء.',
+      'لتغيير بياناته، افتح [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.branch]] واضغط [[common.save]] عند الانتهاء.',
     ],
     problems: [
       {
@@ -128,7 +128,7 @@ export const AR_START: HelpTexts = {
     short:
       'يختار المالك الأيام التي يفتح فيها الفرع. أوقات مناوبة كل موظف هي التي تحدد الأوقات المتاحة للحجز، ضمن ساعات الفرع المعتادة إذا حددتها.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.branch]] (للمالك فقط).',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.branch]] (للمالك فقط).',
       'تحت [[branch.fields.openDays]]، اضغط على يوم لتشغيله أو إيقافه. ثم اضغط [[common.save]].',
       'للساعات، افتح [[tabs.more]] ← [[more.rows.staff]] واضغط على موظف.',
       'بجانب [[staff.roster]]، اضغط [[staff.editRoster]].',
@@ -241,7 +241,7 @@ export const AR_START: HelpTexts = {
     short:
       'ينتهي يوم العمل عند منتصف الليل. إذا كنت تعمل بعد ذلك، اجعله ينتهي حتى 6 صباحًا: عندها تُحسب المبيعات المتأخرة في الليلة نفسها، وكذلك في الإغلاق والتقارير. هنا أيضًا تحدد ساعات العمل المعتادة والمنطقة الزمنية للفرع.',
     steps: [
-      'افتح [[tabs.more]] ← [[more.rows.branch]] واضغط [[hours.usual.title]] (للمالك فقط).',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.branch]] واضغط [[hours.usual.title]] (للمالك فقط).',
       'تحت [[hours.usual.day]] اختر الوقت واضغط [[common.save]]. يذكر التطبيق من أي يوم يسري.',
       'لفرع في منطقة زمنية أخرى، شغّل [[hours.usual.ownZone]] وابحث عن المدينة واضغط [[common.save]].',
       'لساعات عمل ثابتة، شغّل يومًا تحت [[hours.usual.week]] وحدّد [[hours.from]] و[[hours.to]] ثم اضغط [[common.save]].',
@@ -276,7 +276,7 @@ export const AR_START: HelpTexts = {
     short:
       'نوع الصالون يغيّر شكل التطبيق وكلماته، لكل من يعمل في ذلك الفرع. مثلًا، يُسمّى الموظفون حلاقًا أو مصففًا أو معالجًا.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.branch]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.branch]].',
       'تحت [[branch.mode]]، اضغط على النوع المناسب: [[auth.salonType.gents]] أو [[auth.salonType.ladies]] أو [[auth.salonType.unisex]] أو [[auth.salonType.wellness]]. للحيوانات الأليفة اختر [[auth.salonType.pets]].',
       'اضغط [[branch.switchTo]] للتأكيد.',
       'يغيّر التطبيق شكله وكلماته فورًا لكل من سجّل الدخول إلى هذا الفرع. تبقى خدماتك وعملاؤك ومبيعاتك كما هي.',
@@ -318,7 +318,7 @@ export const AR_START: HelpTexts = {
       'ضع Saloqo على الشاشة الرئيسية بأيقونة خاصة به، فيفتح بملء الشاشة مثل التطبيق. لا حاجة لتنزيل شيء من المتجر.',
     steps: [
       'افتح www.saloqo.com في Safari أو Chrome على iPhone، أو في Chrome على Android، وسجّل الدخول.',
-      'افتح [[tabs.more]] واضغط [[addToPhone.title]].',
+      'افتح [[tabs.more]] ← [[more.yourAccount]] واضغط [[addToPhone.title]].',
       'تعرض الصفحة الخطوات الخاصة بهاتفك ومتصفحك. اتبعها واحدة تلو الأخرى.',
       'من الآن فصاعدًا، افتح Saloqo من أيقونته الجديدة.',
     ],
@@ -344,9 +344,9 @@ export const AR_START: HelpTexts = {
   language: {
     title: 'غيّر لغة التطبيق',
     short:
-      'كل شخص يختار لغته من المزيد. يتوفر Saloqo بالإنجليزية والعربية والهندية والأردية والإسبانية والفرنسية والبرتغالية.',
+      'كل شخص يختار لغته من المزيد ← حسابك. يتوفر Saloqo بالإنجليزية والعربية والهندية والأردية والإسبانية والفرنسية والبرتغالية.',
     steps: [
-      'افتح [[tabs.more]].',
+      'افتح [[tabs.more]] ← [[more.yourAccount]].',
       'تحت [[more.app]]، اضغط [[language.title]].',
       'اختر لغتك. يتغير التطبيق فورًا.',
     ],

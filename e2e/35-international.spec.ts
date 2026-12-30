@@ -9,7 +9,7 @@ import { admin, createOwner, KUWAIT, latestSale, type Mode } from './support/api
 import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { chooseType, expectMoney, field, id, ownerOn, printedText, snap, tab, text } from './support/ui';
+import { chooseType, expectMoney, field, id, openMore, ownerOn, printedText, snap, tab, text } from './support/ui';
 
 /** The mode's starter service, priced from AED at setup: USD 6.80 / 22.00 and KWD 2.100 / 6.600. */
 const PRICE = {
@@ -90,7 +90,7 @@ test('a New York salon: dollars, sales tax 8.875% added at the till, the receipt
 
   // A new salon is in its free period: the plan page is a note, no price (full update, Phase 6). Paid later.
   await tab(page, 'more');
-  await id(page, 'more-plan').click();
+  await openMore(page, 'plan');
   await expect(id(page, 'plan-status-line')).toContainText('Free until');
   await expect(id(page, 'plan-price')).toHaveCount(0);
   await admin.from('subscriptions').upsert({ business_id: biz!.id, paid_until: '2099-12-31', trial: false, access_type: 'paid' });

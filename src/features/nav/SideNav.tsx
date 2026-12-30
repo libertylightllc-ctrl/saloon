@@ -157,7 +157,7 @@ function Rail() {
   const waiting = all.find((i) => i.badge && !counter.some((c) => c.key === i.key))?.badge;
   const items: NavItem[] = [...counter, { key: 'more', icon: 'grid', href: '/more', label: t('tabs.more'), badge: waiting }];
   // A page that is not on the rail lights More, where it lives.
-  const active = activeKey(pathname, items) ?? (activeKey(pathname, all) ? 'more' : null);
+  const active = activeKey(pathname, items) ?? (activeKey(pathname, all) || pathname === '/settings' || pathname === '/account' ? 'more' : null);
   const { colors } = theme;
 
   return (

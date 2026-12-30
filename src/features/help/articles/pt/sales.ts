@@ -13,13 +13,13 @@ export const PT_SALES: HelpTexts = {
       'Toque em [[sale.checkout]]. (Em um tablet ou computador, a finalização já fica aberta ao lado da lista.)',
       'Em [[sale.customer]], encontre o cliente ou deixe como cliente avulso.',
       'Toque na pessoa da equipe que fez o trabalho.',
-      'Em [[sale.payment]], escolha [[sale.methods.cash]], [[sale.methods.card]] ou [[sale.methods.wallet]].',
+      'Em [[sale.payment]], escolha [[sale.methods.cash]], [[sale.methods.card]] ou [[sale.methods.wallet]]. Em dinheiro, digite o que o cliente entregou em [[sale.cashReceived]] e o app mostra o troco.',
       'Toque em [[sale.save]] e depois compartilhe o recibo ou toque em [[sale.newSale]].',
     ],
     problems: [
       {
         q: 'Por que não vejo a aba Venda?',
-        a: 'Os profissionais só recebem pagamento quando o proprietário permite em Mais → [[more.rows.controls]]. Contadores não fazem vendas.',
+        a: 'Os profissionais só recebem pagamento quando o proprietário permite em Mais → [[more.rows.settings]] → [[more.rows.controls]]. Contadores não fazem vendas.',
       },
       {
         q: 'Por que a venda não salva?',
@@ -58,10 +58,10 @@ export const PT_SALES: HelpTexts = {
   'split-payment': {
     title: 'Receber cartão e dinheiro na mesma venda',
     short:
-      'Na finalização, escolha Dividido e digite quanto foi pago em dinheiro, cartão e carteira digital. As partes precisam somar o valor devido.',
+      'Na finalização, toque em Dividir o pagamento e digite quanto foi pago em dinheiro, cartão e carteira digital. As partes precisam somar o valor devido.',
     steps: [
       'Adicione os serviços e toque em [[sale.checkout]].',
-      'Em [[sale.payment]], toque em [[sale.methods.split]].',
+      'Em [[sale.payment]], toque em [[sale.splitPayment]].',
       'Digite a parte em dinheiro em [[sale.methods.cash]].',
       'Digite a parte no cartão em [[sale.methods.card]] (e a parte na carteira digital, se houver, em [[sale.methods.wallet]]).',
       'Confira se a linha abaixo dos campos mostra que não falta nada a distribuir.',
@@ -95,7 +95,7 @@ export const PT_SALES: HelpTexts = {
       'Digite um valor em Desconto na finalização para tirar dinheiro da conta inteira, ou toque no lápis ao lado de um serviço para mudar o preço só nesta venda. Acima do limite de desconto da filial, um gerente escreve um motivo, e a recepção ou um profissional precisa do PIN de um gerente ou do proprietário.',
     steps: [
       'Adicione os serviços e toque em [[sale.checkout]].',
-      'Para tirar dinheiro da conta inteira, digite o valor em [[sale.discount]].',
+      'Para tirar dinheiro da conta inteira, toque em [[sale.discount]] e digite o valor, ou toque em uma porcentagem.',
       'Para mudar o preço de um serviço nesta venda, toque no lápis ao lado do serviço e digite o novo preço.',
       'Se aparecer um campo de motivo, escreva o porquê (pelo menos 3 letras). Ele fica guardado com a venda.',
       'Toque em [[sale.save]]. Se for preciso um PIN, um gerente ou o proprietário digita o PIN neste celular.',
@@ -103,7 +103,7 @@ export const PT_SALES: HelpTexts = {
     problems: [
       {
         q: 'Quem pode dar desconto?',
-        a: 'O proprietário, qualquer valor. Um gerente, acima do limite, escreve um motivo. A recepção e os profissionais, acima do limite, precisam do PIN de um gerente ou do proprietário. O proprietário define o limite em Mais → [[more.rows.controls]] ([[controls.discountLimit]]).',
+        a: 'O proprietário, qualquer valor. Um gerente, acima do limite, escreve um motivo. A recepção e os profissionais, acima do limite, precisam do PIN de um gerente ou do proprietário. O proprietário define o limite em Mais → [[more.rows.settings]] → [[more.rows.controls]] ([[controls.discountLimit]]).',
       },
       {
         q: 'Por que não vejo o lápis para mudar um preço?',
@@ -133,7 +133,7 @@ export const PT_SALES: HelpTexts = {
     steps: [
       'Adicione os serviços e toque em [[sale.checkout]].',
       'Toque na pessoa da equipe que fez o trabalho. A gorjeta é dela.',
-      'Digite o valor da gorjeta em [[sale.tip]]. Em [[pets.tip.for]] a pessoa que fez o trabalho já está escolhida; toque em outro nome para mudar.',
+      'Toque em [[sale.tip]] e digite o valor. Em [[pets.tip.for]] a pessoa que fez o trabalho já está escolhida; toque em outro nome para mudar.',
       'Escolha como o cliente pagou e toque em [[sale.save]].',
       'Para pagar as gorjetas com o dinheiro da gaveta, abra [[more.rows.cashClosing]] e use [[closing.tips]].',
     ],
@@ -182,7 +182,7 @@ export const PT_SALES: HelpTexts = {
       'Para enviar de novo depois, abra [[tabs.more]] e toque em [[more.rows.sales]].',
       'Toque na venda.',
       'Toque em [[sale.printReceipt]] / [[sale.shareReceipt]] ou em [[sale.sendWhatsApp]].',
-      'O proprietário escolhe o que o balcão oferece depois de uma venda, e o tamanho do papel, em Mais → [[more.rows.branch]], em [[branch.receipt]] e [[branch.receiptPaper]].',
+      'O proprietário escolhe o que o balcão oferece depois de uma venda, e o tamanho do papel, em Mais → [[more.rows.settings]] → [[more.rows.branch]], em [[branch.receipt]] e [[branch.receiptPaper]].',
     ],
     problems: [
       {
@@ -292,7 +292,7 @@ export const PT_SALES: HelpTexts = {
     short:
       'Quando o salão é registrado para impostos (IVA, GST ou imposto sobre vendas, conforme o país), o proprietário ativa em Impostos e recibos. A alíquota vem da tabela de impostos do seu país, e seu número fiscal sai impresso em todos os recibos.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.branch]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branch]].',
       'Em [[branch.tax]], toque em [[taxSettings.title]].',
       'Ligue [[taxSettings.registered]].',
       'Se for pedido, escolha sua [[taxSettings.region]].',
@@ -335,7 +335,7 @@ export const PT_SALES: HelpTexts = {
       'Cole seu link de avaliações do Google em Configurações da filial. Os recibos passam a terminar com uma linha curta e um QR code: o cliente lê o QR code com a câmera do celular e abre sua página de avaliações no Google. Cada cliente vê isso no máximo uma vez a cada 90 dias.',
     steps: [
       'No Perfil da Empresa no Google, abra Ler avaliações → Receber mais avaliações e copie o link de avaliação.',
-      'No Saloqo, abra [[tabs.more]] e toque em [[more.rows.branch]].',
+      'No Saloqo, abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branch]].',
       'Role até [[googleReview.title]].',
       'Cole o link em [[googleReview.link]] e toque em [[googleReview.save]].',
       'Toque em [[googleReview.open]] para conferir se abre sua página de avaliações no Google.',

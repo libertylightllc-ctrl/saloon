@@ -79,7 +79,7 @@ export const HI_PETS: HelpTexts = {
     short:
       'मालिक तय करता है कि कुत्ते का हर साइज़ किस वज़न तक है, कौन से टीके ज़रूरी हैं, और उनके बिना पेट का चेक इन हो सकता है या नहीं।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.petSettings]] पर टैप करें।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.petSettings]] पर टैप करें।',
       'किलो या पाउंड चुनें, फिर छोटे, मध्यम और बड़े का सबसे ज़्यादा वज़न लिखें। [[pets.settings.giant]]',
       '[[pets.settings.requiredDog]] और [[pets.settings.requiredCat]] के नीचे ज़रूरी टीकों पर टैप करें, या दूसरा लिखें।',
       'चाहें तो [[pets.settings.block]] चालू करें।',

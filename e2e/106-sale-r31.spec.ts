@@ -60,7 +60,8 @@ test('a membership from the Packages & Memberships tab: joining fee, Sold By, no
   await expect(id(page, `joining-fee-${plan}`)).toContainText('Joining Fee');
   await expectMoney(page, 'checkout-due', 20_000);
   await expect(id(page, 'checkout-staff-label')).toHaveText('Sold By');
-  await expect(id(page, 'tip')).toHaveCount(0);
+  await expect(id(page, 'add-discount')).toBeVisible();
+  await expect(id(page, 'add-tip')).toHaveCount(0);
   // Only packages or memberships: a customer is needed, so no Guest Name.
   await expect(id(page, 'guest-name')).toHaveCount(0);
 

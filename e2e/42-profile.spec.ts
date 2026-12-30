@@ -4,13 +4,13 @@
  */
 import { admin, createOwner, createStaff, userClient } from './support/api';
 import { expect, test } from './support/fixtures';
-import { back, id, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { back, id, openMore, ownerOn, snap, staffOn, tab, text } from './support/ui';
 
 test('an owner edits their name, phone, the salon name and their password', async ({ page, mode }) => {
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-profile').click();
+  await openMore(page, 'profile');
 
   // Name and phone; a phone with letters is refused before it is sent.
   await id(page, 'profile-name').fill('Layla Haddad');
@@ -42,7 +42,8 @@ test('an owner edits their name, phone, the salon name and their password', asyn
   await expect(text(page, 'Password changed')).toBeVisible();
   await userClient(owner.email, 'Changed5678!'); // throws if the new password does not sign in
 
-  // Back on More, the card shows the new name.
+  // Back through Your Account to More: the card shows the new name.
+  await back(page);
   await back(page);
   await expect(id(page, 'more-name')).toHaveText('Layla Haddad');
 });
@@ -52,7 +53,7 @@ test('a staff member edits their name and phone, and the salon sees it in Staff'
   const staff = await createStaff(owner, 'staff');
   await staffOn(page, mode, owner.code, staff.username, staff.password);
   await tab(page, 'more');
-  await id(page, 'more-profile').click();
+  await openMore(page, 'profile');
 
   // Staff sign in with a username, so there is no email to change and no salon name to edit.
   await expect(text(page, `You sign in with the username ${staff.username} and the salon code ${owner.code}.`)).toBeVisible();

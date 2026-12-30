@@ -5,7 +5,7 @@ export const HI_BALANCES: HelpTexts = {
   'import-stock': {
     title: 'दूसरे ऐप से अपना स्टॉक लाएँ',
     short:
-      '[[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.stock]] खोलें और फ़ाइल चुनें। कुछ भी सेव होने से पहले आपको कुल जोड़ दिखता है।',
+      '[[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.stock]] खोलें और फ़ाइल चुनें। कुछ भी सेव होने से पहले आपको कुल जोड़ दिखता है।',
     steps: [
       '[[more.rows.bringData]] खोलें और [[bring.kind.stock]] दबाएँ। सूची नहीं है तो [[bring.choose.blankFor]] दबाएँ और उसे भरें।',
       'फ़ाइल चुनें और कॉलम जाँचें। [[bring.match.field.product]] और [[bring.match.field.qty]] ज़रूरी हैं।',
@@ -27,13 +27,13 @@ export const HI_BALANCES: HelpTexts = {
   'import-gift-cards': {
     title: 'दूसरे ऐप से अपने गिफ़्ट कार्ड लाएँ',
     short:
-      '[[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.gift_cards]] खोलें और वह फ़ाइल चुनें जिसमें हर कार्ड की बची रकम है। पुराने कोड आपके सैलून में चलते रहते हैं।',
+      '[[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.gift_cards]] खोलें और वह फ़ाइल चुनें जिसमें हर कार्ड की बची रकम है। पुराने कोड आपके सैलून में चलते रहते हैं।',
     steps: [
       '[[more.rows.bringData]] खोलें, [[bring.kind.gift_cards]] दबाएँ और फ़ाइल चुनें।',
       'कॉलम जाँचें। सिर्फ़ [[bring.match.field.balance]] ज़रूरी है; [[bring.match.field.code]] वह कोड है जो ग्राहकों के पास पहले से है।',
       'बताएँ कि फ़ाइल में किसके नाम हैं, और कार्ड बेचते समय टैक्स लिया गया था या नहीं।',
       'कुल जोड़ को अपने पुराने ऐप से मिलाएँ, फिर इम्पोर्ट बटन दबाएँ। किसी को संदेश नहीं जाता।',
-      'जब ग्राहक भुगतान करे, तो [[giftCard.payWith]] में पुराना कोड लिखें और [[giftCard.check]] दबाएँ।',
+      'जब ग्राहक भुगतान करे, तो [[giftCard.name]] → [[giftCard.payWith]] में पुराना कोड लिखें और [[giftCard.check]] दबाएँ।',
     ],
     problems: [
       {
@@ -50,7 +50,7 @@ export const HI_BALANCES: HelpTexts = {
   'import-packages': {
     title: 'जिन पैकेज में विज़िट बची हैं उन्हें लाएँ',
     short:
-      '[[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.packages]] खोलें और वह फ़ाइल चुनें जिसमें हर ग्राहक, सेवा और बची विज़िट हैं।',
+      '[[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.packages]] खोलें और वह फ़ाइल चुनें जिसमें हर ग्राहक, सेवा और बची विज़िट हैं।',
     steps: [
       '[[more.rows.bringData]] खोलें, [[bring.kind.packages]] दबाएँ, फ़ाइल चुनें और कॉलम जाँचें।',
       'टैक्स के सवालों के जवाब दें और, कई ब्रांच हों तो, बताएँ कि पैकेज कहाँ इस्तेमाल हो सकते हैं।',

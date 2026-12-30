@@ -2,13 +2,13 @@
  * trail with the old and new value. The front desk has no Controls row. */
 import { createOwner, createStaff } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { id, openMore, ownerOn, snap, staffOn, tab, text } from './support/ui';
 
 test('the owner raises the discount limit and turns off blind count; both are audited', async ({ page, mode }) => {
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-controls').click();
+  await openMore(page, 'controls');
   await expect(id(page, 'controls-discount')).toHaveValue('10');
   await expect(id(page, 'controls-save')).toBeDisabled(); // nothing changed yet
 
@@ -41,4 +41,5 @@ test('the front desk has no Controls row', async ({ page, mode }) => {
   await tab(page, 'more');
   await expect(id(page, 'more-inventory')).toBeVisible();
   await expect(id(page, 'more-controls')).toHaveCount(0);
+  await expect(id(page, 'more-settings')).toHaveCount(0);
 });

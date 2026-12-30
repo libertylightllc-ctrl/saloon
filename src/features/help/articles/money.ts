@@ -77,7 +77,7 @@ export const MONEY_ARTICLES: HelpArticle[] = [
         short:
           'Opening cash is the cash in the drawer on the day you start using the app. The owner sets it once in Branch Settings. After that, each day starts with what was counted at the last close.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.branch]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.branch]].',
           'Find [[branch.openingCash]].',
           'Count the drawer and type the [[branch.fields.openingCash]].',
           'Tap [[branch.setOpeningCash]]. It shows as [[closing.opening]] on the first cash closing.',
@@ -177,7 +177,7 @@ export const MONEY_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Why is a PIN needed?',
-            a: 'The amount is above the petty cash limit the owner set in More → [[more.rows.controls]]. A manager or the owner approves with their quick-switch PIN.',
+            a: 'The amount is above the petty cash limit the owner set in More → [[more.rows.settings]] → [[more.rows.controls]]. A manager or the owner approves with their quick-switch PIN.',
           },
           {
             q: 'Why does it say there isn’t enough cash in the drawer?',

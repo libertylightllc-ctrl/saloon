@@ -5,11 +5,11 @@ export const HI_IMPORT: HelpTexts = {
   'import-fresha': {
     title: 'Fresha से अपने ग्राहक लाएँ',
     short:
-      'Fresha से ग्राहकों की सूची CSV या Excel में डाउनलोड करें, फिर और → [[more.rows.bringData]] खोलें और फ़ाइल चुनें।',
+      'Fresha से ग्राहकों की सूची CSV या Excel में डाउनलोड करें, फिर और → [[more.rows.settings]] → [[more.rows.bringData]] खोलें और फ़ाइल चुनें।',
     steps: [
       'कंप्यूटर पर Fresha में ग्राहकों की सूची खोलें और उसे CSV या Excel में एक्सपोर्ट करें। इसके लिए मालिक का लॉगिन, या "Can download clients" की अनुमति चाहिए।',
       'सेवाओं का मेन्यू और अपॉइंटमेंट की सूची भी इसी तरह एक्सपोर्ट होती है। हर सूची अलग फ़ाइल है।',
-      'Saloqo में और → [[more.rows.bringData]] खोलें और [[bring.self.title]] दबाएँ।',
+      'Saloqo में और → [[more.rows.settings]] → [[more.rows.bringData]] खोलें और [[bring.self.title]] दबाएँ।',
       '[[bring.choose.from]] के नीचे [[bring.source.fresha]] चुनें, फिर [[bring.choose.button]] दबाएँ।',
       'देखें कि हर कॉलम क्या है, सवालों के जवाब दें, और इम्पोर्ट का बटन दबाएँ। पहले सेवाएँ लाएँ, फिर ग्राहक, फिर बुकिंग।',
     ],
@@ -32,12 +32,12 @@ export const HI_IMPORT: HelpTexts = {
   'import-booksy': {
     title: 'Booksy से अपने ग्राहक लाएँ',
     short:
-      'Booksy से ग्राहकों की सूची फ़ाइल के रूप में लें, फिर और → [[more.rows.bringData]] खोलें और उसे चुनें। हम अभी तक Booksy के अपने मेन्यू खुद नहीं देख पाए हैं।',
+      'Booksy से ग्राहकों की सूची फ़ाइल के रूप में लें, फिर और → [[more.rows.settings]] → [[more.rows.bringData]] खोलें और उसे चुनें। हम अभी तक Booksy के अपने मेन्यू खुद नहीं देख पाए हैं।',
     steps: [
       'Booksy में ग्राहकों की सूची में एक्सपोर्ट का बटन खोजें। न मिले तो Booksy के सपोर्ट से ग्राहकों की सूची फ़ाइल में माँगें।',
       'लगता है बुकिंग केवल Booksy के सपोर्ट से मिलती हैं, इसलिए उन्हें भी साथ ही माँग लें।',
       'सेवाएँ डाउनलोड नहीं होतीं। Saloqo में [[bring.choose.blank]] दबाएँ, शीट भरें और उसे इम्पोर्ट करें।',
-      'और → [[more.rows.bringData]] खोलें, [[bring.self.title]] दबाएँ, [[bring.source.booksy]] चुनें, फिर [[bring.choose.button]] दबाएँ।',
+      'और → [[more.rows.settings]] → [[more.rows.bringData]] खोलें, [[bring.self.title]] दबाएँ, [[bring.source.booksy]] चुनें, फिर [[bring.choose.button]] दबाएँ।',
       'अगर Saloqo किसी कॉलम को न पहचाने, तो बताएँ कि वह क्या है।',
     ],
     problems: [
@@ -55,9 +55,9 @@ export const HI_IMPORT: HelpTexts = {
   'import-file': {
     title: 'CSV या Excel फ़ाइल इम्पोर्ट करें',
     short:
-      'और → [[more.rows.bringData]] → [[bring.self.title]] खोलें, फ़ाइल चुनें, कॉलम देखें, सवालों के जवाब दें, फिर इम्पोर्ट करें। आखिरी कदम से पहले कुछ सेव नहीं होता।',
+      'और → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.self.title]] खोलें, फ़ाइल चुनें, कॉलम देखें, सवालों के जवाब दें, फिर इम्पोर्ट करें। आखिरी कदम से पहले कुछ सेव नहीं होता।',
     steps: [
-      'और → [[more.rows.bringData]] खोलें और [[bring.self.title]] दबाएँ, फिर [[bring.choose.button]]। CSV या Excel (.xlsx), ज़्यादा से ज़्यादा 5 MB और 5,000 पंक्तियाँ।',
+      'और → [[more.rows.settings]] → [[more.rows.bringData]] खोलें और [[bring.self.title]] दबाएँ, फिर [[bring.choose.button]]। CSV या Excel (.xlsx), ज़्यादा से ज़्यादा 5 MB और 5,000 पंक्तियाँ।',
       '[[bring.choose.what]] के नीचे देखें कि ग्राहक, सेवाएँ या बुकिंग सही चुना हुआ है।',
       'हर कॉलम देखें: आपकी फ़ाइल की तीन असली चीज़ें दिखती हैं। बदलने के लिए कॉलम दबाएँ, या [[bring.match.leaveOut]] चुनें।',
       'पूछा जाए तो बताएँ कि तारीखों में पहले दिन है या महीना।',
@@ -92,9 +92,9 @@ export const HI_IMPORT: HelpTexts = {
   'import-team': {
     title: 'Saloqo टीम से करवाएँ',
     short:
-      'और → [[more.rows.bringData]] → [[bring.team.title]] खोलें, फ़ाइल चुनें, अनुमति पर निशान लगाएँ और भेज दें। काम होने पर आपको सूचना मिलती है।',
+      'और → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.team.title]] खोलें, फ़ाइल चुनें, अनुमति पर निशान लगाएँ और भेज दें। काम होने पर आपको सूचना मिलती है।',
     steps: [
-      'और → [[more.rows.bringData]] खोलें और [[bring.team.title]] दबाएँ।',
+      'और → [[more.rows.settings]] → [[more.rows.bringData]] खोलें और [[bring.team.title]] दबाएँ।',
       'बताएँ कि फ़ाइल में क्या है, उसे चुनें, और जो बात हमें पता होनी चाहिए वह लिखें।',
       '[[bring.team.consent]] पर निशान लगाएँ और [[bring.team.send]] दबाएँ।',
       '[[bring.team.files]] के नीचे फ़ाइल दबाएँ: उसकी स्थिति, और किसने कब खोली, दिखता है।',
@@ -123,9 +123,9 @@ export const HI_IMPORT: HelpTexts = {
   'import-contacts': {
     title: 'फ़ोन के संपर्कों से ग्राहक जोड़ें',
     short:
-      'और → [[more.rows.bringData]] → [[bring.contacts.title]] खोलें। जहाँ ब्राउज़र अनुमति दे, आप फ़ोन से लोग चुनते हैं; बाकी जगह संपर्कों की फ़ाइल (.vcf) चुनते हैं।',
+      'और → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.contacts.title]] खोलें। जहाँ ब्राउज़र अनुमति दे, आप फ़ोन से लोग चुनते हैं; बाकी जगह संपर्कों की फ़ाइल (.vcf) चुनते हैं।',
     steps: [
-      'और → [[more.rows.bringData]] खोलें और [[bring.contacts.title]] दबाएँ।',
+      'और → [[more.rows.settings]] → [[more.rows.bringData]] खोलें और [[bring.contacts.title]] दबाएँ।',
       'अगर [[bring.contacts.pick]] दिखे (Android पर Chrome), तो उसे दबाएँ और सिर्फ़ अपने ग्राहक चुनें।',
       'iPhone पर संपर्कों का ऐप खोलें, लोग चुनें, शेयर करें और फ़ाइल सेव करें। फिर [[bring.contacts.file]] दबाएँ।',
       'सूची देखें और इम्पोर्ट करें। जो लोग पहले से हैं वे दो बार नहीं जुड़ते।',
@@ -141,9 +141,9 @@ export const HI_IMPORT: HelpTexts = {
   'import-undo': {
     title: 'इम्पोर्ट वापस लें',
     short:
-      '7 दिन तक: और → [[more.rows.bringData]] खोलें, [[bring.past.title]] के नीचे इम्पोर्ट दबाएँ, फिर उसे वापस लें। जो बाद में इस्तेमाल हुआ वह रहता है, और वजह दिखती है।',
+      '7 दिन तक: और → [[more.rows.settings]] → [[more.rows.bringData]] खोलें, [[bring.past.title]] के नीचे इम्पोर्ट दबाएँ, फिर उसे वापस लें। जो बाद में इस्तेमाल हुआ वह रहता है, और वजह दिखती है।',
     steps: [
-      'और → [[more.rows.bringData]] खोलें।',
+      'और → [[more.rows.settings]] → [[more.rows.bringData]] खोलें।',
       '[[bring.past.title]] के नीचे इम्पोर्ट दबाएँ। वहाँ लिखा होता है कि वापस लेने के कितने दिन बाकी हैं।',
       '[[bring.undo.do]] दबाएँ, पढ़ें कि क्या होगा, फिर उसे दोबारा दबाएँ।',
       'आपको [[bring.undo.removed]] और [[bring.undo.kept]] दिखता है।',

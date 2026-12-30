@@ -13,7 +13,7 @@ export const BALANCES_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Bring your stock from another app',
         short:
-          'Open [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.stock]] and choose the file. You see the total before anything is saved.',
+          'Open [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.stock]] and choose the file. You see the total before anything is saved.',
         steps: [
           'Open [[more.rows.bringData]] and tap [[bring.kind.stock]]. If you have no list, tap [[bring.choose.blankFor]] and fill it in.',
           'Choose the file and check the columns. [[bring.match.field.product]] and [[bring.match.field.qty]] are needed.',
@@ -45,13 +45,13 @@ export const BALANCES_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Bring your gift cards from another app',
         short:
-          'Open [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.gift_cards]] and choose the file with the money left on each card. The old codes keep working at your salon.',
+          'Open [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.gift_cards]] and choose the file with the money left on each card. The old codes keep working at your salon.',
         steps: [
           'Open [[more.rows.bringData]], tap [[bring.kind.gift_cards]] and choose the file.',
           'Check the columns. Only [[bring.match.field.balance]] is needed; [[bring.match.field.code]] is the code your customers already have.',
           'Say whose names are in the file, and whether tax was already charged when the cards were sold.',
           'Compare the total with your old app, then tap the import button. Nobody gets a message.',
-          'When a customer pays, type the old code under [[giftCard.payWith]] and tap [[giftCard.check]].',
+          'When a customer pays, type the old code under [[giftCard.name]] → [[giftCard.payWith]] and tap [[giftCard.check]].',
         ],
         problems: [
           {
@@ -78,7 +78,7 @@ export const BALANCES_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Bring packages with visits left',
         short:
-          'Open [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.packages]] and choose the file with each customer, service and visits left.',
+          'Open [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.packages]] and choose the file with each customer, service and visits left.',
         steps: [
           'Open [[more.rows.bringData]], tap [[bring.kind.packages]], choose the file and check the columns.',
           'Answer the questions about tax and, with several branches, where the packages can be used.',

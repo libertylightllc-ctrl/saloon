@@ -9,13 +9,12 @@ import { Card, ListRow, SectionHeader, StatusPill, Text } from '@/ui';
 
 import { birthdayPattern } from './birthday';
 
-/** Email, birthday, allergies and tags (Release 5), each only when there is something in it. */
-export function CustomerBoxes({ customer }: { customer: { email?: string | null; birthday?: string | null; allergies?: string | null; tags?: string[] | null } }) {
+/** Email, birthday and tags (Release 5; the allergies are at the top of the page, CareLine), each only when there is something in it. */
+export function CustomerBoxes({ customer }: { customer: { email?: string | null; birthday?: string | null; tags?: string[] | null } }) {
   const { t } = useTranslation();
   const dates = useDates();
   const lines = (
     [
-      ['allergies', customer.allergies],
       ['email', customer.email],
       ['birthday', customer.birthday ? dates.day(customer.birthday, birthdayPattern(customer.birthday)) : null],
     ] as const
@@ -29,7 +28,7 @@ export function CustomerBoxes({ customer }: { customer: { email?: string | null;
           <Text variant="small" color="textSecondary">
             {t(`customers.fields.${key}`)}
           </Text>
-          <Text variant={key === 'allergies' ? 'bodyStrong' : 'body'}>{value}</Text>
+          <Text>{value}</Text>
         </View>
       ))}
       {tags.length ? (

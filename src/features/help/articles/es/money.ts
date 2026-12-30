@@ -63,7 +63,7 @@ export const ES_MONEY: HelpTexts = {
     short:
       'El efectivo inicial es el efectivo que hay en la caja el día que empiezas a usar la app. El dueño lo fija una vez en Ajustes de la sucursal. Después, cada día empieza con lo que se contó en el último cierre.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.branch]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branch]].',
       'Busca [[branch.openingCash]].',
       'Cuenta la caja y escribe el [[branch.fields.openingCash]].',
       'Toca [[branch.setOpeningCash]]. Aparece como [[closing.opening]] en el primer cierre de caja.',
@@ -150,7 +150,7 @@ export const ES_MONEY: HelpTexts = {
       },
       {
         q: '¿Por qué hace falta un PIN?',
-        a: 'El importe supera el límite de caja chica que fijó el dueño en Más → [[more.rows.controls]]. Un gerente o el dueño lo aprueba con su PIN de cambio rápido.',
+        a: 'El importe supera el límite de caja chica que fijó el dueño en Más → [[more.rows.settings]] → [[more.rows.controls]]. Un gerente o el dueño lo aprueba con su PIN de cambio rápido.',
       },
       {
         q: '¿Por qué dice que no hay suficiente efectivo en la caja?',

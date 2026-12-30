@@ -5,11 +5,11 @@ export const AR_IMPORT: HelpTexts = {
   'import-fresha': {
     title: 'أحضر عملاءك من Fresha',
     short:
-      'نزّل قائمة عملائك من Fresha بصيغة CSV أو Excel، ثم افتح المزيد ← [[more.rows.bringData]] واختر الملف.',
+      'نزّل قائمة عملائك من Fresha بصيغة CSV أو Excel، ثم افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]] واختر الملف.',
     steps: [
       'في Fresha على الحاسوب، افتح قائمة العملاء وصدّرها بصيغة CSV أو Excel. تحتاج إلى حساب المالك، أو إلى الإذن "Can download clients".',
       'يمكنك تصدير قائمة الخدمات وقائمة المواعيد بالطريقة نفسها. كل قائمة ملف مستقل.',
-      'في Saloqo افتح المزيد ← [[more.rows.bringData]] واضغط [[bring.self.title]].',
+      'في Saloqo افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]] واضغط [[bring.self.title]].',
       'تحت [[bring.choose.from]] اختر [[bring.source.fresha]]، ثم اضغط [[bring.choose.button]].',
       'راجع ما هو كل عمود، وأجب عن الأسئلة، واضغط زر الاستيراد. ابدأ بالخدمات، ثم العملاء، ثم الحجوزات.',
     ],
@@ -32,12 +32,12 @@ export const AR_IMPORT: HelpTexts = {
   'import-booksy': {
     title: 'أحضر عملاءك من Booksy',
     short:
-      'احصل على قائمة عملائك من Booksy كملف، ثم افتح المزيد ← [[more.rows.bringData]] واختره. لم نتمكن بعد من التحقق من قوائم Booksy نفسها.',
+      'احصل على قائمة عملائك من Booksy كملف، ثم افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]] واختره. لم نتمكن بعد من التحقق من قوائم Booksy نفسها.',
     steps: [
       'في Booksy ابحث عن زر تصدير في قائمة العملاء. إن لم تجده، فاطلب من دعم Booksy قائمة عملائك كملف.',
       'يبدو أن الحجوزات لا تأتي إلا من دعم Booksy، فاطلبها في الوقت نفسه.',
       'لا يمكن تنزيل الخدمات. في Saloqo اضغط [[bring.choose.blank]]، واملأ الجدول ثم استورده.',
-      'افتح المزيد ← [[more.rows.bringData]]، واضغط [[bring.self.title]]، واختر [[bring.source.booksy]]، ثم اضغط [[bring.choose.button]].',
+      'افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]]، واضغط [[bring.self.title]]، واختر [[bring.source.booksy]]، ثم اضغط [[bring.choose.button]].',
       'إذا لم يعرف Saloqo أحد الأعمدة، فأخبره ما هو.',
     ],
     problems: [
@@ -55,9 +55,9 @@ export const AR_IMPORT: HelpTexts = {
   'import-file': {
     title: 'استيراد ملف CSV أو Excel',
     short:
-      'افتح المزيد ← [[more.rows.bringData]] ← [[bring.self.title]]، واختر الملف، وراجع الأعمدة، وأجب عن الأسئلة، ثم استورد. لا يُحفظ شيء قبل الخطوة الأخيرة.',
+      'افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]] ← [[bring.self.title]]، واختر الملف، وراجع الأعمدة، وأجب عن الأسئلة، ثم استورد. لا يُحفظ شيء قبل الخطوة الأخيرة.',
     steps: [
-      'افتح المزيد ← [[more.rows.bringData]] واضغط [[bring.self.title]]، ثم [[bring.choose.button]]. CSV أو Excel ‏(.xlsx)، حتى 5 ميغابايت و5,000 صف.',
+      'افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]] واضغط [[bring.self.title]]، ثم [[bring.choose.button]]. CSV أو Excel ‏(.xlsx)، حتى 5 ميغابايت و5,000 صف.',
       'تحت [[bring.choose.what]] تأكد أنه يقول عملاء أو خدمات أو حجوزات.',
       'انظر إلى كل عمود: ترى ثلاث قيم حقيقية من ملفك. اضغط العمود لتغيير ما هو، أو اختر [[bring.match.leaveOut]].',
       'إذا سُئلت، فقل هل يأتي اليوم أولًا في التواريخ أم الشهر.',
@@ -92,9 +92,9 @@ export const AR_IMPORT: HelpTexts = {
   'import-team': {
     title: 'دع فريق Saloqo يفعل ذلك',
     short:
-      'افتح المزيد ← [[more.rows.bringData]] ← [[bring.team.title]]، واختر الملف، وضع علامة الموافقة وأرسله. يصلك إشعار عند الانتهاء.',
+      'افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]] ← [[bring.team.title]]، واختر الملف، وضع علامة الموافقة وأرسله. يصلك إشعار عند الانتهاء.',
     steps: [
-      'افتح المزيد ← [[more.rows.bringData]] واضغط [[bring.team.title]].',
+      'افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]] واضغط [[bring.team.title]].',
       'قل ماذا يوجد في الملف، واختره، واكتب ما يجب أن نعرفه.',
       'ضع علامة على [[bring.team.consent]] واضغط [[bring.team.send]].',
       'تحت [[bring.team.files]] اضغط الملف لترى حالته ومن فتحه ومتى.',
@@ -123,9 +123,9 @@ export const AR_IMPORT: HelpTexts = {
   'import-contacts': {
     title: 'إضافة عملاء من جهات اتصال هاتفك',
     short:
-      'افتح المزيد ← [[more.rows.bringData]] ← [[bring.contacts.title]]. حيث يسمح المتصفح تختار الأشخاص من الهاتف، وفي غير ذلك تختار ملف جهات اتصال (.vcf).',
+      'افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]] ← [[bring.contacts.title]]. حيث يسمح المتصفح تختار الأشخاص من الهاتف، وفي غير ذلك تختار ملف جهات اتصال (.vcf).',
     steps: [
-      'افتح المزيد ← [[more.rows.bringData]] واضغط [[bring.contacts.title]].',
+      'افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]] واضغط [[bring.contacts.title]].',
       'إذا رأيت [[bring.contacts.pick]] (Chrome على Android)، فاضغطه واختر عملاءك فقط.',
       'على iPhone افتح تطبيق جهات الاتصال، واختر الأشخاص، وشاركهم واحفظ الملف. ثم اضغط [[bring.contacts.file]].',
       'راجع القائمة ثم استورد. لا يُضاف مرتين من هو لديك بالفعل.',
@@ -141,9 +141,9 @@ export const AR_IMPORT: HelpTexts = {
   'import-undo': {
     title: 'التراجع عن الاستيراد',
     short:
-      'خلال 7 أيام، افتح المزيد ← [[more.rows.bringData]]، واضغط الاستيراد تحت [[bring.past.title]]، ثم تراجع عنه. يبقى ما استُخدم بعد ذلك، وترى السبب.',
+      'خلال 7 أيام، افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]]، واضغط الاستيراد تحت [[bring.past.title]]، ثم تراجع عنه. يبقى ما استُخدم بعد ذلك، وترى السبب.',
     steps: [
-      'افتح المزيد ← [[more.rows.bringData]].',
+      'افتح المزيد ← [[more.rows.settings]] ← [[more.rows.bringData]].',
       'تحت [[bring.past.title]] اضغط الاستيراد. يظهر فيه عدد الأيام المتبقية للتراجع.',
       'اضغط [[bring.undo.do]]، واقرأ ما سيحدث، ثم اضغطه مرة أخرى.',
       'ترى [[bring.undo.removed]] و[[bring.undo.kept]].',

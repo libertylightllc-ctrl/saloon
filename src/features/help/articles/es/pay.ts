@@ -223,7 +223,7 @@ export const ES_PAY: HelpTexts = {
       'Toca [[leave.approve]] o [[leave.decline]]. La persona recibe un aviso.',
       'Si tiene citas esos días, toca [[leave.bookingsButton]] y mueve cada una.',
       'Para añadir tú un permiso, toca [[leave.tabs.branch]] y luego [[leave.add]].',
-      'Dueño: para fijar los tipos, abre [[tabs.more]], toca [[more.rows.leaveTypes]] y luego [[leave.settings.add]] o toca un tipo.',
+      'Dueño: para fijar los tipos, abre [[tabs.more]] → [[more.rows.settings]], toca [[more.rows.leaveTypes]] y luego [[leave.settings.add]] o toca un tipo.',
       'Dueño: para fijar los días por año, abre [[more.rows.staff]], toca a la persona y toca [[leave.allowance.button]].',
     ],
     problems: [
@@ -271,7 +271,7 @@ export const ES_PAY: HelpTexts = {
       },
       {
         q: '¿Por qué dice que aquí nadie puede aprobar?',
-        a: 'Primero, el dueño o un gerente de la sucursal fija un PIN de cambio rápido en Más → [[more.rows.pin]].',
+        a: 'Primero, el dueño o un gerente de la sucursal fija un PIN de cambio rápido en Más → [[more.yourAccount]] → [[more.rows.pin]].',
       },
       {
         q: '¿Por qué no veo Aprobaciones?',

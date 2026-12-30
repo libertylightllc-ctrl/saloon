@@ -9,7 +9,7 @@ import { admin, createOwner, createStaff, dubaiDate, journalTotals, staffEmail, 
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
 import { csv, expectFits, HUB, toCheck, xlsx } from './support/imports';
-import { expectMoney, id, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { expectMoney, extra, id, ownerOn, snap, staffOn, tab, text } from './support/ui';
 
 const open = async (page: Page, kind: 'stock' | 'gift_cards' | 'packages') => {
   await page.goto(HUB);
@@ -139,7 +139,7 @@ test('gift cards: the tax tick, paying with the old code, cancelling what is lef
   await page.goto('/sale');
   await id(page, `tile-${SERVICE[mode].name}-add`).click();
   await id(page, 'checkout').click();
-  await id(page, 'gift-card-code').fill('old-1001');
+  await (await extra(page, 'gift-card')).fill('old-1001');
   await id(page, 'gift-card-check').click();
   await expect(id(page, 'gift-card-applied')).toBeVisible();
   await expectMoney(page, 'checkout-due', 0);

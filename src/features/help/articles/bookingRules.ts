@@ -14,7 +14,7 @@ export const RULES_ARTICLES: HelpArticle[] = [
         short:
           'The owner sets how long before a visit customers can still book online, and how many days ahead. The rules are for your booking page only: your team can always book any time.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.branch]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.branch]].',
           'Under [[booking.owner.title]], tap [[bookingRules.title]].',
           'Choose [[bookingRules.notice]]. With 2 hours, a customer at 10:00 sees times from 12:00.',
           'Choose [[bookingRules.ahead]], up to 180 days.',

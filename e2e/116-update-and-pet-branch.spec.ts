@@ -6,13 +6,13 @@ import type { Page } from '@playwright/test';
 
 import { admin, createOwner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { field, id, idStarts, ownerOn, snap, tab, text } from './support/ui';
+import { field, id, idStarts, openMore, ownerOn, snap, tab, text } from './support/ui';
 
 test('an owner adds a Pet Grooming branch under the same login and opens it', async ({ page, mode }) => {
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branches').click();
+  await openMore(page, 'branches');
   await id(page, 'branch-add').click();
   await id(page, 'branch-new-name').fill('Pets Corner');
   await id(page, 'branch-new-mode-pets').click();

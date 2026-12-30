@@ -15,9 +15,9 @@ export const PLAN_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Your plan and paying for it',
         short:
-          'The owner sees the plan, pays for it and downloads invoices in More → Plan & Billing. Each branch has a monthly price that covers a number of people who sign in.',
+          'The owner sees the plan, pays for it and downloads invoices in More → Settings → Plan & Billing. Each branch has a monthly price that covers a number of people who sign in.',
         steps: [
-          'On the website (www.saloqo.com), open [[tabs.more]] and tap [[more.rows.plan]].',
+          'On the website (www.saloqo.com), open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.plan]].',
           'Check your plan and how long it runs, under [[plan.name]].',
           'Choose your plan and 3, 6 or 12 months.',
           'To pay by card, tap [[plan.card.action]]. The plan switches on as soon as the payment goes through.',
@@ -64,9 +64,9 @@ export const PLAN_ARTICLES: HelpArticle[] = [
           'When the free time has ended or the plan is not paid, nothing new can be saved. Everything already saved stays and can still be viewed. Only the owner can switch the plan on.',
         steps: [
           'If you are not the owner, ask the owner to switch the plan on.',
-          'Owner: open www.saloqo.com, then [[tabs.more]] → [[more.rows.plan]].',
+          'Owner: open www.saloqo.com, then [[tabs.more]] → [[more.rows.settings]] → [[more.rows.plan]].',
           'Choose a plan and how many months, and pay by card or bank transfer.',
-          'If you already paid and it is still not active, open [[tabs.more]] → [[support.title]] and write to us.',
+          'If you already paid and it is still not active, open [[tabs.more]] → [[more.yourAccount]] → [[support.title]] and write to us.',
         ],
         problems: [
           {
@@ -108,7 +108,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
           'Type the [[auth.fields.code]], your [[auth.fields.newPassword]] twice, and tap [[auth.forgot.reset]].',
           'Staff: tap [[auth.signIn.staff]] and type the [[auth.fields.salonCode]], [[auth.fields.username]] and [[auth.fields.password]].',
           'Staff who forgot their password: ask the owner or your manager to set a new one.',
-          'Signed in already? Change your own password in [[tabs.more]] → your name → [[profile.password]].',
+          'Signed in already? Change your own password in [[tabs.more]] → [[more.yourAccount]] → your name → [[profile.password]].',
         ],
         problems: [
           {
@@ -149,7 +149,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         short:
           'Only the owner can delete the account. It closes the salon: every login stops working, your team’s too. Records the tax law requires are kept for at least five years.',
         steps: [
-          'Open [[tabs.more]].',
+          'Open [[tabs.more]] → [[more.yourAccount]].',
           'Under [[more.account]], tap [[account.delete.row]].',
           'Read what happens. To keep a copy of your data, tap [[account.delete.backupFirst]] first.',
           'Type [[account.delete.word]] in the box.',
@@ -192,14 +192,14 @@ export const PLAN_ARTICLES: HelpArticle[] = [
           'Tap the "?" at the top of the screen. You see the help [[help.forThisScreen]] first.',
           'To find something else, type in [[help.search]].',
           'In an article, tap [[help.takeMeThere]] to open the right screen. If [[help.inYourSalon]] shows, it lists what is not set up yet in your salon; [[help.checkFix]] opens it.',
-          'Still stuck? Tap [[help.askTeam]], or open [[tabs.more]] → [[support.title]].',
+          'Still stuck? Tap [[help.askTeam]], or open [[tabs.more]] → [[more.yourAccount]] → [[support.title]].',
           'Type your question under [[support.message]] and tap [[support.send]]. Our assistant answers straight away, and a person from the team steps in when needed.',
           'You can also tap [[support.whatsapp]].',
         ],
         problems: [
           {
             q: 'Where do I see the answer?',
-            a: 'In More → [[support.title]]. You also get a notification for every answer.',
+            a: 'In More → [[more.yourAccount]] → [[support.title]]. You also get a notification for every answer.',
           },
           {
             q: 'It says the conversation was closed',
@@ -231,7 +231,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         short:
           'There are three plans. Every branch pays by the number of people who sign in there. Plan & Billing shows the price for your salon before you pay.',
         steps: [
-          'On the website (www.saloqo.com), open [[tabs.more]] and tap [[more.rows.plan]].',
+          'On the website (www.saloqo.com), open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.plan]].',
           'Choose 3, 6 or 12 months at the top. The prices change with it.',
           'Starter covers up to 5 people who sign in at a branch, and each person more adds a small price. Advanced is for branches with up to 5 people.',
           'Team is for a branch with 6 to 10 people. Each person above 10 adds a small price.',
@@ -275,7 +275,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         short:
           'You pay in advance for 3, 6 or 12 months. 6 months cost 10% less and 12 months 20% less. Nothing renews by itself.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.plan]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.plan]].',
           'Choose [[plan.length.3]], 6 or 12 months.',
           'Check the total and the end date.',
           'Pay with [[plan.card.action]], or send a bank transfer and tap [[plan.requestAction]].',
@@ -359,7 +359,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         short:
           'A move up starts today, and your unused days are taken off the price. A move down starts when your paid time ends.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.plan]], or tap [[plan.locked.action]] on a locked screen.',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.plan]], or tap [[plan.locked.action]] on a locked screen.',
           'Choose the plan and 3, 6 or 12 months.',
           'Read the line under the price: it shows what is taken off and the new end date.',
           'Pay by card, or by bank transfer and tap [[plan.requestAction]].',
@@ -402,7 +402,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
           'Saloqo costs less in 20 countries. Your price follows the country of your salon, not where you are when you pay.',
         steps: [
           'See the countries and prices at www.saloqo.com/lower-prices.',
-          'Open [[tabs.more]] and tap [[more.rows.plan]] to see the price for your salon.',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.plan]] to see the price for your salon.',
           'To pay a lower price, your mobile number must be from the same country. If the app asks, type it and tap [[plan.choose.addPhone]].',
         ],
         problems: [

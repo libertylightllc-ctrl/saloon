@@ -43,7 +43,7 @@ export const FR_PREPAID: HelpTexts = {
     short:
       'Un forfait est un nombre de séances vendues d’avance à un prix unique, par exemple 5 coupes. Le propriétaire le crée dans Plus → Forfaits.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.packages]] (sous [[more.customersLoyalty]]).',
+      'Ouvrez [[tabs.more]] et touchez [[more.rows.packages]] (sous [[tabs.customers]]).',
       'Touchez [[common.new]].',
       'Tapez le [[prepaid.packages.name]].',
       'Sous [[prepaid.packages.servicesAndSessions]], cochez chaque service et indiquez combien de séances il donne.',
@@ -113,7 +113,7 @@ export const FR_PREPAID: HelpTexts = {
       },
       {
         q: 'Pourquoi un membre de l’équipe ne peut pas encaisser ?',
-        a: 'L’équipe encaisse seulement si le propriétaire l’active dans Plus → [[more.rows.controls]].',
+        a: 'L’équipe encaisse seulement si le propriétaire l’active dans Plus → [[more.rows.settings]] → [[more.rows.controls]].',
       },
       {
         q: 'Comment savoir ce que le client a déjà prépayé ?',
@@ -280,7 +280,7 @@ export const FR_PREPAID: HelpTexts = {
       },
       {
         q: 'La carte est-elle aussi sur le reçu ?',
-        a: 'Oui : un lien sur WhatsApp et à l’écran, et un petit QR code sur papier et PDF. Le propriétaire peut le désactiver dans Plus → [[more.rows.branch]] avec [[branch.cardOnReceipts]].',
+        a: 'Oui : un lien sur WhatsApp et à l’écran, et un petit QR code sur papier et PDF. Le propriétaire peut le désactiver dans Plus → [[more.rows.settings]] → [[more.rows.branch]] avec [[branch.cardOnReceipts]].',
       },
     ],
     searchWords: [
@@ -382,14 +382,14 @@ export const FR_PREPAID: HelpTexts = {
       'Pour vendre : ouvrez Plus → [[more.rows.giftCards]] et touchez [[giftCards.sell]] (ou dans [[tabs.sale]], touchez [[sale.customItem]] et choisissez [[sale.customKinds.gift_card]]).',
       'Tapez le [[giftCard.amount]]. Pour un cadeau, ajoutez de la part de qui, pour qui et un message si vous voulez ; ils s’affichent sur la page de la carte cadeau. Touchez [[sale.addToBasket]].',
       'Touchez [[sale.checkout]], encaissez le paiement et touchez [[sale.save]]. Donnez au client le code affiché, ou touchez [[giftCards.sendCard]]. Le code et un QR code s’impriment aussi sur le reçu.',
-      'Pour utiliser : à [[sale.checkout]], tapez le code sous [[giftCard.payWith]] et touchez [[giftCard.check]].',
+      'Pour utiliser : à [[sale.checkout]], tapez le code sous [[giftCard.name]] → [[giftCard.payWith]] et touchez [[giftCard.check]].',
       'La carte paie jusqu’à ce qui reste dessus. Payez le reste autrement, puis touchez [[sale.save]].',
       'Pour voir toutes les cartes et ce qui reste, ouvrez Plus → [[more.rows.giftCards]] et cherchez par code, client ou téléphone.',
     ],
     problems: [
       {
         q: 'Les cartes cadeaux de mon ancienne app marchent-elles ici ?',
-        a: "Oui, une fois que le propriétaire les a importées dans [[more.rows.bringData]]. Tapez l'ancien code sous [[giftCard.payWith]].",
+        a: "Oui, une fois que le propriétaire les a importées dans [[more.rows.bringData]]. Tapez l'ancien code sous [[giftCard.name]] → [[giftCard.payWith]].",
       },
       {
         q: 'Pourquoi il n’y a pas de taxe sur la vente de la carte cadeau ?',

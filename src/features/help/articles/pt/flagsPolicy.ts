@@ -7,7 +7,7 @@ export const PT_FLAGS: HelpTexts = {
     short: 'O proprietário ou um gerente pode marcar um cliente que falta aos agendamentos. A recepção vê o aviso, mas não o motivo. O aviso fica até alguém remover.',
     steps: [
       'Abra [[tabs.customers]] e toque no cliente.',
-      'Em [[flags.title]], toque em [[flags.set.deposit]] ou [[flags.set.blocked]].',
+      'Em [[customers.selling]] → [[flags.title]], toque em [[flags.set.deposit]] ou [[flags.set.blocked]].',
       'Escreva um motivo curto e salve.',
       'Para tirar, abra o cliente de novo e toque em [[common.remove]].',
     ],
@@ -56,7 +56,7 @@ export const PT_FLAGS: HelpTexts = {
     title: 'Política de cancelamento: o cliente aceita seu texto antes de agendar online',
     short: 'Escreva sua própria política de cancelamento. Na sua página de agendamento o cliente lê e marca uma caixa antes de agendar. O agendamento guarda o texto daquele dia e a hora do aceite.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.branch]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branch]].',
       'Em [[booking.owner.title]], toque em [[bookingRules.title]].',
       'Ative [[policy.title]].',
       'Escolha um idioma e escreva seu texto. Faça o mesmo em outros idiomas, se quiser.',

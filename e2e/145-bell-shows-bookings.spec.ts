@@ -13,7 +13,7 @@ import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { expectFits, ok } from './support/petSalon';
 import { salon7, type Salon7 } from './support/salon7';
-import { id, ownerOn, staffOn, tab, text } from './support/ui';
+import { homeCard, id, openMore, ownerOn, staffOn, tab, text } from './support/ui';
 import { fakeBrowserPush, pushDevice } from './support/webPush';
 
 test.use({ viewport: { width: 390, height: 844 } });
@@ -51,7 +51,7 @@ const change = async (visit: string, to: object) => ok(await admin.from('appoint
 const ownerMember = async (s: Salon7) => ok(await admin.from('members').select('id').eq('business_id', s.owner.businessId).eq('role', 'owner').single())!.id as string;
 const language = async (page: Page, name: string) => {
   await page.goto('/more');
-  await id(page, 'more-language').click();
+  await openMore(page, 'language');
   await page.getByRole('button', { name }).click();
 };
 
@@ -172,6 +172,7 @@ test('a browser that dropped the sign-up starts again by itself; one that blocks
   const phone = pushDevice();
   await fakeBrowserPush(page.context(), phone, 'granted');
   await ownerOn(page, mode, s.owner.email, s.owner.password);
+  await homeCard(page, 'home-alerts-card');
   await id(page, 'home-alerts-turn-on').click();
   await expect(text(page, en.webPush.turnedOn)).toBeVisible();
   const signedUp = async () => (await admin.from('web_push_subscriptions').select('id').eq('endpoint', phone.endpoint)).data?.length;

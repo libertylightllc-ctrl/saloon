@@ -12,7 +12,7 @@ import ar from '../src/locales/ar.json';
 import en from '../src/locales/en.json';
 import { admin, createOwner, createStaff } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { id, pickLanguage, ownerOn, snap, staffOn, tab, text } from './support/ui';
 import { fakeBrowserPush, pushDevice } from './support/webPush';
 import { REAL_SITE as REAL, website } from './support/website';
 
@@ -69,9 +69,7 @@ test('in Arabic: the Arabic website', async ({ page, mode }) => {
   await ownerOn(page, mode, owner.email, owner.password);
   await website(page);
   await tab(page, 'more');
-  await id(page, 'more-language').click();
-  await page.getByRole('button', { name: 'العربية' }).click();
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await pickLanguage(page, 'العربية');
   await id(page, 'sign-out').click();
   await expect(page.locator(HERO)).toBeVisible();
   expect(new URL(page.url()).pathname).toBe('/ar');
@@ -199,9 +197,7 @@ test('the notification page says that signing out turns alerts off on this devic
   await expect(id(page, 'push-sign-out-note')).toHaveText(en.webPush.signOutNote);
   await snap(page, 'signout-en-alerts-line', mode);
   await page.goto('/more');
-  await id(page, 'more-language').click();
-  await page.getByRole('button', { name: 'العربية' }).click();
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await pickLanguage(page, 'العربية');
   await page.goto('/notification-settings');
   await expect(id(page, 'push-sign-out-note')).toHaveText(ar.webPush.signOutNote);
   await snap(page, 'signout-ar-alerts-line', mode);

@@ -102,7 +102,7 @@ export const HI_STAFF: HelpTexts = {
       },
       {
         q: 'स्टाफ़ पेमेंट क्यों नहीं ले सकता?',
-        a: 'स्टाफ़ पेमेंट तभी ले सकता है जब मालिक इसे और → [[more.rows.controls]] में चालू करे।',
+        a: 'स्टाफ़ पेमेंट तभी ले सकता है जब मालिक इसे और → [[more.rows.settings]] → [[more.rows.controls]] में चालू करे।',
       },
     ],
     searchWords: [
@@ -124,7 +124,7 @@ export const HI_STAFF: HelpTexts = {
     short:
       'लॉगिन उसी ब्रांच में काम करता है जहाँ वह बनाया गया था। किसी को दूसरी ब्रांच में जोड़ने के लिए पहले वह ब्रांच खोलें, फिर उन्हें वहाँ जोड़ें।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.branches]] पर टैप करें।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.branches]] पर टैप करें।',
       'ब्रांच के सामने [[branches.open]] पर टैप करें।',
       '[[tabs.more]] → [[more.rows.staff]] खोलें और [[staff.add]] पर टैप करें।',
       'उनका विवरण भरें, अगर वे ऐप इस्तेमाल करेंगे तो [[staff.canLogin]] चालू करें, और [[common.save]] पर टैप करें।',
@@ -132,11 +132,11 @@ export const HI_STAFF: HelpTexts = {
     problems: [
       {
         q: 'क्या एक व्यक्ति एक लॉगिन से दो ब्रांच में काम कर सकता है?',
-        a: 'ऐप में अभी इसके लिए कोई बटन नहीं है। हमें और → [[support.title]] में लिखें, हम मदद करेंगे।',
+        a: 'ऐप में अभी इसके लिए कोई बटन नहीं है। हमें और → [[more.yourAccount]] → [[support.title]] में लिखें, हम मदद करेंगे।',
       },
       {
         q: 'मैं ब्रांच क्यों नहीं बदल पा रहा?',
-        a: 'सिर्फ़ मालिक हर ब्रांच देखता है और और → [[more.rows.branches]] में दूसरी ब्रांच खोलता है।',
+        a: 'सिर्फ़ मालिक हर ब्रांच देखता है और और → [[more.rows.settings]] → [[more.rows.branches]] में दूसरी ब्रांच खोलता है।',
       },
     ],
     searchWords: [
@@ -159,7 +159,7 @@ export const HI_STAFF: HelpTexts = {
       '[[staff.loginTitle]] में [[staff.manageLogin]] पर टैप करें।',
       'कम से कम 8 अक्षर का [[team.newPassword]] लिखें।',
       '[[team.resetPassword]] पर टैप करें।',
-      'उन्हें नया पासवर्ड बता दें। वे बाद में इसे अपनी प्रोफ़ाइल में बदल सकते हैं: [[tabs.more]] → उनका नाम → [[profile.password]]।',
+      'उन्हें नया पासवर्ड बता दें। वे बाद में इसे अपनी प्रोफ़ाइल में बदल सकते हैं: [[tabs.more]] → [[more.yourAccount]] → उनका नाम → [[profile.password]]।',
     ],
     problems: [
       {
@@ -192,7 +192,7 @@ export const HI_STAFF: HelpTexts = {
     short:
       'काउंटर के साझा फ़ोन पर हर व्यक्ति एक बार 4 अंकों का पिन सेट करता है। फिर कोई भी पासवर्ड की जगह अपने पिन से अपने नाम पर बदल सकता है।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.pin]] पर टैप करें।',
+      '[[tabs.more]] → [[more.yourAccount]] खोलें और [[more.rows.pin]] पर टैप करें।',
       'अपना [[quickSwitch.pin]] लिखें और [[quickSwitch.pinAgain]] में फिर से वही लिखें।',
       '[[quickSwitch.savePin]] पर टैप करें।',
       'बदलने के लिए [[tabs.more]] खोलें और [[more.rows.switch]] पर टैप करें।',
@@ -231,7 +231,7 @@ export const HI_STAFF: HelpTexts = {
     short:
       'नियंत्रण हर ब्रांच के लिए तय करते हैं: मैनेजर के पिन के बिना छूट और पेटी कैश की सीमा, कैश क्लोज़िंग के नियम, और फ़्लोर स्टाफ़ क्या कर सकता है।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.controls]] पर टैप करें।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.controls]] पर टैप करें।',
       '[[controls.discountLimit]] सेट करें। इससे ऊपर मैनेजर या मालिक अपने पिन से मंज़ूरी देता है।',
       'फ्रंट डेस्क के लिए [[controls.pettyCashLimit]] सेट करें।',
       '[[controls.cash]] में वह अंतर सेट करें जिस पर कारण लिखना पड़े, वह अंतर जिस पर मालिक को अलर्ट जाए, और [[controls.blindCount]]। यह भी तय करें कि कितने फ़र्क पर दराज़ दो बार गिना जाए और सिर्फ़ मालिक मंज़ूर करे।',
@@ -249,7 +249,7 @@ export const HI_STAFF: HelpTexts = {
       },
       {
         q: 'यह क्यों कह रहा है कि यहाँ कोई मंज़ूरी नहीं दे सकता?',
-        a: 'पहले इस ब्रांच का मालिक या मैनेजर और → [[more.rows.pin]] में क्विक-स्विच पिन सेट करे।',
+        a: 'पहले इस ब्रांच का मालिक या मैनेजर और → [[more.yourAccount]] → [[more.rows.pin]] में क्विक-स्विच पिन सेट करे।',
       },
     ],
     searchWords: [

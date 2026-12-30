@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { dayKey } from '@/lib/dayKey';
 import { changeBps, formatAmount, formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -13,7 +14,6 @@ import { BottomSheet, Button, FitText, Icon, Text } from '@/ui';
 import type { Dashboard } from './api';
 import { dayPattern, earlierCash } from './earlierDays';
 
-const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 const BAR = 92;
 
 /**
@@ -36,7 +36,7 @@ export function SalesHero({ data }: { data: Dashboard }) {
   return (
     <View style={[styles.card, { backgroundColor: colors.band, borderRadius: radius.card }]} testID="kpi-sales">
       <View style={styles.top}>
-        <Pressable style={styles.flex} onPress={() => setNote(true)} accessibilityRole="button" accessibilityLabel={`${t('home.salesToday')}: ${formatMoney(total)}`} testID="home-sales-note">
+        <Pressable style={styles.sales} onPress={() => setNote(true)} accessibilityRole="button" accessibilityLabel={`${t('home.salesToday')}: ${formatMoney(total)}`} testID="home-sales-note">
           <View style={styles.label}>
             <Text weight="semibold" style={{ color: colors.darkAction }}>
               {t('home.salesToday')}
@@ -96,19 +96,23 @@ function Week({ days }: { days: NonNullable<Dashboard['revenue_7d']> }) {
     <View testID="home-revenue-7d" style={styles.week}>
       <DirectionView direction="ltr" style={styles.bars}>
         {days.map((d, i) => {
-          const name = t(`common.days.${DAY_KEYS[new Date(`${d.date}T12:00:00Z`).getUTCDay()]!}`);
+          const name = t(`common.days.${dayKey(d.date)}`);
           const says = d.total_minor > 0 && (i === best || i === last);
           // Two amounts side by side would run into each other: the best day keeps its own unless it was yesterday.
           const label = says && !(i === best && best === last - 1 && days[last]!.total_minor > 0) ? formatAmount(d.total_minor) : '';
           return (
             <View key={d.date} style={styles.bar} accessibilityLabel={`${name} ${formatMoney(d.total_minor)}`}>
-              <Text variant="micro" weight="semibold" tabular numberOfLines={1} align="center" style={[styles.over, { color: i === last ? colors.onBand : colors.onBandMuted }]}>
-                {label}
-              </Text>
+              <View style={styles.over}>
+                <Text variant="micro" weight="semibold" tabular numberOfLines={1} align="center" style={{ color: i === last ? colors.onBand : colors.onBandMuted }}>
+                  {label}
+                </Text>
+              </View>
               <View style={[styles.fill, { height: Math.max(3, Math.round((d.total_minor / max) * BAR)), backgroundColor: i === last ? colors.darkAction : colors.barOnDark }]} />
-              <Text variant="micro" weight={i === last ? 'bold' : 'medium'} align="center" numberOfLines={1} style={{ color: i === last ? colors.onBand : colors.onBandMuted }}>
-                {i === last ? t('queue.days.today') : name}
-              </Text>
+              <View style={styles.day}>
+                <FitText variant="micro" weight={i === last ? 'bold' : 'medium'} align="center" minScale={0.7} style={{ color: i === last ? colors.onBand : colors.onBandMuted }}>
+                  {i === last ? t('common.todayShort') : name}
+                </FitText>
+              </View>
             </View>
           );
         })}
@@ -118,7 +122,10 @@ function Week({ days }: { days: NonNullable<Dashboard['revenue_7d']> }) {
   );
 }
 
+/** The cash the drawer should hold, with one short line; what else there is to say opens with the "?" (owner, 30 Dec 2026). */
 function Cash({ data, onClose }: { data: Dashboard; onClose?: () => void }) {
+  const [note, setNote] = useState(false);
+  const { colors } = useTheme();
   const { t } = useTranslation();
   const dates = useDates();
   const { role } = useWorkspace();
@@ -143,35 +150,56 @@ function Cash({ data, onClose }: { data: Dashboard; onClose?: () => void }) {
     !blind && change !== 0 ? `${change > 0 ? '↑' : '↓'} ${t('home.vsYesterday', { pct: `${Math.abs(change)}%`, amount: formatMoney(yesterday) })}` : null,
   ].filter(Boolean);
   return (
-    <View style={styles.cash} testID="kpi-expected-cash">
-      <View style={styles.flex}>
-        <Text variant="small" color="onBandMuted">
-          {t('home.expectedCash')}
-        </Text>
-        <FitText variant="h3" weight="bold" tabular color="onBand" testID="kpi-expected-cash-value">
-          {blind ? t('home.cashBlind') : formatMoney(cash)}
-        </FitText>
-        <Text variant="small" color="onBandMuted" testID="kpi-expected-cash-sub">
-          {notes.join('\n')}
-        </Text>
+    <View style={styles.block} testID="kpi-expected-cash">
+      <View style={styles.cash}>
+        <Pressable style={styles.expected} onPress={() => setNote(true)} accessibilityRole="button" accessibilityLabel={`${t('home.expectedCash')}: ${blind ? t('home.cashBlind') : formatMoney(cash)}`} testID="home-cash-note">
+          <View style={styles.label}>
+            <Text variant="small" color="onBandMuted">
+              {t('home.expectedCash')}
+            </Text>
+            <Icon name="circleHelp" size={16} color={colors.onBandMuted} />
+          </View>
+          <FitText variant="h3" weight="bold" tabular color="onBand" testID="kpi-expected-cash-value">
+            {blind ? t('home.cashBlind') : formatMoney(cash)}
+          </FitText>
+        </Pressable>
+        {onClose ? <Button label={t(can(role, 'countCash') ? 'home.closeDay' : 'home.viewClosing')} size="md" variant="dark" onPress={onClose} testID="home-close-day" /> : null}
       </View>
-      {onClose ? <Button label={t(can(role, 'countCash') ? 'home.closeDay' : 'home.viewClosing')} size="md" variant="dark" onPress={onClose} testID="home-close-day" /> : null}
+      {/* Under both, so that it stays one line on a phone. A blind count says it in the amount's place already. */}
+      {blind ? null : (
+        <Text variant="small" color="onBandMuted" testID="kpi-expected-cash-sub">
+          {notes[0]}
+        </Text>
+      )}
+      <BottomSheet open={note} onClose={() => setNote(false)} title={t('home.expectedCash')}>
+        <View style={styles.notes} testID="home-cash-notes">
+          {notes.map((line) => (
+            <Text key={line}>{line}</Text>
+          ))}
+        </View>
+      </BottomSheet>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  notes: { gap: spacing.sm },
   card: { padding: spacing.lg, gap: spacing.md },
-  top: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
-  flex: { flex: 1, minWidth: 0, gap: 2 },
+  // On the smallest phone the change goes under the amount.
+  top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: spacing.md },
+  sales: { flexGrow: 1, flexShrink: 1, flexBasis: 170, minWidth: 0, gap: 2 },
   label: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   change: { alignItems: 'flex-end' },
   week: { gap: spacing.sm },
-  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
+  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
   bar: { flex: 1, minWidth: 0, alignItems: 'center', gap: spacing.xs },
   // An amount may be wider than its bar.
-  over: { width: 72, marginHorizontal: -20 },
+  over: { width: 84, marginHorizontal: -26 },
+  day: { alignSelf: 'stretch' },
   fill: { alignSelf: 'stretch', borderTopStartRadius: 6, borderTopEndRadius: 6 },
   line: { height: 1 },
-  cash: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  block: { gap: spacing.xs },
+  // The amount is never cut: with a long button on the smallest phone, the button goes under it.
+  cash: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md },
+  expected: { flexGrow: 1, flexShrink: 1, flexBasis: 135, minWidth: 0, gap: 2 },
 });

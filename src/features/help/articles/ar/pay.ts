@@ -220,7 +220,7 @@ export const AR_PAY: HelpTexts = {
       'اضغط [[leave.approve]] أو [[leave.decline]]. يصل تنبيه إلى الشخص.',
       'إذا كانت لديه حجوزات في تلك الأيام، اضغط [[leave.bookingsButton]] وانقل كل واحد منها.',
       'لإضافة إجازة بنفسك، اضغط [[leave.tabs.branch]]، ثم [[leave.add]].',
-      'المالك: لتحديد الأنواع، افتح [[tabs.more]]، واضغط [[more.rows.leaveTypes]]، ثم [[leave.settings.add]] أو اضغط على نوع.',
+      'المالك: لتحديد الأنواع، افتح [[tabs.more]] ← [[more.rows.settings]]، واضغط [[more.rows.leaveTypes]]، ثم [[leave.settings.add]] أو اضغط على نوع.',
       'المالك: لتحديد الأيام في السنة، افتح [[more.rows.staff]]، واضغط على الشخص واضغط [[leave.allowance.button]].',
     ],
     problems: [
@@ -268,7 +268,7 @@ export const AR_PAY: HelpTexts = {
       },
       {
         q: 'لماذا يقول إنه لا أحد هنا يستطيع الموافقة؟',
-        a: 'يضع المالك أو مدير الفرع أولًا رمز تبديل سريع PIN من المزيد ← [[more.rows.pin]].',
+        a: 'يضع المالك أو مدير الفرع أولًا رمز تبديل سريع PIN من المزيد ← [[more.yourAccount]] ← [[more.rows.pin]].',
       },
       {
         q: 'لماذا لا أرى «الاعتمادات»؟',

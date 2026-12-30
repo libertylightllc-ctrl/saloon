@@ -9,7 +9,7 @@ import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { ok } from './support/petSalon';
 import { openPage, salon7, visitorDetails, type Salon7 } from './support/salon7';
-import { id, ownerOn, staffOn, tab, text } from './support/ui';
+import { customerRules, id, ownerOn, staffOn, tab, text } from './support/ui';
 
 const EN = 'Please cancel at least 24 hours before your visit, so that someone else can have the time.';
 const AR = 'يُرجى الإلغاء قبل الموعد بـ 24 ساعة على الأقل.';
@@ -118,6 +118,7 @@ test('Booking Flags: a blocked customer is asked to call, the front desk sees th
   )!.id as string;
   await ownerOn(page, mode, s.owner.email, s.owner.password);
   await page.goto(`/customers/${customer}`);
+  await customerRules(page);
   await expect(id(page, 'flag-suggest')).toContainText('3 bookings missed');
   await id(page, 'flag-set-blocked').click();
   await expect(id(page, 'flag-save')).toBeDisabled();
@@ -173,6 +174,7 @@ test('A block without a phone number says that it cannot work yet, and works as 
   const customer = ok(await admin.from('customers').insert({ business_id: s.owner.businessId, name: 'Omar Visitor' }).select('id').single())!.id as string;
   await ownerOn(page, mode, s.owner.email, s.owner.password);
   await page.goto(`/customers/${customer}`);
+  await customerRules(page);
   await id(page, 'flag-set-deposit').click();
   await expect(id(page, 'flag-reason')).toBeVisible();
   await expect(id(page, 'flag-no-number')).toHaveCount(0);

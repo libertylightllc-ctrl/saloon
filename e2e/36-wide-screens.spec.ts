@@ -59,7 +59,7 @@ test.describe('computer (1440 × 900)', () => {
     await expect(id(page, 'sale-panel')).toBeVisible();
     await expect(id(page, 'checkout')).toHaveCount(0);
     await id(page, `tile-${svc.name}-add`).click();
-    await expect(id(page, 'save-sale')).toContainText((svc.price / 100).toFixed(2));
+    await expect(id(page, 'checkout-due')).toContainText((svc.price / 100).toFixed(2));
     await snap(page, 'wide-sale', mode);
     await id(page, 'save-sale').click();
     await expect(id(page, 'sale-done')).toBeVisible();
@@ -78,7 +78,7 @@ test.describe('computer (1440 × 900)', () => {
     await expect(id(page, 'visit-complete')).toBeVisible();
     await id(page, 'visit-complete').click();
     await expect(page).toHaveURL(/\/sale/);
-    await expect(id(page, 'save-sale')).toContainText((svc.price / 100).toFixed(2));
+    await expect(id(page, 'checkout-due')).toContainText((svc.price / 100).toFixed(2));
     await id(page, 'save-sale').click();
     await expect(id(page, 'sale-done')).toBeVisible();
     const { data: done } = await admin.from('appointments').select('status').eq('id', visit).single();

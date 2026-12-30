@@ -7,7 +7,7 @@ export const AR_RULES: HelpTexts = {
     short:
       'يحدد المالك آخر وقت قبل الموعد يمكن فيه للعملاء الحجز عبر الإنترنت، وعدد الأيام المتاحة مسبقًا. القواعد لصفحة الحجز فقط: يمكن لفريقك دائمًا الحجز في أي وقت.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.branch]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.branch]].',
       'تحت [[booking.owner.title]] اضغط [[bookingRules.title]].',
       'اختر [[bookingRules.notice]]. مع ساعتين، يرى العميل عند الساعة 10:00 الأوقات بدءًا من 12:00.',
       'اختر [[bookingRules.ahead]]، حتى 180 يومًا.',

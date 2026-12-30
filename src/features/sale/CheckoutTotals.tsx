@@ -4,21 +4,22 @@ import { StyleSheet, View } from 'react-native';
 import { formatRate } from '@/features/tax/numberFormat';
 import { useTax } from '@/features/tax/useTax';
 import { formatMoney } from '@/lib/money';
-import { spacing } from '@/theme';
+import { spacing, useTheme } from '@/theme';
 import { Text } from '@/ui';
 
 import type { Totals } from './basket';
 
-/** Subtotal, discount, tax (and a second tax), tip, deposit and the amount due. */
+/** Subtotal, discount, tax (and a second tax), tip, deposit and gift card; the amount due is in the bar below. */
 export function CheckoutTotals({ totals }: { totals: Totals }) {
   const { t, i18n } = useTranslation();
   const tax = useTax();
-  const row = (label: string, value: string, strong = false, testID?: string) => (
+  const { colors } = useTheme();
+  const row = (label: string, value: string, testID?: string) => (
     <View key={testID ?? label} style={styles.totalRow}>
-      <Text variant={strong ? 'h4' : 'body'} color={strong ? 'text' : 'textSecondary'} style={styles.flex}>
+      <Text color="textSecondary" style={styles.flex}>
         {label}
       </Text>
-      <Text variant={strong ? 'h3' : 'bodyStrong'} weight={strong ? 'bold' : 'medium'} tabular testID={testID}>
+      <Text variant="bodyStrong" weight="medium" tabular testID={testID}>
         {value}
       </Text>
     </View>
@@ -34,15 +35,14 @@ export function CheckoutTotals({ totals }: { totals: Totals }) {
     row(
       `${x.label[lang] ?? x.label.en ?? x.code} ${formatRate(x.rate)}`,
       totals.taxAdded ? formatMoney(x.amount_minor) : t('sale.vatIncluded', { amount: formatMoney(x.amount_minor) }),
-      false,
       i === firstOf('tax1') ? 'checkout-vat' : i === firstOf('tax2') ? 'checkout-tax2' : `checkout-tax-${x.code}`,
     ),
   );
   return (
-    <View style={styles.totals}>
+    <View style={[styles.totals, { borderTopColor: colors.divider }]}>
       {row(t('sale.subtotal'), formatMoney(totals.subtotal))}
       {totals.discount ? row(t('sale.discount'), formatMoney(-totals.discount)) : null}
-      {byCountry ? (taxRows.length ? taxRows : row(t('sale.vat'), t('sale.vatNotApplied'), false, 'checkout-vat')) : null}
+      {byCountry ? (taxRows.length ? taxRows : row(t('sale.vat'), t('sale.vatNotApplied'), 'checkout-vat')) : null}
       {byCountry ? null : row(
         tax.rule ? tax.label : t('sale.vat'),
         !tax.rule
@@ -50,28 +50,25 @@ export function CheckoutTotals({ totals }: { totals: Totals }) {
           : totals.taxAdded
             ? formatMoney(totals.vat - totals.tax2)
             : t('sale.vatIncluded', { amount: formatMoney(totals.vat - totals.tax2) }),
-        false,
         'checkout-vat',
       )}
       {!byCountry && tax.rule && tax.second
         ? row(
             tax.second.label,
             totals.taxAdded ? formatMoney(totals.tax2) : t('sale.vatIncluded', { amount: formatMoney(totals.tax2) }),
-            false,
             'checkout-tax2',
           )
         : null}
       {totals.tip ? row(t('sale.tip'), formatMoney(totals.tip)) : null}
       {totals.depositApplied ? row(t('sale.depositApplied'), formatMoney(-totals.depositApplied)) : null}
-      {totals.giftCard ? row(t('giftCard.name'), formatMoney(-totals.giftCard), false, 'checkout-gift-card') : null}
-      {totals.rounding ? row(t('sale.cashRounding'), formatMoney(totals.rounding), false, 'checkout-rounding') : null}
-      {row(t('sale.amountDue'), formatMoney(totals.due), true, 'checkout-due')}
+      {totals.giftCard ? row(t('giftCard.name'), formatMoney(-totals.giftCard), 'checkout-gift-card') : null}
+      {totals.rounding ? row(t('sale.cashRounding'), formatMoney(totals.rounding), 'checkout-rounding') : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  totals: { gap: spacing.xs },
+  totals: { gap: spacing.xs, borderTopWidth: 1, paddingTop: spacing.md },
   totalRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
 });

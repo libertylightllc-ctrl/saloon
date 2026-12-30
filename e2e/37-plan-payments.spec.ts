@@ -5,7 +5,7 @@
  */
 import { admin, createOwner, makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap, tab, text } from './support/ui';
+import { id, openMore, ownerOn, snap, tab, text } from './support/ui';
 
 test('the platform owner sets where to pay; a salon owner sees it, asks for the plan, and the platform owner is emailed', async ({
   page,
@@ -19,7 +19,7 @@ test('the platform owner sets where to pay; a salon owner sees it, asks for the 
   // The platform owner: Admin → Payment details. A wrong IBAN is refused with a clear message.
   await ownerOn(page, mode, platform.email, platform.password);
   await tab(page, 'more');
-  await id(page, 'more-admin').click();
+  await openMore(page, 'admin');
   await id(page, 'admin-pay').click();
   await id(page, 'admin-pay-bank_name').fill('Emirates NBD');
   await id(page, 'admin-pay-bank_account_name').fill('Saloqo FZ-LLC');

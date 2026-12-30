@@ -7,7 +7,7 @@ export const HI_RULES: HelpTexts = {
     short:
       'मालिक तय करता है कि विज़िट से कितनी देर पहले तक और कितने दिन आगे तक ग्राहक ऑनलाइन बुक कर सकते हैं। नियम सिर्फ़ आपके बुकिंग पेज के लिए हैं: आपकी टीम हमेशा कोई भी समय बुक कर सकती है।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.branch]] टैप करें।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.branch]] टैप करें।',
       '[[booking.owner.title]] के नीचे [[bookingRules.title]] टैप करें।',
       '[[bookingRules.notice]] चुनें। 2 घंटे रखने पर, 10:00 बजे ग्राहक को 12:00 से आगे के समय दिखते हैं।',
       '[[bookingRules.ahead]] चुनें, 180 दिन तक।',

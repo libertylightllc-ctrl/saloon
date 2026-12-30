@@ -12,7 +12,7 @@ import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { ok } from './support/petSalon';
 import { openPage, salon7, visitorDetails, type Salon7 } from './support/salon7';
-import { id, ownerOn } from './support/ui';
+import { customerRules, id, ownerOn } from './support/ui';
 import { AGENTS, fakeBrowserPush, pushDevice } from './support/webPush';
 
 async function bookTomorrow(visitor: Page, s: Salon7) {
@@ -136,6 +136,7 @@ test('Send Booking Link: the services and the person are chosen, with no name or
   });
   await ownerOn(page, mode, s.owner.email, s.owner.password);
   await page.goto(`/customers/${customer}`);
+  await customerRules(page);
   await id(page, 'customer-booking-link').click();
   const sheet = id(page, 'booking-link');
   await sheet.getByTestId(`booking-service-${s.service}`).click();

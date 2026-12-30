@@ -79,7 +79,7 @@ export const UR_PETS: HelpTexts = {
     short:
       'مالک طے کرتا ہے کہ کتے کا ہر سائز کس وزن تک ہے، کون سی ویکسین ضروری ہیں، اور ان کے بغیر پیٹ کا چیک اِن ہو سکتا ہے یا نہیں۔',
     steps: [
-      '[[tabs.more]] کھولیں اور [[more.rows.petSettings]] پر ٹیپ کریں۔',
+      '[[tabs.more]] ← [[more.rows.settings]] کھولیں اور [[more.rows.petSettings]] پر ٹیپ کریں۔',
       'کلو یا پاؤنڈ چنیں، پھر چھوٹے، درمیانے اور بڑے کا زیادہ سے زیادہ وزن لکھیں۔ [[pets.settings.giant]]',
       '[[pets.settings.requiredDog]] اور [[pets.settings.requiredCat]] کے نیچے ضروری ویکسین پر ٹیپ کریں، یا کوئی اور لکھیں۔',
       'چاہیں تو [[pets.settings.block]] چالو کریں۔',

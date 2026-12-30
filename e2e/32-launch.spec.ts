@@ -5,7 +5,21 @@
  */
 import { admin, createOwner, createStaff, staffEmail, stockQty, userClient } from './support/api';
 import { expect, test } from './support/fixtures';
-import { chooseType, expectMoney, id, ownerOn, printedText, signInOwner, snap, staffOn, tab, text } from './support/ui';
+import {
+  back,
+  chooseType,
+  expectMoney,
+  id,
+  moreHolds,
+  openMore,
+  ownerOn,
+  printedText,
+  signInOwner,
+  snap,
+  staffOn,
+  tab,
+  text,
+} from './support/ui';
 
 test('a purchase entered like the supplier’s invoice: 10 bottles of 1 L, delivery, part paid by card', async ({
   page,
@@ -127,13 +141,14 @@ test('only the owner can delete an account; doing so closes the salon and its st
   // A barber's login belongs to the salon: no "Delete My Account", and the server refuses one anyway.
   await staffOn(page, mode, owner.code, barber.username, barber.password);
   await tab(page, 'more');
+  await moreHolds(page, 'privacy');
   await expect(id(page, 'more-privacy')).toBeVisible();
   await expect(id(page, 'more-delete-account')).toHaveCount(0);
   const barberClient = await userClient(staffEmail(owner.code, barber.username), barber.password);
   const tried = await barberClient.functions.invoke('delete-account', { body: { confirm: 'DELETE' } });
   expect((tried.error as { context?: Response } | null)?.context?.status).toBe(403);
   await expect(userClient(staffEmail(owner.code, barber.username), barber.password)).resolves.toBeTruthy();
-  await tab(page, 'more');
+  await back(page);
   await id(page, 'sign-out').click();
 
   // The owner deletes theirs. The server switches the login off before it answers; hold its answer back until the
@@ -141,7 +156,7 @@ test('only the owner can delete an account; doing so closes the salon and its st
   // told the account was deleted, never "This login is disabled".
   await signInOwner(page, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-delete-account').click();
+  await openMore(page, 'delete-account');
   await expect(id(page, 'delete-account-sheet')).toContainText('This closes');
   await expect(id(page, 'delete-account-backup')).toBeVisible();
   await expect(id(page, 'delete-account-submit')).toBeDisabled();

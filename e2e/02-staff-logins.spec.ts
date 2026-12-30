@@ -56,6 +56,7 @@ test('owner creates a cashier login; the cashier sees cashier tabs in the branch
   await expect(id(phone, 'more-sales')).toBeVisible();
   await expect(id(phone, 'more-team')).toHaveCount(0);
   await expect(id(phone, 'more-branch')).toHaveCount(0);
+  await expect(id(phone, 'more-settings')).toHaveCount(0);
   await expect(id(phone, 'more-salon-code')).toHaveCount(0);
   // Wording follows the branch too.
   await tab(phone, 'queue');

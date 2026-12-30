@@ -7,7 +7,7 @@ export const UR_FLAGS: HelpTexts = {
     short: 'جو گاہک بکنگ پر نہیں آتا، اس پر مالک یا مینیجر نشان لگا سکتا ہے۔ فرنٹ ڈیسک کو نشان نظر آتا ہے، وجہ نہیں۔ نشان تب تک رہتا ہے جب تک کوئی اسے نہ ہٹائے۔',
     steps: [
       '[[tabs.customers]] کھولیں اور گاہک پر ٹیپ کریں۔',
-      '[[flags.title]] کے نیچے [[flags.set.deposit]] یا [[flags.set.blocked]] ٹیپ کریں۔',
+      '[[customers.selling]] ← [[flags.title]] کے نیچے [[flags.set.deposit]] یا [[flags.set.blocked]] ٹیپ کریں۔',
       'مختصر وجہ لکھیں اور محفوظ کریں۔',
       'ہٹانے کے لیے گاہک کو دوبارہ کھولیں اور [[common.remove]] ٹیپ کریں۔',
     ],
@@ -54,7 +54,7 @@ export const UR_FLAGS: HelpTexts = {
     title: 'منسوخی کی پالیسی: آن لائن بک کرنے سے پہلے آپ کے الفاظ پر ٹک',
     short: 'منسوخی کی اپنی پالیسی لکھیں۔ آپ کے بکنگ پیج پر گاہک اسے پڑھ کر بک کرنے سے پہلے ٹک کرتا ہے۔ بکنگ اس دن کے الفاظ اور ٹک کا وقت رکھتی ہے۔',
     steps: [
-      '[[tabs.more]] کھولیں اور [[more.rows.branch]] ٹیپ کریں۔',
+      '[[tabs.more]] ← [[more.rows.settings]] کھولیں اور [[more.rows.branch]] ٹیپ کریں۔',
       '[[booking.owner.title]] کے نیچے [[bookingRules.title]] ٹیپ کریں۔',
       '[[policy.title]] چالو کریں۔',
       'زبان چنیں اور اپنے الفاظ لکھیں۔ چاہیں تو دوسری زبانوں میں بھی لکھیں۔',

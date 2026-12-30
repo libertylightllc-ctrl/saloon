@@ -7,7 +7,7 @@ import { admin, createOwner, createStaff, dubaiDate, employeeOf, latestSale, sel
 import { countDay, shortDay, soldOn } from './support/azCheck';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { expectMoney, id, ownerOn, staffOn, tab, text } from './support/ui';
+import { expectMoney, extra, id, ownerOn, staffOn, tab, text } from './support/ui';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -21,7 +21,7 @@ test('a tip: the person who did the service is filled in, one tap changes it, an
   await id(page, 'checkout').click();
   await id(page, 'checkout-staff-Omar').click();
   await expect(id(page, 'tip-person')).toHaveCount(0); // no tip yet
-  await id(page, 'tip').fill('15');
+  await (await extra(page, 'tip')).fill('15');
   await expect(id(page, 'tip-person-Omar')).toHaveAttribute('aria-pressed', 'true');
   await id(page, 'tip-person-Lina').click();
   await expect(id(page, 'tip-person-Lina')).toHaveAttribute('aria-pressed', 'true');

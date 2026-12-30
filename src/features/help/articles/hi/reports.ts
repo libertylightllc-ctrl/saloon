@@ -139,7 +139,7 @@ export const HI_REPORTS: HelpTexts = {
     steps: [
       '[[tabs.home]] पर ऊपर घंटी पर टैप करके [[notifications.title]] खोलें।',
       'किसी अलर्ट को खोलने के लिए उस पर टैप करें, या [[notifications.markAll]] पर टैप करें।',
-      'वेबसाइट पर: [[tabs.more]] खोलें और [[webPush.title]] पर टैप करें।',
+      'वेबसाइट पर: [[tabs.more]] → [[more.yourAccount]] खोलें और [[webPush.title]] पर टैप करें।',
       '[[webPush.turnOn]] पर टैप करें और जब ब्राउज़र पूछे तो सूचनाओं की अनुमति दें।',
       'यह काम करता है या नहीं, जाँचने के लिए [[webPush.sendTest]] पर टैप करें।',
       'iPhone पर पहले Saloqo को अपनी होम स्क्रीन पर जोड़ें ([[addToPhone.title]]), फिर उसे वहीं से खोलें।',
@@ -182,7 +182,7 @@ export const HI_REPORTS: HelpTexts = {
     short:
       'मालिक सैलून का सारा डेटा स्प्रेडशीट (CSV) की एक ZIP फ़ाइल के रूप में डाउनलोड कर सकता है। इसे किसी निजी जगह पर रखें।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.backup]] पर टैप करें।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.backup]] पर टैप करें।',
       '[[backup.download]] पर टैप करें।',
       'जब तक यह हर सूची पढ़ता है, इंतज़ार करें।',
       'ZIP फ़ाइल किसी सुरक्षित जगह पर सेव या शेयर करें।',

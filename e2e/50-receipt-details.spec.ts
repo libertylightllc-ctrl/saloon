@@ -8,7 +8,7 @@ import type { Page } from '@playwright/test';
 import { admin, createOwner, latestSale, SAUDI, type Mode } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { field, id, ownerOn, printedText, tab, text } from './support/ui';
+import { field, id, openMore, ownerOn, printedText, tab, text } from './support/ui';
 
 async function sellAndPrint(page: Page, mode: Mode, branchId: string) {
   await tab(page, 'sale');
@@ -30,7 +30,7 @@ test('the company name and trade licence number print on the tax invoice', async
   const owner = await createOwner(mode, { vat: true });
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await expect(id(page, 'seller-fields')).toBeVisible();
   // The UAE calls it a trade licence; the owner can rename it.
   await expect(field(page, 'licence_label')).toHaveValue('Trade licence no.');

@@ -10,7 +10,7 @@ import { join } from 'node:path';
 
 import { admin, createOwner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, tab, text } from './support/ui';
+import { id, openMore, ownerOn, tab, text } from './support/ui';
 
 test('visitors see the salon’s logo and address on its booking page', async ({ device, mode }) => {
   const owner = await createOwner(mode);
@@ -35,7 +35,7 @@ test('a changed booking link: the old one still brings visitors to the salon, an
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await id(page, 'online-booking-switch').click();
   await expect(text(page, 'Online booking is on')).toBeVisible();
   const { data: branch } = await admin.from('branches').select('booking_slug').eq('id', owner.branchId).single();

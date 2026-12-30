@@ -41,6 +41,7 @@
     "clearDate": "Effacer la date",
     "notifications": "Notifications",
     "search": "Rechercher",
+    "todayShort": "Auj.",
     "days": {
       "mon": "Lun",
       "tue": "Mar",
@@ -188,6 +189,7 @@
       "almost": "Votre salon est presque prêt",
       "of": "{{done}} sur {{total}}",
       "done": "Fait",
+      "ownerDoes": "Le propriétaire fait cette étape",
       "later": "Remis à plus tard",
       "add": "Ajouter",
       "open": "Ouvrir",
@@ -519,6 +521,13 @@
     "onLeaveNow": "{{name}} est en congé en ce moment. Choisissez quelqu’un d’autre."
   },
   "sale": {
+    "find": "Rechercher un service ou un produit",
+    "findNone": "Rien ne porte ce nom.",
+    "splitPayment": "Diviser le paiement",
+    "payOneWay": "Payer en une seule fois",
+    "cashReceived": "Espèces reçues",
+    "giveBack": "À rendre",
+    "stillToPay": "Reste à payer",
     "title": "Vente rapide",
     "subtitle": "Touchez des services pour commencer une vente.",
     "all": "Tous",
@@ -546,7 +555,7 @@
     "vatIncluded": "{{amount}} incluse",
     "amountDue": "Montant dû",
     "willUpdate": "L’enregistrement met à jour les espèces attendues et le stock ({{stock}}).",
-    "save": "Enregistrer la vente · {{amount}}",
+    "save": "Enregistrer la vente",
     "saved": "Vente enregistrée",
     "doneTitle": "Vente {{number}} enregistrée",
     "paidWith": "Paiement\u00a0: {{method}}",
@@ -626,6 +635,8 @@
     "upcoming": "À venir",
     "noUpcoming": "Aucune réservation.",
     "history": "Visites",
+    "showAll": "Tout afficher",
+    "selling": "Forfaits, abonnements et règles de réservation",
     "noVisits": "Aucune visite pour l’instant.",
     "newTitle": "Nouveau client",
     "newTitle_pets": "Nouveau maître",
@@ -706,6 +717,11 @@
     "member": "Abonné"
   },
   "more": {
+    "find": "Rechercher une page",
+    "findNone": "Aucune page ne porte ce nom.",
+    "team": "Équipe",
+    "salon": "Salon",
+    "yourAccount": "Votre compte",
     "roleAtBranch": "Propriétaire · {{branch}}",
     "groups": {
       "catalogue": "Catalogue et stock",
@@ -1123,7 +1139,7 @@
         },
         "free": {
           "q": "Combien de temps est-ce gratuit\u00a0?",
-          "a": "Votre période gratuite s’affiche dans l’app, sous Plus → Formule et facturation. À la fin, rien n’est facturé sauf si vous choisissez une formule, et vos données restent\u00a0: vous pouvez les consulter et les exporter à tout moment.",
+          "a": "Votre période gratuite s’affiche dans l’app, sous Plus → Paramètres → Formule et facturation. À la fin, rien n’est facturé sauf si vous choisissez une formule, et vos données restent\u00a0: vous pouvez les consulter et les exporter à tout moment.",
           "newDays_one": "Les nouveaux salons ont {{count}} jour gratuit.",
           "newDays_other": "Les nouveaux salons ont {{count}} jours gratuits.",
           "pilotDays_one": "Les salons du pilote ont {{count}} jour gratuit.",
@@ -1516,7 +1532,7 @@
     "pin_locked": "Trop de PIN incorrects. Réessayez dans 15 minutes ou connectez-vous avec le mot de passe.",
     "wrong_pin": "Ce PIN est incorrect.",
     "switch_expired": "Cette personne doit se reconnecter avec son mot de passe.",
-    "plan_required": "La période gratuite de votre salon est terminée\u00a0: ceci ne peut pas encore être enregistré. Le propriétaire peut choisir une formule dans Plus → Formule et facturation.",
+    "plan_required": "La période gratuite de votre salon est terminée\u00a0: ceci ne peut pas encore être enregistré. Le propriétaire peut choisir une formule dans Plus → Paramètres → Formule et facturation.",
     "employee_has_login": "Cette personne a déjà un accès.",
     "account_deleted": "Votre compte a été supprimé.",
     "on_break": "Déjà en pause.",
@@ -1643,7 +1659,7 @@
     "invalid_benefit": "Cette valeur n’est pas autorisée. Vérifiez-la et réessayez.",
     "invalid_items": "Choisissez au moins un service.",
     "branches_required": "Choisir les établissements",
-    "plan_feature": "Ceci est inclus dans Advanced. Le propriétaire peut changer de formule dans Plus → Formule et facturation.",
+    "plan_feature": "Ceci est inclus dans Advanced. Le propriétaire peut changer de formule dans Plus → Paramètres → Formule et facturation.",
     "plan_people": "Cette succursale compte déjà 5 personnes connectées. Une 6e nécessite la formule Team.",
     "too_many_people": "Pour les succursales de 5 personnes ou moins. L’une des vôtres est plus grande\u00a0: choisissez Starter ou Team.",
     "plan_change_waiting": "Vous avez déjà payé un changement de formule. Vous pourrez choisir à nouveau quand il aura commencé.",
@@ -3092,7 +3108,7 @@
       },
       "trial_ending": {
         "title": "Votre période gratuite se termine dans {{count}} jours",
-        "body": "Gratuit jusqu’au {{until}}. Choisissez une formule dans Plus → Formule et facturation pour continuer à enregistrer\u00a0; rien n’est facturé sinon, et tout ce qui est enregistré reste.",
+        "body": "Gratuit jusqu’au {{until}}. Choisissez une formule dans Plus → Paramètres → Formule et facturation pour continuer à enregistrer\u00a0; rien n’est facturé sinon, et tout ce qui est enregistré reste.",
         "title_one": "Votre période gratuite se termine dans {{count}} jour"
       },
       "online_booking": {
@@ -3774,7 +3790,7 @@
       },
       "rights": {
         "title": "Vos choix et vos droits",
-        "body": "• Vous pouvez consulter et corriger vos informations dans l’app. Les propriétaires peuvent exporter toutes les données de leur salon à tout moment (Plus → Sauvegarde et restauration).\n• Vous pouvez supprimer votre compte dans l’app (Plus → Supprimer mon compte)\u00a0: votre connexion et votre nom sont retirés immédiatement\u00a0; les données que la loi nous oblige à conserver sont conservées comme décrit ci-dessus.\n• Si vous vous trouvez dans l’Union européenne, au Royaume-Uni ou au Brésil, vous pouvez également\u00a0: obtenir une copie de vos données et savoir comment elles sont utilisées\u00a0; les faire rectifier ou effacer\u00a0; en limiter l’utilisation ou vous y opposer\u00a0; les recevoir dans un format que vous pouvez transférer\u00a0; et retirer votre consentement à tout moment (cela n’affecte pas ce qui a été fait auparavant). Au Brésil, vous pouvez aussi demander si nous traitons vos données, faire anonymiser ou bloquer les données inutiles, et savoir avec qui nous les partageons. La loi des Émirats arabes unis sur la protection des données personnelles et des lois similaires dans d’autres pays vous accordent des droits comparables.\n• Pour exercer ces droits, écrivez à l’adresse ci-dessous. Nous répondons dans un délai d’un mois, et de 15 jours pour une copie complète de vos données au Brésil. Nous pouvons vous demander de confirmer votre identité. Nous ne prenons pas de décisions concernant des personnes uniquement par des moyens automatisés.\n• Les clients et l’équipe d’un salon doivent d’abord contacter le salon, car c’est lui qui contrôle ces données\u00a0; nous l’aidons à répondre.\n• Vous pouvez aussi introduire une réclamation auprès d’une autorité de protection des données\u00a0: dans l’Union européenne, celle du lieu où vous vivez ou travaillez\u00a0; au Royaume-Uni, l’Information Commissioner’s Office (ico.org.uk)\u00a0; et au Brésil, l’ANPD (gov.br/anpd)."
+        "body": "• Vous pouvez consulter et corriger vos informations dans l’app. Les propriétaires peuvent exporter toutes les données de leur salon à tout moment (Plus → Paramètres → Sauvegarde et restauration).\n• Vous pouvez supprimer votre compte dans l’app (Plus → Votre compte → Supprimer mon compte)\u00a0: votre connexion et votre nom sont retirés immédiatement\u00a0; les données que la loi nous oblige à conserver sont conservées comme décrit ci-dessus.\n• Si vous vous trouvez dans l’Union européenne, au Royaume-Uni ou au Brésil, vous pouvez également\u00a0: obtenir une copie de vos données et savoir comment elles sont utilisées\u00a0; les faire rectifier ou effacer\u00a0; en limiter l’utilisation ou vous y opposer\u00a0; les recevoir dans un format que vous pouvez transférer\u00a0; et retirer votre consentement à tout moment (cela n’affecte pas ce qui a été fait auparavant). Au Brésil, vous pouvez aussi demander si nous traitons vos données, faire anonymiser ou bloquer les données inutiles, et savoir avec qui nous les partageons. La loi des Émirats arabes unis sur la protection des données personnelles et des lois similaires dans d’autres pays vous accordent des droits comparables.\n• Pour exercer ces droits, écrivez à l’adresse ci-dessous. Nous répondons dans un délai d’un mois, et de 15 jours pour une copie complète de vos données au Brésil. Nous pouvons vous demander de confirmer votre identité. Nous ne prenons pas de décisions concernant des personnes uniquement par des moyens automatisés.\n• Les clients et l’équipe d’un salon doivent d’abord contacter le salon, car c’est lui qui contrôle ces données\u00a0; nous l’aidons à répondre.\n• Vous pouvez aussi introduire une réclamation auprès d’une autorité de protection des données\u00a0: dans l’Union européenne, celle du lieu où vous vivez ou travaillez\u00a0; au Royaume-Uni, l’Information Commissioner’s Office (ico.org.uk)\u00a0; et au Brésil, l’ANPD (gov.br/anpd)."
       },
       "cookies": {
         "title": "Cookies et stockage sur l’appareil",
@@ -3827,7 +3843,7 @@
       },
       "availability": {
         "title": "Disponibilité",
-        "body": "Nous nous efforçons de maintenir le service en fonctionnement et vos données en sécurité, mais nous ne pouvons pas garantir qu’il ne sera jamais interrompu\u00a0: conservez donc vos propres sauvegardes (Plus → Sauvegarde et restauration). Nous pouvons améliorer ou modifier les fonctions, et préviendrons les propriétaires à l’avance de tout changement qui réduit ce qu’inclut une formule payante."
+        "body": "Nous nous efforçons de maintenir le service en fonctionnement et vos données en sécurité, mais nous ne pouvons pas garantir qu’il ne sera jamais interrompu\u00a0: conservez donc vos propres sauvegardes (Plus → Paramètres → Sauvegarde et restauration). Nous pouvons améliorer ou modifier les fonctions, et préviendrons les propriétaires à l’avance de tout changement qui réduit ce qu’inclut une formule payante."
       },
       "liability": {
         "title": "Responsabilité",
@@ -5130,15 +5146,15 @@
       },
       "price": {
         "q": "Combien coûte Saloqo\u00a0?",
-        "aPlans": "Plus → Formule et facturation montre Starter, Advanced et Team avec le prix de votre salon, pour 3, 6 ou 12 mois. Les prix s’entendent hors TVA, GST et autres taxes."
+        "aPlans": "Plus → Paramètres → Formule et facturation montre Starter, Advanced et Team avec le prix de votre salon, pour 3, 6 ou 12 mois. Les prix s’entendent hors TVA, GST et autres taxes."
       },
       "payPlan": {
         "q": "Comment payer ou activer ma formule\u00a0?",
-        "a": "Plus → Formule et facturation → choisissez une formule et 3, 6 ou 12 mois. Payez par carte là où elle apparaît et la formule s’active aussitôt. Ou payez par virement bancaire avec le code de votre salon en référence et touchez « Demander l’activation »\u00a0: la formule s’active dès réception du paiement."
+        "a": "Plus → Paramètres → Formule et facturation → choisissez une formule et 3, 6 ou 12 mois. Payez par carte là où elle apparaît et la formule s’active aussitôt. Ou payez par virement bancaire avec le code de votre salon en référence et touchez « Demander l’activation »\u00a0: la formule s’active dès réception du paiement."
       },
       "planInactive": {
         "q": "Rien ne s’enregistre, ou ma formule n’est pas active",
-        "a": "Sans formule active, rien de nouveau ne peut être enregistré, mais vos données sont conservées. Le propriétaire ouvre Plus → Formule et facturation pour l’activer. Si vous avez déjà payé, écrivez-nous ci-dessous."
+        "a": "Sans formule active, rien de nouveau ne peut être enregistré, mais vos données sont conservées. Le propriétaire ouvre Plus → Paramètres → Formule et facturation pour l’activer. Si vous avez déjà payé, écrivez-nous ci-dessous."
       },
       "addService": {
         "q": "Comment ajouter un service\u00a0?",
@@ -5150,11 +5166,11 @@
       },
       "openDays": {
         "q": "Comment modifier nos jours d’ouverture\u00a0?",
-        "a": "Plus → Paramètres de l’établissement → Jours d’ouverture\u00a0: touchez un jour pour l’activer ou le désactiver, puis Enregistrer. Les réservations suivent les jours d’ouverture et les horaires de l’équipe."
+        "a": "Plus → Paramètres → Paramètres de l’établissement → Jours d’ouverture\u00a0: touchez un jour pour l’activer ou le désactiver, puis Enregistrer. Les réservations suivent les jours d’ouverture et les horaires de l’équipe."
       },
       "receipts": {
         "q": "Le reçu ne s’imprime pas, ou je veux l’envoyer sur WhatsApp",
-        "a": "Plus → Paramètres de l’établissement → Reçu client\u00a0: Aucun, Imprimer / partager ou WhatsApp. Sur un ordinateur, le reçu ouvre la fenêtre d’impression\u00a0; sur un téléphone, vous pouvez le partager ou l’envoyer sur WhatsApp."
+        "a": "Plus → Paramètres → Paramètres de l’établissement → Reçu client\u00a0: Aucun, Imprimer / partager ou WhatsApp. Sur un ordinateur, le reçu ouvre la fenêtre d’impression\u00a0; sur un téléphone, vous pouvez le partager ou l’envoyer sur WhatsApp."
       },
       "refund": {
         "q": "Comment rembourser une vente\u00a0?",
@@ -5166,7 +5182,7 @@
       },
       "language": {
         "q": "Comment changer la langue\u00a0?",
-        "a": "Plus → Langue, ou le bouton de langue en haut du site web et de la page de connexion."
+        "a": "Plus → Votre compte → Langue, ou le bouton de langue en haut du site web et de la page de connexion."
       },
       "cashClosing": {
         "q": "Comment clôturer la journée\u00a0?",
@@ -5174,7 +5190,7 @@
       },
       "deleteAccount": {
         "q": "Comment supprimer mon compte\u00a0?",
-        "a": "Seul le propriétaire peut le faire\u00a0: Plus → Supprimer mon compte. Les documents financiers exigés par la loi sont conservés."
+        "a": "Seul le propriétaire peut le faire\u00a0: Plus → Votre compte → Supprimer mon compte. Les documents financiers exigés par la loi sont conservés."
       },
       "clockIn": {
         "q": "Comment pointer l’arrivée et le départ\u00a0?",
@@ -5392,7 +5408,7 @@
     "hint": "Un gérant ou le propriétaire choisit son nom et tape son code de changement rapide sur cet appareil.",
     "pin": "Code de {{name}}",
     "approve": "Valider",
-    "nobody": "Personne ne peut encore valider ici\u00a0: le propriétaire ou un gérant de cet établissement crée d’abord un PIN de changement rapide (Plus → PIN de changement rapide).",
+    "nobody": "Personne ne peut encore valider ici\u00a0: le propriétaire ou un gérant de cet établissement crée d’abord un PIN de changement rapide (Plus → Votre compte → PIN de changement rapide).",
     "lockedName": "{{name}} · code bloqué",
     "discount": "Remise de {{pct}} (limite {{limit}})",
     "priceChange": "Prix modifiés de {{amount}}",
@@ -7127,7 +7143,7 @@
     "iphone": {
       "title": "Ajoutez d’abord Saloqo à votre écran d’accueil",
       "open": "Ouvrez Saloqo depuis votre écran d’accueil et connectez-vous.",
-      "tap": "Allez dans Plus → Notifications et touchez Activer les notifications.",
+      "tap": "Allez dans Plus → Votre compte → Notifications et touchez Activer les notifications.",
       "needs": "Nécessite iOS 16.4 ou plus récent."
     },
     "blocked": {

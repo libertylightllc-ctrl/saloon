@@ -6,7 +6,7 @@ import { ar } from 'date-fns/locale';
 import { createOwner, dubaiDate, latestSale, vatInclusive, type Mode } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { back, expectMoney, id, ownerOn, snap, tab, text } from './support/ui';
+import { back, expectMoney, extra, id, openMore, ownerOn, pickLanguage, snap, tab, text } from './support/ui';
 
 const DISCOUNT = 1000;
 const TIP = 500;
@@ -24,8 +24,8 @@ async function splitSale(page: Page, mode: Mode, vatOn: boolean, split: [string,
   await expectMoney(page, 'basket-total', subtotal);
   await id(page, 'checkout').click();
   // Typed key by key, as a person does (a box that rewrote "1" as "1.00" let nobody type 10).
-  await id(page, 'discount').pressSequentially((DISCOUNT / 100).toFixed(2));
-  await id(page, 'tip').pressSequentially((TIP / 100).toFixed(2));
+  await (await extra(page, 'discount')).pressSequentially((DISCOUNT / 100).toFixed(2));
+  await (await extra(page, 'tip')).pressSequentially((TIP / 100).toFixed(2));
   await expect(id(page, 'discount')).toHaveValue((DISCOUNT / 100).toFixed(2));
   await expectMoney(page, 'checkout-due', due);
   if (vatOn) await expect(id(page, 'checkout-vat')).toContainText((vatInclusive(net) / 100).toFixed(2));
@@ -71,7 +71,7 @@ test('split payment with discount and tip, VAT off then on', async ({ page, mode
   // Turn VAT on in Settings → Tax & receipts (tax by country, global tax brief B7): a TRN in an unusual format is
   // saved with a warning, not refused.
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await id(page, 'branch-tax').click();
   await id(page, 'tax-registered').click();
   await id(page, 'tax-id').fill('12345');
@@ -81,6 +81,8 @@ test('split payment with discount and tip, VAT off then on', async ({ page, mode
   await id(page, 'tax-save').click();
   await expect(text(page, "Saved. The tax number doesn't look like the usual format — please check it.")).toHaveCount(0);
   await back(page);
+  await back(page);
+  // Settings is a page of its own now, between the branch and More.
   await back(page);
 
   const splitB: [string, string][] = [['card', '30.00'], ['wallet', ((due - 3000) / 100).toFixed(2)]];
@@ -92,9 +94,7 @@ test('the same checkout in Arabic (right-to-left), VAT on', async ({ page, mode 
   const owner = await createOwner(mode, { vat: true });
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-language').click();
-  await page.getByRole('button', { name: 'العربية' }).click();
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await pickLanguage(page, 'العربية');
   await expect(id(page, 'tab-sale')).toContainText('البيع');
 
   const due = SERVICE[mode].price * 2 - DISCOUNT + TIP;

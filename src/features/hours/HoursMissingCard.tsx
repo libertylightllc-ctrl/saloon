@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
@@ -23,13 +23,15 @@ const read = (branchId: string): number | null => {
  * and the booking page all follow those hours; until they are set the public page never says "Open every day" and offers the times
  * the booking rules use without hours, 09:00 to 23:30. Can be put off for 7 days, since shifts alone also work.
  */
-export function HoursMissingCard() {
+export function HoursMissingCard({ otherwise = null }: { otherwise?: ReactNode }) {
   const { t } = useTranslation();
   const router = useRouter();
   const { branch, role } = useWorkspace();
-  const hours = useBranchHours(branch.id, role === 'owner').data;
+  const query = useBranchHours(branch.id, role === 'owner');
+  const hours = query.data;
   const [hidden, setHidden] = useState(() => cardHidden(read(branch.id), Date.now()));
-  if (role !== 'owner' || !hours || hours.week.length > 0 || hidden) return null;
+  if (role !== 'owner' || hidden || query.isError || (hours && hours.week.length > 0)) return otherwise;
+  if (!hours) return null;
   return (
     <PromoBanner
       title={t('hours.missing.title')}

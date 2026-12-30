@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Fragment } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, Share, StyleSheet, View } from 'react-native';
 
@@ -17,9 +17,9 @@ import { freeTimes } from './freeTimes';
 
 /**
  * The Queue on a day nobody is booked yet (design step 2): add the one at the door, the next free half-hours to tap, and the way
- * to bookings that come by themselves. `person`: whose free times (a stylist's own, or the one picked above); null: anyone's.
+ * to bookings that come by themselves. `person`: whose free times (a stylist's own, or the one picked in `people`); null: anyone's.
  */
-export function EmptyDay({ today, now, person, onDay }: { today: BusinessDate; now: Date; person: string | null; onDay: (date: BusinessDate) => void }) {
+export function EmptyDay({ today, now, person, onDay, people }: { today: BusinessDate; now: Date; person: string | null; onDay: (date: BusinessDate) => void; people?: ReactNode }) {
   const { t } = useTranslation();
   const router = useRouter();
   const dates = useDates();
@@ -69,9 +69,12 @@ export function EmptyDay({ today, now, person, onDay }: { today: BusinessDate; n
           ) : null}
         </View>
       </View>
+      {/* Someone picked who has no free time left: the people stay, to pick another. */}
+      {!free.length && person ? people : null}
       {free.length ? (
         <View style={styles.block} testID="empty-free">
           <SectionHeader title={t('queue.emptyDay.free')} />
+          {people}
           <Card style={styles.gap}>
             <View style={styles.now}>
               <Text variant="small" weight="bold" tabular style={{ color: semantic.error.pressed }}>

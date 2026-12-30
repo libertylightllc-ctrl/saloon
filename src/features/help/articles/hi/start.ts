@@ -29,7 +29,7 @@ export const HI_START: HelpTexts = {
       },
       {
         q: 'मैं अभी बिक्री या बुकिंग सेव क्यों नहीं कर पा रहा?',
-        a: 'जब सैलून का फ़्री समय खत्म हो जाता है, तो प्लान चालू होने तक कुछ भी नया सेव नहीं होता। मालिक और → [[more.rows.plan]] खोलें।',
+        a: 'जब सैलून का फ़्री समय खत्म हो जाता है, तो प्लान चालू होने तक कुछ भी नया सेव नहीं होता। मालिक और → [[more.rows.settings]] → [[more.rows.plan]] खोलें।',
       },
     ],
     searchWords: [
@@ -51,8 +51,8 @@ export const HI_START: HelpTexts = {
     short:
       'सैलून का नाम "आपकी प्रोफ़ाइल" में है। ब्रांच का नाम, पता, फ़ोन और लोगो "ब्रांच सेटिंग" में हैं, उस ब्रांच के लिए जो आपने खोली है।',
     steps: [
-      'सैलून का नाम बदलने के लिए: [[tabs.more]] खोलें और सबसे ऊपर अपने नाम पर टैप करें। [[profile.salon]] में नया [[profile.salonName]] लिखें और [[profile.save]] पर टैप करें।',
-      'ब्रांच का विवरण बदलने के लिए: [[tabs.more]] खोलें और [[more.rows.branch]] पर टैप करें।',
+      'सैलून का नाम बदलने के लिए: [[tabs.more]] → [[more.yourAccount]] खोलें और सबसे ऊपर अपने नाम पर टैप करें। [[profile.salon]] में नया [[profile.salonName]] लिखें और [[profile.save]] पर टैप करें।',
+      'ब्रांच का विवरण बदलने के लिए: [[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.branch]] पर टैप करें।',
       '[[branch.details]] में [[branch.fields.name]], [[branch.fields.address]] या [[branch.fields.phone]] बदलें।',
       'लोगो के लिए: [[branch.seller.title]] में [[branch.logo.add]] (या [[branch.logo.change]]) पर टैप करें और एक फ़ोटो चुनें। लोगो अपने-आप सेव हो जाता है।',
       'इसी जगह आप अपना [[branch.seller.legalName]] और [[branch.seller.licenceNumber]] भी डाल सकते हैं। ये रसीदों पर छपते हैं।',
@@ -65,7 +65,7 @@ export const HI_START: HelpTexts = {
       },
       {
         q: 'मेरी दूसरी ब्रांच का विवरण क्यों नहीं बदला?',
-        a: '"ब्रांच सेटिंग" सिर्फ़ उसी ब्रांच को बदलती है जो आपने खोली है। दूसरी ब्रांच और → [[more.rows.branches]] → [[branches.open]] से खोलें, फिर उसे बदलें।',
+        a: '"ब्रांच सेटिंग" सिर्फ़ उसी ब्रांच को बदलती है जो आपने खोली है। दूसरी ब्रांच और → [[more.rows.settings]] → [[more.rows.branches]] → [[branches.open]] से खोलें, फिर उसे बदलें।',
       },
       {
         q: 'मेरा फ़ोन नंबर सेव क्यों नहीं हो रहा?',
@@ -88,14 +88,14 @@ export const HI_START: HelpTexts = {
   branches: {
     title: 'ब्रांच जोड़ें या उसका विवरण बदलें',
     short:
-      'ब्रांच और → ब्रांच में जोड़ें। किसी ब्रांच को बदलने के लिए पहले उसे वहाँ खोलें; फिर "ब्रांच सेटिंग" उसी ब्रांच को बदलती है।',
+      'ब्रांच और → सेटिंग्स → ब्रांच में जोड़ें। किसी ब्रांच को बदलने के लिए पहले उसे वहाँ खोलें; फिर "ब्रांच सेटिंग" उसी ब्रांच को बदलती है।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.branches]] पर टैप करें।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.branches]] पर टैप करें।',
       '[[branches.new]] पर टैप करें।',
       '[[branches.name]], [[branch.fields.address]] और [[branch.fields.phone]] लिखें, और [[branch.mode]] चुनें।',
       '[[branches.add]] पर टैप करें। नई ब्रांच में टैक्स, रसीद और खुले दिनों की वही सेटिंग आती है जो आपकी पहली ब्रांच में है।',
       'किसी ब्रांच में काम करने के लिए उसके सामने [[branches.open]] पर टैप करें। अब पूरा ऐप वही ब्रांच दिखाता है।',
-      'उसका विवरण बदलने के लिए [[tabs.more]] → [[more.rows.branch]] खोलें और काम होने पर [[common.save]] पर टैप करें।',
+      'उसका विवरण बदलने के लिए [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]] खोलें और काम होने पर [[common.save]] पर टैप करें।',
     ],
     problems: [
       {
@@ -129,7 +129,7 @@ export const HI_START: HelpTexts = {
     short:
       'मालिक चुनता है कि ब्रांच किन दिनों खुली रहती है। हर स्टाफ़ की शिफ़्ट का समय तय करता है कि कौन-सा समय बुक हो सकता है, और अगर आपने ब्रांच का सामान्य समय रखा है तो उसी के अंदर।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.branch]] पर टैप करें (सिर्फ़ मालिक)।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.branch]] पर टैप करें (सिर्फ़ मालिक)।',
       '[[branch.fields.openDays]] में किसी दिन पर टैप करके उसे चालू या बंद करें। फिर [[common.save]] पर टैप करें।',
       'समय के लिए [[tabs.more]] → [[more.rows.staff]] खोलें और किसी स्टाफ़ पर टैप करें।',
       '[[staff.roster]] के पास [[staff.editRoster]] पर टैप करें।',
@@ -245,7 +245,7 @@ export const HI_START: HelpTexts = {
     short:
       'दिन आधी रात को खत्म होता है। अगर आप देर तक काम करते हैं, तो इसे सुबह 6 बजे तक रखें: तब देर की बिक्री उसी रात में गिनी जाती है, क्लोज़िंग और रिपोर्ट में भी। यहीं खुलने का सामान्य समय और ब्रांच का टाइम ज़ोन भी सेट होता है।',
     steps: [
-      '[[tabs.more]] → [[more.rows.branch]] खोलें और [[hours.usual.title]] पर टैप करें (सिर्फ़ मालिक)।',
+      '[[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]] खोलें और [[hours.usual.title]] पर टैप करें (सिर्फ़ मालिक)।',
       '[[hours.usual.day]] में समय चुनें और [[common.save]] पर टैप करें। ऐप बताता है कि यह किस दिन से लागू है।',
       'दूसरे टाइम ज़ोन की ब्रांच के लिए [[hours.usual.ownZone]] चालू करें, शहर खोजें और [[common.save]] पर टैप करें।',
       'खुलने का तय समय रखने के लिए [[hours.usual.week]] में दिन चालू करें, [[hours.from]] और [[hours.to]] सेट करें, फिर [[common.save]] पर टैप करें।',
@@ -280,7 +280,7 @@ export const HI_START: HelpTexts = {
     short:
       'सैलून का प्रकार उस ब्रांच में सबके लिए ऐप का रूप और उसके शब्द बदल देता है। जैसे, स्टाफ़ को बार्बर, स्टाइलिस्ट या थेरेपिस्ट कहा जाता है।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.branch]] पर टैप करें।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.branch]] पर टैप करें।',
       '[[branch.mode]] में सही प्रकार पर टैप करें: [[auth.salonType.gents]], [[auth.salonType.ladies]], [[auth.salonType.unisex]] या [[auth.salonType.wellness]]। पेट के लिए [[auth.salonType.pets]] चुनें।',
       'पक्का करने के लिए [[branch.switchTo]] पर टैप करें।',
       'इस ब्रांच में साइन-इन सभी लोगों के लिए ऐप का रूप और शब्द तुरंत बदल जाते हैं। आपकी सेवाएँ, ग्राहक और बिक्री जैसी हैं वैसी ही रहती हैं।',
@@ -324,7 +324,7 @@ export const HI_START: HelpTexts = {
       'Saloqo को उसके अपने आइकन के साथ होम स्क्रीन पर रखें, ताकि यह ऐप की तरह पूरी स्क्रीन में खुले। किसी स्टोर से कुछ डाउनलोड नहीं करना।',
     steps: [
       'iPhone पर Safari या Chrome में, या Android पर Chrome में www.saloqo.com खोलें और साइन इन करें।',
-      '[[tabs.more]] खोलें और [[addToPhone.title]] पर टैप करें।',
+      '[[tabs.more]] → [[more.yourAccount]] खोलें और [[addToPhone.title]] पर टैप करें।',
       'पेज आपके फ़ोन और ब्राउज़र के लिए कदम दिखाता है। उन्हें एक-एक करके करें।',
       'अब से Saloqo उसके नए आइकन से खोलें।',
     ],
@@ -350,9 +350,9 @@ export const HI_START: HelpTexts = {
   language: {
     title: 'ऐप की भाषा बदलें',
     short:
-      'हर व्यक्ति "और" में अपनी भाषा खुद चुनता है। Saloqo अंग्रेज़ी, अरबी, हिंदी, उर्दू, स्पैनिश, फ़्रेंच और पुर्तगाली में है।',
+      'हर व्यक्ति "और → आपका खाता" में अपनी भाषा खुद चुनता है। Saloqo अंग्रेज़ी, अरबी, हिंदी, उर्दू, स्पैनिश, फ़्रेंच और पुर्तगाली में है।',
     steps: [
-      '[[tabs.more]] खोलें।',
+      '[[tabs.more]] → [[more.yourAccount]] खोलें।',
       '[[more.app]] में [[language.title]] पर टैप करें।',
       'अपनी भाषा चुनें। ऐप तुरंत बदल जाता है।',
     ],

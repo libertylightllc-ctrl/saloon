@@ -63,7 +63,7 @@ export const FR_MONEY: HelpTexts = {
     short:
       'Le fond de caisse initial, ce sont les espèces dans le tiroir le jour où vous commencez à utiliser l’app. Le propriétaire le saisit une seule fois dans Paramètres de l’établissement. Ensuite, chaque jour commence avec ce qui a été compté à la dernière clôture.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.branch]].',
       'Trouvez [[branch.openingCash]].',
       'Comptez le tiroir et tapez le [[branch.fields.openingCash]].',
       'Touchez [[branch.setOpeningCash]]. Il apparaît comme [[closing.opening]] à la première clôture de caisse.',
@@ -152,7 +152,7 @@ export const FR_MONEY: HelpTexts = {
       },
       {
         q: 'Pourquoi un PIN est nécessaire ?',
-        a: 'Le montant dépasse la limite de petite caisse fixée par le propriétaire dans Plus → [[more.rows.controls]]. Un gérant ou le propriétaire valide avec son PIN de changement rapide.',
+        a: 'Le montant dépasse la limite de petite caisse fixée par le propriétaire dans Plus → [[more.rows.settings]] → [[more.rows.controls]]. Un gérant ou le propriétaire valide avec son PIN de changement rapide.',
       },
       {
         q: 'Pourquoi il est écrit qu’il n’y a pas assez d’espèces dans le tiroir ?',

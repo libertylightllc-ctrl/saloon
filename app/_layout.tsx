@@ -17,6 +17,7 @@ import { useBootShellSafety } from '@/lib/bootShell';
 import { loadFonts } from '@/lib/fonts';
 import { DEFAULT_LANGUAGE, i18n, initI18n } from '@/lib/i18n';
 import { bootstrapLanguage } from '@/lib/language';
+import { useArrivedTitle } from '@/lib/pageMeta';
 import { usePageIcon } from '@/lib/privatePages';
 import { queryClient } from '@/lib/queryClient';
 import { backendReady } from '@/lib/supabase';
@@ -48,6 +49,7 @@ export default function RootLayout() {
   const pathname = usePathname();
   useBootShellSafety(pathname);
   usePageIcon(pathname);
+  useArrivedTitle(pathname);
   const [languageReady, setLanguageReady] = useState(false);
 
   useEffect(() => {

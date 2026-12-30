@@ -31,11 +31,13 @@ import { basketTotals, paidBy, type BasketLine } from './basket';
 import { needsCustomer, salePayload, stockUsed } from './benefitLines';
 import { errorValues } from './benefitUses';
 import { CheckoutBenefits, useCheckoutBenefits } from './CheckoutBenefits';
+import { CashReceived } from './CashReceived';
+import { CheckoutBar } from './CheckoutBar';
+import { CheckoutExtras } from './CheckoutExtras';
 import { CheckoutLines } from './CheckoutLines';
 import {
   CheckoutNote,
   CheckoutStaff,
-  DiscountTip,
   PaymentChoice,
   PhoneRequired,
   type Method,
@@ -43,7 +45,6 @@ import {
 import { needsPhone, phoneMissing, phoneOf, prepaidOnly } from './checkoutRules';
 import { CheckoutTotals } from './CheckoutTotals';
 import { HomeCashNote } from './HomeCashNote';
-import { GiftCardPay } from './GiftCardPay';
 import { homeCash, type TravelFee } from './travelLine';
 import { useCheckoutLimits, type CheckoutApprovals } from './useCheckoutLimits';
 import { usePairCheckout } from './usePairCheckout';
@@ -261,6 +262,24 @@ export function CheckoutForm(props: CheckoutProps) {
     );
   };
 
+  // Asked for a PIN: only that question shows; Back returns to the bill as it was.
+  if (asking)
+    return (
+      <ApprovalPanel
+        request={asking}
+        onBack={() => setAsking(null)}
+        onApproved={(approved) => {
+          const have = {
+            ...approvals,
+            [asking.action]: { ...approved, amount: asking.amount ?? 0 },
+          };
+          setApprovals(have);
+          setAsking(null);
+          save(have);
+        }}
+      />
+    );
+
   return (
     <>
       <View style={styles.section}>
@@ -285,7 +304,9 @@ export function CheckoutForm(props: CheckoutProps) {
         canChangePrice={can(role, 'changePrice')}
         listPrice={limits.listPrice}
         travel={totals.travel}
-      />
+      >
+        <CheckoutTotals totals={totals} />
+      </CheckoutLines>
       <CheckoutBenefits state={perks} lines={props.lines} onLines={props.onLines} />
       {needPriceReason ? (
         <TextField
@@ -297,9 +318,10 @@ export function CheckoutForm(props: CheckoutProps) {
           testID="price-reason"
         />
       ) : null}
-      <DiscountTip
+      <CheckoutExtras
         discount={discount}
         onDiscount={setDiscount}
+        discountOf={totals.subtotal - totals.travel - totals.ownDiscount}
         discountHint={
           limits.discountNeedsPin ? t('sale.discountNeedsPin', { limit: limits.limit }) : undefined
         }
@@ -309,12 +331,14 @@ export function CheckoutForm(props: CheckoutProps) {
         reason={needDiscountReason ? discountReason : undefined}
         onReason={setDiscountReason}
         limit={limits.limit}
-      />
-      {pair.tip}
-      {tipPerson.choice}
-      {sellsGiftCard || (!giftCard && totals.due === 0) ? null : (
-        <GiftCardPay card={giftCard} onCard={setGiftCard} applied={totals.giftCard} />
-      )}
+        giftCards={!sellsGiftCard && (giftCard !== null || totals.due > 0)}
+        giftCard={giftCard}
+        onGiftCard={setGiftCard}
+        giftCardApplied={totals.giftCard}
+      >
+        {pair.tip}
+        {tipPerson.choice}
+      </CheckoutExtras>
       {totals.due > 0 ? (
         <PaymentChoice
           method={method}
@@ -325,6 +349,7 @@ export function CheckoutForm(props: CheckoutProps) {
           paymentOk={paymentOk}
         />
       ) : null}
+      {totals.due > 0 && method === 'cash' ? <CashReceived due={totals.due} /> : null}
       {cash > 0 ? (
         <HomeCashNote
           amount={cash}
@@ -333,7 +358,6 @@ export function CheckoutForm(props: CheckoutProps) {
           onInDrawer={role === 'staff' ? undefined : setInDrawer}
         />
       ) : null}
-      <CheckoutTotals totals={totals} />
       {/* Nobody earns commission on packages and memberships: the note names a person only when someone does. */}
       <CheckoutNote
         method={method}
@@ -343,61 +367,56 @@ export function CheckoutForm(props: CheckoutProps) {
         stock={stock}
         cashStays={atHome && !inDrawer}
       />
-      {asking ? (
-        <ApprovalPanel
-          request={asking}
-          onBack={() => setAsking(null)}
-          onApproved={(approved) => {
-            const have = {
-              ...approvals,
-              [asking.action]: { ...approved, amount: asking.amount ?? 0 },
-            };
-            setApprovals(have);
-            setAsking(null);
-            save(have);
-          }}
+      <CheckoutBar>
+        {noCustomer ? (
+          <Text variant="small" color="primaryText" testID="choose-customer">
+            {t('prepaid.checkout.chooseCustomer', { context: branch.mode })}
+          </Text>
+        ) : null}
+        {noGroomer || pair.asks ? (
+          <Text variant="small" color="primaryText" testID="choose-groomer">
+            {t('pets.sale.chooseGroomer')}
+          </Text>
+        ) : null}
+        {tipPerson.missing ? (
+          <Text variant="small" color="primaryText" testID="choose-tip-person">
+            {t('errors.tip_person_required')}
+          </Text>
+        ) : null}
+        {noPhone && props.customer ? <PhoneRequired customerId={props.customer.id} /> : null}
+        <FormError
+          error={create.error}
+          values={errorValues(perks.benefits, (d) => dates.day(d, 'd MMM'))}
         />
-      ) : (
-        <>
-          {noCustomer ? (
-            <Text variant="small" color="primaryText" testID="choose-customer">
-              {t('prepaid.checkout.chooseCustomer', { context: branch.mode })}
+        <View style={styles.due}>
+          <View style={styles.flex}>
+            <Text variant="small" color="textSecondary">
+              {t('sale.amountDue')}
             </Text>
-          ) : null}
-          {noGroomer || pair.asks ? (
-            <Text variant="small" color="primaryText" testID="choose-groomer">
-              {t('pets.sale.chooseGroomer')}
+            <Text variant="h2" weight="bold" tabular testID="checkout-due">
+              {formatMoney(totals.due)}
             </Text>
-          ) : null}
-          {tipPerson.missing ? (
-            <Text variant="small" color="primaryText" testID="choose-tip-person">
-              {t('errors.tip_person_required')}
-            </Text>
-          ) : null}
-          {noPhone && props.customer ? <PhoneRequired customerId={props.customer.id} /> : null}
-          <FormError
-            error={create.error}
-            values={errorValues(perks.benefits, (d) => dates.day(d, 'd MMM'))}
-          />
+          </View>
           <Button
-            label={t('sale.save', { amount: formatMoney(totals.due) })}
-            disabled={
-              !props.lines.length ||
-              !paymentOk ||
-              noCustomer ||
-              noPhone ||
-              noGroomer ||
-              pair.asks ||
-              pair.wrong ||
-              tipPerson.missing ||
-              !limits.reasonsOk(discountReason, priceReason)
-            }
-            loading={create.isPending}
-            onPress={() => save()}
-            testID="save-sale"
-          />
-        </>
-      )}
+          size="md"
+          label={t('sale.save')}
+          disabled={
+            !props.lines.length ||
+            !paymentOk ||
+            noCustomer ||
+            noPhone ||
+            noGroomer ||
+            pair.asks ||
+            pair.wrong ||
+            tipPerson.missing ||
+            !limits.reasonsOk(discountReason, priceReason)
+          }
+          loading={create.isPending}
+          onPress={() => save()}
+          testID="save-sale"
+        />
+        </View>
+      </CheckoutBar>
     </>
   );
 }
@@ -405,5 +424,5 @@ export function CheckoutForm(props: CheckoutProps) {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   section: { gap: spacing.sm },
-  pair: { flexDirection: 'row', gap: spacing.md },
+  due: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
 });

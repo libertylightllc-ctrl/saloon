@@ -7,7 +7,7 @@ export const FR_REMIND: HelpTexts = {
     short: 'Choisissez les services et la personne : WhatsApp s’ouvre avec un message prêt dans la langue du client. Le client ouvre votre page de réservation avec votre choix déjà fait et choisit l’heure.',
     steps: [
       'Ouvrez [[tabs.customers]] et touchez le client.',
-      'Touchez [[bookLink.title]].',
+      'Touchez [[customers.selling]] → [[bookLink.title]].',
       'Choisissez des services et, si vous voulez, une personne. Vous pouvez aussi ne rien choisir.',
       'Touchez [[sale.sendWhatsApp]] et envoyez le message dans WhatsApp. Ou touchez [[bookingMessage.copy]].',
     ],

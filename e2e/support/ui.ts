@@ -83,6 +83,20 @@ export async function queueView(page: Page, view: 'list' | 'calendar') {
   await expect(id(page, view === 'list' ? 'queue-view-list' : 'queue-calendar')).toBeVisible();
 }
 
+/** Home shows one thing to do at a time (owner, 30 Dec 2026), in this order: the ones before `card` are put off with Not Now. */
+const HOME_CARDS = { 'home-setup': 'home-setup-not-now', 'home-hours-missing': 'home-hours-missing-not-now', 'home-alerts-card': 'home-alerts-not-now', 'home-prepaid-tip': 'home-prepaid-tip-not-now' };
+export async function homeCard(page: Page, card: keyof typeof HOME_CARDS) {
+  const wanted = id(page, card);
+  await expect(async () => {
+    for (const [other, notNow] of Object.entries(HOME_CARDS)) {
+      if (other === card) break;
+      if (await id(page, other).isVisible()) await id(page, notNow).click({ timeout: 3_000 });
+    }
+    await expect(wanted).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 40_000 });
+  return wanted;
+}
+
 /** Opens a tab of the Console. The row moves while the numbers beside "Alerts" and "Support" load, so a tap can miss: again then. */
 export async function consoleTab(page: Page, tab: string) {
   await expect(async () => {
@@ -174,4 +188,44 @@ export async function approvePayroll(page: Page) {
     await id(page, 'payroll-early-reason').fill('Checked before the month ends');
   }
   await id(page, 'payroll-approve').click();
+}
+
+const ON_SETTINGS = ['branch', 'homeService', 'petSettings', 'controls', 'leaveTypes', 'branches', 'bringData', 'backup', 'plan', 'admin'];
+const ON_ACCOUNT = ['language', 'refresh', 'notifications', 'add-to-phone', 'pin', 'support', 'privacy', 'terms', 'delete-account', 'profile'];
+
+/** Opens the page of More that holds this row: Settings, Your Account, or More itself (redesign, step 3). */
+export async function moreHolds(page: Page, key: string) {
+  const via = ON_SETTINGS.includes(key) ? 'settings' : ON_ACCOUNT.includes(key) ? 'account' : null;
+  if (via) await id(page, `more-${via}`).click();
+}
+
+/** Taps a row of More, through Settings or Your Account where it lives there. */
+export async function openMore(page: Page, key: string) {
+  await moreHolds(page, key);
+  await id(page, `more-${key}`).click();
+}
+
+/** Your Account → Language; then More again, in the new language. */
+export async function pickLanguage(page: Page, name: string, dir: 'ltr' | 'rtl' = 'rtl') {
+  await openMore(page, 'language');
+  await page.getByRole('button', { name }).click();
+  await expect(page.locator('html')).toHaveAttribute('dir', dir);
+  await page.goto('/more');
+}
+
+/** At checkout the discount, the tip and the gift card open from a chip (redesign, step 3): opens it and gives the field. */
+export async function extra(page: Page, name: 'discount' | 'tip' | 'gift-card') {
+  const box = id(page, name === 'gift-card' ? 'gift-card-code' : name);
+  if ((await box.count()) === 0) await id(page, `add-${name}`).click();
+  await expect(box).toBeVisible();
+  return box;
+}
+
+/** On a customer's page: "Packages, Memberships And Booking Rules" open, with the booking link and the flags under it. */
+export async function customerRules(page: Page) {
+  const fold = id(page, 'customer-selling');
+  await expect(fold).toBeVisible({ timeout: 30_000 });
+  await expect(id(page, 'customer-visits')).toBeVisible();
+  if ((await fold.getAttribute('aria-expanded')) !== 'true') await fold.click();
+  await expect(fold).toHaveAttribute('aria-expanded', 'true');
 }

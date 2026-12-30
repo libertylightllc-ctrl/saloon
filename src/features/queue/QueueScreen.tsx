@@ -95,12 +95,29 @@ export function QueueScreen() {
   const visible = items.filter(shows);
   const selected = visible.find((i) => i.id === selectedId) ?? visible[0] ?? null;
 
-  // Nothing at all today: the empty day's own page (design step 2). It keeps the people above, to see one person's free times.
-  const emptyDay = day === 'today' && filter === 'all' && query.data?.length === 0;
+  // Nothing at all today: the empty day's own page (design step 2). Without a visit there is nothing to count or to pick from: the counts
+  // and the statuses come with the first one (owner, 30 Dec 2026).
+  const visits = items.length > 0;
+  const emptyDay = day === 'today' && query.data?.length === 0;
   const showDay = (date: string) => {
     setCalendarDay(date);
     setPeek(true);
   };
+
+  const people =
+    !own && employees.data && employees.data.length > 0 ? (
+    <ScrollRow wraps contentContainerStyle={styles.row} chosen={staff === null ? 0 : employees.data.findIndex((p) => p.id === staff) + 1}>
+      <Chip label={terms.anyStaff} selected={staff === null} onPress={() => setStaff(null)} />
+      {employees.data.map((person) => (
+        <Chip
+          key={person.id}
+          label={person.full_name}
+          selected={staff === person.id}
+          onPress={() => setStaff(staff === person.id ? null : person.id)}
+        />
+      ))}
+    </ScrollRow>
+  ) : null;
 
   const listView = (
     <View style={styles.body}>
@@ -109,30 +126,20 @@ export function QueueScreen() {
       {day === 'today' ? <LateBaths /> : null}
       {handlers.onAnswer ? <RequestsCard onAnswer={handlers.onAnswer} busyId={handlers.answering} /> : null}
       <NotClosedCard />
-      <SegmentTabs<Filter>
-        items={FILTERS.map((key) => ({
-          key,
-          label: key === 'all' ? t('queue.filters.all') : t(`status.${key}`),
-          count: key === 'all' ? undefined : count(key),
-        }))}
-        value={filter}
-        onChange={setFilter}
-        testID="queue-filter"
-      />
-      {!own && employees.data && employees.data.length > 0 ? (
-        <ScrollRow wraps contentContainerStyle={styles.row} chosen={staff === null ? 0 : employees.data.findIndex((p) => p.id === staff) + 1}>
-          <Chip label={terms.anyStaff} selected={staff === null} onPress={() => setStaff(null)} />
-          {employees.data.map((person) => (
-            <Chip
-              key={person.id}
-              label={person.full_name}
-              selected={staff === person.id}
-              onPress={() => setStaff(staff === person.id ? null : person.id)}
-            />
-          ))}
-        </ScrollRow>
+      {visits ? (
+        <SegmentTabs<Filter>
+          items={FILTERS.map((key) => ({
+            key,
+            label: key === 'all' ? t('queue.filters.all') : t(`status.${key}`),
+            count: key === 'all' ? undefined : count(key),
+          }))}
+          value={filter}
+          onChange={setFilter}
+          testID="queue-filter"
+        />
       ) : null}
-      {emptyDay ? <EmptyDay today={listDay} now={now} person={own ? (employeeId ?? null) : staff} onDay={showDay} /> : null}
+      {emptyDay ? null : people}
+      {emptyDay ? <EmptyDay today={listDay} now={now} person={own ? (employeeId ?? null) : staff} onDay={showDay} people={people} /> : null}
       <QueryState
         query={query}
         isEmpty={(data) => data.filter(shows).length === 0}
@@ -227,7 +234,7 @@ export function QueueScreen() {
               <Button label={t('notClosed.title', { count: notClosed })} size="sm" variant="secondary" onPress={() => setMode('list')} testID="calendar-not-closed" />
             ) : null}
             {/* The day at a glance wraps instead of sliding, so every number is in view. */}
-            <View style={[styles.summary, calendar ? styles.hidden : null]}>
+            <View style={[styles.summary, calendar || !visits ? styles.hidden : null]}>
               <Chip tone="warning" icon="hourglass" label={t('queue.summary.waiting', { n: count('waiting'), time: formatDuration(t, longest) })} />
               <Chip tone="primary" icon="calendar" label={t('queue.summary.booked', { n: count('booked') })} />
               <Chip tone="success" icon="circleCheck" label={t('queue.summary.completed', { n: count('completed') })} />

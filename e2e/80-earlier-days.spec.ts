@@ -44,7 +44,14 @@ test('Home says the expected cash includes earlier days, and names an old day th
   const recent = await cashOn(owner, 2, 1_000);
 
   await ownerOn(page, mode, owner.email, owner.password);
-  await expect(id(page, 'kpi-expected-cash-sub')).toContainText(`Includes earlier days · last count ${label(counted).replace(/ /g, '\u00a0')}`);
+  await expect(id(page, 'kpi-expected-cash-sub')).toHaveText('What the drawer should hold now');
+  // One short line, also on a phone (owner, 30 Dec 2026).
+  await page.setViewportSize({ width: 360, height: 740 });
+  expect((await id(page, 'kpi-expected-cash-sub').boundingBox())!.height).toBeLessThanOrEqual(20);
+  await id(page, 'home-cash-note').click();
+  await expect(id(page, 'home-cash-notes')).toContainText(`Includes earlier days · last count ${label(counted).replace(/ /g, '\u00a0')}`);
+  // Leaves the sheet of the "?".
+  await page.goto('/');
   await expect(id(page, 'attention-unclosed-older')).toContainText(`${label(oldest)} and 1 more day were not closed`);
   await expect(id(page, `attention-unclosed-${recent}`)).toContainText(`${label(recent)} was not closed`);
   await id(page, 'attention-unclosed-older-action').click();

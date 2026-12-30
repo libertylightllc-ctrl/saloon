@@ -44,7 +44,7 @@ export const AR_PREPAID: HelpTexts = {
     short:
       'الباقة عدد من الجلسات تُباع مقدمًا بسعر واحد، مثل 5 قصات شعر. ينشئها المالك من المزيد ← الباقات.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.packages]] (تحت [[more.customersLoyalty]]).',
+      'افتح [[tabs.more]] واضغط [[more.rows.packages]] (تحت [[tabs.customers]]).',
       'اضغط [[common.new]].',
       'اكتب [[prepaid.packages.name]].',
       'تحت [[prepaid.packages.servicesAndSessions]]، ضع علامة على كل خدمة وحدّد كم جلسة تعطي.',
@@ -114,7 +114,7 @@ export const AR_PREPAID: HelpTexts = {
       },
       {
         q: 'لماذا لا يستطيع الموظف إتمام الدفع؟',
-        a: 'يستلم الموظف المدفوعات فقط عندما يشغّل المالك ذلك من المزيد ← [[more.rows.controls]].',
+        a: 'يستلم الموظف المدفوعات فقط عندما يشغّل المالك ذلك من المزيد ← [[more.rows.settings]] ← [[more.rows.controls]].',
       },
       {
         q: 'كيف أعرف ما دفعه العميل مسبقًا؟',
@@ -286,7 +286,7 @@ export const AR_PREPAID: HelpTexts = {
       },
       {
         q: 'هل البطاقة على الإيصال أيضًا؟',
-        a: 'نعم: رابط على WhatsApp وعلى الشاشة، ورمز QR صغير على الورق وفي PDF. يستطيع المالك إيقافه من المزيد ← [[more.rows.branch]] عبر [[branch.cardOnReceipts]].',
+        a: 'نعم: رابط على WhatsApp وعلى الشاشة، ورمز QR صغير على الورق وفي PDF. يستطيع المالك إيقافه من المزيد ← [[more.rows.settings]] ← [[more.rows.branch]] عبر [[branch.cardOnReceipts]].',
       },
     ],
     searchWords: [
@@ -390,14 +390,14 @@ export const AR_PREPAID: HelpTexts = {
       'للبيع: افتح المزيد ← [[more.rows.giftCards]] واضغط [[giftCards.sell]] (أو في [[tabs.sale]]، اضغط [[sale.customItem]] واختر [[sale.customKinds.gift_card]]).',
       'اكتب [[giftCard.amount]]. إن كانت هدية، أضف ممن هي ولمن هي ورسالة إن أردت؛ وتظهر في صفحة بطاقة الهدية. اضغط [[sale.addToBasket]].',
       'اضغط [[sale.checkout]]، واستلم الدفع واضغط [[sale.save]]. أعطِ العميل الرمز الظاهر، أو اضغط [[giftCards.sendCard]]. ويُطبع الرمز مع رمز QR على الإيصال أيضًا.',
-      'للاستخدام: في [[sale.checkout]]، اكتب الرمز تحت [[giftCard.payWith]] واضغط [[giftCard.check]].',
+      'للاستخدام: في [[sale.checkout]]، اكتب الرمز تحت [[giftCard.name]] ← [[giftCard.payWith]] واضغط [[giftCard.check]].',
       'تدفع البطاقة حتى المبلغ المتبقي فيها. ادفع الباقي بطريقة أخرى، ثم اضغط [[sale.save]].',
       'لرؤية كل البطاقات وما تبقى فيها، افتح المزيد ← [[more.rows.giftCards]] وابحث بالرمز أو العميل أو الهاتف.',
     ],
     problems: [
       {
         q: 'هل تعمل هنا بطاقات الهدايا من تطبيقي القديم؟',
-        a: 'نعم، بعد أن يُدخلها المالك في [[more.rows.bringData]]. اكتب الرمز القديم تحت [[giftCard.payWith]].',
+        a: 'نعم، بعد أن يُدخلها المالك في [[more.rows.bringData]]. اكتب الرمز القديم تحت [[giftCard.name]] ← [[giftCard.payWith]].',
       },
       {
         q: 'لماذا لا توجد ضريبة على بيع بطاقة الهدية؟',

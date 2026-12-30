@@ -5,7 +5,7 @@
  */
 import { admin, createOwner, makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, printedText } from './support/ui';
+import { id, pickLanguage, ownerOn, printedText } from './support/ui';
 
 const plain = (s: string) => s.replace(/[⁦-⁩ ]/g, (c) => (c === ' ' ? ' ' : ''));
 
@@ -62,9 +62,7 @@ test('a recorded bank transfer gets a numbered invoice the owner downloads', asy
 
   // In Arabic: the same invoice, right to left.
   await page.goto('/more');
-  await id(page, 'more-language').click();
-  await page.getByRole('button', { name: 'العربية' }).click();
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await pickLanguage(page, 'العربية');
   await page.goto('/plan');
   await id(page, `invoice-download-${number}`).click();
   await expect.poll(async () => plain(await printedText(page))).toContain('فاتورة');

@@ -7,7 +7,7 @@ export const HI_REMIND: HelpTexts = {
     short: 'सेवाएँ और व्यक्ति चुनें, और WhatsApp ग्राहक की भाषा में तैयार संदेश के साथ खुलता है। ग्राहक का बुकिंग पेज आपकी पसंद के साथ खुलता है और वह समय चुनता है।',
     steps: [
       '[[tabs.customers]] खोलें और ग्राहक पर टैप करें।',
-      '[[bookLink.title]] पर टैप करें।',
+      '[[customers.selling]] → [[bookLink.title]] पर टैप करें।',
       'सेवाएँ चुनें, और चाहें तो व्यक्ति भी। दोनों खाली भी छोड़ सकते हैं।',
       '[[sale.sendWhatsApp]] पर टैप करें और WhatsApp में संदेश भेजें। या [[bookingMessage.copy]] पर टैप करें।',
     ],

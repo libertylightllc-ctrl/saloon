@@ -12,11 +12,11 @@ import { admin, createOwner, type Owner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, tab, text } from './support/ui';
+import { id, openMore, ownerOn, tab, text } from './support/ui';
 
 async function openSetting(page: Page, row: 'packages' | 'memberships' | 'loyalty') {
   await tab(page, 'more');
-  await id(page, `more-${row}`).click();
+  await openMore(page, row);
 }
 
 /** "AED 250.00" as the app writes it (the space is a no-break space; Playwright reads both as a space). */

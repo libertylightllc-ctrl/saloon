@@ -13,13 +13,13 @@ export const FR_SALES: HelpTexts = {
       'Touchez [[sale.checkout]]. (Sur une tablette ou un ordinateur, l’encaissement est déjà ouvert à côté de la liste.)',
       'Sous [[sale.customer]], trouvez le client, ou laissez-le comme invité.',
       'Touchez le membre de l’équipe qui a fait la prestation.',
-      'Sous [[sale.payment]], choisissez [[sale.methods.cash]], [[sale.methods.card]] ou [[sale.methods.wallet]].',
+      'Sous [[sale.payment]], choisissez [[sale.methods.cash]], [[sale.methods.card]] ou [[sale.methods.wallet]]. En espèces, tapez ce que le client vous donne dans [[sale.cashReceived]] et l’app affiche ce qu’il faut rendre.',
       'Touchez [[sale.save]], puis partagez le reçu ou touchez [[sale.newSale]].',
     ],
     problems: [
       {
         q: 'Pourquoi je ne vois pas l’onglet Vente ?',
-        a: 'L’équipe encaisse seulement si le propriétaire l’autorise dans Plus → [[more.rows.controls]]. Les comptables ne font pas de ventes.',
+        a: 'L’équipe encaisse seulement si le propriétaire l’autorise dans Plus → [[more.rows.settings]] → [[more.rows.controls]]. Les comptables ne font pas de ventes.',
       },
       {
         q: 'Pourquoi la vente ne s’enregistre pas ?',
@@ -56,10 +56,10 @@ export const FR_SALES: HelpTexts = {
   'split-payment': {
     title: 'Prendre carte et espèces dans une même vente',
     short:
-      'À l’encaissement, choisissez Mixte, puis tapez combien a été payé en espèces, par carte et par portefeuille. Les parts doivent faire le montant dû.',
+      'À l’encaissement, touchez Diviser le paiement, puis tapez combien a été payé en espèces, par carte et par portefeuille. Les parts doivent faire le montant dû.',
     steps: [
       'Ajoutez les services et touchez [[sale.checkout]].',
-      'Sous [[sale.payment]], touchez [[sale.methods.split]].',
+      'Sous [[sale.payment]], touchez [[sale.splitPayment]].',
       'Tapez la part en espèces sous [[sale.methods.cash]].',
       'Tapez la part par carte sous [[sale.methods.card]] (et une éventuelle part portefeuille sous [[sale.methods.wallet]]).',
       'Vérifiez que la ligne sous les cases indique qu’il ne reste rien à répartir.',
@@ -93,7 +93,7 @@ export const FR_SALES: HelpTexts = {
       'À l’encaissement, tapez un montant dans Remise pour réduire toute la note, ou touchez le crayon à côté d’un service pour changer son prix pour cette vente seulement. Au-delà de la limite de remise de l’établissement, un gérant écrit un motif, et la réception ou un membre de l’équipe a besoin du PIN d’un gérant ou du propriétaire.',
     steps: [
       'Ajoutez les services et touchez [[sale.checkout]].',
-      'Pour réduire toute la note, tapez le montant dans [[sale.discount]].',
+      'Pour réduire toute la note, touchez [[sale.discount]] et tapez le montant, ou touchez un pourcentage.',
       'Pour changer le prix d’un service pour cette vente, touchez le crayon à côté du service et tapez le nouveau prix.',
       'Si une case de motif apparaît, écrivez pourquoi (au moins 3 lettres). Le motif est gardé avec la vente.',
       'Touchez [[sale.save]]. Si un PIN est demandé, un gérant ou le propriétaire tape son PIN sur ce téléphone.',
@@ -101,7 +101,7 @@ export const FR_SALES: HelpTexts = {
     problems: [
       {
         q: 'Qui peut faire une remise ?',
-        a: 'Le propriétaire, quel que soit le montant. Un gérant au-delà de la limite écrit un motif. La réception et l’équipe au-delà de la limite ont besoin du PIN d’un gérant ou du propriétaire. Le propriétaire fixe la limite dans Plus → [[more.rows.controls]] ([[controls.discountLimit]]).',
+        a: 'Le propriétaire, quel que soit le montant. Un gérant au-delà de la limite écrit un motif. La réception et l’équipe au-delà de la limite ont besoin du PIN d’un gérant ou du propriétaire. Le propriétaire fixe la limite dans Plus → [[more.rows.settings]] → [[more.rows.controls]] ([[controls.discountLimit]]).',
       },
       {
         q: 'Pourquoi je ne vois pas le crayon pour changer un prix ?',
@@ -133,7 +133,7 @@ export const FR_SALES: HelpTexts = {
     steps: [
       'Ajoutez les services et touchez [[sale.checkout]].',
       'Touchez le membre de l’équipe qui a fait la prestation. Le pourboire est pour lui.',
-      'Tapez le montant du pourboire dans [[sale.tip]]. Sous [[pets.tip.for]], la personne qui a fait le travail est déjà choisie ; touchez un autre nom pour changer.',
+      'Touchez [[sale.tip]] et tapez le montant. Sous [[pets.tip.for]], la personne qui a fait le travail est déjà choisie ; touchez un autre nom pour changer.',
       'Choisissez comment le client a payé et touchez [[sale.save]].',
       'Pour verser les pourboires depuis le tiroir, ouvrez [[more.rows.cashClosing]] et utilisez [[closing.tips]].',
     ],
@@ -182,7 +182,7 @@ export const FR_SALES: HelpTexts = {
       'Pour le renvoyer plus tard, ouvrez [[tabs.more]] et touchez [[more.rows.sales]].',
       'Touchez la vente.',
       'Touchez [[sale.printReceipt]] / [[sale.shareReceipt]], ou [[sale.sendWhatsApp]].',
-      'Le propriétaire choisit ce que le comptoir propose après une vente, et la taille du papier, dans Plus → [[more.rows.branch]] sous [[branch.receipt]] et [[branch.receiptPaper]].',
+      'Le propriétaire choisit ce que le comptoir propose après une vente, et la taille du papier, dans Plus → [[more.rows.settings]] → [[more.rows.branch]] sous [[branch.receipt]] et [[branch.receiptPaper]].',
     ],
     problems: [
       {
@@ -292,7 +292,7 @@ export const FR_SALES: HelpTexts = {
     short:
       'Quand le salon est immatriculé aux taxes (TVA, GST ou taxe de vente, selon le pays), le propriétaire les active dans Taxes et reçus. Le taux vient du barème de taxes de votre pays, et votre numéro fiscal s’imprime sur chaque reçu.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.branch]].',
       'Sous [[branch.tax]], touchez [[taxSettings.title]].',
       'Activez [[taxSettings.registered]].',
       'Si on vous le demande, choisissez votre [[taxSettings.region]].',
@@ -334,7 +334,7 @@ export const FR_SALES: HelpTexts = {
       'Collez votre lien d’avis Google dans Paramètres de l’établissement. Les reçus se terminent alors par une courte ligne et un QR code : le client scanne le QR code avec l’appareil photo de son téléphone et cela ouvre votre page d’avis Google. Chaque client le voit au plus une fois tous les 90 jours.',
     steps: [
       'Dans votre fiche Google Business Profile, ouvrez Lire les avis → Obtenir plus d’avis, et copiez le lien d’avis.',
-      'Dans Saloqo, ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
+      'Dans Saloqo, ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.branch]].',
       'Faites défiler jusqu’à [[googleReview.title]].',
       'Collez le lien dans [[googleReview.link]] et touchez [[googleReview.save]].',
       'Touchez [[googleReview.open]] pour vérifier qu’il ouvre votre page d’avis Google.',

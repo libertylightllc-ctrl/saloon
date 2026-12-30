@@ -11,7 +11,7 @@ import { admin, createOwner, createStaff, employeeOf, type Owner } from './suppo
 import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { id, idStarts, ownerOn, staffOn, tab } from './support/ui';
+import { customerRules, id, idStarts, ownerOn, staffOn, tab } from './support/ui';
 
 const no = (n: number) => `C-${String(n).padStart(4, '0')}`;
 
@@ -141,6 +141,7 @@ test('Sell Membership needs a phone; a membership: Member badge, its card, Pause
 
   // Without a phone: the page says so, with Edit.
   await page.goto(`/customers/${noPhone.id}`);
+  await customerRules(page);
   await id(page, 'customer-sell-membership').click();
   await expect(id(page, 'customer-phone-required')).toContainText(
     'Add a phone number first: membership and package reminders go by WhatsApp.',
@@ -150,6 +151,7 @@ test('Sell Membership needs a phone; a membership: Member badge, its card, Pause
 
   // With one: Quick Sale opens on Packages & Memberships with her picked.
   await page.goto(`/customers/${customer.id}`);
+  await customerRules(page);
   await id(page, 'customer-sell-membership').click();
   await expect(page).toHaveURL(/\/sale/);
   await id(page, `sell-membership-${plan}`).click();

@@ -102,7 +102,7 @@ export const UR_STAFF: HelpTexts = {
       },
       {
         q: 'عملے کا رکن ادائیگی کیوں نہیں لے سکتا؟',
-        a: 'عملہ صرف تب ادائیگی لے سکتا ہے جب مالک اسے مزید ← [[more.rows.controls]] میں چالو کرے۔',
+        a: 'عملہ صرف تب ادائیگی لے سکتا ہے جب مالک اسے مزید ← [[more.rows.settings]] ← [[more.rows.controls]] میں چالو کرے۔',
       },
     ],
     searchWords: [
@@ -125,7 +125,7 @@ export const UR_STAFF: HelpTexts = {
     short:
       'لاگ اِن اسی برانچ میں کام کرتا ہے جہاں بنایا گیا تھا۔ کسی کو دوسری برانچ میں شامل کرنے کے لیے پہلے وہ برانچ کھولیں، پھر انہیں وہاں شامل کریں۔',
     steps: [
-      '[[tabs.more]] کھولیں اور [[more.rows.branches]] پر ٹیپ کریں۔',
+      '[[tabs.more]] ← [[more.rows.settings]] کھولیں اور [[more.rows.branches]] پر ٹیپ کریں۔',
       'برانچ کے ساتھ [[branches.open]] پر ٹیپ کریں۔',
       '[[tabs.more]] ← [[more.rows.staff]] کھولیں اور [[staff.add]] پر ٹیپ کریں۔',
       'ان کی تفصیلات بھریں، اگر وہ ایپ استعمال کریں گے تو [[staff.canLogin]] چالو کریں، اور [[common.save]] پر ٹیپ کریں۔',
@@ -133,11 +133,11 @@ export const UR_STAFF: HelpTexts = {
     problems: [
       {
         q: 'کیا ایک شخص ایک لاگ اِن سے دو برانچوں میں کام کر سکتا ہے؟',
-        a: 'ایپ میں ابھی اس کا کوئی بٹن نہیں۔ ہمیں مزید ← [[support.title]] میں لکھیں، ہم مدد کریں گے۔',
+        a: 'ایپ میں ابھی اس کا کوئی بٹن نہیں۔ ہمیں مزید ← [[more.yourAccount]] ← [[support.title]] میں لکھیں، ہم مدد کریں گے۔',
       },
       {
         q: 'میں برانچ کیوں نہیں بدل پا رہا؟',
-        a: 'صرف مالک ہر برانچ دیکھتا ہے اور دوسری برانچ مزید ← [[more.rows.branches]] میں کھولتا ہے۔',
+        a: 'صرف مالک ہر برانچ دیکھتا ہے اور دوسری برانچ مزید ← [[more.rows.settings]] ← [[more.rows.branches]] میں کھولتا ہے۔',
       },
     ],
     searchWords: [
@@ -160,7 +160,7 @@ export const UR_STAFF: HelpTexts = {
       '[[staff.loginTitle]] کے نیچے [[staff.manageLogin]] پر ٹیپ کریں۔',
       'کم از کم 8 حروف کا [[team.newPassword]] لکھیں۔',
       '[[team.resetPassword]] پر ٹیپ کریں۔',
-      'انہیں نیا پاس ورڈ بتا دیں۔ وہ اسے بعد میں اپنے پروفائل میں بدل سکتے ہیں: [[tabs.more]] ← ان کا نام ← [[profile.password]]۔',
+      'انہیں نیا پاس ورڈ بتا دیں۔ وہ اسے بعد میں اپنے پروفائل میں بدل سکتے ہیں: [[tabs.more]] ← [[more.yourAccount]] ← ان کا نام ← [[profile.password]]۔',
     ],
     problems: [
       {
@@ -193,7 +193,7 @@ export const UR_STAFF: HelpTexts = {
     short:
       'کاؤنٹر کے مشترکہ فون پر ہر شخص ایک بار 4 ہندسوں کا پن رکھتا ہے۔ پھر کوئی بھی پاس ورڈ کے بجائے اپنے پن سے خود پر بدل سکتا ہے۔',
     steps: [
-      '[[tabs.more]] کھولیں اور [[more.rows.pin]] پر ٹیپ کریں۔',
+      '[[tabs.more]] ← [[more.yourAccount]] کھولیں اور [[more.rows.pin]] پر ٹیپ کریں۔',
       'اپنا [[quickSwitch.pin]] لکھیں اور [[quickSwitch.pinAgain]] کے نیچے دوبارہ وہی لکھیں۔',
       '[[quickSwitch.savePin]] پر ٹیپ کریں۔',
       'بدلنے کے لیے [[tabs.more]] کھولیں اور [[more.rows.switch]] پر ٹیپ کریں۔',
@@ -232,7 +232,7 @@ export const UR_STAFF: HelpTexts = {
     short:
       'کنٹرولز ہر برانچ کے لیے طے کرتے ہیں کہ مینیجر کے پن کے بغیر کتنی رعایت اور کتنا پیٹی کیش، کیش کلوزنگ کے اصول، اور کام کرنے والا عملہ کیا کر سکتا ہے۔',
     steps: [
-      '[[tabs.more]] کھولیں اور [[more.rows.controls]] پر ٹیپ کریں۔',
+      '[[tabs.more]] ← [[more.rows.settings]] کھولیں اور [[more.rows.controls]] پر ٹیپ کریں۔',
       '[[controls.discountLimit]] سیٹ کریں۔ اس سے اوپر مینیجر یا مالک اپنے پن سے منظوری دیتا ہے۔',
       'فرنٹ ڈیسک کے لیے [[controls.pettyCashLimit]] سیٹ کریں۔',
       '[[controls.cash]] کے نیچے وہ فرق سیٹ کریں جس پر وجہ لکھنی پڑے، وہ فرق جس پر مالک کو اطلاع جائے، اور [[controls.blindCount]]۔ یہ بھی طے کریں کہ کتنے فرق پر دراز دو بار گنا جائے اور صرف مالک منظور کرے۔',
@@ -250,7 +250,7 @@ export const UR_STAFF: HelpTexts = {
       },
       {
         q: 'یہ کیوں کہتا ہے کہ یہاں کوئی منظوری نہیں دے سکتا؟',
-        a: 'پہلے اس برانچ کا مالک یا مینیجر مزید ← [[more.rows.pin]] میں فوری تبدیلی پن رکھے۔',
+        a: 'پہلے اس برانچ کا مالک یا مینیجر مزید ← [[more.yourAccount]] ← [[more.rows.pin]] میں فوری تبدیلی پن رکھے۔',
       },
     ],
     searchWords: [

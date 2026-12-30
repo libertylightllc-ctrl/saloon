@@ -48,7 +48,7 @@ export const UR_PREPAID: HelpTexts = {
     short:
       'پیکج کچھ سیشنز کا مجموعہ ہے جو ایک قیمت پر پہلے سے بیچا جاتا ہے، مثلاً 5 ہیئر کٹ۔ مالک اسے مزید ← پیکجز میں بناتا ہے۔',
     steps: [
-      '[[tabs.more]] کھولیں اور [[more.rows.packages]] پر ٹیپ کریں ([[more.customersLoyalty]] کے نیچے)۔',
+      '[[tabs.more]] کھولیں اور [[more.rows.packages]] پر ٹیپ کریں ([[tabs.customers]] کے نیچے)۔',
       '[[common.new]] پر ٹیپ کریں۔',
       '[[prepaid.packages.name]] لکھیں۔',
       '[[prepaid.packages.servicesAndSessions]] کے نیچے ہر سروس پر نشان لگائیں اور سیٹ کریں کہ وہ کتنے سیشن دیتی ہے۔',
@@ -119,7 +119,7 @@ export const UR_PREPAID: HelpTexts = {
       },
       {
         q: 'عملے کا رکن چیک آؤٹ کیوں نہیں کر سکتا؟',
-        a: 'عملے کا رکن صرف تب ادائیگی لیتا ہے جب مالک اسے مزید ← [[more.rows.controls]] میں چالو کرے۔',
+        a: 'عملے کا رکن صرف تب ادائیگی لیتا ہے جب مالک اسے مزید ← [[more.rows.settings]] ← [[more.rows.controls]] میں چالو کرے۔',
       },
       {
         q: 'کیسے پتا چلے کہ گاہک نے پہلے سے کیا ادا کیا ہے؟',
@@ -290,7 +290,7 @@ export const UR_PREPAID: HelpTexts = {
       },
       {
         q: 'کیا کارڈ رسید پر بھی ہوتا ہے؟',
-        a: 'جی ہاں: WhatsApp اور اسکرین پر لنک، اور کاغذ اور PDF پر چھوٹا QR کوڈ۔ مالک اسے مزید ← [[more.rows.branch]] میں [[branch.cardOnReceipts]] سے بند کر سکتے ہیں۔',
+        a: 'جی ہاں: WhatsApp اور اسکرین پر لنک، اور کاغذ اور PDF پر چھوٹا QR کوڈ۔ مالک اسے مزید ← [[more.rows.settings]] ← [[more.rows.branch]] میں [[branch.cardOnReceipts]] سے بند کر سکتے ہیں۔',
       },
     ],
     searchWords: [
@@ -396,14 +396,14 @@ export const UR_PREPAID: HelpTexts = {
       'بیچنے کے لیے: مزید ← [[more.rows.giftCards]] کھولیں اور [[giftCards.sell]] پر ٹیپ کریں (یا [[tabs.sale]] میں [[sale.customItem]] پر ٹیپ کریں اور [[sale.customKinds.gift_card]] چنیں)۔',
       '[[giftCard.amount]] لکھیں۔ تحفہ ہو تو کس کی طرف سے، کس کے لیے اور چاہیں تو ایک پیغام لکھیں؛ یہ گفٹ کارڈ کے صفحے پر دکھتے ہیں۔ [[sale.addToBasket]] پر ٹیپ کریں۔',
       '[[sale.checkout]] پر ٹیپ کریں، ادائیگی لیں اور [[sale.save]] پر ٹیپ کریں۔ گاہک کو دکھایا گیا کوڈ دیں، یا [[giftCards.sendCard]] پر ٹیپ کریں۔ کوڈ اور QR کوڈ رسید پر بھی چھپتے ہیں۔',
-      'استعمال کرنے کے لیے: [[sale.checkout]] پر [[giftCard.payWith]] کے نیچے کوڈ لکھیں اور [[giftCard.check]] پر ٹیپ کریں۔',
+      'استعمال کرنے کے لیے: [[sale.checkout]] پر [[giftCard.name]] ← [[giftCard.payWith]] کے نیچے کوڈ لکھیں اور [[giftCard.check]] پر ٹیپ کریں۔',
       'کارڈ اتنی رقم ادا کرتا ہے جتنی اس میں باقی ہے۔ باقی کسی اور طریقے سے ادا کریں، پھر [[sale.save]] پر ٹیپ کریں۔',
       'ہر کارڈ اور اس کا باقی دیکھنے کے لیے مزید ← [[more.rows.giftCards]] کھولیں اور کوڈ، گاہک یا فون سے تلاش کریں۔',
     ],
     problems: [
       {
         q: 'کیا میری پرانی ایپ کے گفٹ کارڈز یہاں چلتے ہیں؟',
-        a: 'ہاں، جب مالک انہیں [[more.rows.bringData]] سے لے آئیں۔ [[giftCard.payWith]] میں پرانا کوڈ لکھیں۔',
+        a: 'ہاں، جب مالک انہیں [[more.rows.bringData]] سے لے آئیں۔ [[giftCard.name]] ← [[giftCard.payWith]] میں پرانا کوڈ لکھیں۔',
       },
       {
         q: 'گفٹ کارڈ کی فروخت پر ٹیکس کیوں نہیں ہے؟',

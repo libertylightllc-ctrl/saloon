@@ -41,6 +41,7 @@
     "clearDate": "Limpar a data",
     "notifications": "Notificações",
     "search": "Pesquisar",
+    "todayShort": "Hoje",
     "days": {
       "mon": "Seg",
       "tue": "Ter",
@@ -188,6 +189,7 @@
       "almost": "Seu salão está quase pronto",
       "of": "{{done}} de {{total}}",
       "done": "Feito",
+      "ownerDoes": "O proprietário faz esta etapa",
       "later": "Deixado para depois",
       "add": "Adicionar",
       "open": "Abrir",
@@ -519,6 +521,13 @@
     "onLeaveNow": "{{name}} está de licença agora. Escolha outra pessoa."
   },
   "sale": {
+    "find": "Procurar um serviço ou produto",
+    "findNone": "Não há nada com esse nome.",
+    "splitPayment": "Dividir o pagamento",
+    "payOneWay": "Pagar de uma só forma",
+    "cashReceived": "Dinheiro recebido",
+    "giveBack": "Troco",
+    "stillToPay": "Falta pagar",
     "title": "Venda rápida",
     "subtitle": "Toque nos serviços para começar uma venda.",
     "all": "Todos",
@@ -546,7 +555,7 @@
     "vatIncluded": "{{amount}} incluído",
     "amountDue": "Valor a pagar",
     "willUpdate": "Ao salvar, o dinheiro esperado e o estoque ({{stock}}) são atualizados.",
-    "save": "Salvar venda · {{amount}}",
+    "save": "Salvar venda",
     "saved": "Venda salva",
     "doneTitle": "Venda {{number}} salva",
     "paidWith": "Pago com {{method}}",
@@ -626,6 +635,8 @@
     "upcoming": "Próximos",
     "noUpcoming": "Nada agendado.",
     "history": "Visitas",
+    "showAll": "Mostrar tudo",
+    "selling": "Pacotes, assinaturas e regras de agendamento",
     "noVisits": "Nenhuma visita ainda.",
     "newTitle": "Novo cliente",
     "newTitle_pets": "Novo tutor",
@@ -706,6 +717,11 @@
     "member": "Assinante"
   },
   "more": {
+    "find": "Procurar uma página",
+    "findNone": "Não há nenhuma página com esse nome.",
+    "team": "Equipe",
+    "salon": "Salão",
+    "yourAccount": "Sua conta",
     "roleAtBranch": "Proprietário · {{branch}}",
     "groups": {
       "catalogue": "Catálogo e estoque",
@@ -1123,7 +1139,7 @@
         },
         "free": {
           "q": "Por quanto tempo é grátis?",
-          "a": "Você vê seu período grátis no app, em Mais → Plano e cobrança. Quando termina, nada é cobrado a menos que você escolha um plano, e seus dados ficam: você pode vê-los e exportá-los quando quiser.",
+          "a": "Você vê seu período grátis no app, em Mais → Configurações → Plano e cobrança. Quando termina, nada é cobrado a menos que você escolha um plano, e seus dados ficam: você pode vê-los e exportá-los quando quiser.",
           "newDays_one": "Salões novos têm {{count}} dia grátis.",
           "newDays_other": "Salões novos têm {{count}} dias grátis.",
           "pilotDays_one": "Os salões do piloto têm {{count}} dia grátis.",
@@ -1516,7 +1532,7 @@
     "pin_locked": "PINs errados demais. Tente de novo em 15 minutos ou entre com a senha.",
     "wrong_pin": "Esse PIN não está correto.",
     "switch_expired": "Essa pessoa precisa entrar de novo com a senha.",
-    "plan_required": "O tempo grátis do seu salão terminou, então isso ainda não pode ser salvo. O proprietário pode escolher um plano em Mais → Plano e cobrança.",
+    "plan_required": "O tempo grátis do seu salão terminou, então isso ainda não pode ser salvo. O proprietário pode escolher um plano em Mais → Configurações → Plano e cobrança.",
     "employee_has_login": "Esta pessoa já tem um login.",
     "account_deleted": "Sua conta foi excluída.",
     "on_break": "Já está em intervalo.",
@@ -1643,7 +1659,7 @@
     "invalid_benefit": "Esse valor não é permitido. Confira e tente de novo.",
     "invalid_items": "Escolha pelo menos um serviço.",
     "branches_required": "Escolher filiais",
-    "plan_feature": "Isto faz parte do Advanced. O dono pode mudar o plano em Mais → Plano e cobrança.",
+    "plan_feature": "Isto faz parte do Advanced. O dono pode mudar o plano em Mais → Configurações → Plano e cobrança.",
     "plan_people": "Esta filial já tem 5 pessoas com acesso. A 6ª pessoa precisa do plano Team.",
     "too_many_people": "Para filiais com até 5 pessoas. Você tem uma maior, então escolha Starter ou Team.",
     "plan_change_waiting": "Você já pagou por uma mudança de plano. Poderá escolher de novo quando ela começar.",
@@ -3092,7 +3108,7 @@
       },
       "trial_ending": {
         "title": "Seu tempo grátis termina em {{count}} dias",
-        "body": "Grátis até {{until}}. Escolha um plano em Mais → Plano e cobrança para continuar salvando trabalho novo; nada é cobrado se você não escolher, e tudo o que foi salvo fica.",
+        "body": "Grátis até {{until}}. Escolha um plano em Mais → Configurações → Plano e cobrança para continuar salvando trabalho novo; nada é cobrado se você não escolher, e tudo o que foi salvo fica.",
         "title_one": "Seu tempo grátis termina em {{count}} dia"
       },
       "online_booking": {
@@ -3774,7 +3790,7 @@
       },
       "rights": {
         "title": "Suas escolhas e direitos",
-        "body": "• Você pode ver e corrigir seus dados no app. Os proprietários podem exportar todos os dados do salão a qualquer momento (Mais → Backup e recuperação).\n• Você pode excluir sua conta no app (Mais → Excluir minha conta): seu login e seu nome são removidos na hora; os registros que a lei nos obriga a guardar são mantidos conforme descrito acima.\n• Se você estiver na União Europeia, no Reino Unido ou no Brasil, também pode: obter uma cópia dos seus dados e saber como eles são usados; pedir que sejam corrigidos ou eliminados; limitar o uso deles ou se opor a ele; recebê-los em um formato que você possa transferir; e revogar seu consentimento a qualquer momento (isso não afeta o que foi feito antes). No Brasil, você também pode perguntar se tratamos seus dados, pedir a anonimização ou o bloqueio de dados desnecessários e saber com quem os compartilhamos. A Lei de Proteção de Dados Pessoais dos Emirados Árabes Unidos e leis semelhantes em outros países garantem a você direitos comparáveis.\n• Para exercer esses direitos, escreva para o endereço abaixo. Respondemos em até um mês e, no Brasil, em até 15 dias quando se tratar de uma cópia completa dos seus dados. Podemos pedir que você confirme sua identidade. Não tomamos decisões sobre pessoas apenas por meios automatizados.\n• Clientes e membros da equipe de um salão devem procurar primeiro o salão, pois é ele quem controla esses registros; nós o ajudamos a responder.\n• Você também pode apresentar uma reclamação a uma autoridade de proteção de dados: na União Europeia, a do lugar onde você mora ou trabalha; no Reino Unido, o Information Commissioner’s Office (ico.org.uk); e, no Brasil, a ANPD (gov.br/anpd)."
+        "body": "• Você pode ver e corrigir seus dados no app. Os proprietários podem exportar todos os dados do salão a qualquer momento (Mais → Configurações → Backup e recuperação).\n• Você pode excluir sua conta no app (Mais → Sua conta → Excluir minha conta): seu login e seu nome são removidos na hora; os registros que a lei nos obriga a guardar são mantidos conforme descrito acima.\n• Se você estiver na União Europeia, no Reino Unido ou no Brasil, também pode: obter uma cópia dos seus dados e saber como eles são usados; pedir que sejam corrigidos ou eliminados; limitar o uso deles ou se opor a ele; recebê-los em um formato que você possa transferir; e revogar seu consentimento a qualquer momento (isso não afeta o que foi feito antes). No Brasil, você também pode perguntar se tratamos seus dados, pedir a anonimização ou o bloqueio de dados desnecessários e saber com quem os compartilhamos. A Lei de Proteção de Dados Pessoais dos Emirados Árabes Unidos e leis semelhantes em outros países garantem a você direitos comparáveis.\n• Para exercer esses direitos, escreva para o endereço abaixo. Respondemos em até um mês e, no Brasil, em até 15 dias quando se tratar de uma cópia completa dos seus dados. Podemos pedir que você confirme sua identidade. Não tomamos decisões sobre pessoas apenas por meios automatizados.\n• Clientes e membros da equipe de um salão devem procurar primeiro o salão, pois é ele quem controla esses registros; nós o ajudamos a responder.\n• Você também pode apresentar uma reclamação a uma autoridade de proteção de dados: na União Europeia, a do lugar onde você mora ou trabalha; no Reino Unido, o Information Commissioner’s Office (ico.org.uk); e, no Brasil, a ANPD (gov.br/anpd)."
       },
       "cookies": {
         "title": "Cookies e armazenamento no aparelho",
@@ -3827,7 +3843,7 @@
       },
       "availability": {
         "title": "Disponibilidade",
-        "body": "Trabalhamos para manter o serviço funcionando e seus dados seguros, mas não podemos garantir que ele nunca será interrompido; por isso, mantenha seus próprios backups (Mais → Backup e recuperação). Podemos melhorar ou alterar recursos e avisaremos os proprietários com antecedência sobre qualquer mudança que reduza o que um plano pago inclui."
+        "body": "Trabalhamos para manter o serviço funcionando e seus dados seguros, mas não podemos garantir que ele nunca será interrompido; por isso, mantenha seus próprios backups (Mais → Configurações → Backup e recuperação). Podemos melhorar ou alterar recursos e avisaremos os proprietários com antecedência sobre qualquer mudança que reduza o que um plano pago inclui."
       },
       "liability": {
         "title": "Responsabilidade",
@@ -5130,15 +5146,15 @@
       },
       "price": {
         "q": "Quanto custa o Saloqo?",
-        "aPlans": "Mais → Plano e cobrança mostra o Starter, o Advanced e o Team com o preço do seu salão, para 3, 6 ou 12 meses. Os preços não incluem IVA, GST e outros impostos."
+        "aPlans": "Mais → Configurações → Plano e cobrança mostra o Starter, o Advanced e o Team com o preço do seu salão, para 3, 6 ou 12 meses. Os preços não incluem IVA, GST e outros impostos."
       },
       "payPlan": {
         "q": "Como pago ou ativo meu plano?",
-        "a": "Mais → Plano e cobrança → escolha um plano e 3, 6 ou 12 meses. Pague com cartão onde aparecer e o plano é ativado na hora. Ou pague por transferência bancária com o código do salão como referência e toque em “Pedir ativação”: o plano é ativado quando o pagamento chega."
+        "a": "Mais → Configurações → Plano e cobrança → escolha um plano e 3, 6 ou 12 meses. Pague com cartão onde aparecer e o plano é ativado na hora. Ou pague por transferência bancária com o código do salão como referência e toque em “Pedir ativação”: o plano é ativado quando o pagamento chega."
       },
       "planInactive": {
         "q": "Nada é salvo, ou meu plano não está ativo",
-        "a": "Sem um plano ativo nada novo pode ser salvo, mas seus dados continuam guardados. O proprietário abre Mais → Plano e cobrança para ativá-lo. Se você já pagou, escreva para a gente abaixo."
+        "a": "Sem um plano ativo nada novo pode ser salvo, mas seus dados continuam guardados. O proprietário abre Mais → Configurações → Plano e cobrança para ativá-lo. Se você já pagou, escreva para a gente abaixo."
       },
       "addService": {
         "q": "Como adiciono um serviço?",
@@ -5150,11 +5166,11 @@
       },
       "openDays": {
         "q": "Como mudo os dias de funcionamento?",
-        "a": "Mais → Configurações da filial → Dias de funcionamento: toque em um dia para ativá-lo ou desativá-lo e depois em Salvar. Os agendamentos seguem os dias de funcionamento e os turnos da equipe."
+        "a": "Mais → Configurações → Configurações da filial → Dias de funcionamento: toque em um dia para ativá-lo ou desativá-lo e depois em Salvar. Os agendamentos seguem os dias de funcionamento e os turnos da equipe."
       },
       "receipts": {
         "q": "O recibo não imprime, ou quero enviá-lo pelo WhatsApp",
-        "a": "Mais → Configurações da filial → Recibo do cliente: Nenhum, Imprimir / compartilhar ou WhatsApp. No computador, o recibo abre a janela de impressão; no celular, você pode compartilhá-lo ou enviá-lo pelo WhatsApp."
+        "a": "Mais → Configurações → Configurações da filial → Recibo do cliente: Nenhum, Imprimir / compartilhar ou WhatsApp. No computador, o recibo abre a janela de impressão; no celular, você pode compartilhá-lo ou enviá-lo pelo WhatsApp."
       },
       "refund": {
         "q": "Como reembolso uma venda?",
@@ -5166,7 +5182,7 @@
       },
       "language": {
         "q": "Como mudo o idioma?",
-        "a": "Mais → Idioma, ou o botão de idioma no topo do site e da tela de login."
+        "a": "Mais → Sua conta → Idioma, ou o botão de idioma no topo do site e da tela de login."
       },
       "cashClosing": {
         "q": "Como fecho o dia?",
@@ -5174,7 +5190,7 @@
       },
       "deleteAccount": {
         "q": "Como excluo minha conta?",
-        "a": "Só o proprietário pode: Mais → Excluir minha conta. Os registros financeiros exigidos por lei são mantidos."
+        "a": "Só o proprietário pode: Mais → Sua conta → Excluir minha conta. Os registros financeiros exigidos por lei são mantidos."
       },
       "clockIn": {
         "q": "Como registro a entrada e a saída?",
@@ -5392,7 +5408,7 @@
     "hint": "Um gerente ou o proprietário escolhe o nome e digita o PIN de troca rápida neste aparelho.",
     "pin": "PIN de {{name}}",
     "approve": "Aprovar",
-    "nobody": "Ninguém pode aprovar aqui ainda: o proprietário ou um gerente desta filial cria antes um PIN de troca rápida (Mais → PIN de troca rápida).",
+    "nobody": "Ninguém pode aprovar aqui ainda: o proprietário ou um gerente desta filial cria antes um PIN de troca rápida (Mais → Sua conta → PIN de troca rápida).",
     "lockedName": "{{name}} · PIN bloqueado",
     "discount": "Desconto de {{pct}} (limite {{limit}})",
     "priceChange": "Preços alterados em {{amount}}",
@@ -7127,7 +7143,7 @@
     "iphone": {
       "title": "Primeiro adicione o Saloqo à Tela de Início",
       "open": "Abra o Saloqo pela Tela de Início e entre na sua conta.",
-      "tap": "Vá em Mais → Notificações e toque em Ativar notificações.",
+      "tap": "Vá em Mais → Sua conta → Notificações e toque em Ativar notificações.",
       "needs": "Requer iOS 16.4 ou mais recente."
     },
     "blocked": {

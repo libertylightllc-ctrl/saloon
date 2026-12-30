@@ -45,7 +45,7 @@ export const PT_PREPAID: HelpTexts = {
     short:
       'Um pacote é um número de sessões vendido antecipadamente por um preço só, por exemplo 5 cortes de cabelo. O proprietário cria em Mais → Pacotes.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.packages]] (em [[more.customersLoyalty]]).',
+      'Abra [[tabs.more]] e toque em [[more.rows.packages]] (em [[tabs.customers]]).',
       'Toque em [[common.new]].',
       'Digite o [[prepaid.packages.name]].',
       'Em [[prepaid.packages.servicesAndSessions]], marque cada serviço e defina quantas sessões ele dá.',
@@ -114,7 +114,7 @@ export const PT_PREPAID: HelpTexts = {
       },
       {
         q: 'Por que um profissional não consegue finalizar a venda?',
-        a: 'Um profissional só recebe pagamentos quando o proprietário liga essa opção em Mais → [[more.rows.controls]].',
+        a: 'Um profissional só recebe pagamentos quando o proprietário liga essa opção em Mais → [[more.rows.settings]] → [[more.rows.controls]].',
       },
       {
         q: 'Como sei o que o cliente já pagou antes?',
@@ -281,7 +281,7 @@ export const PT_PREPAID: HelpTexts = {
       },
       {
         q: 'O cartão também vai no recibo?',
-        a: 'Sim: um link no WhatsApp e na tela, e um pequeno QR code no papel e no PDF. O proprietário pode desligar em Mais → [[more.rows.branch]] com [[branch.cardOnReceipts]].',
+        a: 'Sim: um link no WhatsApp e na tela, e um pequeno QR code no papel e no PDF. O proprietário pode desligar em Mais → [[more.rows.settings]] → [[more.rows.branch]] com [[branch.cardOnReceipts]].',
       },
     ],
     searchWords: [
@@ -382,14 +382,14 @@ export const PT_PREPAID: HelpTexts = {
       'Para vender: abra Mais → [[more.rows.giftCards]] e toque em [[giftCards.sell]] (ou, em [[tabs.sale]], toque em [[sale.customItem]] e escolha [[sale.customKinds.gift_card]]).',
       'Digite o [[giftCard.amount]]. Se for presente, coloque de quem é, para quem é e uma mensagem se quiser; aparecem na página do cartão-presente. Toque em [[sale.addToBasket]].',
       'Toque em [[sale.checkout]], receba o pagamento e toque em [[sale.save]]. Entregue ao cliente o código que aparece, ou toque em [[giftCards.sendCard]]. O código e um QR code também saem impressos no recibo.',
-      'Para usar: em [[sale.checkout]], digite o código em [[giftCard.payWith]] e toque em [[giftCard.check]].',
+      'Para usar: em [[sale.checkout]], digite o código em [[giftCard.name]] → [[giftCard.payWith]] e toque em [[giftCard.check]].',
       'O cartão paga até o valor que sobra nele. Pague o resto de outra forma e toque em [[sale.save]].',
       'Para ver todos os cartões e o que sobra em cada um, abra Mais → [[more.rows.giftCards]] e pesquise por código, cliente ou telefone.',
     ],
     problems: [
       {
         q: 'Os cartões-presente do meu app antigo valem aqui?',
-        a: 'Sim, depois que o dono os importar em [[more.rows.bringData]]. Digite o código antigo em [[giftCard.payWith]].',
+        a: 'Sim, depois que o dono os importar em [[more.rows.bringData]]. Digite o código antigo em [[giftCard.name]] → [[giftCard.payWith]].',
       },
       {
         q: 'Por que não há imposto na venda do cartão-presente?',

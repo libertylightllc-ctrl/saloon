@@ -20,13 +20,13 @@ export const SALES_ARTICLES: HelpArticle[] = [
           'Tap [[sale.checkout]]. (On a tablet or computer, checkout is already open beside the list.)',
           'Under [[sale.customer]], find the customer, or leave it as a guest.',
           'Tap the staff member who did the work.',
-          'Under [[sale.payment]], choose [[sale.methods.cash]], [[sale.methods.card]] or [[sale.methods.wallet]].',
+          'Under [[sale.payment]], choose [[sale.methods.cash]], [[sale.methods.card]] or [[sale.methods.wallet]]. For cash, type what you are given under [[sale.cashReceived]] and the app shows what to give back.',
           'Tap [[sale.save]], then share the receipt or tap [[sale.newSale]].',
         ],
         problems: [
           {
             q: "Why don't I see the Sale tab?",
-            a: 'Staff members take payment only when the owner allows it in More → [[more.rows.controls]]. Accountants do not make sales.',
+            a: 'Staff members take payment only when the owner allows it in More → [[more.rows.settings]] → [[more.rows.controls]]. Accountants do not make sales.',
           },
           {
             q: "Why won't the sale save?",
@@ -70,10 +70,10 @@ export const SALES_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Take card and cash in one sale',
         short:
-          'At checkout choose Split, then type how much was paid by cash, card and wallet. The parts must add up to the amount due.',
+          'At checkout tap Split Payment, then type how much was paid by cash, card and wallet. The parts must add up to the amount due.',
         steps: [
           'Add the services and tap [[sale.checkout]].',
-          'Under [[sale.payment]], tap [[sale.methods.split]].',
+          'Under [[sale.payment]], tap [[sale.splitPayment]].',
           'Type the cash part under [[sale.methods.cash]].',
           'Type the card part under [[sale.methods.card]] (and any wallet part under [[sale.methods.wallet]]).',
           'Check that the line under the boxes shows nothing left to allocate.',
@@ -112,7 +112,7 @@ export const SALES_ARTICLES: HelpArticle[] = [
           "Type an amount in Discount at checkout to take money off the whole bill, or tap the pencil next to a service to change its price for this sale only. Above the branch's discount limit, a manager writes a reason and the front desk or a staff member needs a manager's or the owner's PIN.",
         steps: [
           'Add the services and tap [[sale.checkout]].',
-          'For money off the whole bill, type the amount in [[sale.discount]].',
+          'For money off the whole bill, tap [[sale.discount]] and type the amount, or tap a percentage.',
           'To change one service price for this sale, tap the pencil next to the service and type the new price.',
           'If a reason box shows, write why (at least 3 letters). It is kept with the sale.',
           'Tap [[sale.save]]. If a PIN is needed, a manager or the owner types their PIN on this phone.',
@@ -120,7 +120,7 @@ export const SALES_ARTICLES: HelpArticle[] = [
         problems: [
           {
             q: 'Who can give a discount?',
-            a: "The owner, any amount. A manager above the limit writes a reason. The front desk and staff members above the limit need a manager's or the owner's PIN. The owner sets the limit in More → [[more.rows.controls]] ([[controls.discountLimit]]).",
+            a: "The owner, any amount. A manager above the limit writes a reason. The front desk and staff members above the limit need a manager's or the owner's PIN. The owner sets the limit in More → [[more.rows.settings]] → [[more.rows.controls]] ([[controls.discountLimit]]).",
           },
           {
             q: "Why don't I see the pencil to change a price?",
@@ -157,7 +157,7 @@ export const SALES_ARTICLES: HelpArticle[] = [
         steps: [
           'Add the services and tap [[sale.checkout]].',
           'Tap the staff member who did the work. The tip is theirs.',
-          'Type the tip amount in [[sale.tip]]. Under [[pets.tip.for]] the person who did the work is already chosen; tap another name to change it.',
+          'Tap [[sale.tip]] and type the amount. Under [[pets.tip.for]] the person who did the work is already chosen; tap another name to change it.',
           'Choose how the customer paid and tap [[sale.save]].',
           'To pay tips out from the drawer, open [[more.rows.cashClosing]] and use [[closing.tips]].',
         ],
@@ -214,7 +214,7 @@ export const SALES_ARTICLES: HelpArticle[] = [
           'To send it again later, open [[tabs.more]] and tap [[more.rows.sales]].',
           'Tap the sale.',
           'Tap [[sale.printReceipt]] / [[sale.shareReceipt]], or [[sale.sendWhatsApp]].',
-          'The owner chooses what the counter offers after a sale, and the paper size, in More → [[more.rows.branch]] under [[branch.receipt]] and [[branch.receiptPaper]].',
+          'The owner chooses what the counter offers after a sale, and the paper size, in More → [[more.rows.settings]] → [[more.rows.branch]] under [[branch.receipt]] and [[branch.receiptPaper]].',
         ],
         problems: [
           {
@@ -347,7 +347,7 @@ export const SALES_ARTICLES: HelpArticle[] = [
         short:
           "When the salon is registered for tax (VAT, GST or sales tax, by country), the owner turns it on in Tax & Receipts. The rate comes from your country's tax table, and your tax number prints on every receipt.",
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.branch]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.branch]].',
           'Under [[branch.tax]], tap [[taxSettings.title]].',
           'Turn on [[taxSettings.registered]].',
           'If asked, choose your [[taxSettings.region]].',
@@ -396,7 +396,7 @@ export const SALES_ARTICLES: HelpArticle[] = [
           'Paste your Google review link in Branch Settings. Receipts then end with one short line and a QR code: the customer scans the QR code with their phone camera and it opens your Google review page. Each customer sees it at most once every 90 days.',
         steps: [
           'In your Google Business Profile, open Read reviews → Get more reviews, and copy the review link.',
-          'In Saloqo, open [[tabs.more]] and tap [[more.rows.branch]].',
+          'In Saloqo, open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.branch]].',
           'Scroll to [[googleReview.title]].',
           'Paste the link in [[googleReview.link]] and tap [[googleReview.save]].',
           'Tap [[googleReview.open]] to check that it opens your Google review page.',

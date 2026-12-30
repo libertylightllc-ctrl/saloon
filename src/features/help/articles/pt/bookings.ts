@@ -7,7 +7,7 @@ export const PT_BOOKINGS: HelpTexts = {
     short:
       'Cada filial pode ter a própria página de reservas grátis, onde os clientes veem seus serviços, preços e horários livres e reservam. O proprietário ativa em Configurações da filial e compartilha o link. Não há comissão.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.branch]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branch]].',
       'Role até [[booking.owner.title]].',
       'Ligue [[booking.owner.switch]]. Seu link aparece logo abaixo.',
       'Toque em [[booking.owner.copy]] (ou [[booking.owner.share]] no celular) e cole o link no Instagram, no WhatsApp ou no Google.',
@@ -63,7 +63,7 @@ export const PT_BOOKINGS: HelpTexts = {
     short:
       'Copie o link da sua página de reservas no Saloqo e cole no Perfil da Empresa no Google do seu salão, como link de agendamento ou de site. É grátis. O Saloqo não é ligado à reserva do próprio Google (Reserve with Google), então os clientes tocam no seu link e reservam na sua página do Saloqo.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.branch]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branch]].',
       'Em [[booking.owner.title]], confira se [[booking.owner.switch]] está ligado.',
       'Toque em [[booking.owner.copy]].',
       'Abra o Perfil da Empresa no Google (pesquise o nome do seu salão no Google com a sua conta conectada, ou use o app do Perfil da Empresa no Google).',
@@ -118,7 +118,7 @@ export const PT_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Por que uma pessoa da equipe não consegue fazer agendamentos?',
-        a: 'Os profissionais só agendam para si mesmos, e só quando o proprietário permite em Mais → [[more.rows.controls]].',
+        a: 'Os profissionais só agendam para si mesmos, e só quando o proprietário permite em Mais → [[more.rows.settings]] → [[more.rows.controls]].',
       },
       {
         q: 'Como agendo em um salão de pets?',
@@ -207,7 +207,7 @@ export const PT_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Por que não vejo Concluir?',
-        a: 'Concluir abre a finalização, então só aparece para quem pode receber pagamento. Os profissionais só recebem pagamento quando o proprietário permite em Mais → [[more.rows.controls]].',
+        a: 'Concluir abre a finalização, então só aparece para quem pode receber pagamento. Os profissionais só recebem pagamento quando o proprietário permite em Mais → [[more.rows.settings]] → [[more.rows.controls]].',
       },
       {
         q: 'O que são [[pets.steps.ready]] e [[pets.steps.pickedUp]]?',
@@ -255,7 +255,7 @@ export const PT_BOOKINGS: HelpTexts = {
     steps: [
       'Confira se todos que devem receber alertas têm o próprio login nessa filial.',
       'Para receber os alertas também neste aparelho, toque em [[webPush.card.turnOn]] no cartão [[webPush.card.title]] em [[tabs.home]].',
-      'Ou abra [[tabs.more]], toque em [[webPush.title]] e ative os alertas.',
+      'Ou abra [[tabs.more]] → [[more.yourAccount]], toque em [[webPush.title]] e ative os alertas.',
       'Toque no sino em [[tabs.home]] para ver os alertas que você já tem.',
     ],
     problems: [
@@ -269,7 +269,7 @@ export const PT_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Por que meu celular não mostrou o alerta?',
-        a: 'Ative os alertas nesse aparelho em Mais → [[webPush.title]]. No iPhone, os alertas funcionam depois que o Saloqo está na tela de início.',
+        a: 'Ative os alertas nesse aparelho em Mais → [[more.yourAccount]] → [[webPush.title]]. No iPhone, os alertas funcionam depois que o Saloqo está na tela de início.',
       },
       {
         q: 'Quem fica sabendo dos agendamentos feitos no app?',
@@ -296,7 +296,7 @@ export const PT_BOOKINGS: HelpTexts = {
       'Ao fazer um agendamento ou adicionar um cliente sem agendamento, digite a observação em [[queue.notes]] antes de tocar em [[queue.book]].',
       'Os clientes que reservam online podem escrever um [[booking.fields.notes]] (até 300 letras).',
       'Para ler uma observação em um tablet ou computador, abra [[tabs.queue]] e toque na visita: a observação aparece em [[queue.notes]].',
-      'Para uma nota no fim de cada mensagem de agendamento (por exemplo, onde estacionar), o proprietário abre [[tabs.more]] → [[more.rows.branch]], digita em [[branch.fields.reminderNote]] e toca em [[common.save]].',
+      'Para uma nota no fim de cada mensagem de agendamento (por exemplo, onde estacionar), o proprietário abre [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]], digita em [[branch.fields.reminderNote]] e toca em [[common.save]].',
     ],
     problems: [
       {
@@ -324,7 +324,7 @@ export const PT_BOOKINGS: HelpTexts = {
     short:
       'Ative o atendimento em domicílio, coloque o marcador do salão no mapa, adicione as áreas aonde você vai com a taxa de deslocamento e escolha quais serviços faz em domicílio. Assim os clientes podem marcar uma visita em casa.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.homeService]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.homeService]].',
       'Ative [[homeVisits.setup.on]].',
       'Em [[homeVisits.setup.place]], toque no mapa onde fica o salão e depois em [[common.save]].',
       'Toque em [[homeVisits.areas.add]]. Dê um nome, escolha [[homeVisits.areas.radius]] ou [[homeVisits.areas.drawn]] e digite a taxa: fixa ou por distância.',
@@ -411,11 +411,11 @@ export const PT_BOOKINGS: HelpTexts = {
     problems: [
       {
         q: 'Por que não aparece a mensagem depois de “A caminho”?',
-        a: 'A mensagem precisa do número do cliente. O dono permite vê-lo em [[tabs.more]] → [[more.rows.controls]].',
+        a: 'A mensagem precisa do número do cliente. O dono permite vê-lo em [[tabs.more]] → [[more.rows.settings]] → [[more.rows.controls]].',
       },
       {
         q: 'Por que não vejo Receber pagamento?',
-        a: 'O proprietário decide em Mais → [[more.rows.homeService]]. Só funciona nas suas próprias visitas.',
+        a: 'O proprietário decide em Mais → [[more.rows.settings]] → [[more.rows.homeService]]. Só funciona nas suas próprias visitas.',
       },
       {
         q: 'Por que o endereço sumiu?',

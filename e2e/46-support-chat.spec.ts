@@ -6,7 +6,7 @@
 import { createOwner, makePlatformAdmin } from './support/api';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { chooseType, consoleTab, id, ownerOn, tab, text } from './support/ui';
+import { chooseType, consoleTab, id, openMore, ownerOn, tab, text } from './support/ui';
 
 test('an owner writes to support; the platform owner answers in the console; the owner is told and reads it', async ({
   page,
@@ -17,7 +17,7 @@ test('an owner writes to support; the platform owner answers in the console; the
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'queue');
   await tab(page, 'more');
-  await id(page, 'more-support').click();
+  await openMore(page, 'support');
   await id(page, 'support-input').fill('The receipt does not print');
   await id(page, 'support-send').click();
   await expect(id(page, 'support-message-user')).toContainText('The receipt does not print');

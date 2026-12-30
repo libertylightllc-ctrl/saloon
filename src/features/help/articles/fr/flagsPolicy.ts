@@ -7,7 +7,7 @@ export const FR_FLAGS: HelpTexts = {
     short: 'Le propriétaire ou un gérant peut signaler un client qui manque ses réservations. La réception voit le signalement, mais pas le motif. Il reste jusqu’à ce que quelqu’un le retire.',
     steps: [
       'Ouvrez [[tabs.customers]] et touchez le client.',
-      'Sous [[flags.title]], touchez [[flags.set.deposit]] ou [[flags.set.blocked]].',
+      'Sous [[customers.selling]] → [[flags.title]], touchez [[flags.set.deposit]] ou [[flags.set.blocked]].',
       'Écrivez un motif court et enregistrez.',
       'Pour le retirer, ouvrez de nouveau le client et touchez [[common.remove]].',
     ],
@@ -55,7 +55,7 @@ export const FR_FLAGS: HelpTexts = {
     title: 'Politique d’annulation : vos clients acceptent votre texte avant de réserver en ligne',
     short: 'Écrivez votre propre politique d’annulation. Sur votre page de réservation, le client la lit et coche une case avant de réserver. La réservation garde le texte de ce jour-là et l’heure de l’accord.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.branch]].',
       'Sous [[booking.owner.title]], touchez [[bookingRules.title]].',
       'Activez [[policy.title]].',
       'Choisissez une langue et écrivez votre texte. Faites de même pour d’autres langues si vous voulez.',

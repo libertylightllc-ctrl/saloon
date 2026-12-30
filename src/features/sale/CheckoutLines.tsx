@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -29,7 +29,10 @@ export function CheckoutLines({
   services,
   onLines,
   travel = 0,
+  children,
 }: {
+  /** The totals, under the lines. */
+  children?: ReactNode;
   /** The price list, for each service's add-ons (Release 7). */
   services: readonly Service[];
   onLines: (update: (lines: BasketLine[]) => BasketLine[]) => void;
@@ -156,6 +159,7 @@ export function CheckoutLines({
           </Text>
         </View>
       ) : null}
+      {children}
     </Card>
   );
 }

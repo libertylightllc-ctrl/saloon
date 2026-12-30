@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test';
 import { createOwner, sellService } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, idStarts, ownerOn, tab } from './support/ui';
+import { id, idStarts, pickLanguage, ownerOn, tab } from './support/ui';
 
 const LANGUAGES = [
   { name: 'العربية', dir: 'rtl', more: 'المزيد' },
@@ -46,9 +46,7 @@ for (const lang of LANGUAGES) {
     await sellService(owner.client, owner, SERVICE[mode].name, 'cash');
     await ownerOn(page, mode, owner.email, owner.password);
     await tab(page, 'more');
-    await id(page, 'more-language').click();
-    await page.getByRole('button', { name: lang.name }).click();
-    await expect(page.locator('html')).toHaveAttribute('dir', lang.dir);
+    await pickLanguage(page, lang.name, lang.dir);
     await expect(id(page, 'tab-more')).toContainText(lang.more);
     for (const screen of SCREENS) await check(page, lang.dir, screen);
   });
@@ -61,9 +59,7 @@ test('the activity reads in Arabic', async ({ page, mode }) => {
   const sale = await sellService(owner.client, owner, SERVICE[mode].name, 'cash');
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-language').click();
-  await page.getByRole('button', { name: 'العربية' }).click();
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await pickLanguage(page, 'العربية');
   await page.goto('/');
   await expect(idStarts(page, 'activity-row').filter({ hasText: 'حُفظ البيع' }).filter({ hasText: sale.receipt_no })).toBeVisible();
   await expect(idStarts(page, 'activity-row').filter({ hasText: 'اليوم · ' }).first()).toBeVisible();

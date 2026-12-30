@@ -13,13 +13,13 @@ export const ES_SALES: HelpTexts = {
       'Toca [[sale.checkout]]. (En una tablet o una computadora, el cobro ya está abierto junto a la lista.)',
       'En [[sale.customer]], busca al cliente o déjalo como invitado.',
       'Toca al empleado que hizo el trabajo.',
-      'En [[sale.payment]], elige [[sale.methods.cash]], [[sale.methods.card]] o [[sale.methods.wallet]].',
+      'En [[sale.payment]], elige [[sale.methods.cash]], [[sale.methods.card]] o [[sale.methods.wallet]]. Si paga en efectivo, escribe lo que te da en [[sale.cashReceived]] y la app muestra el cambio.',
       'Toca [[sale.save]] y luego comparte el recibo o toca [[sale.newSale]].',
     ],
     problems: [
       {
         q: '¿Por qué no veo la pestaña Venta?',
-        a: 'Los empleados solo cobran cuando el dueño lo permite en Más → [[more.rows.controls]]. Los contadores no hacen ventas.',
+        a: 'Los empleados solo cobran cuando el dueño lo permite en Más → [[more.rows.settings]] → [[more.rows.controls]]. Los contadores no hacen ventas.',
       },
       {
         q: '¿Por qué no se guarda la venta?',
@@ -61,10 +61,10 @@ export const ES_SALES: HelpTexts = {
   'split-payment': {
     title: 'Cobra con tarjeta y efectivo en una venta',
     short:
-      'Al cobrar, elige Mixto y escribe cuánto se pagó en efectivo, con tarjeta y con billetera. Las partes deben sumar el importe a pagar.',
+      'Al cobrar, toca Dividir el pago y escribe cuánto se pagó en efectivo, con tarjeta y con billetera. Las partes deben sumar el importe a pagar.',
     steps: [
       'Añade los servicios y toca [[sale.checkout]].',
-      'En [[sale.payment]], toca [[sale.methods.split]].',
+      'En [[sale.payment]], toca [[sale.splitPayment]].',
       'Escribe la parte en efectivo en [[sale.methods.cash]].',
       'Escribe la parte con tarjeta en [[sale.methods.card]] (y la parte con billetera en [[sale.methods.wallet]], si hay).',
       'Comprueba que la línea debajo de las casillas no muestre nada por asignar.',
@@ -97,7 +97,7 @@ export const ES_SALES: HelpTexts = {
       'Escribe un importe en Descuento al cobrar para rebajar toda la cuenta, o toca el lápiz junto a un servicio para cambiar su precio solo en esta venta. Por encima del límite de descuento de la sucursal, un gerente escribe un motivo, y la recepción o un empleado necesitan el PIN de un gerente o del dueño.',
     steps: [
       'Añade los servicios y toca [[sale.checkout]].',
-      'Para rebajar toda la cuenta, escribe el importe en [[sale.discount]].',
+      'Para rebajar toda la cuenta, toca [[sale.discount]] y escribe el importe, o toca un porcentaje.',
       'Para cambiar el precio de un servicio en esta venta, toca el lápiz junto al servicio y escribe el nuevo precio.',
       'Si aparece una casilla de motivo, escribe por qué (al menos 3 letras). Se guarda con la venta.',
       'Toca [[sale.save]]. Si hace falta un PIN, un gerente o el dueño escribe su PIN en este teléfono.',
@@ -105,7 +105,7 @@ export const ES_SALES: HelpTexts = {
     problems: [
       {
         q: '¿Quién puede hacer un descuento?',
-        a: 'El dueño, de cualquier importe. Un gerente, por encima del límite, escribe un motivo. La recepción y los empleados, por encima del límite, necesitan el PIN de un gerente o del dueño. El dueño fija el límite en Más → [[more.rows.controls]] ([[controls.discountLimit]]).',
+        a: 'El dueño, de cualquier importe. Un gerente, por encima del límite, escribe un motivo. La recepción y los empleados, por encima del límite, necesitan el PIN de un gerente o del dueño. El dueño fija el límite en Más → [[more.rows.settings]] → [[more.rows.controls]] ([[controls.discountLimit]]).',
       },
       {
         q: '¿Por qué no veo el lápiz para cambiar un precio?',
@@ -136,7 +136,7 @@ export const ES_SALES: HelpTexts = {
     steps: [
       'Añade los servicios y toca [[sale.checkout]].',
       'Toca al empleado que hizo el trabajo. La propina es suya.',
-      'Escribe el importe en [[sale.tip]]. En [[pets.tip.for]] ya está elegida la persona que hizo el trabajo; toca otro nombre para cambiarla.',
+      'Toca [[sale.tip]] y escribe el importe. En [[pets.tip.for]] ya está elegida la persona que hizo el trabajo; toca otro nombre para cambiarla.',
       'Elige cómo pagó el cliente y toca [[sale.save]].',
       'Para pagar las propinas desde la caja, abre [[more.rows.cashClosing]] y usa [[closing.tips]].',
     ],
@@ -185,7 +185,7 @@ export const ES_SALES: HelpTexts = {
       'Para enviarlo otra vez después, abre [[tabs.more]] y toca [[more.rows.sales]].',
       'Toca la venta.',
       'Toca [[sale.printReceipt]] / [[sale.shareReceipt]], o [[sale.sendWhatsApp]].',
-      'El dueño elige qué ofrece el mostrador después de una venta, y el tamaño del papel, en Más → [[more.rows.branch]], en [[branch.receipt]] y [[branch.receiptPaper]].',
+      'El dueño elige qué ofrece el mostrador después de una venta, y el tamaño del papel, en Más → [[more.rows.settings]] → [[more.rows.branch]], en [[branch.receipt]] y [[branch.receiptPaper]].',
     ],
     problems: [
       {
@@ -295,7 +295,7 @@ export const ES_SALES: HelpTexts = {
     short:
       'Cuando el salón está dado de alta en impuestos (IVA, GST o impuesto sobre las ventas, según el país), el dueño los activa en Impuestos y recibos. La tasa sale de la tabla de impuestos de tu país, y tu número fiscal se imprime en cada recibo.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.branch]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branch]].',
       'En [[branch.tax]], toca [[taxSettings.title]].',
       'Activa [[taxSettings.registered]].',
       'Si te lo pide, elige tu [[taxSettings.region]].',
@@ -339,7 +339,7 @@ export const ES_SALES: HelpTexts = {
       'Pega tu enlace de reseñas de Google en Ajustes de la sucursal. Así los recibos terminan con una línea corta y un código QR: el cliente escanea el QR con la cámara del teléfono y se abre tu página de reseñas de Google. Cada cliente lo ve como máximo una vez cada 90 días.',
     steps: [
       'En tu Perfil de Empresa de Google, abre Leer reseñas → Conseguir más reseñas y copia el enlace de reseñas.',
-      'En Saloqo, abre [[tabs.more]] y toca [[more.rows.branch]].',
+      'En Saloqo, abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branch]].',
       'Baja hasta [[googleReview.title]].',
       'Pega el enlace en [[googleReview.link]] y toca [[googleReview.save]].',
       'Toca [[googleReview.open]] para comprobar que abre tu página de reseñas de Google.',

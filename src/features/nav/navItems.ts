@@ -178,11 +178,25 @@ export function useBusinessRows() {
   return role === 'manager' ? [...shown.filter((r) => r.key === 'reports'), ...shown.filter((r) => r.key !== 'reports')] : shown;
 }
 
-/** More's groups on a phone: Business (with the settings pages), then Customers & Loyalty. */
-export function moreGroups<R extends { section: NavSectionKey }>(rows: R[]): { business: R[]; customersLoyalty: R[] } {
+/** More's tiles, in the order of the owner's drawing (29 Dec 2026). A row named nowhere here lands under Salon. */
+const MORE_ORDER = {
+  money: ['sales', 'mySales', 'expenses', 'cashClosing', 'reports', 'myReport', 'purchases', 'accounts', 'payroll', 'commission', 'approvals'],
+  team: ['staff', 'attendance', 'leave', 'hours'],
+  salon: ['services', 'inventory', 'compliance', 'hygiene', 'homeVisits'],
+  customers: ['myClients', 'giftCards', 'memberships', 'packages', 'loyalty', 'waitlist', 'petsDue', 'vaccinations'],
+} as const;
+export type MoreGroupKey = keyof typeof MORE_ORDER | 'settings';
+
+/** More's groups: Money, Team, Salon and Customers as tiles, and the rows of the Settings page. Every row is in one. */
+export function moreGroups<R extends { key: string; section: NavSectionKey }>(rows: R[]): Record<MoreGroupKey, R[]> {
+  const pick = (keys: readonly string[]) => keys.flatMap((k) => rows.filter((r) => r.key === k && r.section !== 'settings'));
+  const named = new Set<string>(Object.values(MORE_ORDER).flat());
   return {
-    business: rows.filter((r) => r.section !== 'customersLoyalty'),
-    customersLoyalty: rows.filter((r) => r.section === 'customersLoyalty'),
+    money: pick(MORE_ORDER.money),
+    team: pick(MORE_ORDER.team),
+    salon: [...pick(MORE_ORDER.salon), ...rows.filter((r) => r.section !== 'settings' && !named.has(r.key))],
+    customers: pick(MORE_ORDER.customers),
+    settings: rows.filter((r) => r.section === 'settings'),
   };
 }
 

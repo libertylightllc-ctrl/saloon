@@ -7,7 +7,7 @@ export const ES_BOOKINGS: HelpTexts = {
     short:
       'Cada sucursal puede tener su propia página de reservas gratis, donde los clientes ven tus servicios, precios y horas libres, y reservan. El dueño la activa en Ajustes de la sucursal y comparte el enlace. No hay comisión.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.branch]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branch]].',
       'Baja hasta [[booking.owner.title]].',
       'Activa [[booking.owner.switch]]. Tu enlace aparece debajo.',
       'Toca [[booking.owner.copy]] (o [[booking.owner.share]] en un teléfono) y pega el enlace en Instagram, WhatsApp o Google.',
@@ -65,7 +65,7 @@ export const ES_BOOKINGS: HelpTexts = {
     short:
       'Copia el enlace de tu página de reservas en Saloqo y pégalo en el Perfil de Empresa de Google de tu salón como enlace de reservas o de sitio web. Es gratis. Saloqo no está conectado a las reservas propias de Google (Reserve with Google), así que los clientes tocan tu enlace y reservan en tu página de Saloqo.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.branch]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branch]].',
       'En [[booking.owner.title]], comprueba que [[booking.owner.switch]] esté activado.',
       'Toca [[booking.owner.copy]].',
       'Abre tu Perfil de Empresa de Google (busca el nombre de tu salón en Google con la sesión iniciada, o usa la app de Perfil de Empresa de Google).',
@@ -120,7 +120,7 @@ export const ES_BOOKINGS: HelpTexts = {
       },
       {
         q: '¿Por qué un empleado no puede hacer reservas?',
-        a: 'Los empleados solo reservan para sí mismos, y solo cuando el dueño lo permite en Más → [[more.rows.controls]].',
+        a: 'Los empleados solo reservan para sí mismos, y solo cuando el dueño lo permite en Más → [[more.rows.settings]] → [[more.rows.controls]].',
       },
       {
         q: '¿Cómo reservo en un salón de mascotas?',
@@ -210,7 +210,7 @@ export const ES_BOOKINGS: HelpTexts = {
       },
       {
         q: '¿Por qué no veo Terminar?',
-        a: 'Terminar abre el cobro, así que solo lo ven quienes pueden cobrar. Los empleados solo cobran cuando el dueño lo permite en Más → [[more.rows.controls]].',
+        a: 'Terminar abre el cobro, así que solo lo ven quienes pueden cobrar. Los empleados solo cobran cuando el dueño lo permite en Más → [[more.rows.settings]] → [[more.rows.controls]].',
       },
       {
         q: '¿Qué son [[pets.steps.ready]] y [[pets.steps.pickedUp]]?',
@@ -259,7 +259,7 @@ export const ES_BOOKINGS: HelpTexts = {
     steps: [
       'Comprueba que todos los que deben recibir avisos tengan su propio acceso en esa sucursal.',
       'Para recibir los avisos también en este dispositivo, toca [[webPush.card.turnOn]] en la tarjeta [[webPush.card.title]] de [[tabs.home]].',
-      'O abre [[tabs.more]], toca [[webPush.title]] y activa los avisos.',
+      'O abre [[tabs.more]] → [[more.yourAccount]], toca [[webPush.title]] y activa los avisos.',
       'Toca la campana en [[tabs.home]] para ver los avisos que ya tienes.',
     ],
     problems: [
@@ -273,7 +273,7 @@ export const ES_BOOKINGS: HelpTexts = {
       },
       {
         q: '¿Por qué mi teléfono no mostró el aviso?',
-        a: 'Activa los avisos en ese dispositivo en Más → [[webPush.title]]. En iPhone, los avisos funcionan cuando Saloqo está en tu pantalla de inicio.',
+        a: 'Activa los avisos en ese dispositivo en Más → [[more.yourAccount]] → [[webPush.title]]. En iPhone, los avisos funcionan cuando Saloqo está en tu pantalla de inicio.',
       },
       {
         q: '¿Quién se entera de las reservas hechas en la app?',
@@ -300,7 +300,7 @@ export const ES_BOOKINGS: HelpTexts = {
       'Cuando hagas una reserva o agregues un cliente sin cita, escribe la nota en [[queue.notes]] antes de tocar [[queue.book]].',
       'Los clientes que reservan online pueden escribir una [[booking.fields.notes]] (hasta 300 letras).',
       'Para leer una nota en una tablet o una computadora, abre [[tabs.queue]] y toca la visita: la nota aparece en [[queue.notes]].',
-      'Para una nota al final de cada mensaje de reserva (por ejemplo, dónde estacionarse), el dueño abre [[tabs.more]] → [[more.rows.branch]], la escribe en [[branch.fields.reminderNote]] y toca [[common.save]].',
+      'Para una nota al final de cada mensaje de reserva (por ejemplo, dónde estacionarse), el dueño abre [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]], la escribe en [[branch.fields.reminderNote]] y toca [[common.save]].',
     ],
     problems: [
       {
@@ -329,7 +329,7 @@ export const ES_BOOKINGS: HelpTexts = {
     short:
       'Activa el servicio a domicilio, pon el marcador del salón en el mapa, añade las zonas a las que vas con su tarifa de desplazamiento y elige qué servicios haces a domicilio. Así los clientes pueden reservar una visita en su casa.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.homeService]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.homeService]].',
       'Activa [[homeVisits.setup.on]].',
       'En [[homeVisits.setup.place]], toca en el mapa el lugar del salón y luego [[common.save]].',
       'Toca [[homeVisits.areas.add]]. Ponle un nombre, elige [[homeVisits.areas.radius]] o [[homeVisits.areas.drawn]] y escribe la tarifa: fija o por distancia.',
@@ -416,11 +416,11 @@ export const ES_BOOKINGS: HelpTexts = {
     problems: [
       {
         q: '¿Por qué no aparece el mensaje después de «En camino»?',
-        a: 'El mensaje necesita el número del cliente. El dueño permite verlo en [[tabs.more]] → [[more.rows.controls]].',
+        a: 'El mensaje necesita el número del cliente. El dueño permite verlo en [[tabs.more]] → [[more.rows.settings]] → [[more.rows.controls]].',
       },
       {
         q: '¿Por qué no veo Cobrar?',
-        a: 'Lo decide el dueño en Más → [[more.rows.homeService]]. Solo funciona en tus propias visitas.',
+        a: 'Lo decide el dueño en Más → [[more.rows.settings]] → [[more.rows.homeService]]. Solo funciona en tus propias visitas.',
       },
       {
         q: '¿Por qué ya no está la dirección?',
