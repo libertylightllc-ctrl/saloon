@@ -42,7 +42,8 @@ test('an owner edits their name, phone, the salon name and their password', asyn
   await expect(text(page, 'Password changed')).toBeVisible();
   await userClient(owner.email, 'Changed5678!'); // throws if the new password does not sign in
 
-  // Back on More, the card shows the new name.
+  // Back through Your Account to More: the card shows the new name.
+  await back(page);
   await back(page);
   await expect(id(page, 'more-name')).toHaveText('Layla Haddad');
 });

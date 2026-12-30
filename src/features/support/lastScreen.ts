@@ -11,7 +11,8 @@ export const lastScreen = () => last;
 export function useTrackLastScreen() {
   const pathname = usePathname();
   useEffect(() => {
-    if (!/^\/(more|support|contact)$/.test(pathname)) last = withoutLink(pathname);
+    // More and Your Account are only the way to Help.
+    if (!/^\/(more|account|support|contact)$/.test(pathname)) last = withoutLink(pathname);
   }, [pathname]);
 }
 
