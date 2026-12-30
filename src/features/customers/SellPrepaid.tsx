@@ -34,6 +34,16 @@ export function sellTarget(
   };
 }
 
+/** What this login can sell upfront here. */
+export function usePrepaidOnSale(): { packages: boolean; memberships: boolean } {
+  const { business, branch, role, rules } = useWorkspace();
+  const allowed = can(role, 'sell', rules);
+  const packages = (usePackages(business.id).data ?? []).some((k) => atBranch(k, branch.id));
+  const memberships = (useMemberships(business.id).data ?? []).some((m) => atBranch(m, branch.id));
+  const locked = useLocked();
+  return { packages: allowed && packages && !locked('packages'), memberships: allowed && memberships && !locked('memberships') };
+}
+
 /** The buttons (each only when something is on sale at this branch), for who may sell. */
 export function SellPrepaidButtons({
   customer,
@@ -44,12 +54,7 @@ export function SellPrepaidButtons({
 }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const { business, branch, role, rules } = useWorkspace();
-  const allowed = can(role, 'sell', rules);
-  const packages = (usePackages(business.id).data ?? []).some((k) => atBranch(k, branch.id));
-  const memberships = (useMemberships(business.id).data ?? []).some((m) => atBranch(m, branch.id));
-  const locked = useLocked();
-  if (!allowed) return null;
+  const { packages, memberships } = usePrepaidOnSale();
   const sell = (kind: SellKind) => {
     const to = sellTarget(customer, kind);
     if (to.needPhone) onNeedPhone();
@@ -57,7 +62,7 @@ export function SellPrepaidButtons({
   };
   return (
     <>
-      {packages && !locked('packages') ? (
+      {packages ? (
         <Button
           label={t('prepaid.checkout.sellPackage')}
           icon="package"
@@ -67,7 +72,7 @@ export function SellPrepaidButtons({
           testID="customer-sell-package"
         />
       ) : null}
-      {memberships && !locked('memberships') ? (
+      {memberships ? (
         <Button
           label={t('prepaid.checkout.sellMembership')}
           icon="repeat"
