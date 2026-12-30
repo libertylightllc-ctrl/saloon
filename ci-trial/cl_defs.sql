@@ -1,0 +1,1 @@
+select json_object_agg(p.oid::regprocedure::text, pg_get_functiondef(p.oid)) as r from pg_proc p where p.pronamespace='public'::regnamespace and p.proname in ('is_platform_admin','admin_console_news','admin_console_seen','admin_set_platform_owner','delete_account_data','dispatch_plan_alerts')
