@@ -119,7 +119,7 @@ test('a computer: services at the start, person to Book beside them, in the midd
   // The empty box has a line three times as clear as its white card.
   const service = id(page, `booking-service-${s.service}`);
   await expect(service).toHaveCSS('background-color', cssColour(M.white));
-  const line = await id(page, `booking-service-${s.service}-box`).evaluate((el) => getComputedStyle(el).borderTopColor.match(/\d+/g)!.map(Number));
+  const line = await id(page, `tick-booking-service-${s.service}`).evaluate((el) => getComputedStyle(el).borderTopColor.match(/\d+/g)!.map(Number));
   const light = line.slice(0, 3).map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
   expect(1.05 / (0.2126 * light[0]! + 0.7152 * light[1]! + 0.0722 * light[2]! + 0.05)).toBeGreaterThanOrEqual(3);
 

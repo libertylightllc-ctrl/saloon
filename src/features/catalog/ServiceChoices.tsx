@@ -121,7 +121,7 @@ function ServiceRow({ service: s, currency, on, onPress, testID }: { service: Ch
           { borderColor: on ? theme.colors.primary500 : theme.colors.textSecondary, borderRadius: theme.radius.sm },
           on && { backgroundColor: theme.colors.primaryAction },
         ]}
-        testID={`${testID}-box`}
+        testID={`tick-${testID}`}
       >
         {on ? <Icon name="check" size={14} color={theme.colors.onAccent} strokeWidth={2.6} /> : null}
       </View>
