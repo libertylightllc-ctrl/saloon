@@ -1,6 +1,6 @@
 /**
  * Prices by country inside the app, and the website's footer under Privacy, Terms and Contact (owner, 31 Dec 2026):
- * the app's welcome page and the first step of setup show only the price of one country, whose it is, and no word about
+ * the price question on Contact and the first steps of setup show only the price of one country, whose it is, and no word about
  * any other. The switch for the plans belongs to every test in the database, so the public price list is stood in for.
  */
 import type { Page } from '@playwright/test';
@@ -16,21 +16,24 @@ const from = async (page: Page, country: string | null) => {
 };
 const NAMED = /lower prices?|lower-prices|cheaper|20 countries|standard prices?/i;
 
-for (const [country, name, starter, three, other] of [
-  ['AE', 'the United Arab Emirates', '9.99', '29.97', '5.99'],
-  ['IN', 'India', '5.99', '17.97', '9.99'],
-  ['PK', 'Pakistan', '5.99', '17.97', '9.99'],
-  ['GB', 'the United Kingdom', '9.99', '29.97', '5.99'],
+for (const [country, starter, team, other] of [
+  ['AE', '9.99', '29.99', '13.99'],
+  ['IN', '5.99', '13.99', '29.99'],
+  ['PK', '5.99', '13.99', '29.99'],
+  ['GB', '9.99', '29.99', '13.99'],
+  [null, '9.99', '29.99', '13.99'],
 ] as const) {
-  test(`the app's welcome page shows a visitor from ${name} that country's price only`, async ({ page }) => {
+  test(`the price question on Contact, for a visitor from ${country ?? 'an unknown country'}: that country's price only`, async ({ page }) => {
     await from(page, country);
-    await page.goto('/welcome');
-    await expect(id(page, 'landing-country')).toHaveText(`Prices are for salons in ${name}.`, { timeout: 40_000 });
-    const body = page.locator('body');
-    await expect(body).toContainText(`USD\u00a0${starter} a month`);
-    await expect(body).toContainText(`USD\u00a0${three}`);
-    await expect(body).not.toContainText(`USD\u00a0${other} a month`);
-    await expect(body).not.toContainText(NAMED);
+    await page.goto('/contact');
+    await expect(id(page, 'faq-forgotPassword')).toBeVisible({ timeout: 40_000 });
+    if (await id(page, 'faq-all').count()) await id(page, 'faq-all').click();
+    await id(page, 'faq-price').click();
+    const answer = id(page, 'faq-price-answer');
+    await expect(answer).toContainText(`USD\u00a0${starter}`);
+    await expect(answer).toContainText(`USD\u00a0${team}`);
+    await expect(answer).not.toContainText(other);
+    await expect(answer).not.toContainText(NAMED);
   });
 }
 
@@ -104,8 +107,11 @@ test('Privacy, Terms and Contact end with the website’s footer, in every langu
         expect(found.pictures, at).toBe(0);
         expect(found.full, at).toBeGreaterThanOrEqual(width - 20);
         if (process.env.E2E_SHOTS && mode === 'ladies' && ['en', 'ar'].includes(lang)) {
-          await page.waitForTimeout(500);
-          await footer.screenshot({ path: `e2e-results/shots/pagefoot-${path.slice(1)}-${lang}-${size}.png` });
+          // The page's end and the whole footer, on a screen tall enough for both (the page scrolls inside the app).
+          await page.setViewportSize({ width, height: size === 'phone' ? 1900 : 1300 });
+          await footer.locator('.company').scrollIntoViewIfNeeded();
+          await page.waitForTimeout(700);
+          await page.screenshot({ path: `e2e-results/shots/pagefoot-${path.slice(1)}-${lang}-${size}.png` });
         }
       }
     }

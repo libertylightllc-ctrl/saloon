@@ -247,6 +247,7 @@ test('pictures of the prices', async ({ page, mode }) => {
     country = from;
     await page.setViewportSize({ width, height: width > 900 ? 860 : 844 });
     await page.goto(`${site()}${path}`);
+    await page.addStyleTag({ content: '.site-header{position:static!important}.floating{display:none!important}' });
     await page.locator(part).scrollIntoViewIfNeeded();
     await page.waitForTimeout(700);
     await page.locator(part).screenshot({ path: `e2e-results/shots/prices-${name}-${width}.png` });
