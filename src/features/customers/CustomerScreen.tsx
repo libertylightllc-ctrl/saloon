@@ -42,6 +42,8 @@ import { CustomerFlags } from './CustomerFlags';
 import { maySetFlags, MISSED_ENOUGH, useCustomerFlags } from './flags';
 import { FlagBadges } from './FlagBadges';
 import { Fold } from './Fold';
+import { OffersCard } from './OffersCard';
+import { OldAllergy } from './OldAllergy';
 import { bookingSlug, SendBookingLink } from './SendBookingLink';
 import { PhoneRequired, SellPrepaidButtons, usePrepaidOnSale } from './SellPrepaid';
 import { ServiceNotes } from './ServiceNotes';
@@ -110,7 +112,8 @@ function BookCustomerScreen({ id }: { id: string }) {
             <View style={styles.body}>
               <Profile name={customer.name} phone={customer.phone} number={customer.number} member={member} />
               <QuickTiles customer={customer} mayBook={can(role, 'addToQueue')} />
-              <CareLine allergies={customer.allergies} flags={customer.risk_flags} />
+              <CareLine avoid={customer.avoid_products} allergies={customer.allergies} flags={customer.risk_flags} />
+              {can(role, 'manageCustomers') ? <OldAllergy customer={customer} /> : null}
               <VisitNumbers visits={customer.visit_count} last={customer.last_visit_at} noShows={customer.no_show_count} />
               {can(role, 'manageCustomers') && flagged.length ? (
                 <View style={styles.actions}>
@@ -175,6 +178,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                 </Fold>
               ) : null}
               <NoReminders customer={customer} />
+              {can(role, 'manageCustomers') ? <OffersCard customer={customer} /> : null}
               <CustomerBoxes customer={customer} />
               {customer.preferences || customer.notes ? (
                 <Card variant="outlined" style={styles.card}>

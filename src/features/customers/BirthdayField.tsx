@@ -8,7 +8,7 @@ import { Text, TextField } from '@/ui';
 
 import type { BirthdayText } from './birthday';
 
-/** Day, month and, if known, the year. */
+/** Day and month only: nobody's age is kept. */
 export function BirthdayField<T extends { birthday: BirthdayText }>({ control }: { control: Control<T> }) {
   const { t } = useTranslation();
   return (
@@ -19,20 +19,23 @@ export function BirthdayField<T extends { birthday: BirthdayText }>({ control }:
         <View style={styles.box}>
           <Text variant="bodyStrong">{t('customers.fields.birthday')}</Text>
           <View style={styles.row}>
-            {(['day', 'month', 'year'] as const).map((part) => (
-              <View key={part} style={part === 'year' ? styles.year : styles.part}>
+            {(['day', 'month'] as const).map((part) => (
+              <View key={part} style={styles.part}>
                 <TextField
                   label={t(`customers.fields.${part}`)}
                   value={field.value[part]}
                   onChangeText={(v) => field.onChange({ ...field.value, [part]: normalizeDigits(v).replace(/\D/g, '') })}
                   onBlur={field.onBlur}
                   keyboardType="number-pad"
-                  maxLength={part === 'year' ? 4 : 2}
+                  maxLength={2}
                   testID={`field-birthday-${part}`}
                 />
               </View>
             ))}
           </View>
+          <Text variant="small" color="textSecondary">
+            {t('customers.fields.birthdayHint')}
+          </Text>
           {fieldState.error ? (
             <Text variant="small" style={{ color: semantic.error.pressed }}>
               {t('validation.birthday')}
@@ -48,5 +51,4 @@ const styles = StyleSheet.create({
   box: { gap: spacing.sm },
   row: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-end' },
   part: { flex: 1, minWidth: 0 },
-  year: { flex: 2, minWidth: 0 },
 });

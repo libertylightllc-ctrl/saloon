@@ -15,7 +15,6 @@ export interface ImportLists {
   currency: string;
   timezone: string;
   today: string;
-  allergies: boolean;
   services: { id: string; name: string; price_minor: number; duration_min: number | null }[];
   categories: string[];
   staff: { id: string; name: string }[];
@@ -37,6 +36,8 @@ export interface Setup {
   options?: BalanceOptions;
   costs?: Record<string, number>;
   visits?: Record<string, number>;
+  /** The day the customers of this file said yes to offers. */
+  offersOn?: string;
 }
 
 /** What the database says about one row (import_preview, import_rows_add). */
@@ -133,7 +134,7 @@ export function planRows(table: Table, setup: Setup, lists: ImportLists, now: st
     });
     const person = (c: CustomerRow & { row?: number }) => {
       const { row: _row, problems: _problems, ...rest } = c as CustomerRow & { row?: number; problems?: unknown };
-      return wanted({ ...rest, allergies: lists.allergies ? rest.allergies : undefined });
+      return wanted({ ...rest, ...(rest.offers && setup.offersOn ? { offers_on: setup.offersOn } : {}) });
     };
     const kind = setup.kind;
     if (isBalance(kind)) {

@@ -82,10 +82,11 @@ export function readDay(raw: string, order: DayOrder, birthday = false): string 
   return real(year ? Number(year) : 1904, at + 1, Number(day));
 }
 
+/** Day and month only: the year is read to check the date, and never kept (1904 stands for no year). */
 export function readBirthday(raw: string, order: DayOrder): Value<string> {
   if (!raw.trim() || raw.trim() === '-') return { value: null };
   const day = readDay(raw, order, true);
-  return day && day <= new Date().toISOString().slice(0, 10) ? { value: day } : { value: null, problem: 'invalid_birthday' };
+  return day && day <= new Date().toISOString().slice(0, 10) ? { value: `1904${day.slice(4)}` } : { value: null, problem: 'invalid_birthday' };
 }
 
 /** "2:30 PM", "14:30:00", "2.30pm", "٢:٣٠ م" as 14:30. */

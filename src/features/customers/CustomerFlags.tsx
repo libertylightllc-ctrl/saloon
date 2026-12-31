@@ -7,10 +7,10 @@ import { useWorkspace } from '@/features/auth/session';
 import { phoneOk } from '@/lib/phone';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { BottomSheet, Button, Card, FormError, SectionHeader, Text, TextField, useToast } from '@/ui';
+import { BottomSheet, Button, Card, Chip, FormError, SectionHeader, Text, useToast } from '@/ui';
 
 import { FlagBadges } from './FlagBadges';
-import { FLAG_KINDS, flagDays, maySetFlags, MISSED_ENOUGH, useChangeFlag, useCustomerFlags, type CustomerFlag, type FlagKind } from './flags';
+import { FLAG_KINDS, FLAG_REASONS, flagDays, isFlagReason, maySetFlags, MISSED_ENOUGH, useChangeFlag, useCustomerFlags, type CustomerFlag, type FlagKind, type FlagReason } from './flags';
 
 export function CustomerFlags({ customerId, phone, noShows }: { customerId: string; phone: string | null; noShows: number }) {
   const { t } = useTranslation();
@@ -19,7 +19,7 @@ export function CustomerFlags({ customerId, phone, noShows }: { customerId: stri
   const flags = useCustomerFlags(branch.id, [customerId]).get(customerId) ?? [];
   const change = useChangeFlag(customerId);
   const [asking, setAsking] = useState<FlagKind | null>(null);
-  const [reason, setReason] = useState('');
+  const [reason, setReason] = useState<FlagReason | null>(null);
   const mayChange = maySetFlags(role);
   // The booking page knows a customer by the number they type.
   const unreachable = !phone?.trim() || !phoneOk(phone, business.country_code);
@@ -27,7 +27,7 @@ export function CustomerFlags({ customerId, phone, noShows }: { customerId: stri
   const failed = asking ? null : change.error;
   const close = () => {
     setAsking(null);
-    setReason('');
+    setReason(null);
     change.reset();
   };
   if (!mayChange && flags.length === 0) return null;
@@ -62,13 +62,21 @@ export function CustomerFlags({ customerId, phone, noShows }: { customerId: stri
         <View style={styles.sheet}>
           {asking ? <Text color="textSecondary">{t(`flags.hint.${asking}`)}</Text> : null}
           {asking === 'blocked' && unreachable ? <NoNumber testID="flag-no-number" /> : null}
-          <TextField label={t('flags.reason')} hint={t('flags.reasonHint')} value={reason} onChangeText={setReason} maxLength={200} autoFocus testID="flag-reason" />
+          <Text variant="bodyStrong">{t('flags.reason')}</Text>
+          <View style={styles.row}>
+            {FLAG_REASONS.map((r) => (
+              <Chip key={r} label={t(`flags.reasons.${r}`)} selected={reason === r} onPress={() => setReason(r)} testID={`flag-reason-${r}`} />
+            ))}
+          </View>
+          <Text variant="small" color="textSecondary">
+            {t('flags.reasonHint')}
+          </Text>
           <FormError error={change.error} />
           <Button
             label={asking ? t(`flags.set.${asking}`) : ''}
             loading={change.isPending}
-            disabled={reason.trim().length < 3}
-            onPress={() => change.mutate({ kind: asking!, reason: reason.trim() }, { onSuccess: () => { close(); toast(t('flags.saved')); } })}
+            disabled={!reason}
+            onPress={() => change.mutate({ kind: asking!, reason }, { onSuccess: () => { close(); toast(t('flags.saved')); } })}
             testID="flag-save"
           />
         </View>
@@ -99,7 +107,7 @@ function FlagCard({ flag, idle, onRemove, busy }: { flag: CustomerFlag; idle: bo
       </View>
       <Text color="textSecondary">{t(`flags.hint.${flag.kind}`)}</Text>
       {idle ? <NoNumber testID="flag-idle" /> : null}
-      {flag.reason ? <Text testID="flag-why">{flag.reason}</Text> : null}
+      {flag.reason ? <Text testID="flag-why">{isFlagReason(flag.reason) ? t(`flags.reasons.${flag.reason}`) : flag.reason}</Text> : null}
       <Text variant="small" color="textSecondary" testID="flag-since">
         {[since, days ? t('common.durationD', { count: days }) : null, flag.set_by].filter(Boolean).join(' · ')}
       </Text>

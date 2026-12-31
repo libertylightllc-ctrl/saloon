@@ -152,11 +152,12 @@ export interface CustomerInput {
   preferences: string | null;
   notes: string | null;
   risk_flags: string[];
-  marketing_opt_in: boolean;
+  marketing_opt_in?: boolean;
   email?: string | null;
-  /** '1904-04-23' when the year isn't known. */
+  /** Day and month only: '1904-04-23'. */
   birthday?: string | null;
-  allergies?: string | null;
+  /** The product, not the reason. Not for salons in Qatar. */
+  avoid_products?: string | null;
   tags?: string[];
 }
 
@@ -244,7 +245,9 @@ export interface ClientCard {
     /** Release 5. The email only when the stylist may see phones; the birthday only for the book's users. */
     email?: string | null;
     birthday?: string | null;
+    /** An old allergy text; nobody can write a new one. */
     allergies?: string | null;
+    avoid_products?: string | null;
     tags?: string[] | null;
     visit_count: number;
     last_visit_at: string | null;

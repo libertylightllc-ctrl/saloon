@@ -12,12 +12,12 @@ jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
 
 type C = NonNullable<Dashboard['compliance']>;
-const none: C = { readiness: 50, attention: 0, expired: 0, missing: 0, missing_date: 0, evidence_missing: 0, due_soon: 0, soonest_days: null };
+const none: C = { readiness: 50, attention: 0, expired: 0, missing: 0, missing_date: 0, due_soon: 0, soonest_days: null };
 
 beforeAll(() => initI18n('en'));
 
 it('the case from the check: expires in 2 days and one missing', () => {
-  expect(compliancePill({ ...none, attention: 2, evidence_missing: 1, missing: 1, soonest_days: 2 }, i18n.t)).toEqual({
+  expect(compliancePill({ ...none, attention: 2, missing_date: 1, missing: 1, soonest_days: 2 }, i18n.t)).toEqual({
     status: 'due_soon',
     label: 'Expires In 2 Days',
   });
@@ -31,6 +31,5 @@ it('one day, today, and a passed date', () => {
 
 it('nothing expiring: the worst real status', () => {
   expect(compliancePill({ ...none, attention: 1, missing: 1 }, i18n.t).label).toBe('Missing');
-  expect(compliancePill({ ...none, attention: 1, evidence_missing: 1 }, i18n.t).label).toBe('Scan Missing');
   expect(compliancePill({ ...none, attention: 1, missing_date: 1 }, i18n.t).label).toBe('No Expiry Date');
 });

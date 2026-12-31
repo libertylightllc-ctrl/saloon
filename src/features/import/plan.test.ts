@@ -5,7 +5,7 @@ import { toTable } from './readFile';
 import { runImport, untilOnline } from './run';
 
 const LISTS: ImportLists = {
-  business_id: 'b', country_code: 'AE', currency: 'AED', timezone: 'Asia/Dubai', today: '2027-01-01', allergies: true, categories: ['Hair'],
+  business_id: 'b', country_code: 'AE', currency: 'AED', timezone: 'Asia/Dubai', today: '2027-01-01', categories: ['Hair'],
   services: [{ id: 'cut', name: 'Hair Cut', price_minor: 5000, duration_min: 30 }, { id: 'beard', name: 'Beard', price_minor: 3000, duration_min: 20 }],
   staff: [{ id: 'sara', name: 'Sara Sample' }, { id: 'omar', name: 'Omar Sample' }],
 };
@@ -44,10 +44,10 @@ test('one phone, two names: asked, whether the other is in Saloqo or in the file
   expect(tally(rows, results, answers)).toEqual({ fresh: 2, here: 2, open: 0, out: 0 });
 });
 
-test('allergies are not sent for a salon in Qatar', () => {
+test('health details are never sent, in no country', () => {
   const cells = [['Name', 'Allergies'], ['Huda Sample', 'Nuts']];
-  expect(make('customers', cells).rows[0]!.payload).toHaveProperty('allergies', 'Nuts');
-  expect(make('customers', cells, { ...LISTS, allergies: false }).rows[0]!.payload).not.toHaveProperty('allergies');
+  expect(make('customers', cells).rows[0]!.payload).not.toHaveProperty('allergies');
+  expect(JSON.stringify(make('customers', cells).rows)).not.toContain('Nuts');
 });
 
 test('a service at another price is asked; without a category column one is typed for all', () => {

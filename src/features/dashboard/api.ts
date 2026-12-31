@@ -45,7 +45,6 @@ export interface Dashboard {
     expired: number;
     missing: number;
     missing_date: number;
-    evidence_missing: number;
     due_soon: number;
     soonest_days: number | null;
   } | null;

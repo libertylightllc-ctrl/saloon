@@ -23,6 +23,7 @@ import {
 } from '@/ui';
 
 import { useCustomer, useSaveCustomer } from './api';
+import { useOffersDay } from './offers';
 import { birthdayDate, birthdayText, EMPTY_BIRTHDAY, tagsOf, tagsOk } from './birthday';
 import { BirthdayField } from './BirthdayField';
 import { phoneVerdict, usePhoneOwners, type PhoneOwner } from './phoneCheck';
@@ -39,15 +40,15 @@ const schemaFor = (country: string) =>
     preferences: z.string().trim().max(200),
     notes: z.string().trim().max(500),
     email: z.string().trim().max(254).refine((v) => !v || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), 'validation.email'),
-    birthday: z.object({ day: z.string(), month: z.string(), year: z.string() }).refine((v) => birthdayDate(v) !== undefined, 'validation.birthday'),
-    allergies: z.string().trim().max(300),
+    birthday: z.object({ day: z.string(), month: z.string() }).refine((v) => birthdayDate(v) !== undefined, 'validation.birthday'),
+    avoid: z.string().trim().max(300),
     tags: z.string().refine((v) => tagsOk(tagsOf(v)), 'validation.tags'),
     risk_flags: z.array(z.string()),
     marketing_opt_in: z.boolean(),
   });
 type Values = z.infer<ReturnType<typeof schemaFor>>;
-/** Hair colour's patch test has no place at a pet salon; one already set can still be taken off there. */
-const RISKS = ['allergy', 'patch_test'] as const;
+/** "Ask Which Products To Avoid" is not for salons in Qatar. Hair colour's patch test has no place at a pet salon. One already set can still be taken off. */
+const RISKS = ['ask_products', 'patch_test'] as const;
 
 export function CustomerFormScreen() {
   const { t } = useTranslation();
@@ -56,7 +57,8 @@ export function CustomerFormScreen() {
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { business } = useWorkspace();
-  const allergies = business.country_code !== 'QA';
+  const avoids = business.country_code !== 'QA';
+  const offersDay = useOffersDay();
   const existing = useCustomer(business.id, id);
   const save = useSaveCustomer(business.id);
   const form = useForm<Values>({
@@ -68,7 +70,7 @@ export function CustomerFormScreen() {
       notes: '',
       email: '',
       birthday: EMPTY_BIRTHDAY,
-      allergies: '',
+      avoid: '',
       tags: '',
       risk_flags: [],
       marketing_opt_in: false,
@@ -85,9 +87,10 @@ export function CustomerFormScreen() {
         notes: loaded.notes ?? '',
         email: loaded.email ?? '',
         birthday: birthdayText(loaded.birthday),
-        allergies: loaded.allergies ?? '',
+        avoid: loaded.avoid_products ?? '',
         tags: (loaded.tags ?? []).join(', '),
-        risk_flags: loaded.risk_flags,
+        // The old alert "Allergy" is the same question now.
+        risk_flags: [...new Set(loaded.risk_flags.map((f) => (f === 'allergy' ? 'ask_products' : f)))],
         marketing_opt_in: loaded.marketing_opt_in,
       });
     }
@@ -118,11 +121,13 @@ export function CustomerFormScreen() {
         notes: v.notes || null,
         email: v.email || null,
         birthday: birthdayDate(v.birthday) ?? null,
-        // Health details: not kept for salons in Qatar for now. Elsewhere they switch the Allergy alert on.
-        ...(allergies ? { allergies: v.allergies || null } : {}),
+        // The product, not the reason. Not kept for salons in Qatar.
+        ...(avoids ? { avoid_products: v.avoid || null } : {}),
         tags: tagsOf(v.tags),
-        risk_flags: allergies && v.allergies && !v.risk_flags.includes('allergy') ? [...v.risk_flags, 'allergy'] : v.risk_flags,
-        marketing_opt_in: v.marketing_opt_in,
+        // Written: nobody has to ask any more. An old alert keeps its own name while its old note is still there.
+        risk_flags: v.risk_flags.flatMap((f) => (f !== 'ask_products' ? [f] : loaded?.risk_flags.includes('allergy') ? (loaded.allergies || !v.avoid ? ['allergy'] : []) : v.avoid ? [] : [f])),
+        // Once the day of a yes is kept, it is said on the customer's page.
+        ...(offersDay && id ? {} : { marketing_opt_in: v.marketing_opt_in }),
       },
       {
         onSuccess: (saved) => {
@@ -177,7 +182,7 @@ export function CustomerFormScreen() {
       />
       <FormTextField control={form.control} name="email" label={t('customers.fields.email')} keyboardType="email-address" autoCapitalize="none" autoComplete="off" />
       <BirthdayField control={form.control} />
-      {allergies ? <FormTextField control={form.control} name="allergies" label={t('customers.fields.allergies')} hint={t('customers.fields.allergiesHint')} /> : null}
+      {avoids ? <FormTextField control={form.control} name="avoid" label={t('customers.fields.avoid')} hint={t('customers.fields.avoidHint')} /> : null}
       <FormTextField control={form.control} name="tags" label={t('customers.fields.tags')} hint={t('customers.fields.tagsHint', { context: mode })} />
       <FormTextField
         control={form.control}
@@ -188,6 +193,7 @@ export function CustomerFormScreen() {
         control={form.control}
         name="notes"
         label={t('customers.fields.notes')}
+        hint={t('customers.fields.notesHint')}
         multiline
       />
       <Controller
@@ -197,7 +203,7 @@ export function CustomerFormScreen() {
           <View style={styles.section}>
             <Text variant="bodyStrong">{t('customers.fields.risk')}</Text>
             <View style={styles.wrap}>
-              {RISKS.filter((flag) => flag !== 'patch_test' || mode !== 'pets' || field.value.includes(flag)).map((flag) => {
+              {RISKS.filter((flag) => (flag === 'patch_test' ? mode !== 'pets' : avoids) || field.value.includes(flag)).map((flag) => {
                 const on = field.value.includes(flag);
                 return (
                   <Chip
@@ -217,17 +223,19 @@ export function CustomerFormScreen() {
           </View>
         )}
       />
-      <Controller
-        control={form.control}
-        name="marketing_opt_in"
-        render={({ field }) => (
-          <SwitchRow
-            label={t('customers.fields.marketing')}
-            value={field.value}
-            onChange={field.onChange}
-          />
-        )}
-      />
+      {offersDay && id ? null : (
+        <Controller
+          control={form.control}
+          name="marketing_opt_in"
+          render={({ field }) => (
+            <SwitchRow
+              label={t('customers.fields.marketing')}
+              value={field.value}
+              onChange={field.onChange}
+            />
+          )}
+        />
+      )}
       <FormError error={save.error} />
     </View>
   );

@@ -25,7 +25,6 @@ export const DOC_STATUS: Record<DocStatus, StatusKey> = {
   expired: 'expired',
   missing: 'overdue',
   missing_date: 'low',
-  evidence_missing: 'pending_approval',
 };
 
 /** Template document names in the app language; the owner's own records keep their name. */

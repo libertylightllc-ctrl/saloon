@@ -42,9 +42,9 @@ real('real Excel files', () => {
     expect(t).toMatchObject({ kind: 'xlsx', headings: ['الاسم', 'رقم الجوال', 'تاريخ الميلاد', 'ملاحظات'], lines: [4, 5, 6, 7] });
     const { fields } = matchColumns('customers', t.headings, t.rows);
     const people = t.rows.map((r, i) => customerRow(i + 1, fields, r, { country: 'AE', order: 'dmy' }));
-    expect(people[0]).toMatchObject({ name: 'نورة مثال', phone: '+971 50 000 0004', birthday: '1990-04-23', notes: 'تفضل الصباح', problems: [] });
+    expect(people[0]).toMatchObject({ name: 'نورة مثال', phone: '+971 50 000 0004', birthday: '1904-04-23', notes: 'تفضل الصباح', problems: [] });
     // Excel writes a whole number this way too: nothing is lost here.
-    expect(people[1]).toMatchObject({ phone: '+971 50 000 0005', birthday: '1988-01-31', notes: undefined, problems: [] });
+    expect(people[1]).toMatchObject({ phone: '+971 50 000 0005', birthday: '1904-01-31', notes: undefined, problems: [] });
     // Here the last digits are gone, as a number and as text: never guessed.
     expect(people[2]).toMatchObject({ phone: undefined, problems: ['phone_excel'] });
     expect(people[3]).toMatchObject({ phone: undefined, problems: ['phone_excel'] });

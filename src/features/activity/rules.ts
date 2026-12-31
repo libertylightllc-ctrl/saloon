@@ -307,6 +307,9 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'adjustmentRecorded', en: '{kind:kind} {amount:money} for {name}{note?}', parts: { note: ': {note}' } },
   { key: 'adjustmentReversed', en: 'Reversed {kind:kind} {amount:money}: {reason}' },
   { key: 'wpsAdded', en: 'Added WPS transfer proof' },
+  { key: 'wpsSent', en: 'Marked a WPS transfer as sent' },
+  { key: 'wpsNotSent', en: 'Marked a WPS transfer as not sent' },
+  { key: 'oldAllergyRemoved', en: 'Removed the old allergy note of {name}' },
 
   // Attendance
   {

@@ -2741,6 +2741,7 @@ export type Database = {
       customers: {
         Row: {
           allergies: string | null;
+          avoid_products: string | null;
           birthday: string | null;
           business_id: string;
           created_at: string;
@@ -2760,6 +2761,9 @@ export type Database = {
           no_show_count: number;
           notes: string | null;
           number: number;
+          offers_stopped_on: string | null;
+          offers_yes_by: string | null;
+          offers_yes_on: string | null;
           phone: string | null;
           phone_digits: string | null;
           preferences: string | null;
@@ -2770,6 +2774,7 @@ export type Database = {
         };
         Insert: {
           allergies?: string | null;
+          avoid_products?: string | null;
           birthday?: string | null;
           business_id: string;
           created_at?: string;
@@ -2789,6 +2794,9 @@ export type Database = {
           no_show_count?: number;
           notes?: string | null;
           number?: number;
+          offers_stopped_on?: string | null;
+          offers_yes_by?: string | null;
+          offers_yes_on?: string | null;
           phone?: string | null;
           phone_digits?: never;
           preferences?: string | null;
@@ -2799,6 +2807,7 @@ export type Database = {
         };
         Update: {
           allergies?: string | null;
+          avoid_products?: string | null;
           birthday?: string | null;
           business_id?: string;
           created_at?: string;
@@ -2818,6 +2827,9 @@ export type Database = {
           no_show_count?: number;
           notes?: string | null;
           number?: number;
+          offers_stopped_on?: string | null;
+          offers_yes_by?: string | null;
+          offers_yes_on?: string | null;
           phone?: string | null;
           phone_digits?: never;
           preferences?: string | null;
@@ -6805,6 +6817,8 @@ export type Database = {
           licence_number: string;
           licence_reminded_for: string | null;
           new_plans_on: boolean;
+          offers_day_on: boolean;
+          papers_until: string | null;
           pay_link_url: string | null;
           pay_note: string | null;
           pilot_free_days: number;
@@ -6850,6 +6864,8 @@ export type Database = {
           licence_number?: string;
           licence_reminded_for?: string | null;
           new_plans_on?: boolean;
+          offers_day_on?: boolean;
+          papers_until?: string | null;
           pay_link_url?: string | null;
           pay_note?: string | null;
           pilot_free_days?: number;
@@ -6895,6 +6911,8 @@ export type Database = {
           licence_number?: string;
           licence_reminded_for?: string | null;
           new_plans_on?: boolean;
+          offers_day_on?: boolean;
+          papers_until?: string | null;
           pay_link_url?: string | null;
           pay_note?: string | null;
           pilot_free_days?: number;
@@ -11971,6 +11989,10 @@ export type Database = {
         Args: { p_date: string; p_id: string };
         Returns: Record<string, unknown>;
       };
+      mark_wps_sent: { Args: { p_line: string; p_sent: boolean }; Returns: undefined };
+      old_papers: { Args: { p_business: string }; Returns: Json };
+      remove_old_allergy: { Args: { p_branch: string; p_customer: string }; Returns: undefined };
+      set_offers: { Args: { p_branch: string; p_customer: string; p_yes: boolean }; Returns: undefined };
       merge_customers: {
         Args: { p_branch: string; p_drop: string; p_keep: string };
         Returns: Json;

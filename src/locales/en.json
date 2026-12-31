@@ -329,9 +329,9 @@
       "billsSub": "{{amount}} to pay",
       "payrollPending": "Payroll {{month}} waiting for approval",
       "payrollPendingSub": "Check it and approve to pay",
-      "wpsMissing": "{{count}} salaries need WPS proof",
-      "wpsMissing_one": "{{count}} salary needs WPS proof",
-      "wpsMissingSub": "Target: 85% proven by day 5",
+      "wpsMissing": "{{count}} salaries wait for the bank transfer tick",
+      "wpsMissing_one": "{{count}} salary waits for the bank transfer tick",
+      "wpsMissingSub": "Target: 85% sent by day 5",
       "compliance": "{{count}} compliance records need attention",
       "compliance_one": "{{count}} compliance record needs attention",
       "complianceSub": "Inspection readiness {{pct}}%",
@@ -655,17 +655,19 @@
       "birthday": "Birthday",
       "day": "Day",
       "month": "Month",
-      "year": "Year (Optional)",
-      "allergies": "Allergies",
-      "allergiesHint": "Also shows the Allergy alert.",
       "tags": "Tags",
       "tagsHint": "Put a comma between them: VIP, Bride",
-      "tagsHint_pets": "Put a comma between them: VIP, Two dogs"
+      "tagsHint_pets": "Put a comma between them: VIP, Two dogs",
+      "avoid": "Products To Avoid",
+      "avoidHint": "Write only the product, not the reason. For example: no ammonia colour.",
+      "notesHint": "No health details, please.",
+      "birthdayHint": "Day and month only."
     },
     "risk": {
-      "allergy": "Allergy",
+      "allergy": "Ask Which Products To Avoid",
       "patch_test": "Needs Patch Test",
-      "no_show": "Past No-show"
+      "no_show": "Past No-show",
+      "ask_products": "Ask Which Products To Avoid"
     },
     "mine": "My Clients",
     "mine_pets": "My Pet Parents",
@@ -714,7 +716,27 @@
     "phoneTakenHint": "Save anyway if they share a family phone.",
     "openProfile": "Open Profile",
     "saveAnyway": "Save Anyway",
-    "member": "Member"
+    "member": "Member",
+    "oldAllergy": {
+      "title": "Old Allergy Note",
+      "body": "Your team still sees this. Write the product to avoid, then remove the old note.",
+      "write": "Write Product To Avoid",
+      "remove": "Remove Old Note",
+      "sure": "Remove the old note? It can’t be brought back.",
+      "removed": "Old note removed",
+      "list": "Old Allergy Notes: {{n}}"
+    },
+    "offers": {
+      "title": "Offers",
+      "yes": "Said yes on {{date}}",
+      "by": "saved by {{name}}",
+      "stopped": "Said no on {{date}}",
+      "notAsked": "Not asked yet",
+      "stop": "Stop Offers",
+      "stoppedToast": "Offers stopped",
+      "say": "They Said Yes",
+      "savedToast": "Their yes is saved"
+    }
   },
   "more": {
     "find": "Find A Page",
@@ -947,7 +969,7 @@
         },
         "staff": {
           "title": "Staff, Attendance And Pay",
-          "body": "Rosters, clock-in with late flags, commission, advances and payroll, with salary proof for local wage systems, such as WPS in the UAE."
+          "body": "Rosters, clock-in with late flags, commission, advances and payroll, with a tick for salaries sent through local wage systems, such as WPS in the UAE."
         },
         "compliance": {
           "title": "Never Miss A Renewal",
@@ -1751,7 +1773,12 @@
     "app_key_not_readable": "Saloqo cannot read your app’s key at Supabase, so no code can be checked. Trying again, a backup code or the reset line will not help. Use part 3 of “The Way Back”: it opens the Console with your salon login.",
     "sign_in_again": "Please sign in again first.",
     "code_needed": "Please type the code of your authenticator app first.",
-    "login_has_salon": "This login has a salon. The Console takes only a login without one."
+    "login_has_salon": "This login has a salon. The Console takes only a login without one.",
+    "allergies_closed": "Saloqo no longer keeps allergies. Open the app again and write products to avoid.",
+    "papers_closed": "Saloqo keeps only the dates of papers, no copies and no numbers. Open the app again to see the new page.",
+    "avoid_first": "Write the product to avoid first, then remove the old note.",
+    "reason_from_list": "Choose a reason from the list.",
+    "allergies_not_kept": "Products to avoid are not kept for salons in Qatar for now."
   },
   "sales": {
     "title": "Sales",
@@ -1937,12 +1964,11 @@
       "openingCash": "Amount",
       "lateGrace": "Late After (minutes)",
       "lateGraceHint": "Clocking in this long after the roster start counts as late.",
-      "hygienePhoto": "Hygiene log needs a photo",
-      "hygienePhotoHint": "Whoever signs the daily checklist must add a photo.",
       "openDays": "Open Days",
       "openDaysHint": "Bookings can be made at any time on these days. Once staff have shifts, only shift times are offered.",
       "reminderNote": "Reminder Note (optional)",
-      "reminderNoteHint": "Added to the end of every booking message, for example where to park."
+      "reminderNoteHint": "Added to the end of every booking message, for example where to park.",
+      "noPeople": "Only your shop, products or pets. No people in the picture, please."
     },
     "openingCash": "Opening Cash",
     "openingCashHint": "Cash in the drawer when you started using the app. Set once.",
@@ -2686,7 +2712,7 @@
       "salaryHint": "Only you and the accountant see this.",
       "commission": "Commission %",
       "commissionHint": "On services, after discount and without {{tax}}. Never on tips: the whole tip goes to them.",
-      "wpsHint": "Salary goes through the bank; payroll asks for the transfer proof.",
+      "wpsHint": "Salary goes through the bank; payroll asks you to tick when it is sent.",
       "phone": "Phone",
       "startedOn": "Start Date",
       "startedOnHint": "Base pay in the first month counts from this day.",
@@ -2843,11 +2869,10 @@
     "paidToast": "{{name}} paid",
     "wps": {
       "na": "Not On WPS",
-      "required": "WPS Proof Needed",
-      "proven": "WPS Proven"
+      "required": "Bank Transfer Not Ticked",
+      "proven": "Bank Transfer Sent"
     },
-    "wpsHint": "Add the bank transfer screenshot or PDF for this salary.",
-    "wpsAdded": "WPS proof added",
+    "wpsHint": "Tick this when the bank has sent the salary. Keep the bank’s paper in your shop: Saloqo needs no copy.",
     "kinds": {
       "bonus": "Bonus",
       "deduction": "Deduction",
@@ -2906,7 +2931,10 @@
       "title": "Out of date: worked out {{date}}",
       "commission": "Commission is now {{now}}, here {{here}}.",
       "net": "Net pay is now {{now}}, here {{here}}."
-    }
+    },
+    "wpsMark": "Mark As Sent",
+    "wpsUndo": "Not Sent After All",
+    "wpsSaved": "Saved"
   },
   "myPay": {
     "title": "My Pay",
@@ -2946,7 +2974,6 @@
       "due_soon": "Due Soon",
       "expired": "Expired",
       "missing_date": "No Expiry Date",
-      "evidence_missing": "Scan Missing",
       "missing": "Missing"
     },
     "holders": {
@@ -2955,32 +2982,27 @@
       "employee": "Staff Member"
     },
     "readiness": "Inspection Readiness",
-    "readinessSub": "{{ok}} of {{total}} records valid with scans",
+    "readinessSub": "{{ok}} of {{total}} papers valid today",
     "addOther": "Add Another Record",
     "salon": "Salon",
     "staff": "Staff",
-    "noNumber": "No number yet",
     "expiresOn": "Expires {{date}} · {{count}} days",
     "expiredOn": "Expired {{date}}",
-    "noDocument": "Nothing recorded yet. Add the number, dates and a scan.",
+    "noDocument": "Nothing saved yet. Add the dates.",
     "addDetails": "Add Details",
     "renew": "Renew",
     "renewHint": "Renewing keeps the old version in the history.",
     "renewed": "Renewed",
     "saved": "Saved",
-    "addEvidenceHint": "Add a photo or scan of the document.",
-    "evidenceAdded": "Scan added",
     "versions": "Versions",
-    "versionLine": "Version {{n}} · {{number}}",
+    "versionLine": "Version {{n}}",
     "current": "Current",
     "fields": {
       "name": "Record Name",
-      "number": "Number",
-      "issued": "Issued",
-      "expires": "Expires",
+      "issued": "Start Date (Optional)",
+      "expires": "End Date",
       "cost": "Renewal Cost",
       "reminder": "Remind Me (days before)",
-      "evidence": "Scan Or Photo",
       "version": "Version",
       "localName": "Name In Your City",
       "localNameHint": "What your municipality calls this approval. Lists and the inspection binder show it."
@@ -2998,8 +3020,6 @@
         "crates_cleaned": "Crates Cleaned"
       },
       "note": "Note (optional)",
-      "photoRequired": "A photo is required (Settings).",
-      "photoOptional": "A photo is optional.",
       "sign": "Sign The Log",
       "signed": "Hygiene log signed",
       "signedBy": "Signed By {{name}}",
@@ -3017,7 +3037,7 @@
     },
     "wps": {
       "title": "WPS",
-      "proven": "{{proven}} of {{required}} salaries proven",
+      "proven": "{{proven}} of {{required}} salaries ticked as sent",
       "target": "Target {{pct}}% By Day 5",
       "none": "No paid payroll month yet."
     },
@@ -3043,7 +3063,24 @@
     "restore": "Put Back",
     "restored": "Back on the register",
     "actionsFor": "Actions for {{name}}",
-    "expiresOn_one": "Expires {{date}} · {{count}} day"
+    "expiresOn_one": "Expires {{date}} · {{count}} day",
+    "onlyDates": "Keep the originals in your shop. Saloqo only reminds you.",
+    "old": {
+      "title": "We No Longer Keep Copies Of Papers",
+      "body": "Old copies and numbers here: {{n}}. Please download them by {{date}}. Your dates and reminders stay.",
+      "bodyNow": "Old copies and numbers here: {{n}}. Please download them now. Your dates and reminders stay.",
+      "see": "See My Old Copies",
+      "screen": "Old Copies",
+      "download": "Download",
+      "none": "No old copies here.",
+      "number": "Number {{number}}",
+      "kinds": {
+        "hygiene": "Hygiene Photo",
+        "wps": "Salary Transfer Proof",
+        "other": "Other File",
+        "paper": "Paper"
+      }
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -5228,7 +5265,8 @@
       "hours": "Support hours: {{hours}}",
       "phone": "Phone: {{phone}}",
       "email": "Email: {{email}}"
-    }
+    },
+    "who": "Who We Are"
   },
   "booking": {
     "title": "Book An Appointment",
@@ -6469,6 +6507,15 @@
     },
     "flagNoDeposit": {
       "text": "Deposit no longer required: {{name}}"
+    },
+    "wpsSent": {
+      "text": "Marked a WPS transfer as sent"
+    },
+    "wpsNotSent": {
+      "text": "Marked a WPS transfer as not sent"
+    },
+    "oldAllergyRemoved": {
+      "text": "Removed the old allergy note of {{name}}"
     }
   },
   "ownerEmail": {
@@ -8670,7 +8717,8 @@
       "refused": {
         "card": "Card numbers are never imported",
         "password": "Passwords are never imported",
-        "review": "Reviews are not imported"
+        "review": "Reviews are not imported",
+        "health": "Left out: Saloqo keeps no health details. You can write products to avoid on the customer later."
       },
       "field": {
         "name": "Name",
@@ -8681,7 +8729,6 @@
         "email": "Email",
         "birthday": "Birthday",
         "notes": "Notes",
-        "allergies": "Allergies",
         "tags": "Tags",
         "offers": "Agreed To Offers",
         "service": "Service",
@@ -8729,8 +8776,9 @@
       "offersTick": "These customers agreed to get offers from my salon",
       "offersHint": "Without the tick, everyone comes in as \"no\". Fresha says yes by itself for customers imported into it, so its yes is not proof.",
       "currency": "The prices are in {{file}}, but your salon uses {{salon}}. Nothing is converted. Change the prices in the file, then choose it again.",
-      "noAllergies": "Allergies are not imported for salons in Qatar.",
-      "continue": "Continue"
+      "continue": "Continue",
+      "offersOn": "When Did They Say Yes?",
+      "offersOnHint": "One day for everyone in this file. Without a day they come in as \"not asked yet\"."
     },
     "names": {
       "hint": "These are in coming bookings, but not in your salon's lists. Choose what each one is.",
@@ -9167,13 +9215,18 @@
     },
     "noNumber": "This block can't work yet: the customer has no valid phone number. It starts as soon as you add one.",
     "reason": "Reason",
-    "reasonHint": "Only the owner and managers see it. Write facts only: the customer may ask to read it.",
+    "reasonHint": "Only the owner and managers see it.",
     "since": "Since {{date}}",
     "suggest": "{{count}} bookings missed. You can require a deposit or block online booking.",
     "suggest_one": "{{count}} booking missed. You can require a deposit or block online booking.",
     "bookNote": "Deposit Required: take a deposit before you keep the time.",
     "saved": "Flag saved",
-    "removed": "Flag removed"
+    "removed": "Flag removed",
+    "reasons": {
+      "missed_visits": "Missed Visits",
+      "late_cancellation": "Late Cancellation",
+      "other": "Other"
+    }
   },
   "policy": {
     "title": "Cancellation Policy",

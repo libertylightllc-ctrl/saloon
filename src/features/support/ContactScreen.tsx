@@ -3,10 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { brand } from '@/config/brand';
+import { useSiteCompany } from '@/features/company/api';
+import { addressLine, operatorLine } from '@/features/company/text';
 import { SiteFooter } from '@/features/landing/SiteFooter';
 import { usePageMeta } from '@/lib/pageMeta';
 import { spacing } from '@/theme';
-import { HeaderBand, Screen, Text, TextField } from '@/ui';
+import { HeaderBand, Screen, SectionHeader, Text, TextField } from '@/ui';
 
 import { guestToken, useGuestSend, useGuestThread } from './api';
 import { ChatView } from './ChatView';
@@ -18,7 +20,9 @@ import { useGuestFaq } from './faqAudience';
  * stays on this device: coming back here shows the answers.
  */
 export function ContactScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const company = useSiteCompany().data;
+  const who = [operatorLine(company, t, i18n.language), addressLine(company, t, i18n.language)].filter(Boolean);
   usePageMeta(t('meta.contact.title'), t('meta.contact.description'));
   const [token, setToken] = useState<string | null>(null);
   useEffect(() => {
@@ -79,6 +83,16 @@ export function ContactScreen() {
         <Text variant="small" color="textSecondary">
           {t('support.attachedGuest')}
         </Text>
+        {who.length ? (
+          <View style={styles.who} testID="contact-who">
+            <SectionHeader title={t('support.who')} />
+            {who.map((line) => (
+              <Text key={line} color="textSecondary" selectable>
+                {line}
+              </Text>
+            ))}
+          </View>
+        ) : null}
       </View>
     </Screen>
   );
@@ -86,4 +100,5 @@ export function ContactScreen() {
 
 const styles = StyleSheet.create({
   body: { gap: spacing.lg },
+  who: { gap: spacing.sm },
 });

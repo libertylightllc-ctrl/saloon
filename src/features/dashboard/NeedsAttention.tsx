@@ -258,11 +258,11 @@ const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0, gap: 2 },
 });
 
-const COMPLIANCE_ORDER = ['expired', 'missing', 'evidence_missing', 'missing_date', 'due_soon'] as const;
+const COMPLIANCE_ORDER = ['expired', 'missing', 'missing_date', 'due_soon'] as const;
 
 /**
  * The compliance line's pill (owner's app check A4): "Expired" only when a date has passed; otherwise the nearest
- * expiry ("Expires in 2 days"), then a record never entered, a missing scan, a missing date.
+ * expiry ("Expires in 2 days"), then a record never entered, a missing date.
  */
 export function compliancePill(c: NonNullable<Dashboard['compliance']>, t: TFunction): { status: StatusKey; label?: string } {
   if (c.expired > 0) return { status: 'expired' };

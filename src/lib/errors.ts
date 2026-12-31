@@ -46,6 +46,8 @@ export const ERROR_CODES = [
   // Bring Your Data (Release 5).
   'import_running', 'currency_differs', 'no_rows', 'too_many_rows', 'invalid_import', 'invalid_rows', 'undo_closed',
   'consent_required', 'invalid_file', 'too_many_files', 'invalid_birthday', 'invalid_tags',
+  // The Safe Way: only dates of papers, products instead of allergies, a reason from the list.
+  'allergies_closed', 'papers_closed', 'avoid_first', 'reason_from_list',
   // Opening balances (Release 5B).
   'file_already_in', 'tax_answer_required', 'tax_check_required', 'opening_balance', 'not_opening_balance', 'too_much_given_back',
   // Pet Grooming (Release 6).

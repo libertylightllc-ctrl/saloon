@@ -29,7 +29,7 @@ describe('files of other apps', () => {
     expect(m.fields).toEqual(['name', 'firstName', 'lastName', 'phone', 'email', 'birthday', 'notes', 'offers', null]);
     expect(m.refused).toEqual([{ column: 8, why: 'card' }]);
     const [aisha, omar] = people(t);
-    expect(aisha).toMatchObject({ name: 'Aisha Sample', phone: '+971 50 000 0001', birthday: '1990-04-23', notes: 'Likes the window seat, tea', offers: true, problems: [] });
+    expect(aisha).toMatchObject({ name: 'Aisha Sample', phone: '+971 50 000 0001', birthday: '1904-04-23', notes: 'Likes the window seat, tea', offers: true, problems: [] });
     expect(omar).toMatchObject({ phone: '+971 50 000 0002', email: 'omar@example.com', notes: 'Said "short on the sides"', offers: undefined, problems: [] });
   });
 
@@ -37,7 +37,7 @@ describe('files of other apps', () => {
     const t = await read(BOOKSY);
     expect(matchColumns('customers', t.headings, t.rows).refused).toEqual([{ column: 5, why: 'review' }]);
     const [lina, yousef] = people(t);
-    expect(lina).toMatchObject({ phone: '+971 50 000 0003', birthday: '1985-04-23', tags: ['VIP', 'Bride'] });
+    expect(lina).toMatchObject({ phone: '+971 50 000 0003', birthday: '1904-04-23', tags: ['VIP', 'Bride'] });
     expect(yousef).toMatchObject({ name: 'Yousef Sample', phone: undefined, problems: ['phone_excel'] });
   });
 
@@ -46,8 +46,8 @@ describe('files of other apps', () => {
     const t = await readImportFile(xlsx, 'AE');
     expect(t).toMatchObject({ kind: 'xlsx', lines: [4, 5] });
     const [noura, salem] = people(t);
-    expect(noura).toMatchObject({ name: 'نورة مثال', phone: '+971 50 000 0004', birthday: '1990-04-23', notes: 'تفضل الصباح' });
-    expect(salem).toMatchObject({ phone: '+971 50 000 0005', birthday: '1988-01-31', problems: [] });
+    expect(noura).toMatchObject({ name: 'نورة مثال', phone: '+971 50 000 0004', birthday: '1904-04-23', notes: 'تفضل الصباح' });
+    expect(salem).toMatchObject({ phone: '+971 50 000 0005', birthday: '1904-01-31', problems: [] });
   });
 
   test('an Indian list and a UK list keep their countries', async () => {
@@ -167,7 +167,7 @@ describe('values', () => {
     expect(readDay('30/02/2026', 'dmy')).toBeNull();
     expect(readDay('3 April', 'dmy')).toBeNull();
     expect(readBirthday('3 April', 'dmy').value).toBe('1904-04-03');
-    expect(readBirthday('03.04.90', 'dmy').value).toBe('1990-04-03');
+    expect(readBirthday('03.04.90', 'dmy').value).toBe('1904-04-03');
     expect(readBirthday('01/01/2099', 'dmy').problem).toBe('invalid_birthday');
   });
   test('times', () => {

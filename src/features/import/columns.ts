@@ -8,14 +8,14 @@ import { simple } from './headings';
 export type ImportKind = 'customers' | 'services' | 'bookings' | BalanceKind;
 export type Field =
   | BalanceField
-  | 'name' | 'firstName' | 'lastName' | 'phone' | 'dialCode' | 'email' | 'birthday' | 'notes' | 'allergies' | 'tags' | 'offers'
+  | 'name' | 'firstName' | 'lastName' | 'phone' | 'dialCode' | 'email' | 'birthday' | 'notes' | 'tags' | 'offers'
   | 'service' | 'category' | 'price' | 'duration' | 'date' | 'time' | 'staff' | 'status';
 /** Never imported, whatever it holds: the owner is told the column was left out. */
-export type Refused = 'card' | 'password' | 'review';
+export type Refused = 'card' | 'password' | 'review' | 'health';
 export type Guess = { field: Field } | { refused: Refused } | null;
 
 export const FIELDS: Record<ImportKind, readonly Field[]> = {
-  customers: ['name', 'firstName', 'lastName', 'phone', 'dialCode', 'email', 'birthday', 'notes', 'allergies', 'tags', 'offers'],
+  customers: ['name', 'firstName', 'lastName', 'phone', 'dialCode', 'email', 'birthday', 'notes', 'tags', 'offers'],
   services: ['service', 'category', 'price', 'duration'],
   bookings: ['date', 'time', 'name', 'firstName', 'lastName', 'phone', 'dialCode', 'email', 'service', 'staff', 'price', 'duration', 'status', 'notes'],
   ...BALANCE_FIELDS,
@@ -25,6 +25,8 @@ const REFUSED: [Refused, RegExp][] = [
   ['card', /\b(credit|debit|payment|bank|saved)? ?cards? ?(number|no|num|holder|expiry|details|on file)\b|(?<!(gift|loyalty|member|membership) )\b(cards?|cvv|cvc|iban|expiry date)$|^(cvv|cvc)|رقم البطاقة/],
   ['password', /\b(password|passcode|pin code|pwd)\b|كلمة (المرور|السر)/],
   ['review', /\b(reviews?|ratings?|stars|feedback)\b|تقييم/],
+  // Saloqo keeps no health details of a person.
+  ['health', /^allerg(y|ies)( details| notes)?$|^(الحساسية|حساسية)$|^एलर्जी$|^الرجی$|^alergias?$/],
 ];
 
 // The whole heading, in order: the first that fits wins. English, Arabic, Hindi, Urdu, French, Spanish and Portuguese.
@@ -35,7 +37,6 @@ const WORDS: [Field, RegExp][] = [
   ['phone', /^(primary |client |customer |contact )?(mobile|phone|telephone|tel|cell|whatsapp|contact)( ?(phone|number|no|num|1))?$|^(رقم )?(الهاتف|الجوال|الموبايل|هاتف|جوال|موبايل)( المحمول)?$|^(मोबाइल|फ़ोन|फोन)( नंबर)?$|^(موبائل|فون)( نمبر)?$|^telefono?( movil)?$|^telefone$|^celular$|^portable$/],
   ['email', /^(client |customer |primary )?e ?mail( address| id)?$|^(البريد الالكتروني|البريد الإلكتروني|ايميل)$|^ईमेल$|^ای میل$|^correo( electronico)?$|^courriel$/],
   ['birthday', /^(client |customer )?(birthday|birth ?date|date of birth|dob|bday)$|^تاريخ (الميلاد|ميلاد)$|^जन्म ?तिथि$|^تاریخ پیدائش$|^date de naissance$|^fecha de nacimiento$|^data de nascimento$/],
-  ['allergies', /^allerg(y|ies)( details| notes)?$|^(الحساسية|حساسية)$|^एलर्जी$|^الرجی$|^alergias?$/],
   ['offers', /^(accepts?|allows?|receives?) (sms |email )?(marketing|offers)$|marketing (consent|opt ?in|notifications|permission)|^(newsletter|opt ?in|marketing|offers)$/],
   ['status', /^(appointment |booking )?status$|^(الحالة|حالة الحجز)$|^स्थिति$|^estado$|^statut$/],
   ['staff', /^(staff|team|employee|stylist|barber|provider|therapist|resource|with)( member)?( name)?$|^(الموظف|الحلاق|المصفف|اسم الموظف)$|^स्टाफ$|^(empleado|employe|profissional)$/],

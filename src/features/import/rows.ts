@@ -13,9 +13,10 @@ export interface CustomerRow {
   email?: string;
   birthday?: string;
   notes?: string;
-  allergies?: string;
   tags?: string[];
   offers?: boolean;
+  /** The day they said yes, once for the whole file. */
+  offers_on?: string;
 }
 export type Built<T> = T & { row: number; problems: RowProblem[] };
 export interface Options {
@@ -42,7 +43,6 @@ export function customerRow(row: number, fields: readonly (Field | null)[], valu
   return {
     row, name: cut(name, 80), phone: take(readPhone(at('phone'), o.country, at('dialCode'))), email: take(readEmail(at('email'))),
     birthday: take(readBirthday(at('birthday'), o.order)), notes: cut(at('notes'), 2000) || undefined,
-    allergies: /^(no|none|n\/a|nil|-|لا|لا يوجد)$/i.test(at('allergies')) ? undefined : cut(at('allergies'), 300) || undefined,
     tags: tags.length ? tags : undefined, offers: readYes(at('offers')) || undefined, problems,
   };
 }

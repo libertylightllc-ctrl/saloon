@@ -15,6 +15,11 @@ import { batchLoader } from './batch';
 export type FlagKind = 'deposit' | 'blocked';
 export const FLAG_KINDS: readonly FlagKind[] = ['deposit', 'blocked'];
 
+/** The only reasons there are: no free text about a customer. */
+export const FLAG_REASONS = ['missed_visits', 'late_cancellation', 'other'] as const;
+export type FlagReason = (typeof FLAG_REASONS)[number];
+export const isFlagReason = (r: string | undefined): r is FlagReason => (FLAG_REASONS as readonly string[]).includes(r ?? '');
+
 export interface CustomerFlag {
   customer_id: string;
   kind: FlagKind;
@@ -71,7 +76,7 @@ export function useChangeFlag(customerId: string) {
   const { business, branch } = useWorkspace();
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async ({ kind, reason }: { kind: FlagKind; reason: string | null }) => {
+    mutationFn: async ({ kind, reason }: { kind: FlagKind; reason: FlagReason | null }) => {
       const who = { p_branch: branch.id, p_customer: customerId, p_kind: kind };
       const { error } = reason === null ? await supabase.rpc('drop_customer_flag', who) : await supabase.rpc('set_customer_flag', { ...who, p_reason: reason });
       if (error) throw error;

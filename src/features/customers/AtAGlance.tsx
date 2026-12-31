@@ -8,28 +8,35 @@ import { useDates } from '@/lib/useDates';
 import { semantic, spacing, useTheme } from '@/theme';
 import { Card, FitText, Icon, StatusPill, Text } from '@/ui';
 
-export function CareLine({ allergies, flags }: { allergies?: string | null; flags: readonly string[] }) {
+export function CareLine({ avoid, allergies, flags }: { avoid?: string | null; allergies?: string | null; flags: readonly string[] }) {
   const { t, i18n } = useTranslation();
   const { radius } = useTheme();
-  // The alert "Allergy" says nothing more once the allergies themselves are there.
-  const others = allergies ? flags.filter((f) => f !== 'allergy') : flags;
+  // "Ask Which Products To Avoid" says nothing more once the product, or an old note, is there. The old alert "Allergy"
+  // means the same question now, so both are one.
+  const asks = flags.some((f) => f === 'allergy' || f === 'ask_products') && !avoid && !allergies;
+  const others = [...(asks ? ['ask_products'] : []), ...flags.filter((f) => f !== 'allergy' && f !== 'ask_products')];
+  const lines = [
+    avoid ? { id: 'customer-avoid', text: labelled(t('customers.fields.avoid'), avoid, i18n.language) } : null,
+    allergies ? { id: 'customer-allergies', text: labelled(t('customers.oldAllergy.title'), allergies, i18n.language) } : null,
+  ].filter((l) => l !== null);
   return (
     <>
-      {allergies ? (
+      {lines.map((line) => (
         <View
+          key={line.id}
           style={[styles.care, { backgroundColor: semantic.warning.surface, borderColor: semantic.warning.border, borderRadius: radius.md }]}
-          testID="customer-allergies"
+          testID={line.id}
         >
           <Icon name="alert" size={20} color={semantic.warning.pressed} />
           <Text weight="semibold" style={[styles.flex, { color: semantic.warning.pressed }]}>
-            {labelled(t('customers.fields.allergies'), allergies, i18n.language)}
+            {line.text}
           </Text>
         </View>
-      ) : null}
+      ))}
       {others.length ? (
         <View style={styles.wrap}>
           {others.map((f) => (
-            <StatusPill key={f} tone="warning" label={t(`customers.risk.${f}` as 'customers.risk.allergy')} />
+            <StatusPill key={f} tone="warning" label={t(`customers.risk.${f}` as 'customers.risk.ask_products')} />
           ))}
         </View>
       ) : null}

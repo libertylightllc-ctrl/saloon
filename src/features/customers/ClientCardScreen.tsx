@@ -64,7 +64,7 @@ export function ClientCardScreen({ id }: { id: string }) {
           <View style={styles.body}>
             <Profile name={customer.name} phone={customer.phone} number={number} member={member} />
             <QuickTiles customer={customer} mayBook={can(role, 'book', rules)} />
-            <CareLine allergies={customer.allergies} flags={customer.risk_flags} />
+            <CareLine avoid={customer.avoid_products} allergies={customer.allergies} flags={customer.risk_flags} />
             <VisitNumbers visits={customer.visit_count} last={customer.last_visit_at} />
             <CustomerPets customerId={customer.id} />
             <CustomerBoxes customer={customer} />

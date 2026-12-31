@@ -1,28 +1,25 @@
-/** A birthday as three small boxes. The year is often not known: it is then kept as 1904 and never shown. */
+/** A birthday is a day and a month. The year is never asked or kept: the date has 1904, which has a 29 February. */
 export const NO_YEAR = 1904;
 
 export interface BirthdayText {
   day: string;
   month: string;
-  year: string;
 }
-export const EMPTY_BIRTHDAY: BirthdayText = { day: '', month: '', year: '' };
+export const EMPTY_BIRTHDAY: BirthdayText = { day: '', month: '' };
 
 export function birthdayText(birthday: string | null | undefined): BirthdayText {
-  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(birthday ?? '');
-  return m ? { day: String(Number(m[3])), month: String(Number(m[2])), year: Number(m[1]) === NO_YEAR ? '' : m[1]! } : EMPTY_BIRTHDAY;
+  const m = /^\d{4}-(\d\d)-(\d\d)$/.exec(birthday ?? '');
+  return m ? { day: String(Number(m[2])), month: String(Number(m[1])) } : EMPTY_BIRTHDAY;
 }
 
-/** The date to keep, null when all three are empty, undefined when it is not a real past date. */
-export function birthdayDate(v: BirthdayText, today = new Date().toISOString().slice(0, 10)): string | null | undefined {
-  const [d, m, y] = [v.day.trim(), v.month.trim(), v.year.trim()];
-  if (!d && !m && !y) return null;
-  if (!/^\d{1,2}$/.test(d) || !/^\d{1,2}$/.test(m) || !/^(\d{4})?$/.test(y)) return undefined;
-  const year = y ? Number(y) : NO_YEAR;
-  const date = new Date(Date.UTC(year, Number(m) - 1, Number(d)));
-  if (year < 1900 || date.getUTCMonth() !== Number(m) - 1 || date.getUTCDate() !== Number(d)) return undefined;
-  const iso = date.toISOString().slice(0, 10);
-  return iso <= today ? iso : undefined;
+/** The date to keep, null when both are empty, undefined when it is not a real day. */
+export function birthdayDate(v: BirthdayText): string | null | undefined {
+  const [d, m] = [v.day.trim(), v.month.trim()];
+  if (!d && !m) return null;
+  if (!/^\d{1,2}$/.test(d) || !/^\d{1,2}$/.test(m)) return undefined;
+  const at = new Date(Date.UTC(NO_YEAR, Number(m) - 1, Number(d)));
+  if (at.getUTCMonth() !== Number(m) - 1 || at.getUTCDate() !== Number(d)) return undefined;
+  return at.toISOString().slice(0, 10);
 }
 /** "23 April 1990", or "23 April" when the year isn't known. */
 export const birthdayPattern = (birthday: string) => (birthday.startsWith(`${NO_YEAR}-`) ? 'd MMMM' : 'd MMMM yyyy');

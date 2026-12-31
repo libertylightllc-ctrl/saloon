@@ -2,6 +2,8 @@
  * The steps of one import: choose, match, names, preview, run, done. Opening balances (Release 5B) have two more: a few
  * questions about the whole file, and the total before saving. Nothing is saved before "Import".
  */
+import { useOffersDay } from '@/features/customers/offers';
+import type { BusinessDate } from '@/lib/dates';
 import { formatInTimeZone } from 'date-fns-tz';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -57,6 +59,9 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
   const [category, setCategory] = useState('');
   const [chosen, setChosen] = useState<Pick<Setup, 'services' | 'staff'>>({ services: {}, staff: {} });
   const [offersOk, setOffersOk] = useState(false);
+  // The day of their yes, once that is kept (The Safe Way).
+  const offersDay = useOffersDay();
+  const [offersOn, setOffersOn] = useState<BusinessDate | ''>('');
   const [now, setNow] = useState('');
   const [planned, setPlanned] = useState<PlannedRow[]>([]);
   const [results, setResults] = useState<ReadonlyMap<number, RowResult>>(new Map());
@@ -85,7 +90,7 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
     : isBalance(kind) ? ((BALANCE_NEEDS[kind].find((f) => !(has(f) || (f === 'name' && (has('firstName') || has('lastName'))))) ?? null) as 'qty' | null)
     : kind === 'services' ? (!has('service') ? 'service' : !has('price') ? 'price' : null)
       : !(has('name') || has('firstName') || has('lastName')) ? 'name' : kind === 'bookings' && !has('date') ? 'date' : null;
-  const plain = (k: ImportKind): Setup => ({ kind: k, fields, order: order ?? (askOrder || !guessedOrder ? 'dmy' : guessedOrder), category, ...chosen });
+  const plain = (k: ImportKind): Setup => ({ kind: k, fields, order: order ?? (askOrder || !guessedOrder ? 'dmy' : guessedOrder), category, ...chosen, ...(offersOk && offersOn ? { offersOn } : {}) });
   const balance = useBalanceAnswers(table, isBalance(kind) ? plain(kind) : null, lists, decimals);
   const setup = (k: ImportKind) => balance.within(plain(k));
   const header = (k: ImportKind): ImportHeader => ({ kind: k, source, rows: table?.rows.length ?? 0, mark, currency, offersOk, options: setup(k).options });
@@ -254,6 +259,7 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
     setOutcome(null);
     setProgress(null);
     setOffersOk(false);
+    setOffersOn('');
     setChosen({ services: {}, staff: {} });
     setCategory('');
     balance.clear();
@@ -263,8 +269,8 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
   return {
     step, setStep, source, setSource, reading, problem, setProblem, setError, table, kind,
     setKind: (k: ImportKind) => table && match(table, k),
-    fields, setField, choices: kind ? FIELDS[kind].filter((f) => f !== 'allergies' || lists.allergies) : [], refused, needs,
-    askOrder, order, setOrder, dates, currency, category, setCategory, chosen, setChosen, offersOk, setOffersOk, names,
+    fields, setField, choices: kind ? FIELDS[kind] : [], refused, needs,
+    askOrder, order, setOrder, dates, currency, category, setCategory, chosen, setChosen, offersOk, setOffersOk, offersDay, offersOn, setOffersOn, names,
     offers: table && kind === 'customers' ? column(table, fields, 'offers') : [],
     phones: table ? column(table, fields, 'phone') : [], codes: table ? column(table, fields, 'dialCode') : [],
     planned, results, answers, answer, checking, error, progress, outcome, now, lists, target,

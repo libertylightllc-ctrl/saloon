@@ -45,8 +45,8 @@ export function BinderTab() {
           ${esc(t('compliance.readiness'))} ${rows.length ? Math.round((100 * ok) / rows.length) : 100}%</div>
         <h2>${esc(t('compliance.tabs.register'))}</h2>
         <table><tr><th>${esc(t('compliance.binder.record'))}</th><th>${esc(t('compliance.binder.holder'))}</th>
-          <th>${esc(t('compliance.fields.number'))}</th><th>${esc(t('compliance.fields.expires'))}</th><th>${esc(t('compliance.binder.status'))}</th></tr>
-          ${rows.map((s) => `<tr>${cell(docName(s.doc_type, s.local_name))}${cell(s.holder_name)}${cell(s.number ?? '—')}${cell(s.expires_on ? dates.day(s.expires_on, 'd MMM yyyy') : '—')}${cell(t(`compliance.status.${s.status}`))}</tr>`).join('')}
+          <th>${esc(t('compliance.fields.issued').replace(/\s*[(（].*$/, ''))}</th><th>${esc(t('compliance.fields.expires'))}</th><th>${esc(t('compliance.binder.status'))}</th></tr>
+          ${rows.map((s) => `<tr>${cell(docName(s.doc_type, s.local_name))}${cell(s.holder_name)}${cell(s.issued_on ? dates.day(s.issued_on, 'd MMM yyyy') : '—')}${cell(s.expires_on ? dates.day(s.expires_on, 'd MMM yyyy') : '—')}${cell(t(`compliance.status.${s.status}`))}</tr>`).join('')}
         </table>
         <h2>${esc(t('compliance.hygiene.history'))}</h2>
         <table>${(hygiene.data ?? []).slice(0, 7).map((l) => `<tr>${cell(dates.day(l.business_date, 'EEE d MMM'))}${cell(l.members?.display_name ?? '')}${cell(`${hygieneDone(l).n}/${hygieneDone(l).total}`)}</tr>`).join('') || `<tr>${cell(t('compliance.hygiene.none'))}</tr>`}</table>

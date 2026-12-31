@@ -3,8 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { PhotoButtons, PickedPreview } from '@/features/moneyout/ReceiptPhoto';
-import type { PickedPhoto } from '@/features/moneyout/receipts';
 import { useLocked } from '@/features/plan/locks';
 import { branchToday } from '@/lib/branchDay';
 import { can } from '@/lib/permissions';
@@ -64,8 +62,6 @@ function SignForm() {
   const sign = useSignHygiene(business.id, branch.id);
   const [checks, setChecks] = useState<Record<string, boolean>>({});
   const [note, setNote] = useState('');
-  const [photo, setPhoto] = useState<PickedPhoto | null>(null);
-  const evidenceRequired = (branch.settings as Record<string, unknown> | null)?.require_hygiene_evidence === true;
   return (
     <Card variant="outlined" style={styles.card}>
       <Text variant="h4">{t('compliance.hygiene.today')}</Text>
@@ -73,18 +69,13 @@ function SignForm() {
         <CheckRow key={item} label={t(`compliance.hygiene.items.${item}`)} value={Boolean(checks[item])} onChange={(v) => setChecks((c) => ({ ...c, [item]: v }))} testID={`hygiene-${item}`} />
       ))}
       <TextField label={t('compliance.hygiene.note')} value={note} onChangeText={setNote} maxLength={200} testID="hygiene-note" />
-      <Text variant="small" color="textSecondary">
-        {t(evidenceRequired ? 'compliance.hygiene.photoRequired' : 'compliance.hygiene.photoOptional')}
-      </Text>
-      {photo ? <PickedPreview photo={photo} onRemove={() => setPhoto(null)} /> : <PhotoButtons onPicked={setPhoto} />}
       <FormError error={sign.error} />
       <Button
         label={t('compliance.hygiene.sign')}
-        disabled={evidenceRequired && !photo}
         loading={sign.isPending}
         onPress={() =>
           sign.mutate(
-            { checklist: checks, note: note.trim() || null, photo, date: branchToday(business.timezone) },
+            { checklist: checks, note: note.trim() || null },
             { onSuccess: () => toast(t('compliance.hygiene.signed')) },
           )
         }

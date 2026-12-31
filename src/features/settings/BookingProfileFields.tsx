@@ -38,7 +38,7 @@ export function BookingProfileFields() {
     <View style={styles.block} testID="booking-profile">
       <Text variant="bodyStrong">{t('booking.owner.cover')}</Text>
       <Text variant="small" color="textSecondary">
-        {t('booking.owner.coverHint')}
+        {t('booking.owner.coverHint')} {t('branch.fields.noPeople')}
       </Text>
       <View style={[styles.cover, { backgroundColor: theme.colors.surface, borderColor: theme.colors.divider, borderRadius: theme.radius.md }]}>
         {branch.cover_path ? (

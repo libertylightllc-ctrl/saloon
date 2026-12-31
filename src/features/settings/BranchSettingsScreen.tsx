@@ -59,7 +59,6 @@ const schemaFor = (uae: boolean, country: string) =>
       default_deposit_minor: z.number().int().min(0).nullable(),
       block_insufficient_stock: z.boolean(),
       late_grace_min: whole(0, 120),
-      require_hygiene_evidence: z.boolean(),
       receipt_mode: z.enum(RECEIPT_MODES),
       receipt_paper: z.enum(RECEIPT_PAPERS),
       card_on_receipts: z.boolean(),
@@ -104,7 +103,6 @@ export function BranchSettingsScreen() {
       default_deposit_minor: Number(settings.default_deposit_minor ?? 0) || null,
       block_insufficient_stock: settings.block_insufficient_stock === true,
       late_grace_min: String(settings.late_grace_min ?? 10),
-      require_hygiene_evidence: settings.require_hygiene_evidence === true,
       receipt_mode: RECEIPT_MODES.find((m) => m === settings.receipt_mode) ?? 'simple',
       receipt_paper: paperOf(settings),
       card_on_receipts: settings.card_on_receipts !== false,
@@ -127,7 +125,6 @@ export function BranchSettingsScreen() {
           default_deposit_minor: v.default_deposit_minor ?? 0,
           block_insufficient_stock: v.block_insufficient_stock,
           late_grace_min: Number(v.late_grace_min),
-          require_hygiene_evidence: v.require_hygiene_evidence,
           receipt_mode: v.receipt_mode,
           receipt_paper: v.receipt_paper,
           card_on_receipts: v.card_on_receipts,
@@ -277,13 +274,6 @@ export function BranchSettingsScreen() {
             )}
           />
           <FormTextField control={form.control} name="late_grace_min" label={t('branch.fields.lateGrace')} hint={t('branch.fields.lateGraceHint')} keyboardType="number-pad" />
-          <Controller
-            control={form.control}
-            name="require_hygiene_evidence"
-            render={({ field }) => (
-              <SwitchRow label={t('branch.fields.hygienePhoto')} hint={t('branch.fields.hygienePhotoHint')} value={field.value} onChange={field.onChange} testID="branch-hygiene-photo" />
-            )}
-          />
         </View>
         <FormError error={update.error} />
 

@@ -3,8 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { PhotoButtons, PickedPreview } from '@/features/moneyout/ReceiptPhoto';
-import type { PickedPhoto } from '@/features/moneyout/receipts';
 import { useStaffDirectory } from '@/features/staff/api';
 import type { BusinessDate } from '@/lib/dates';
 import { spacing } from '@/theme';
@@ -40,12 +38,10 @@ export function DocumentForm({
   const [localName, setLocalName] = useState(slot?.local_name ?? '');
   const [holder, setHolder] = useState<HolderType>('premises');
   const [employeeId, setEmployeeId] = useState<string | null>(null);
-  const [number, setNumber] = useState(renewing ? '' : (slot?.number ?? ''));
   const [issued, setIssued] = useState<BusinessDate | ''>(editing ? (slot?.issued_on ?? '') : '');
   const [expires, setExpires] = useState<BusinessDate | ''>(editing ? (slot?.expires_on ?? '') : '');
   const [cost, setCost] = useState<number | null>(slot?.renewal_cost_minor ?? null);
   const [reminder, setReminder] = useState(String(slot?.reminder_days ?? 30));
-  const [photo, setPhoto] = useState<PickedPhoto | null>(null);
   const reminderOk = /^\d{1,3}$/.test(reminder) && Number(reminder) <= 365;
   const ok =
     (slot !== null || (name.trim().length > 0 && (holder !== 'employee' || employeeId))) &&
@@ -80,13 +76,13 @@ export function DocumentForm({
       {permit ? (
         <TextField label={t('compliance.fields.localName')} hint={t('compliance.fields.localNameHint')} value={localName} onChangeText={setLocalName} maxLength={60} testID="doc-local-name" />
       ) : null}
-      <TextField label={t('compliance.fields.number')} value={number} onChangeText={setNumber} maxLength={60} testID="doc-number" />
       <DateField label={t('compliance.fields.issued')} value={issued} onChange={setIssued} clearable testID="doc-issued" />
       <DateField label={t('compliance.fields.expires')} value={expires} onChange={setExpires} min={issued || undefined} clearable testID="doc-expires" />
       <MoneyInput label={t('compliance.fields.cost')} value={cost} onChange={setCost} testID="doc-cost" />
       <TextField label={t('compliance.fields.reminder')} value={reminder} onChangeText={setReminder} keyboardType="number-pad" error={reminderOk ? undefined : t('validation.range')} testID="doc-reminder" />
-      <Text variant="bodyStrong">{t('compliance.fields.evidence')}</Text>
-      {photo ? <PickedPreview photo={photo} onRemove={() => setPhoto(null)} /> : <PhotoButtons onPicked={setPhoto} />}
+      <Text variant="small" color="textSecondary" testID="doc-only-dates">
+        {t('compliance.onlyDates')}
+      </Text>
       <FormError error={editing ? update.error : save.error} />
       <Button
         label={t(renewing ? 'compliance.renew' : 'common.save')}
@@ -100,12 +96,10 @@ export function DocumentForm({
                   ...(permit ? { local_name: localName.trim() || null } : {}),
                   doc_type: renamable ? name.trim() : slot!.doc_type,
                   holder_type: slot!.holder_type,
-                  number: number.trim() || null,
                   issued_on: issued || null,
                   expires_on: expires || null,
                   renewal_cost_minor: cost,
                   reminder_days: Number(reminder),
-                  photo,
                 },
                 {
                   onSuccess: () => {
@@ -121,12 +115,10 @@ export function DocumentForm({
                   holder_type: slot?.holder_type ?? holder,
                   branch_id: slot ? slot.branch_id : holder === 'employee' ? null : branch.id,
                   employee_id: slot ? slot.employee_id : holder === 'employee' ? employeeId : null,
-                  number: number.trim() || null,
                   issued_on: issued || null,
                   expires_on: expires || null,
                   renewal_cost_minor: cost,
                   reminder_days: Number(reminder),
-                  photo,
                 },
                 {
                   onSuccess: (id) => {

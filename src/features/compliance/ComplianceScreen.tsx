@@ -9,12 +9,13 @@ import { isUae } from '@/lib/countries';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { Button, HeaderBand, IconButton, KpiCard, KpiGrid, ListRow, QueryState, Screen, SectionHeader, SegmentTabs, StatusPill } from '@/ui';
+import { Button, HeaderBand, IconButton, KpiCard, KpiGrid, ListRow, QueryState, Screen, SectionHeader, SegmentTabs, StatusPill, Text } from '@/ui';
 
 import { useCompliance, type Slot } from './api';
 import { BinderTab } from './BinderTab';
 import { DocumentActions } from './DocumentActions';
 import { HygieneTab } from './HygieneTab';
+import { OldPapersCard } from './OldPapers';
 import { DOC_STATUS, useDocName } from './labels';
 import { RemovedList } from './RemovedList';
 import { WpsMontajiTab } from './WpsMontajiTab';
@@ -51,6 +52,7 @@ export function ComplianceScreen() {
         </HeaderBand>
       }
     >
+      {tab === 'register' || tab === 'binder' ? <OldPapersCard /> : null}
       {tab === 'register' ? <Register /> : null}
       {tab === 'binder' ? <BinderTab /> : null}
       {tab === 'hygiene' ? <HygieneTab /> : null}
@@ -87,7 +89,7 @@ function Register() {
             testID={`doc-${s.doc_type}-${s.holder_name}`}
             title={docName(s.doc_type, s.local_name)}
             meta={[
-              [s.holder_type === 'employee' ? s.holder_name : null, s.number].filter(Boolean).join(' · ') || t('compliance.noNumber'),
+              ...(s.holder_type === 'employee' ? [s.holder_name] : []),
               ...(s.expires_on
                 ? [s.days_left !== null && s.days_left < 0
                     ? t('compliance.expiredOn', { date: dates.day(s.expires_on, 'd MMM yyyy') })
@@ -118,6 +120,9 @@ function Register() {
             {manage && adds ? (
               <Button label={t('compliance.addOther')} icon="plus" variant="ghost" size="md" onPress={() => router.push({ pathname: '/compliance/doc', params: { new: '1' } })} testID="doc-new" />
             ) : null}
+            <Text variant="small" color="textSecondary">
+              {t('compliance.onlyDates')}
+            </Text>
             <SectionHeader title={t('compliance.salon')} />
             {rows.filter((s) => s.holder_type !== 'employee').map(row)}
             <SectionHeader title={t('compliance.staff')} />

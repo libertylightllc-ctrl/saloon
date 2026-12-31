@@ -329,8 +329,8 @@
       "billsSub": "{{amount}} à payer",
       "payrollPending": "Paie de {{month}} en attente de validation",
       "payrollPendingSub": "Vérifiez-la et validez-la pour payer",
-      "wpsMissing": "{{count}} salaires sans preuve WPS",
-      "wpsMissing_one": "{{count}} salaire sans preuve WPS",
+      "wpsMissing": "{{count}} salaires dont le virement n’est pas coché",
+      "wpsMissing_one": "{{count}} salaire dont le virement n’est pas coché",
       "wpsMissingSub": "Objectif\u00a0: 85 % justifiés d’ici le 5",
       "compliance": "{{count}} documents de conformité à traiter",
       "compliance_one": "{{count}} document de conformité à traiter",
@@ -655,17 +655,19 @@
       "birthday": "Anniversaire",
       "day": "Jour",
       "month": "Mois",
-      "year": "Année (Facultatif)",
-      "allergies": "Allergies",
-      "allergiesHint": "Affiche aussi l'alerte Allergie.",
       "tags": "Étiquettes",
       "tagsHint": "Séparez-les par une virgule\u00a0: VIP, Mariée",
-      "tagsHint_pets": "Séparez-les par une virgule\u00a0: VIP, Deux chiens"
+      "tagsHint_pets": "Séparez-les par une virgule\u00a0: VIP, Deux chiens",
+      "avoid": "Produits à éviter",
+      "avoidHint": "Écrivez seulement le produit, pas la raison. Par exemple : coloration sans ammoniaque.",
+      "notesHint": "Pas de détails de santé, s’il vous plaît.",
+      "birthdayHint": "Jour et mois seulement."
     },
     "risk": {
-      "allergy": "Allergie",
+      "allergy": "Demander les produits à éviter",
       "patch_test": "Test cutané requis",
-      "no_show": "Déjà absent"
+      "no_show": "Déjà absent",
+      "ask_products": "Demander les produits à éviter"
     },
     "mine": "Mes clients",
     "mine_pets": "Mes maîtres",
@@ -714,7 +716,27 @@
     "phoneTakenHint": "Enregistrez quand même s’ils partagent un téléphone familial.",
     "openProfile": "Ouvrir la fiche",
     "saveAnyway": "Enregistrer quand même",
-    "member": "Abonné"
+    "member": "Abonné",
+    "oldAllergy": {
+      "title": "Ancienne note d’allergie",
+      "body": "Votre équipe la voit encore. Écrivez le produit à éviter, puis supprimez l’ancienne note.",
+      "write": "Écrire le produit à éviter",
+      "remove": "Supprimer l’ancienne note",
+      "sure": "Supprimer l’ancienne note ? Elle ne pourra pas être récupérée.",
+      "removed": "Ancienne note supprimée",
+      "list": "Anciennes notes d’allergie : {{n}}"
+    },
+    "offers": {
+      "title": "Offres",
+      "yes": "A dit oui le {{date}}",
+      "by": "enregistré par {{name}}",
+      "stopped": "A dit non le {{date}}",
+      "notAsked": "Pas encore demandé",
+      "stop": "Arrêter les offres",
+      "stoppedToast": "Offres arrêtées",
+      "say": "A dit oui",
+      "savedToast": "Son oui est enregistré"
+    }
   },
   "more": {
     "find": "Rechercher une page",
@@ -947,7 +969,7 @@
         },
         "staff": {
           "title": "Équipe, présences et paie",
-          "body": "Plannings, pointage avec signalement des retards, commissions, avances et paie, avec les preuves de paiement des salaires pour les systèmes locaux, comme le WPS aux EAU."
+          "body": "Plannings, pointage avec signalement des retards, commissions, avances et paie, avec une coche pour les salaires envoyés par les systèmes locaux, comme le WPS aux EAU."
         },
         "compliance": {
           "title": "Ne ratez plus aucun renouvellement",
@@ -1751,7 +1773,12 @@
     "policy_required": "Acceptez d’abord la politique d’annulation.",
     "policy_changed": "Le salon vient de changer sa politique d’annulation. Lisez-la et acceptez-la à nouveau.",
     "policy_words_required": "Écrivez votre politique d’annulation dans au moins une langue, ou désactivez-la.",
-    "policy_short": "La politique d’annulation doit avoir au moins 10 lettres."
+    "policy_short": "La politique d’annulation doit avoir au moins 10 lettres.",
+    "allergies_closed": "Saloqo ne garde plus les allergies. Rouvrez l’application et écrivez les produits à éviter.",
+    "papers_closed": "Saloqo ne garde que les dates des papiers, sans copies ni numéros. Rouvrez l’application pour voir la nouvelle page.",
+    "avoid_first": "Écrivez d’abord le produit à éviter, puis supprimez l’ancienne note.",
+    "reason_from_list": "Choisissez une raison dans la liste.",
+    "allergies_not_kept": "Pour l’instant, les produits à éviter ne sont pas gardés pour les salons au Qatar."
   },
   "sales": {
     "title": "Ventes",
@@ -1937,12 +1964,11 @@
       "openingCash": "Montant",
       "lateGrace": "En retard après (minutes)",
       "lateGraceHint": "Pointer l’arrivée au-delà de ce délai après le début du planning compte comme un retard.",
-      "hygienePhoto": "Photo obligatoire pour le registre d’hygiène",
-      "hygienePhotoHint": "La personne qui signe la liste de contrôle du jour doit ajouter une photo.",
       "openDays": "Jours d’ouverture",
       "openDaysHint": "Les réservations sont possibles à toute heure ces jours-là. Si l’équipe a des horaires, seuls ces créneaux sont proposés.",
       "reminderNote": "Note de rappel (facultatif)",
-      "reminderNoteHint": "Ajoutée à la fin de chaque message de réservation, par exemple où se garer."
+      "reminderNoteHint": "Ajoutée à la fin de chaque message de réservation, par exemple où se garer.",
+      "noPeople": "Seulement votre salon, des produits ou des animaux. Pas de personnes sur l’image, s’il vous plaît."
     },
     "openingCash": "Fond de caisse initial",
     "openingCashHint": "Espèces dans le tiroir quand vous avez commencé à utiliser l’app. À saisir une seule fois.",
@@ -2687,7 +2713,7 @@
       "salaryHint": "Seuls vous et le comptable le voyez.",
       "commission": "Commission %",
       "commissionHint": "Sur les services, après remise et hors {{tax}}. Jamais sur les pourboires\u00a0: le pourboire revient entièrement au membre de l’équipe.",
-      "wpsHint": "Le salaire passe par la banque\u00a0; la paie demande la preuve de virement.",
+      "wpsHint": "Le salaire passe par la banque ; la paie vous demande de cocher quand il est envoyé.",
       "phone": "Téléphone",
       "startedOn": "Date d'arrivée",
       "startedOnHint": "Le salaire de base du premier mois compte à partir de ce jour.",
@@ -2844,11 +2870,10 @@
     "paidToast": "{{name}} payé",
     "wps": {
       "na": "Hors WPS",
-      "required": "Preuve WPS requise",
-      "proven": "WPS justifié"
+      "required": "Virement non coché",
+      "proven": "Virement envoyé"
     },
-    "wpsHint": "Ajoutez la capture d’écran ou le PDF du virement bancaire de ce salaire.",
-    "wpsAdded": "Preuve WPS ajoutée",
+    "wpsHint": "Cochez quand la banque a envoyé le salaire. Gardez le papier de la banque chez vous : Saloqo n’a pas besoin de copie.",
     "kinds": {
       "bonus": "Prime",
       "deduction": "Retenue",
@@ -2907,7 +2932,10 @@
       "title": "Pas à jour : calculé le {{date}}",
       "commission": "La commission est maintenant de {{now}}, ici {{here}}.",
       "net": "Le net à payer est maintenant de {{now}}, ici {{here}}."
-    }
+    },
+    "wpsMark": "Marquer comme envoyé",
+    "wpsUndo": "Finalement pas envoyé",
+    "wpsSaved": "Enregistré"
   },
   "myPay": {
     "title": "Ma paie",
@@ -2947,7 +2975,6 @@
       "due_soon": "Échéance proche",
       "expired": "Expiré",
       "missing_date": "Sans date d’expiration",
-      "evidence_missing": "Scan manquant",
       "missing": "Manquant"
     },
     "holders": {
@@ -2956,32 +2983,27 @@
       "employee": "Membre de l’équipe"
     },
     "readiness": "Préparation à l’inspection",
-    "readinessSub": "{{ok}} documents valides avec scan sur {{total}}",
+    "readinessSub": "{{ok}} papiers valables aujourd’hui sur {{total}}",
     "addOther": "Ajouter un autre document",
     "salon": "Salon",
     "staff": "Équipe",
-    "noNumber": "Pas encore de numéro",
     "expiresOn": "Expire le {{date}} · {{count}} jours",
     "expiredOn": "Expiré le {{date}}",
-    "noDocument": "Rien d’enregistré pour l’instant. Ajoutez le numéro, les dates et un scan.",
+    "noDocument": "Rien d’enregistré pour l’instant. Ajoutez les dates.",
     "addDetails": "Ajouter les détails",
     "renew": "Renouveler",
     "renewHint": "Le renouvellement conserve l’ancienne version dans l’historique.",
     "renewed": "Renouvelé",
     "saved": "Enregistré",
-    "addEvidenceHint": "Ajoutez une photo ou un scan du document.",
-    "evidenceAdded": "Scan ajouté",
     "versions": "Versions",
-    "versionLine": "Version {{n}} · {{number}}",
+    "versionLine": "Version {{n}}",
     "current": "Actuelle",
     "fields": {
       "name": "Nom du document",
-      "number": "Numéro",
-      "issued": "Délivré le",
-      "expires": "Expire le",
+      "issued": "Date de début (facultatif)",
+      "expires": "Date de fin",
       "cost": "Coût du renouvellement",
       "reminder": "Me rappeler (jours avant)",
-      "evidence": "Scan ou photo",
       "version": "Version",
       "localName": "Nom dans votre ville",
       "localNameHint": "Le nom que votre mairie donne à cette autorisation. Il figure dans les listes et le classeur d’inspection."
@@ -2999,8 +3021,6 @@
         "crates_cleaned": "Cages nettoyées"
       },
       "note": "Note (facultatif)",
-      "photoRequired": "Une photo est obligatoire (Paramètres).",
-      "photoOptional": "La photo est facultative.",
       "sign": "Signer le registre",
       "signed": "Registre d’hygiène signé",
       "signedBy": "Signé par {{name}}",
@@ -3018,7 +3038,7 @@
     },
     "wps": {
       "title": "WPS",
-      "proven": "{{proven}} salaires justifiés sur {{required}}",
+      "proven": "{{proven}} salaires cochés comme envoyés sur {{required}}",
       "target": "Objectif {{pct}} % d’ici le 5",
       "none": "Aucun mois de paie payé pour l’instant."
     },
@@ -3044,7 +3064,24 @@
     "restore": "Remettre",
     "restored": "De retour dans le registre",
     "actionsFor": "Actions pour {{name}}",
-    "expiresOn_one": "Expire le {{date}} · {{count}} jour"
+    "expiresOn_one": "Expire le {{date}} · {{count}} jour",
+    "onlyDates": "Gardez les originaux chez vous. Saloqo vous les rappelle seulement.",
+    "old": {
+      "title": "Nous ne gardons plus de copies de papiers",
+      "body": "Anciennes copies et anciens numéros ici : {{n}}. Téléchargez-les avant le {{date}}, s’il vous plaît. Vos dates et vos rappels restent.",
+      "bodyNow": "Anciennes copies et anciens numéros ici : {{n}}. Téléchargez-les maintenant, s’il vous plaît. Vos dates et vos rappels restent.",
+      "see": "Voir mes anciennes copies",
+      "screen": "Anciennes copies",
+      "download": "Télécharger",
+      "none": "Aucune ancienne copie ici.",
+      "number": "Numéro {{number}}",
+      "kinds": {
+        "hygiene": "Photo d’hygiène",
+        "wps": "Preuve de virement du salaire",
+        "other": "Autre fichier",
+        "paper": "Papier"
+      }
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -5230,7 +5267,8 @@
       "hours": "Horaires d’assistance\u00a0: {{hours}}",
       "phone": "Téléphone\u00a0: {{phone}}",
       "email": "E-mail\u00a0: {{email}}"
-    }
+    },
+    "who": "Qui sommes-nous"
   },
   "booking": {
     "title": "Prendre rendez-vous",
@@ -6471,6 +6509,15 @@
     },
     "flagNoDeposit": {
       "text": "Acompte plus exigé : {{name}}"
+    },
+    "wpsSent": {
+      "text": "Virement WPS marqué comme envoyé"
+    },
+    "wpsNotSent": {
+      "text": "Virement WPS marqué comme non envoyé"
+    },
+    "oldAllergyRemoved": {
+      "text": "Ancienne note d’allergie de {{name}} supprimée"
     }
   },
   "ownerEmail": {
@@ -8672,7 +8719,8 @@
       "refused": {
         "card": "Les numéros de carte ne sont jamais importés",
         "password": "Les mots de passe ne sont jamais importés",
-        "review": "Les avis ne sont pas importés"
+        "review": "Les avis ne sont pas importés",
+        "health": "Laissé de côté : Saloqo ne garde pas de détails de santé. Vous pourrez écrire les produits à éviter chez le client plus tard."
       },
       "field": {
         "name": "Nom",
@@ -8683,7 +8731,6 @@
         "email": "E-mail",
         "birthday": "Anniversaire",
         "notes": "Notes",
-        "allergies": "Allergies",
         "tags": "Étiquettes",
         "offers": "A accepté les offres",
         "service": "Service",
@@ -8731,8 +8778,9 @@
       "offersTick": "Ces clients ont accepté de recevoir des offres de mon salon",
       "offersHint": "Sans la coche, tout le monde entre avec \"non\". Fresha met \"oui\" tout seul pour les clients importés chez lui, son \"oui\" n'est donc pas une preuve.",
       "currency": "Les prix sont en {{file}}, mais votre salon utilise {{salon}}. Rien n'est converti. Changez les prix dans le fichier, puis choisissez-le à nouveau.",
-      "noAllergies": "Les allergies ne sont pas importées pour les salons au Qatar.",
-      "continue": "Continuer"
+      "continue": "Continuer",
+      "offersOn": "Quand ont-ils dit oui ?",
+      "offersOnHint": "Un seul jour pour tous ceux de ce fichier. Sans jour, ils entrent avec \"pas encore demandé\"."
     },
     "names": {
       "hint": "Ils sont dans des réservations à venir, mais pas dans les listes de votre salon. Choisissez à quoi correspond chacun.",
@@ -9169,13 +9217,18 @@
     },
     "noNumber": "Ce blocage ne peut pas encore fonctionner : le client n’a pas de numéro de téléphone valide. Il commence dès que vous en ajoutez un.",
     "reason": "Motif",
-    "reasonHint": "Seuls le propriétaire et les gérants le voient. N’écrivez que des faits : le client peut demander à le lire.",
+    "reasonHint": "Seuls le propriétaire et les responsables la voient.",
     "since": "Depuis le {{date}}",
     "suggest": "{{count}} réservations manquées. Vous pouvez exiger un acompte ou bloquer la réservation en ligne.",
     "suggest_one": "{{count}} réservation manquée. Vous pouvez exiger un acompte ou bloquer la réservation en ligne.",
     "bookNote": "Acompte exigé : prenez un acompte avant de garder l’horaire.",
     "saved": "Signalement enregistré",
-    "removed": "Signalement retiré"
+    "removed": "Signalement retiré",
+    "reasons": {
+      "missed_visits": "Visites manquées",
+      "late_cancellation": "Annulation tardive",
+      "other": "Autre"
+    }
   },
   "policy": {
     "title": "Politique d’annulation",

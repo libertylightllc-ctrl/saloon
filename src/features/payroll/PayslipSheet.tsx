@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { PhotoButtons } from '@/features/moneyout/ReceiptPhoto';
 import { branchToday } from '@/lib/branchDay';
 import { shiftBusinessDate, type BusinessDate, type MonthKey } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
@@ -11,12 +10,12 @@ import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, DateStrip, FormError, StatusPill, Text, useToast } from '@/ui';
 
-import { useAttachWps, usePayLine, type Payslip, type RunStatus } from './api';
+import { useMarkWps, usePayLine, type Payslip, type RunStatus } from './api';
 import { PayslipFull } from './PayslipFull';
 
 /**
  * One payslip: the whole slip (PayslipFull), and for the owner Pay (cash today, or bank on the day it was paid) and the
- * WPS transfer proof.
+ * tick that the WPS transfer was sent.
  */
 export function PayslipSheet({
   slip,
@@ -33,7 +32,7 @@ export function PayslipSheet({
   const toast = useToast();
   const { business, branch, role } = useWorkspace();
   const pay = usePayLine(business.id, branch.id);
-  const wps = useAttachWps(business.id, branch.id);
+  const wps = useMarkWps(business.id, branch.id);
   const owner = can(role, 'runPayroll');
   const today = branchToday(business.timezone);
   const [paidOn, setPaidOn] = useState<BusinessDate>(today);
@@ -89,15 +88,27 @@ export function PayslipSheet({
               {owner && slip.paid_at && slip.wps_status === 'required' ? (
                 <>
                   <Text color="textSecondary">{t('payroll.wpsHint')}</Text>
-                  <PhotoButtons
+                  <Button
+                    label={t('payroll.wpsMark')}
+                    icon="check"
+                    size="md"
                     loading={wps.isPending}
-                    onPicked={(photo) =>
-                      wps.mutate({ line_id: slip.id, photo }, { onSuccess: () => toast(t('payroll.wpsAdded')) })
-                    }
+                    onPress={() => wps.mutate({ line_id: slip.id, sent: true }, { onSuccess: () => toast(t('payroll.wpsSaved')) })}
+                    testID="slip-wps-sent"
                   />
-                  <FormError error={wps.error} />
                 </>
               ) : null}
+              {owner && slip.wps_status === 'proven' && !slip.wps_evidence_path ? (
+                <Button
+                  label={t('payroll.wpsUndo')}
+                  variant="ghost"
+                  size="md"
+                  loading={wps.isPending}
+                  onPress={() => wps.mutate({ line_id: slip.id, sent: false }, { onSuccess: () => toast(t('payroll.wpsSaved')) })}
+                  testID="slip-wps-undo"
+                />
+              ) : null}
+              <FormError error={wps.error} />
             </View>
           ) : null}
         </>

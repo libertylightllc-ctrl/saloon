@@ -24,7 +24,7 @@ export function LogoField() {
         <View style={styles.flex}>
           <Text variant="bodyStrong">{t('branch.logo.title')}</Text>
           <Text variant="small" color="textSecondary">
-            {t('branch.logo.hint')}
+            {t('branch.logo.hint')} {t('branch.fields.noPeople')}
           </Text>
         </View>
       </View>

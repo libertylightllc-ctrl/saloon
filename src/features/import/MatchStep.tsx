@@ -4,9 +4,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { Choice, Field as Labelled } from '@/features/leave/parts';
 import { useTerms } from '@/features/mode/useTerms';
+import type { BusinessDate } from '@/lib/dates';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { BottomSheet, Card, CheckRow, ListRow, SectionHeader, StatusPill, Text, TextField } from '@/ui';
+import { BottomSheet, Card, CheckRow, DateField, ListRow, SectionHeader, StatusPill, Text, TextField } from '@/ui';
 
 import type { Field } from './columns';
 import { Note, own } from './parts';
@@ -96,12 +97,19 @@ export function MatchStep({ flow }: { flow: ImportFlowState }) {
         <View style={styles.section} testID="import-offers">
           <Text variant="bodyStrong">{t('bring.match.offers', { n: yes })}</Text>
           <CheckRow label={t('bring.match.offersTick')} value={flow.offersOk} onChange={flow.setOffersOk} testID="import-offers-ok" />
+          {flow.offersOk && flow.offersDay ? (
+            <>
+              <DateField label={t('bring.match.offersOn')} value={flow.offersOn} onChange={(d) => flow.setOffersOn(d as BusinessDate | '')} error={flow.offersOn && flow.offersOn > flow.lists.today ? t('errors.future_date') : undefined} clearable testID="import-offers-on" />
+              <Text variant="small" color="textSecondary">
+                {t('bring.match.offersOnHint')}
+              </Text>
+            </>
+          ) : null}
           <Text variant="small" color="textSecondary">
             {t('bring.match.offersHint')}
           </Text>
         </View>
       ) : null}
-      {flow.lists.allergies ? null : <Text variant="small" color="textSecondary">{t('bring.match.noAllergies')}</Text>}
       <BottomSheet open={open !== null} onClose={() => setOpen(null)} title={t('bring.match.choose')}>
         {open !== null ? (
           <View style={styles.section}>

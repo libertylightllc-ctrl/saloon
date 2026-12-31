@@ -1,15 +1,14 @@
 /**
- * Compliance: the register (template slots + the owner's own records), documents with versions and evidence,
- * the daily hygiene log and WPS status. Evidence lives in the private `documents` bucket.
+ * Compliance: the register (template slots + the owner's own records) with versions, the daily hygiene log and WPS status.
+ * Only dates: Saloqo keeps no copy of a paper and no number. Old copies wait in the private `documents` bucket (oldPapers.ts).
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { keys } from '@/features/live/useLiveSync';
-import { uploadPhoto, type PickedPhoto } from '@/features/moneyout/receipts';
 import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
-export type DocStatus = 'valid' | 'due_soon' | 'expired' | 'missing_date' | 'evidence_missing' | 'missing';
+export type DocStatus = 'valid' | 'due_soon' | 'expired' | 'missing_date' | 'missing';
 export type HolderType = 'company' | 'premises' | 'employee';
 
 export interface Slot {
@@ -21,12 +20,10 @@ export interface Slot {
   holder_name: string;
   required: boolean;
   document_id: string | null;
-  number: string | null;
   issued_on: string | null;
   expires_on: string | null;
   renewal_cost_minor: number | null;
   reminder_days: number | null;
-  evidence_path: string | null;
   version: number | null;
   status: DocStatus;
   days_left: number | null;
@@ -39,7 +36,6 @@ export interface HygieneLog {
   business_date: string;
   checklist: Record<string, boolean>;
   note: string | null;
-  evidence_path: string | null;
   members: { display_name: string } | null;
 }
 
@@ -86,7 +82,7 @@ export function useVersions(businessId: string, slot: Pick<Slot, 'doc_type' | 'e
     queryFn: async () => {
       let q = supabase
         .from('compliance_documents')
-        .select('id, number, issued_on, expires_on, version, active, evidence_path, created_at')
+        .select('id, issued_on, expires_on, version, active, created_at')
         .eq('business_id', businessId)
         .eq('doc_type', slot!.doc_type);
       q = slot!.employee_id ? q.eq('employee_id', slot!.employee_id) : q.is('employee_id', null).eq('branch_id', slot!.branch_id!);
@@ -103,7 +99,7 @@ export function useHygieneLogs(branchId: string) {
     queryFn: async (): Promise<HygieneLog[]> => {
       const { data, error } = await supabase
         .from('hygiene_logs')
-        .select('id, business_date, checklist, note, evidence_path, members!hygiene_logs_signed_by_fkey(display_name)')
+        .select('id, business_date, checklist, note, members!hygiene_logs_signed_by_fkey(display_name)')
         .eq('branch_id', branchId)
         .order('business_date', { ascending: false })
         .limit(14);
@@ -139,7 +135,6 @@ export interface DocumentInput {
   employee_id: string | null;
   doc_type: string;
   holder_type: HolderType;
-  number: string | null;
   issued_on: BusinessDate | null;
   expires_on: BusinessDate | null;
   renewal_cost_minor: number | null;
@@ -151,29 +146,10 @@ export interface DocumentInput {
 export function useSaveDocument(businessId: string, branchId: string) {
   const done = useInvalidateCompliance(businessId, branchId);
   return useMutation({
-    mutationFn: async (input: DocumentInput & { photo?: PickedPhoto | null }) => {
-      const { photo, ...doc } = input;
+    mutationFn: async (doc: DocumentInput) => {
       const { data, error } = await supabase.rpc('save_document', { p: asJson({ ...doc, business_id: businessId }) });
       if (error) throw error;
-      const id = data as string;
-      if (photo) {
-        const path = await uploadPhoto('documents', `${businessId}/compliance`, id, photo);
-        const { error: e2 } = await supabase.rpc('attach_document_evidence', { p_document: id, p_path: path });
-        if (e2) throw e2;
-      }
-      return id;
-    },
-    onSuccess: done,
-  });
-}
-
-export function useAttachEvidence(businessId: string, branchId: string) {
-  const done = useInvalidateCompliance(businessId, branchId);
-  return useMutation({
-    mutationFn: async (input: { document_id: string; photo: PickedPhoto }) => {
-      const path = await uploadPhoto('documents', `${businessId}/compliance`, input.document_id, input.photo);
-      const { error } = await supabase.rpc('attach_document_evidence', { p_document: input.document_id, p_path: path });
-      if (error) throw error;
+      return data as string;
     },
     onSuccess: done,
   });
@@ -182,10 +158,9 @@ export function useAttachEvidence(businessId: string, branchId: string) {
 export function useSignHygiene(businessId: string, branchId: string) {
   const done = useInvalidateCompliance(businessId, branchId);
   return useMutation({
-    mutationFn: async (input: { checklist: Record<string, boolean>; note: string | null; photo: PickedPhoto | null; date: BusinessDate }) => {
-      const path = input.photo ? await uploadPhoto('documents', `${businessId}/hygiene`, input.date, input.photo) : null;
+    mutationFn: async (input: { checklist: Record<string, boolean>; note: string | null }) => {
       const { error } = await supabase.rpc('sign_hygiene_log', {
-        p: asJson({ branch_id: branchId, checklist: input.checklist, note: input.note, evidence_path: path }),
+        p: asJson({ branch_id: branchId, checklist: input.checklist, note: input.note }),
       });
       if (error) throw error;
     },
@@ -197,15 +172,9 @@ export function useSignHygiene(businessId: string, branchId: string) {
 export function useUpdateDocument(businessId: string, branchId: string) {
   const done = useInvalidateCompliance(businessId, branchId);
   return useMutation({
-    mutationFn: async (input: Omit<DocumentInput, 'branch_id' | 'employee_id'> & { id: string; photo?: PickedPhoto | null }) => {
-      const { photo, ...doc } = input;
+    mutationFn: async (doc: Omit<DocumentInput, 'branch_id' | 'employee_id'> & { id: string }) => {
       const { error } = await supabase.rpc('update_document', { p: asJson(doc) });
       if (error) throw error;
-      if (photo) {
-        const path = await uploadPhoto('documents', `${businessId}/compliance`, input.id, photo);
-        const { error: e2 } = await supabase.rpc('attach_document_evidence', { p_document: input.id, p_path: path });
-        if (e2) throw e2;
-      }
     },
     onSuccess: done,
   });

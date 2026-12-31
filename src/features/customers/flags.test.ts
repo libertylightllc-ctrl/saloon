@@ -1,4 +1,5 @@
-import { byCustomer, flagDays, maySetFlags } from './flags';
+import { byCustomer, flagDays, isFlagReason, maySetFlags } from './flags';
+import { offersState } from './offers';
 
 jest.mock('@/lib/supabase', () => ({ supabase: {} }));
 
@@ -18,4 +19,16 @@ it('says how old a flag is in whole days, never less than none', () => {
 });
 it('only the owner and managers set flags', () => {
   expect((['owner', 'manager', 'cashier', 'staff', 'accountant'] as const).filter(maySetFlags)).toEqual(['owner', 'manager']);
+});
+it('knows the reasons of the list; an older reason in own words is only shown', () => {
+  expect(['missed_visits', 'late_cancellation', 'other'].every(isFlagReason)).toBe(true);
+  expect(isFlagReason('Was rude')).toBe(false);
+  expect(isFlagReason(undefined)).toBe(false);
+});
+it('a yes to offers without its day counts as not asked', () => {
+  const c = { marketing_opt_in: true, offers_yes_on: null, offers_stopped_on: null };
+  expect(offersState(c)).toBe('notAsked');
+  expect(offersState({ ...c, offers_yes_on: '2027-01-10' })).toBe('yes');
+  expect(offersState({ marketing_opt_in: false, offers_yes_on: '2027-01-10', offers_stopped_on: '2027-01-12' })).toBe('stopped');
+  expect(offersState({ ...c, marketing_opt_in: false })).toBe('notAsked');
 });

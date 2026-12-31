@@ -5,7 +5,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { keys } from '@/features/live/useLiveSync';
-import { uploadPhoto, type PickedPhoto } from '@/features/moneyout/receipts';
 import type { BusinessDate, MonthKey } from '@/lib/dates';
 import type { LeavePay, StarterKey } from '@/features/leave/api';
 import { asJson, supabase } from '@/lib/supabase';
@@ -228,12 +227,12 @@ export function usePayLine(businessId: string, branchId: string) {
   });
 }
 
-export function useAttachWps(businessId: string, branchId: string) {
+/** The bank has sent this salary: a tick, no proof. It can be taken back while there is no old proof. */
+export function useMarkWps(businessId: string, branchId: string) {
   const done = useInvalidatePayroll(businessId, branchId);
   return useMutation({
-    mutationFn: async (input: { line_id: string; photo: PickedPhoto }) => {
-      const path = await uploadPhoto('documents', `${businessId}/wps`, input.line_id, input.photo);
-      const { error } = await supabase.rpc('attach_wps_evidence', { p_line: input.line_id, p_path: path });
+    mutationFn: async (input: { line_id: string; sent: boolean }) => {
+      const { error } = await supabase.rpc('mark_wps_sent', { p_line: input.line_id, p_sent: input.sent });
       if (error) throw error;
     },
     onSuccess: done,

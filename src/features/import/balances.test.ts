@@ -10,7 +10,7 @@ const BALANCES: BalanceLists = {
   services: [{ id: 'cut', name: 'Hair Cut', value_minor: 4762 }, { id: 'blow', name: 'Blow Dry', value_minor: 9000 }],
 };
 const LISTS: ImportLists = {
-  business_id: 'b', country_code: 'AE', currency: 'AED', timezone: 'Asia/Dubai', today: '2027-01-01', allergies: true, categories: [], services: [], staff: [], balances: BALANCES,
+  business_id: 'b', country_code: 'AE', currency: 'AED', timezone: 'Asia/Dubai', today: '2027-01-01', categories: [], services: [], staff: [], balances: BALANCES,
 };
 const NOW = '2027-01-01 10:00';
 const HOW = { country: 'AE', order: 'dmy' as const, decimals: 2 };
