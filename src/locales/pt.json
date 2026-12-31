@@ -1279,11 +1279,7 @@
         "starterWho": "Uma filial, até {{people}} pessoas que entram no app, depois {{extra}} por mês por pessoa a mais",
         "upTo": "Uma filial, até {{people}} pessoas que entram no app",
         "team": "Uma filial com 6 a {{people}} pessoas, depois {{extra}} por mês por pessoa a mais",
-        "forCountry": "Os preços são para salões deste país: {{country}}.",
-        "choose": "Escolha seu país",
-        "chooseLine": "Escolha seu país para ver o preço do seu salão.",
-        "changeCountry": "Mudar de país",
-        "follows": "O preço depende do país do seu salão. Antes do pagamento, podemos pedir um celular desse país.",
+        "depends": "Seu preço depende de onde seu salão funciona.",
         "same": "Os mesmos recursos no Advanced e no Team. Todos os preços em dólares americanos.",
         "plan": "Plano",
         "needsTeam": "O Advanced é para filiais com até 5 pessoas, então o plano agora é o Team.",
@@ -1402,7 +1398,7 @@
     "price": {
       "title": "Seu preço depois do período grátis",
       "now": "Nada a pagar agora. Você escolhe um plano só quando o período grátis terminar.",
-      "phone": "Ao pagar, use um celular do país do seu salão."
+      "later": "Você vê seu preço antes de pagar. Nada a pagar agora."
     }
   },
   "validation": {
@@ -3586,9 +3582,9 @@
       "lastDay": "Hoje é seu último dia grátis"
     },
     "pilot": {
-      "link": "Tem um código do piloto?",
+      "link": "Tem um código?",
       "title": "Entre no piloto com seu código",
-      "field": "Código do piloto",
+      "field": "Código",
       "action": "Usar código",
       "refused": {
         "invalid_code": "Esse código não está certo. Confira e tente de novo.",

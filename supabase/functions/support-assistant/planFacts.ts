@@ -1,5 +1,5 @@
-/** Today's plan prices for the AI, from price_list(): only the ones for the salon's own country, as the website shows them
- *  there (owner, 31 Dec 2026). No salon is ever sent. */
+/** Today's plan prices for the AI, from price_list(): only the ones for the salon's own country (owner, 31 Dec 2026). A visitor's
+ *  country is not known here, so they get no amount and are sent to the website. No salon is ever sent. */
 export interface PriceList {
   billing_enabled?: boolean;
   public_free_days: number;
@@ -54,8 +54,10 @@ export function planFacts(p: PriceList, billingOn: boolean, country: string | nu
   ];
   if (p.new_plans && p.plans?.length) {
     lines.push(
-      `Price per branch for 3 / 6 / 12 months, before any tax${country ? ", for this salon's country" : ''}: ${list(p, country && p.lower_countries?.includes(country) ? 'lower' : 'standard')}.`,
-      "The price follows the salon's country. Quote only the prices above. If they ask about another country, say that www.saloqo.com shows the price for each country under Change Country; never say that a country pays more or less, and never name such countries.",
+      country
+        ? `Price per branch for 3 / 6 / 12 months, before any tax, for this salon: ${list(p, p.lower_countries?.includes(country) ? 'lower' : 'standard')}. Quote only these prices.`
+        : 'The prices are at www.saloqo.com. You do not know the price for this person: say no amount, and say that they also see it before they pay.',
+      'The price depends on where the salon works. If they ask about the price in another country, say only that; never say that a country pays more or less, and never name such countries.',
       'Salons that already paid before these plans keep their earlier price; Plan & Billing shows it and the final price before paying.',
     );
   } else {

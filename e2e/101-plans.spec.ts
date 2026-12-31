@@ -274,8 +274,8 @@ test('a salon in India pays the lower list, after a mobile number from India', a
   await expect(id(page, 'plan-billed-starter')).toContainText('17.97', { timeout: 40_000 });
   await expect(id(page, 'plan-billed-team')).toContainText('41.97');
   await expect(id(page, 'plan-phone')).toBeVisible();
-  // Whose prices these are, and why the number is asked: kindly, and without a word about other countries.
-  await expect(id(page, 'plan-country')).toContainText('India');
+  // What the price depends on, and why the number is asked: kindly, and without a word about other countries.
+  await expect(id(page, 'plan-depends')).toHaveText('Your price depends on where your salon works.');
   await expect(id(page, 'plan-phone')).not.toContainText(/lower price|Lower Price|other countries/);
   const refused = await owner.client.rpc('request_plan', { p_business: owner.businessId, p_months: 3, p_note: '', p_plan: 'starter' });
   expect(refused.error?.message).toMatch(/phone_missing|phone_other_country/);

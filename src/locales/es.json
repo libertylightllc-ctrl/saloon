@@ -1279,11 +1279,7 @@
         "starterWho": "Una sucursal, hasta {{people}} personas que inician sesión, luego {{extra}} al mes por cada persona más",
         "upTo": "Una sucursal, hasta {{people}} personas que inician sesión",
         "team": "Una sucursal con 6 a {{people}} personas, luego {{extra}} al mes por cada persona más",
-        "forCountry": "Los precios son para salones de este país: {{country}}.",
-        "choose": "Elige tu país",
-        "chooseLine": "Elige tu país para ver el precio de tu salón.",
-        "changeCountry": "Cambiar de país",
-        "follows": "El precio depende del país de tu salón. Antes de pagar, podemos pedirte un móvil de ese país.",
+        "depends": "Tu precio depende de dónde trabaja tu salón.",
         "same": "Las mismas funciones en Advanced y Team. Todos los precios en dólares estadounidenses.",
         "plan": "Plan",
         "needsTeam": "Advanced es para sucursales de hasta 5 personas, así que el plan ahora es Team.",
@@ -1402,7 +1398,7 @@
     "price": {
       "title": "Tu precio después del periodo gratis",
       "now": "Ahora no pagas nada. Eliges un plan solo cuando termina tu periodo gratis.",
-      "phone": "Al pagar, usa un móvil del país de tu salón."
+      "later": "Verás tu precio antes de pagar. Ahora no pagas nada."
     }
   },
   "validation": {
@@ -3586,9 +3582,9 @@
       "lastDay": "Hoy es tu último día gratis"
     },
     "pilot": {
-      "link": "¿Tienes un código del piloto?",
+      "link": "¿Tienes un código?",
       "title": "Únete al piloto con tu código",
-      "field": "Código del piloto",
+      "field": "Código",
       "action": "Usar código",
       "refused": {
         "invalid_code": "Ese código no es correcto. Revísalo e inténtalo de nuevo.",

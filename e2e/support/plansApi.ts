@@ -2,6 +2,8 @@
  *  website build: the switch in the test database belongs to every test, so it stays off there. */
 import { createServer, type Server } from 'node:http';
 
+import type { Page } from '@playwright/test';
+
 export const LOWER = ['IN', 'PK', 'BD', 'NP', 'LK', 'EG', 'MA', 'JO', 'TR', 'ZA', 'KE', 'NG', 'ID', 'MY', 'PH', 'VN', 'BR', 'MX', 'CO', 'AR'];
 
 const row = (list: string, plan: string, included_people: number, branch: number[], person: number[]) =>
@@ -28,16 +30,26 @@ export function plansApi(port: number, more: Record<string, unknown> = {}): Prom
   const server = createServer((req, res) => {
     const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'content-type': 'application/json' };
     if (req.method === 'OPTIONS') return void res.writeHead(204, cors).end();
-    res.writeHead(200, cors).end(JSON.stringify(req.url?.endsWith('/price_list') ? PRICES : (more[req.url?.split('/').pop() ?? ''] ?? null)));
+    res.writeHead(200, cors).end(JSON.stringify(req.url?.endsWith('/public_prices') ? ownPrices(null) : (more[req.url?.split('/').pop() ?? ''] ?? null)));
   });
   return new Promise((done) => server.listen(port, '127.0.0.1', () => done(server)));
 }
 
-/** What /api/prices (api/prices.ts, which only Vercel serves) answers, for the website's tests. */
-export function pricesFor(country: string | null) {
-  if (!country) return { country: null, plans: null };
-  const name = LOWER.includes(country) ? 'lower' : 'standard';
-  const plans: Record<string, Record<number, { branch: number; person: number }>> = {};
-  for (const r of PRICES.plans) if (r.list === name) (plans[r.plan] ??= {})[r.months] = { branch: r.branch_minor!, person: r.person_minor! };
-  return { country, plans };
+/** What the database's public_prices() (migration 249) answers to a connection from `here`, for the country `chosen` at sign-up. */
+export function ownPrices(here: string | null, chosen?: string | null) {
+  const country = chosen ?? here;
+  const list = !country || !LOWER.includes(country) ? 'standard' : country === here ? 'lower' : null;
+  const { included_people, public_free_days, new_plans, prices } = PRICES;
+  const plans = list && PRICES.plans.filter((r) => r.list === list).map(({ list: _, ...r }) => r);
+  return { known: here !== null, included_people, public_free_days, new_plans, prices, plans };
+}
+
+/** A visitor whose connection is in this country (null: it cannot be told). `asked`: what the page sent, to check it. */
+export async function visitorFrom(page: Page, country: string | null, asked: string[] = []) {
+  await page.route('**/api/geo', (route) => route.fulfill({ json: { country } }));
+  await page.route('**/rest/v1/rpc/public_prices*', (route) => {
+    const body = route.request().postData() ?? '{}';
+    asked.push(new URL(route.request().url()).search + body);
+    return route.fulfill({ json: ownPrices(country, (JSON.parse(body) as { p_country?: string }).p_country) });
+  });
 }

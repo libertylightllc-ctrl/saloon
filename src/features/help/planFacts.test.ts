@@ -14,9 +14,11 @@ it('quotes only the prices of the salon’s own country, before tax, and never t
   const india = planFacts(LIST, true, 'IN');
   expect(india).toContain('Starter (up to 5 people) USD 17.97 / USD 32.35 / USD 57.50, each person above 5 adds USD 5.97 / USD 10.75 / USD 19.10');
   expect(india).not.toContain('89.97');
-  // Not known (a visitor): the standard prices. No text names a country or a second list.
-  expect(planFacts(LIST, true, null)).toContain('USD 89.97');
-  for (const text of [uk, india, planFacts(LIST, true, null)]) expect(text).not.toMatch(/India|Pakistan|Egypt|Brazil|lower price|20 countries/i);
+  // Not known (a visitor): no amount at all, the website has it. No text names a country, a second list or a choice of country.
+  const visitor = planFacts(LIST, true, null);
+  expect(visitor).not.toMatch(/USD|\d\.\d\d/);
+  expect(visitor).toContain('www.saloqo.com');
+  for (const text of [uk, india, visitor]) expect(text).not.toMatch(/India|Pakistan|Egypt|Brazil|lower price|20 countries|Change Country/i);
 });
 
 it('quotes the one price while the plans are off', () => {

@@ -396,9 +396,9 @@ export const PLAN_ARTICLES: HelpArticle[] = [
     related: ['plans-prices', 'help'],
     text: {
       en: {
-        title: 'Why your price follows your salon’s country',
+        title: 'What your price depends on',
         short:
-          'Your price follows the country of your salon, not where you are when you pay.',
+          'Your price depends on where your salon works, not where you are when you pay.',
         steps: [
           'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.plan]] to see the price for your salon.',
           'The final price shows there before you pay.',

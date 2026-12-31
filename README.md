@@ -29,3 +29,7 @@ npm run web        # browser preview (developer use only)
 
 Backend (from phase 2): copy `.env.example` to `.env`, start Docker, then
 `npx supabase start` and put the printed API URL and anon key in `.env`.
+
+## Licence
+
+Copyright NEBRIIX L.L.C-FZ. All rights reserved. See `LICENSE`.

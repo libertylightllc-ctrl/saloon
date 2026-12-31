@@ -120,8 +120,18 @@ test('Show More reaches the older ones, each once', async ({ page, mode }) => {
   await expect(rows).toHaveCount(49); // and the booking itself: 50
   await id(page, 'notifications-more').scrollIntoViewIfNeeded();
   await shots(page, 'more');
+  // A refresh at the same moment (coming back to the window) does not lose the tap.
+  await page.route('**/rest/v1/rpc/my_alerts*', async (route) => {
+    await new Promise((r) => setTimeout(r, 700));
+    await route.continue();
+  });
   await id(page, 'notifications-more').click();
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event('focus'));
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
   await expect(rows).toHaveCount(99);
+  await page.unroute('**/rest/v1/rpc/my_alerts*');
   await id(page, 'notifications-more').click();
   await expect(rows).toHaveCount(120);
   await expect(id(page, 'notifications-more')).toHaveCount(0);

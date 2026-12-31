@@ -233,11 +233,6 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .calc-out span{color:var(--muted)}
 /* Starter, Advanced and Team (22 Dec 2026). The amounts wait a moment for the visitor's country (client.js). */
 html[data-prices=wait] :is([data-fig],.calc-out,.calc-branch-price){visibility:hidden}
-.price-country{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px;max-width:820px;color:var(--navy-950)}
-.navy .price-country{color:var(--on-dark)}
-.country-pick{display:inline-flex;align-items:center;gap:10px;font-size:15px}
-.country-pick select{min-height:44px;max-width:210px;padding:0 12px;border:1px solid var(--hairline);border-radius:10px;background:var(--white);color:var(--navy-950)}
-html:not(.js) .price-country{display:none}
 .plan-lengths{display:flex;flex-direction:column;gap:4px;color:var(--navy-950);font-variant-numeric:tabular-nums}
 .plan.dark .plan-lengths,.plan.dark .plan-points li{color:var(--on-dark)}
 .plan-tax{color:var(--muted)}.plan.dark .plan-tax{color:var(--on-dark-body)}

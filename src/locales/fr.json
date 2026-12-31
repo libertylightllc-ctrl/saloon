@@ -1279,11 +1279,7 @@
         "starterWho": "Un établissement, jusqu’à {{people}} personnes qui se connectent, puis {{extra}} par mois par personne en plus",
         "upTo": "Un établissement, jusqu’à {{people}} personnes qui se connectent",
         "team": "Un établissement de 6 à {{people}} personnes, puis {{extra}} par mois par personne en plus",
-        "forCountry": "Prix pour les salons de ce pays : {{country}}.",
-        "choose": "Choisissez votre pays",
-        "chooseLine": "Choisissez votre pays pour voir le prix de votre salon.",
-        "changeCountry": "Changer de pays",
-        "follows": "Le prix dépend du pays de votre salon. Avant le paiement, nous pouvons demander un mobile de ce pays.",
+        "depends": "Votre prix dépend du lieu où travaille votre salon.",
         "same": "Mêmes fonctionnalités dans Advanced et Team. Tous les prix sont en dollars américains.",
         "plan": "Formule",
         "needsTeam": "Advanced est réservé aux établissements de 5 personnes au plus\u00a0: la formule est donc maintenant Team.",
@@ -1402,7 +1398,7 @@
     "price": {
       "title": "Votre prix après la période gratuite",
       "now": "Rien à payer maintenant. Vous choisissez une formule seulement à la fin de la période gratuite.",
-      "phone": "Au moment de payer, utilisez un mobile du pays de votre salon."
+      "later": "Vous voyez votre prix avant de payer. Rien à payer maintenant."
     }
   },
   "validation": {
@@ -3586,9 +3582,9 @@
       "lastDay": "Aujourd’hui est votre dernier jour gratuit"
     },
     "pilot": {
-      "link": "Vous avez un code pilote\u00a0?",
+      "link": "Vous avez un code ?",
       "title": "Rejoignez le pilote avec votre code",
-      "field": "Code pilote",
+      "field": "Code",
       "action": "Utiliser le code",
       "refused": {
         "invalid_code": "Ce code n’est pas bon. Vérifiez-le et réessayez.",

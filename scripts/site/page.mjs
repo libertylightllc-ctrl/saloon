@@ -97,7 +97,7 @@ const perDayUnder = (minor, currency) => {
 export const SITE_CURRENCY = 'USD';
 
 /**
- * The prices the page shows, in USD, from the price list (price_list(), Part 2.1; null without it: the price parts are
+ * The prices the page shows, in USD, from the price list (public_prices(), Part 2.1; null without it: the price parts are
  * left out): per branch for up to `included_people`, each extra login, every billing length with what it saves, the
  * per-day line (full update brief, Phase 2).
  */

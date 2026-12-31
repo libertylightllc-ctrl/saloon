@@ -53,5 +53,7 @@
  * sound; deleting a customer also takes the name out of saved alerts; the others only share the queue or Home, and still hold.
  * 248 (the Console's own login, 30 Dec 2026): who is a platform owner is asked more strictly. No salon's screen, right or word
  * changes, so every article still holds.
+ * 249 and 250 (the price for the visitor's own country, 1 Jan 2027): price-country says what the price depends on; the other
+ * articles only share the plan page's folder, and a salon's own price is worked out as before.
  */
-export const HELP_REVIEWED_AT = 248;
+export const HELP_REVIEWED_AT = 250;

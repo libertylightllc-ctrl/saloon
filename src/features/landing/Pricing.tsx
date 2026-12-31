@@ -33,7 +33,7 @@ export function Pricing({ startLabel, onStart, onLayoutRange }: { startLabel: st
         </Text>
         <View style={styles.card}>
           {p.plans ? (
-            <PlanPrices plans={p.plans} country={p.country} />
+            <PlanPrices plans={p.plans} />
           ) : (
             <>
               <Text variant={compact ? 'heroCompact' : 'hero'} tabular style={styles.white} testID="landing-price">

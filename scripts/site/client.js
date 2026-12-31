@@ -19,20 +19,32 @@
     } catch (e) {}
   };
 
-  // The plan prices (plans.mjs) for the visitor's country, or the one picked under "Change Country" (owner, 31 Dec 2026).
-  // The page has its usual prices; /api/prices answers with one country's, and every amount is filled in. No answer or
-  // an unknown country: they stay, and the page asks for the country. The choice is kept for this visit.
+  // The database's public functions (the public key, as the app's own page has it).
+  var api = SQ && SQ.api;
+  var call = function (fn, body) {
+    return fetch(api.url + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: api.key, Authorization: 'Bearer ' + api.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.ok ? r.json() : null; });
+  };
+
+  // The plan prices (plans.mjs) for the visitor's country (owner, 1 Jan 2027). The page has its usual prices; the
+  // database takes the country from the connection itself and answers with one price, and every amount is filled in.
+  // Nothing on the page, in its address or on the device asks for another country. No answer: the usual prices stay.
   var P = SQ.plans;
-  var picks = [].slice.call(document.querySelectorAll('[data-country]'));
-  var visit = null;
+  // The choice of a country that this page offered for a day (31 Dec 2026) is forgotten.
   try {
-    visit = window.sessionStorage;
+    window.sessionStorage.removeItem('sq.country');
   } catch (e) {}
-  var shownCountry = '';
-  var turn = 0;
-  function showPrices(g) {
-    P.set = g.plans;
-    shownCountry = g.country;
+  function showPrices(rows) {
+    var set = {};
+    rows.forEach(function (r) {
+      (set[r.plan] = set[r.plan] || {})[r.months] = { branch: Number(r.branch_minor), person: Number(r.person_minor) };
+    });
+    // Every price or none: never a mix of two answers.
+    for (var plan in P.set) for (var months in P.set[plan]) if (!set[plan] || !set[plan][months]) return;
+    P.set = set;
     document.querySelectorAll('[data-fig]').forEach(function (el) {
       var key = el.getAttribute('data-fig').split('.');
       var p = P.set[key[0]];
@@ -40,41 +52,15 @@
       var rate = Number(el.getAttribute('data-rate'));
       el.textContent = rate ? el.getAttribute('data-currency') + '\u00a0' + Math.round((minor * rate) / 100) : price(minor, 'USD');
     });
-    picks.forEach(function (s) {
-      s.value = g.country;
-      var o = s.options[s.selectedIndex];
-      if (!o || o.value !== g.country) { s.selectedIndex = 0; return; }
-      var name = o.getAttribute('data-in') || o.textContent;
-      s.closest('.price-country').querySelector('[data-country-line]').textContent = P.forCountry.replace(/\{\{\s*country\s*\}\}/, SQ.rtl ? '\u2068' + name + '\u2069' : name);
-    });
     if (form) recalc();
   }
-  function askPrices(code) {
-    var mine = ++turn;
-    var done = function () { if (mine === turn) doc.removeAttribute('data-prices'); };
-    fetch('/api/prices' + (code ? '?country=' + code : ''))
-      .then(function (r) { return r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null; })
-      .then(function (g) {
-        if (mine !== turn) return;
-        if (g && g.country && g.plans) {
-          showPrices(g);
-          if (code && visit) try { visit.setItem('sq.country', code); } catch (e) {}
-        } else picks.forEach(function (s) { s.value = shownCountry; });
-        done();
-      })
-      .catch(function () {
-        if (mine === turn) picks.forEach(function (s) { s.value = shownCountry; });
-        done();
-      });
-  }
-  if (P && window.fetch) {
-    var before = '';
-    try {
-      before = (visit && visit.getItem('sq.country')) || '';
-    } catch (e) {}
-    askPrices(/^[A-Z]{2}$/.test(before) ? before : '');
-    picks.forEach(function (s) { s.addEventListener('change', function () { askPrices(s.value); }); });
-  } else doc.removeAttribute('data-prices');
+  var pricesShown = function () { doc.removeAttribute('data-prices'); };
+  if (P && api && window.fetch) {
+    call('public_prices', {}).then(function (r) {
+      if (r && r.new_plans && r.plans) showPrices(r.plans);
+      pricesShown();
+    }).catch(pricesShown);
+  } else pricesShown();
 
   // Whether the visitor is in the UAE, by country (Vercel's /api/geo), else the time zone guess already made in <head>:
   // only the comparison table depends on it (global pricing brief of 12 Dec 2026, A1.9).
@@ -184,16 +170,6 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closePops(null);
   });
-
-  // The database's public functions (the public key, as the app's own page has it).
-  var api = SQ && SQ.api;
-  var call = function (fn, body) {
-    return fetch(api.url + '/rest/v1/rpc/' + fn, {
-      method: 'POST',
-      headers: { apikey: api.key, Authorization: 'Bearer ' + api.key, 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    }).then(function (r) { return r.ok ? r.json() : null; });
-  };
 
   // WhatsApp (owner's fix list A4): the number and message saved in Console → Settings → Contact. Every WhatsApp link
   // is in the page; html[data-wa] shows them (site.css), and here they get today's number without a new build.

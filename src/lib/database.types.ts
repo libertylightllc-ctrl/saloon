@@ -12660,6 +12660,7 @@ export type Database = {
         }[];
       };
       public_pets: { Args: { p_token: string }; Returns: Json };
+      public_prices: { Args: { p_country?: string }; Returns: Json };
       public_receipt: { Args: { p_token: string }; Returns: Json };
       public_report_card: { Args: { p_token: string }; Returns: Json };
       public_remind_me: { Args: { p_auth: string; p_endpoint: string; p_language?: string; p_p256dh: string; p_token: string }; Returns: Json };

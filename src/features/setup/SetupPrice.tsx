@@ -3,24 +3,29 @@ import { StyleSheet, View } from 'react-native';
 
 import { priceText } from '@/config/pricing';
 import { planFigures } from '@/features/landing/price';
-import { plansFor, usePublicPrices } from '@/features/plan/api';
+import { usePublicPrices } from '@/features/plan/api';
 import { canOfferPlans } from '@/features/plan/storePolicy';
-import { countryInText, OTHER_COUNTRY } from '@/lib/countries';
 import { spacing } from '@/theme';
 import { Card, Text } from '@/ui';
 
 const PLANS = ['starter', 'advanced', 'team'] as const;
 
 /**
- * What the plans cost in the country picked in setup, before the salon is made (owner, 31 Dec 2026): a month's price and
- * what 3 months cost, only for that country, and that nothing is paid now. Where a mobile number from that country is
- * needed to pay, it says so here already. Not shown while the plans are off, nor in the phone apps (storePolicy).
+ * What the plans cost in the country picked in setup, before the salon is made (owner, 1 Jan 2027). The server decides:
+ * a country with the standard price always shows it; another only when the connection is from that country. Otherwise the
+ * card says that the price shows before paying. Not shown while the plans are off, nor in the phone apps (storePolicy).
  */
 export function SetupPrice({ country }: { country: string }) {
-  const { t, i18n } = useTranslation();
-  const p = usePublicPrices().data;
-  if (!p?.plans || !canOfferPlans) return null;
-  const list = plansFor(p.plans, country);
+  const { t } = useTranslation();
+  const p = usePublicPrices(country).data;
+  if (!p?.newPlans || !canOfferPlans) return null;
+  if (!p.plans)
+    return (
+      <Card variant="outlined" style={styles.card} testID="setup-price-later">
+        <Text>{t('setup.price.later')}</Text>
+      </Card>
+    );
+  const list = p.plans;
   const figures = planFigures(list);
   return (
     <Card variant="outlined" style={styles.card} testID="setup-price">
@@ -39,10 +44,9 @@ export function SetupPrice({ country }: { country: string }) {
         </View>
       ))}
       <Text variant="small" color="textSecondary">
-        {[country === OTHER_COUNTRY ? '' : t('auth.landing.plans.forCountry', { country: countryInText(country, i18n.language) }), t('plan.taxLine')].filter(Boolean).join(' ')}
+        {t('plan.taxLine')}
       </Text>
       <Text>{t('setup.price.now')}</Text>
-      {list === p.plans.lower ? <Text testID="setup-price-phone">{t('setup.price.phone')}</Text> : null}
     </Card>
   );
 }

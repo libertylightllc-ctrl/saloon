@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -37,6 +37,15 @@ export function NotificationsScreen() {
   const kind = picked ?? 'bookings';
   const list = useNotifications(member.id, kind, picked !== null);
   const rows = list.data?.pages.flat();
+  // Show More is a wish, kept until its page is there: a refresh at the same moment (a new alert, coming back to the
+  // window) stops the page being read, and the tap must not be lost.
+  const pages = list.data?.pages.length ?? 0;
+  const [wanted, setWanted] = useState(0);
+  const { fetchNextPage, hasNextPage, isFetching, isError } = list;
+  const more = wanted > pages && hasNextPage && !isError;
+  useEffect(() => {
+    if (more && !isFetching) void fetchNextPage();
+  }, [more, isFetching, fetchNextPage]);
   const mark = useMarkRead(member.id);
   const words = useNotificationText();
   const toast = useToast();
@@ -76,7 +85,10 @@ export function NotificationsScreen() {
               { key: 'all', label: t('notifications.tabs.all') },
             ]}
             value={kind}
-            onChange={setPicked}
+            onChange={(next) => {
+              setWanted(0);
+              setPicked(next);
+            }}
             testID="notifications-tab"
           />
         </HeaderBand>
@@ -133,8 +145,11 @@ export function NotificationsScreen() {
                 <Button
                   label={t('notifications.showMore')}
                   variant="outline"
-                  loading={list.isFetchingNextPage}
-                  onPress={() => void list.fetchNextPage()}
+                  loading={more || list.isFetchingNextPage}
+                  onPress={() => {
+                    setWanted(pages + 1);
+                    if (isError) void fetchNextPage();
+                  }}
                   testID="notifications-more"
                 />
               ) : null}

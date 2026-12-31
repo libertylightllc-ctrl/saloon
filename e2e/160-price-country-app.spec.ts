@@ -1,19 +1,14 @@
 /**
  * Prices by country inside the app, and the website's footer under Privacy, Terms and Contact (owner, 31 Dec 2026):
- * the price question on Contact and the first steps of setup show only the price of one country, whose it is, and no word about
- * any other. The switch for the plans belongs to every test in the database, so the public price list is stood in for.
+ * the price question on Contact shows only the price for the visitor's connection, and setup shows a price only when the
+ * country picked has the standard one or the connection is from there. The switch for the plans belongs to every test in the database, so the public prices are stood in for.
  */
-import type { Page } from '@playwright/test';
-
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { PRICES } from './support/plansApi';
+import { visitorFrom } from './support/plansApi';
 import { chooseType, field, id } from './support/ui';
 
-const from = async (page: Page, country: string | null) => {
-  await page.route('**/api/geo', (route) => route.fulfill({ json: { country } }));
-  await page.route('**/rest/v1/rpc/price_list*', (route) => route.fulfill({ json: PRICES }));
-};
+const from = visitorFrom;
 const NAMED = /lower prices?|lower-prices|cheaper|20 countries|standard prices?/i;
 
 for (const [country, starter, team, other] of [
@@ -37,8 +32,8 @@ for (const [country, starter, team, other] of [
   });
 }
 
-test('setup shows the price of the country picked, that nothing is paid now, and which mobile number is needed later', async ({ page, mode }) => {
-  await from(page, 'GB');
+for (const [here, india] of [['GB', false], ['IN', true]] as const) test(`setup from ${here}: the UK's price always, India's ${india ? 'too' : 'only before paying'}`, async ({ page, mode }) => {
+  await from(page, here);
   await chooseType(page, mode);
   await id(page, 'link-sign-up').click();
   await field(page, 'name').fill('Price Owner');
@@ -56,21 +51,26 @@ test('setup shows the price of the country picked, that nothing is paid now, and
     await id(page, `setup-country-${code}`).click();
   };
   await pick('kingdom', 'GB');
-  await expect(card).toContainText('Prices are for salons in the United Kingdom.');
   await expect(id(page, 'setup-price-starter')).toContainText('USD\u00a09.99 a month');
   await expect(id(page, 'setup-price-team')).toContainText('USD\u00a089.97');
   await expect(card).toContainText('Nothing to pay now.');
-  await expect(id(page, 'setup-price-phone')).toHaveCount(0);
-  if (process.env.E2E_SHOTS) await card.screenshot({ path: `e2e-results/shots/setup-price-uk-${mode}.png` });
+  await expect(id(page, 'setup-price-later')).toHaveCount(0);
+  if (process.env.E2E_SHOTS && !india) await card.screenshot({ path: `e2e-results/shots/setup-price-uk-${mode}.png` });
   await pick('india', 'IN');
-  await expect(card).toContainText('Prices are for salons in India.');
-  await expect(id(page, 'setup-price-starter')).toContainText('USD\u00a05.99 a month');
-  await expect(id(page, 'setup-price-phone')).toContainText('mobile number from the country of your salon');
-  await expect(card).not.toContainText(NAMED);
-  await card.scrollIntoViewIfNeeded();
+  const later = id(page, 'setup-price-later');
+  if (india) {
+    await expect(id(page, 'setup-price-starter')).toContainText('USD\u00a05.99 a month');
+    await expect(later).toHaveCount(0);
+  } else {
+    await expect(later).toHaveText('You see your price before you pay. Nothing to pay now.');
+    await expect(card).toHaveCount(0);
+  }
+  const shown = india ? card : later;
+  await expect(shown).not.toContainText(NAMED);
+  await shown.scrollIntoViewIfNeeded();
   if (process.env.E2E_SHOTS) {
-    await card.screenshot({ path: `e2e-results/shots/setup-price-india-${mode}.png` });
-    await page.screenshot({ path: `e2e-results/shots/setup-price-page-${mode}.png` });
+    await shown.screenshot({ path: `e2e-results/shots/setup-price-india-from-${here}-${mode}.png` });
+    await page.screenshot({ path: `e2e-results/shots/setup-price-page-from-${here}-${mode}.png` });
   }
 });
 

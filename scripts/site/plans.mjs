@@ -1,14 +1,11 @@
 /**
  * Starter, Advanced and Team on the website (22 Dec 2026), once Console → Settings → Plans has them on sale
- * (price_list().new_plans); until then the page keeps the one price (sections-end.mjs).
+ * (public_prices().new_plans); until then the page keeps the one price (sections-end.mjs).
  *
- * Prices by country (owner, 31 Dec 2026): each visitor sees only the price for their own country. The page is built with
- * the standard prices alone; its script asks /api/prices for the visitor's country, or the one picked under "Change
- * Country", and fills in every amount (the elements with data-fig). Nothing on the website, seen or hidden, says that
- * another country pays less, or which.
+ * Prices by country (owner, 31 Dec 2026 and 1 Jan 2027): each visitor sees only the price for their own country, which the
+ * database takes from the connection. The page is built with the standard prices alone; its script asks the database and
+ * fills in every amount (the elements with data-fig). Nothing on the website asks for, or names, another country's price.
  */
-import { readFileSync } from 'node:fs';
-
 import { button, moreButton } from './sections-top.mjs';
 import { esc, money } from './text.mjs';
 
@@ -24,21 +21,21 @@ const POINTS = {
 /** { standard: { starter: { 3: {branch, person}, … }, … }, people } or null while they are not on sale. */
 export function planSet(row) {
   if (!row?.new_plans || !Array.isArray(row.plans)) return null;
-  const list = (name) => {
+  const list = () => {
     const out = {};
     for (const plan of PLANS) {
       out[plan] = {};
       for (const months of MONTHS) {
-        const p = row.plans.find((x) => x.list === name && x.plan === plan && Number(x.months) === months);
+        const p = row.plans.find((x) => x.plan === plan && Number(x.months) === months);
         if (!p) return null;
         out[plan][months] = { branch: Number(p.branch_minor), person: Number(p.person_minor) };
       }
     }
     return out;
   };
-  const standard = list('standard');
+  const standard = list();
   if (!standard) return null;
-  const included = (plan) => Number(row.plans.find((x) => x.list === 'standard' && x.plan === plan).included_people);
+  const included = (plan) => Number(row.plans.find((x) => x.plan === plan).included_people);
   return { standard, people: { small: included('starter'), team: included('team') } };
 }
 
@@ -61,24 +58,6 @@ export const aboutFig = (c, plan, currency, rate) =>
 /** The figures the questions and search engines use, for one list. */
 export function planFigures(set) {
   return { starter: month(set.starter), advanced: month(set.advanced), team: month(set.team), extra: usd(Math.round(set.team[3].person / 3)), starterExtra: usd(Math.round(set.starter[3].person / 3)) };
-}
-
-/** Under the prices: whose they are, and the choice of another country (the page script fills it in). All countries, A to
- *  Z in the page's language, without a word about their prices. */
-const COUNTRIES = JSON.parse(readFileSync(new URL('../../src/config/siteCountries.json', import.meta.url), 'utf8'));
-export function countryPick(c) {
-  const t = c.t;
-  const region = new Intl.DisplayNames([c.lang], { type: 'region' });
-  const the = c.lang === 'en' ? COUNTRIES.the.split(' ') : [];
-  const options = COUNTRIES.codes
-    .split(' ')
-    // The Hindi sign for a shortened word is not in our font (font-cuts.mjs): a full stop, as people type it.
-    .map((code) => [code, (region.of(code) ?? code).replace(/॰/g, '.')])
-    .sort((a, b) => a[1].localeCompare(b[1], c.lang))
-    .map(([code, name]) => `<option value="${code}"${the.includes(code) ? ` data-in="the ${esc(name)}"` : ''}>${esc(name)}</option>`)
-    .join('');
-  return `<div class="price-country" data-testid="price-country"><p class="center" data-country-line aria-live="polite">${esc(t('auth.landing.plans.chooseLine'))}</p>
-<label class="country-pick"><span>${esc(t('auth.landing.plans.changeCountry'))}</span><select data-country autocomplete="off"><option value="" disabled selected>${esc(t('auth.landing.plans.choose'))}</option>${options}</select></label></div>`;
 }
 
 function card(c, plan) {
@@ -136,8 +115,7 @@ export function planPricing(c) {
 <h2 class="t-section center">${esc(t('auth.landing.pricing.title'))}</h2>
 <p class="t-lead center" data-testid="landing-trial">${esc(t('auth.landing.pricing.trial'))}</p>
 <div class="plans-wrap"><div class="plans">${PLANS.map((p) => card(c, p)).join('')}</div></div>
-${countryPick(c)}
-<p class="center t-small muted">${esc(t('auth.landing.plans.follows'))}</p>
+<p class="center t-small muted">${esc(t('auth.landing.plans.depends'))}</p>
 <p class="center t-small muted">${esc(t('auth.landing.plans.same'))}</p>
 <p class="promises t-small center">${esc(t('auth.landing.pricing.promises'))}</p>
 ${calculator(c)}
@@ -151,7 +129,6 @@ export const planScript = (c, raw) =>
     small: c.plans.people.small,
     team: c.plans.people.team,
     month: raw('auth.landing.plans.month'),
-    forCountry: raw('auth.landing.plans.forCountry'),
   };
 
 /**

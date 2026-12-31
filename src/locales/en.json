@@ -1279,11 +1279,7 @@
         "starterWho": "A branch, up to {{people}} people who sign in, then {{extra}} a month for each person more",
         "upTo": "A branch, up to {{people}} people who sign in",
         "team": "A branch with 6 to {{people}} people, then {{extra}} a month for each person more",
-        "forCountry": "Prices are for salons in {{country}}.",
-        "choose": "Choose Your Country",
-        "chooseLine": "Choose your country to see the price for your salon.",
-        "changeCountry": "Change Country",
-        "follows": "The price follows the country of your salon. Before you pay, we may ask for a mobile number from that country.",
+        "depends": "Your price depends on where your salon works.",
         "same": "Same features on Advanced and Team. All prices are in US dollars.",
         "plan": "Plan",
         "needsTeam": "Advanced is for branches with up to 5 people, so the plan is now Team.",
@@ -1402,7 +1398,7 @@
     "price": {
       "title": "Your Price After The Free Time",
       "now": "Nothing to pay now. You choose a plan only when your free time ends.",
-      "phone": "When you pay, please use a mobile number from the country of your salon."
+      "later": "You see your price before you pay. Nothing to pay now."
     }
   },
   "validation": {
@@ -3585,9 +3581,9 @@
       "lastDay": "Today is your last free day"
     },
     "pilot": {
-      "link": "Have A Pilot Code?",
+      "link": "Have A Code?",
       "title": "Join The Pilot With Your Code",
-      "field": "Pilot Code",
+      "field": "Code",
       "action": "Use Code",
       "refused": {
         "invalid_code": "That code isn’t right. Check it and try again.",

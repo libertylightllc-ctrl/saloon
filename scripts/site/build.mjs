@@ -49,13 +49,13 @@ function env(key) {
 
 
 /** A public database function's answer, or null (with a warning) when it cannot be read. */
-async function publicRpc(url, key, fn, missing) {
+async function publicRpc(url, key, fn, missing, body = {}) {
   if (!url || !key) return null;
   try {
     const response = await fetch(`${url}/rest/v1/rpc/${fn}`, {
       method: 'POST',
       headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: '{}',
+      body: JSON.stringify(body),
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -115,7 +115,8 @@ async function main() {
   const api = { url: !supabase.url || supabase.url === 'auto' ? 'http://127.0.0.1:54321' : supabase.url.replace(/\/$/, ''), key: supabase.key };
   // The price list (Console → Settings → Prices, still-open brief Part 2.1), the logins a branch includes and a new
   // salon's free days. Without them the page leaves the price out.
-  const row = await publicRpc(api.url, api.key, 'price_list', 'the pages are built without prices');
+  // "ZZ" is no country: the pages hold the standard prices wherever they are built, and each visitor's own when opened.
+  const row = await publicRpc(api.url, api.key, 'public_prices', 'the pages are built without prices', { p_country: 'ZZ' });
   // The WhatsApp number and message (owner's fix list A4); the page reads them again when it opens.
   const contact = await publicRpc(api.url, api.key, 'site_contact', 'WhatsApp waits for the page to read it');
   // The company behind Saloqo (still-open brief, Part 1.2); the page reads it again when it opens.

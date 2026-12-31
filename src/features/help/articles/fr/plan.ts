@@ -314,8 +314,8 @@ export const FR_PLAN: HelpTexts = {
     ],
   },
   'price-country': {
-    title: 'Pourquoi votre prix dépend du pays de votre salon',
-    short: 'Votre prix dépend du pays de votre salon, pas de l’endroit où vous payez.',
+    title: 'De quoi dépend votre prix',
+    short: 'Votre prix dépend du lieu où travaille votre salon, pas de l’endroit où vous payez.',
     steps: [
       'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.plan]] pour voir le prix de votre salon.',
       'Le prix final s’y affiche avant le paiement.',

@@ -333,67 +333,57 @@ export interface PaymentDetails {
   pay_note: string | null;
 }
 
-/** The price list (Console → Settings → Prices, Part 2.1), the logins a branch includes and a new salon's free days. */
+/** One country's prices, the logins a branch includes and a new salon's free days: public_prices(). */
 export interface PublicPrices {
   included_people: number;
   public_free_days: number;
   prices: ListPrice[];
-  /** Starter, Advanced and Team, once they are on sale (22 Dec 2026); null until then. */
-  plans: PublicPlans | null;
+  /** Starter, Advanced and Team are on sale (22 Dec 2026). */
+  newPlans: boolean;
+  /** Their prices; null until they are on sale, and when the country chosen at sign-up has its price shown later. */
+  plans: PublicPlanList | null;
 }
 
 type PlanMonths = Record<3 | 6 | 12, { branch_minor: number; person_minor: number }>;
 export type PublicPlanList = Record<'starter' | 'advanced' | 'team', PlanMonths>;
 
-export interface PublicPlans {
-  standard: PublicPlanList;
-  lower: PublicPlanList;
-  /** The lower-price countries. */
-  countries: string[];
-}
-
 interface PlanRow {
-  list: string;
   plan: string;
   months: number;
   branch_minor: number;
   person_minor: number;
 }
 
-/** price_list()'s plan rows as two lists; null while the plans are off or a price is missing. */
-export function publicPlans(r: { new_plans?: boolean; plans?: PlanRow[] | null; lower_countries?: string[] | null }): PublicPlans | null {
+/** public_prices()'s plan rows by plan and length; null while the plans are off or a price is missing. */
+export function publicPlans(r: { new_plans?: boolean; plans?: PlanRow[] | null }): PublicPlanList | null {
   const rows = r.plans;
   if (!r.new_plans || !rows) return null;
-  const list = (name: string) => {
-    const out: Record<string, Record<number, { branch_minor: number; person_minor: number }>> = {};
-    for (const plan of ['starter', 'advanced', 'team']) {
-      out[plan] = {};
-      for (const months of [3, 6, 12]) {
-        const p = rows.find((x) => x.list === name && x.plan === plan && Number(x.months) === months);
-        if (!p) return null;
-        out[plan]![months] = { branch_minor: Number(p.branch_minor), person_minor: Number(p.person_minor) };
-      }
+  const out: Record<string, Record<number, { branch_minor: number; person_minor: number }>> = {};
+  for (const plan of ['starter', 'advanced', 'team']) {
+    out[plan] = {};
+    for (const months of [3, 6, 12]) {
+      const p = rows.find((x) => x.plan === plan && Number(x.months) === months);
+      if (!p) return null;
+      out[plan]![months] = { branch_minor: Number(p.branch_minor), person_minor: Number(p.person_minor) };
     }
-    return out as unknown as PublicPlanList;
-  };
-  const standard = list('standard');
-  const lower = list('lower');
-  return standard && lower ? { standard, lower, countries: r.lower_countries ?? [] } : null;
+  }
+  return out as unknown as PublicPlanList;
 }
 
-/** The prices for a salon in this country; the standard ones while the country is unknown (owner, 31 Dec 2026). */
-export const plansFor = (plans: PublicPlans, country: string | null | undefined): PublicPlanList =>
-  country && plans.countries.includes(country) ? plans.lower : plans.standard;
-
-/** What anyone may read about prices (the landing page, the FAQ): price_list(). */
-export function usePublicPrices() {
+/**
+ * What anyone may read about prices (Contact, the FAQ, sign-up). The server takes the country from the connection and
+ * answers with that country's price (owner, 1 Jan 2027). `chosen`: the country picked at sign-up; its price comes back
+ * when it is the standard one or the connection is from there, otherwise none.
+ */
+export function usePublicPrices(chosen?: string) {
   return useQuery({
-    queryKey: ['platform', 'prices'],
+    queryKey: ['platform', 'prices', chosen ?? 'own'],
     queryFn: async (): Promise<PublicPrices> => {
-      const { data, error } = await supabase.rpc('price_list');
+      const { data, error } = await supabase.rpc('public_prices', chosen ? { p_country: chosen } : {});
       if (error) throw error;
-      const r = data as unknown as Omit<PublicPrices, 'plans'> & Parameters<typeof publicPlans>[0];
+      const r = data as unknown as Omit<PublicPrices, 'plans' | 'newPlans'> & Parameters<typeof publicPlans>[0];
       return {
+        newPlans: Boolean(r.new_plans),
         plans: publicPlans(r),
         included_people: Number(r.included_people),
         public_free_days: Number(r.public_free_days),

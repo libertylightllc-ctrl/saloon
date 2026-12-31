@@ -5,7 +5,6 @@ import { StyleSheet, View } from 'react-native';
 
 import { priceText } from '@/config/pricing';
 import type { PublicPlanList } from '@/features/plan/api';
-import { countryInText } from '@/lib/countries';
 import { brandPalette as B, spacing } from '@/theme';
 import { Text } from '@/ui';
 
@@ -13,8 +12,8 @@ import { planFigures } from './price';
 
 const PLANS = ['starter', 'advanced', 'team'] as const;
 
-export function PlanPrices({ plans, country }: { plans: PublicPlanList; country: string | null }) {
-  const { t, i18n } = useTranslation();
+export function PlanPrices({ plans }: { plans: PublicPlanList }) {
+  const { t } = useTranslation();
   const figures = planFigures(plans);
   return (
     <View style={styles.list}>
@@ -43,11 +42,9 @@ export function PlanPrices({ plans, country }: { plans: PublicPlanList; country:
       <Text variant="small" style={styles.muted}>
         {t('plan.taxLine')}
       </Text>
-      {country ? (
-        <Text variant="small" style={styles.muted} testID="landing-country">
-          {t('auth.landing.plans.forCountry', { country: countryInText(country, i18n.language) })}
-        </Text>
-      ) : null}
+      <Text variant="small" style={styles.muted}>
+        {t('auth.landing.plans.depends')}
+      </Text>
     </View>
   );
 }

@@ -48,7 +48,7 @@ export function llmsText({ brand, site, row, contact, company, socialOrder }) {
     plans
       ? [
           `- Prices: ${listText(figures, plans)}`,
-          '- The price follows the country of the salon. The website shows the price for each country.',
+          '- The price depends on where the salon works. The website shows it.',
           '- Every plan: billed every 3, 6 or 12 months. Prices exclude VAT, GST and other taxes. Free trial, no card needed. No booking commission.',
         ].join('\n')
       : prices

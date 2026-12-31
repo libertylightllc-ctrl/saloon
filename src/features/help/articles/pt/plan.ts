@@ -308,8 +308,8 @@ export const PT_PLAN: HelpTexts = {
     ],
   },
   'price-country': {
-    title: 'Por que seu preço depende do país do salão',
-    short: 'Seu preço depende do país do salão, não de onde você está ao pagar.',
+    title: 'Do que depende seu preço',
+    short: 'Seu preço depende de onde seu salão funciona, não de onde você está ao pagar.',
     steps: [
       'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.plan]] para ver o preço do seu salão.',
       'O preço final aparece ali antes do pagamento.',
