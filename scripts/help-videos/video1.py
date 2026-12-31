@@ -195,8 +195,7 @@ def ring(im, tap, t):
     outline(12-4*press, 255, 9)
     cx, cy, q = (x-x0+w+2)*a, (y-y0+h+6)*a, (34-7*press)*a
     d.ellipse([cx-q, cy-q, cx+q, cy+q], fill=(255, 77, 77, 255), outline=(255, 255, 255, 255), width=6*a)
-    o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); o.paste(tile.resize((tw, th), Image.LANCZOS), (x0, y0))
-    out = im.convert('RGBA'); out.alpha_composite(o); return out.convert('RGB')
+    small = tile.resize((tw, th), Image.BILINEAR); out = im.copy(); out.paste(small, (x0, y0), small); return out
 
 def progress(im, part):
     ImageDraw.Draw(im).rectangle([0, 0, int(W*part), 9], fill=MINT); return im
