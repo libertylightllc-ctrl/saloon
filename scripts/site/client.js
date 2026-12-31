@@ -20,8 +20,8 @@
   };
 
   // The plan prices (plans.mjs) for the visitor's country, or the one picked under "Change Country" (owner, 31 Dec 2026).
-  // The page has the standard prices; /api/prices answers with one country's, and every amount is filled in. No answer or
-  // an unknown country: the standard prices stay, and the page asks for the country. The choice is kept for this visit.
+  // The page has its usual prices; /api/prices answers with one country's, and every amount is filled in. No answer or
+  // an unknown country: they stay, and the page asks for the country. The choice is kept for this visit.
   var P = SQ.plans;
   var picks = [].slice.call(document.querySelectorAll('[data-country]'));
   var visit = null;

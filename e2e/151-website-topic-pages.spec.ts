@@ -72,18 +72,16 @@ test('each page has its own words and is open to search engines', async ({ reque
     const phones = html.match(/<div class="phone"[^>]*><img src="([^"?]+)/g) ?? [];
     expect(phones.length, path).toBeGreaterThanOrEqual(3);
     for (const phone of phones) expect((await request.get(`${site}${/src="(.+)$/.exec(phone)![1]}`)).status()).toBe(200);
-    // The price part: the home page's own figures of both lists, and no commission.
+    // The price part: the home page's own figures, once (client.js fills in the visitor's country), and no commission.
     expect(html).toContain('No commission on bookings');
-    for (const list of ['p-std', 'p-low']) {
-      const part = new RegExp(`<div class="topic-prices ${list}">(.*?)</div></div>`, 's').exec(html)?.[1] ?? '';
-      const figures = [...part.matchAll(/<bdi>([^<]+)<\/bdi>/g)].map((m) => m[1]!);
-      expect(figures, `${path} ${list}`).toHaveLength(3);
-      for (const figure of figures) expect(home, figure).toContain(`<bdi class="amt">${figure}</bdi>`);
-      // The UAE page says it in dirhams too, from the dollars at the fixed rate; no other page does.
-      const dirhams = [...part.matchAll(/about AED\u00a0(\d+) a month/g)].map((m) => Number(m[1]));
-      const expected = figures.map((f) => Math.round(Number(f.replace(/[^\d.]/g, '')) * 3.6725));
-      expect(dirhams, `${path} ${list}`).toEqual(path === '/salon-software-uae' ? expected : []);
-    }
+    const part = /<div class="topic-prices">(.*?)<\/div><\/div>/s.exec(html)?.[1] ?? '';
+    const figures = [...part.matchAll(/<bdi data-fig="(\w+\.m)">([^<]+)<\/bdi>/g)].map((m) => [m[1]!, m[2]!] as const);
+    expect(figures.map(([plan]) => plan), path).toEqual(['starter.m', 'advanced.m', 'team.m']);
+    for (const [plan, figure] of figures) expect(home, figure).toContain(`<bdi class="amt" data-fig="${plan}">${figure}</bdi>`);
+    // The UAE page says it in dirhams too, from the dollars at the fixed rate; no other page does.
+    const dirhams = [...part.matchAll(/about <span[^>]*>AED\u00a0(\d+)<\/span> a month/g)].map((m) => Number(m[1]));
+    const expected = figures.map(([, f]) => Math.round(Number(f.replace(/[^\d.]/g, '')) * 3.6725));
+    expect(dirhams, path).toEqual(path === '/salon-software-uae' ? expected : []);
     seen.titles.add(/<title>([^<]+)/.exec(html)![1]!);
     seen.descriptions.add(/name="description" content="([^"]+)/.exec(html)![1]!);
     // Its own text: no paragraph of a feature row is on two pages.

@@ -10,7 +10,7 @@ First market: **United Arab Emirates** (AED, optional 5% VAT, Dubai Municipality
 brings the currency, time zone and sales tax (name, rate, included in prices or added at the till, what the tax
 number is called), all editable. The country itself can change in Branch settings until the first money is recorded. UAE-only rules — 15-digit TRN, WPS, Montaji, the UAE document checklist — apply only
 to UAE salons. Three plans since 23 Dec 2026, in USD, per branch a month, billed every 3, 6 or 12 months: Starter
-USD 9.99 and Advanced USD 19.99 for up to 5 people who sign in, Team USD 29.99 for 6 to 10; lower prices in 20 countries.
+USD 9.99 and Advanced USD 19.99 for up to 5 people who sign in, Team USD 29.99 for 6 to 10; the price follows the country of the salon.
 **Languages** (owner, 2026-10-05): English, Arabic, Hindi, Urdu, Spanish, French and Portuguese (Russian dropped by the
 owner, 2026-10-06); a new device
 opens in its own language when the app has it. **Times** show in each person's own 12- or 24-hour clock, as their phone

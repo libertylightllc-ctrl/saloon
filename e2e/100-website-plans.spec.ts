@@ -80,7 +80,8 @@ for (const [country, name, starter, team, total] of [
     await expect(page.getByTestId('start-price')).toHaveText(`From USD\u00a0${starter} a month, billed every 3 months`);
     await expect(page.locator('[data-calc-total]')).toHaveText(`Total: USD\u00a0${total}`);
     const text = await page.locator('body').evaluate((b) => (b as HTMLElement).innerText + [...b.querySelectorAll('details,[hidden]')].map((e) => e.textContent).join(' '));
-    expect(text).not.toContain(starter === '9.99' ? '5.99' : '9.99');
+    // Amounts that only the other prices have (India's Advanced costs what Starter costs in the UK).
+    for (const other of starter === '9.99' ? ['5.99', '13.99', '17.97'] : ['19.99', '29.99', '89.97']) expect(text).not.toContain(other);
     expect(text).not.toMatch(LOWER_WORDS);
   });
 }

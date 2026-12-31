@@ -79,7 +79,7 @@ test('Privacy, Terms and Contact end with the website’s footer, in every langu
   await page.route('**/rest/v1/rpc/site_company*', (route) => route.fulfill({ json: { company_name: 'Cedar Labs FZ-LLC', company_name_ar: '', company_authority: '', support_email: 'help@example.com' } }));
   for (const path of ['/privacy', '/terms', '/contact']) {
     for (const lang of ['en', 'ar', 'hi', 'ur', 'es', 'fr', 'pt']) {
-      await page.goto('/sign-in');
+      if (page.url() === 'about:blank') await page.goto(path);
       await page.evaluate((l) => localStorage.setItem('settings.language', l), lang);
       for (const [size, width, height] of [['phone', 390, 844], ['computer', 1280, 860]] as const) {
         const at = `${path} ${lang} ${size}`;

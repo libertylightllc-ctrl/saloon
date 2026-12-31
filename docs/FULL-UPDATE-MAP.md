@@ -1,6 +1,6 @@
 # Full update — Phase 1 map (25 Oct 2026)
 
-> Old prices below, in use until 22 Dec 2026. Today: Starter USD 9.99, Advanced USD 19.99, Team USD 29.99 a month a branch, and lower prices in 20 countries.
+> Old prices below, in use until 22 Dec 2026. Today: Starter USD 9.99, Advanced USD 19.99, Team USD 29.99 a month a branch; the price follows the country of the salon.
 
 **Repository and hosting.** GitHub `libertylightllc-ctrl/saloon`; Vercel project **saloon**
 (libertylightllc-ctrls-projects) builds branch **main** for www.saloqo.com (every push to main deploys to production;

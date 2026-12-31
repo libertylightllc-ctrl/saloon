@@ -1,6 +1,6 @@
 # Launch steps that need your accounts
 
-> Old prices below, in use until 22 Dec 2026. Today: Starter USD 9.99, Advanced USD 19.99, Team USD 29.99 a month a branch, and lower prices in 20 countries.
+> Old prices below, in use until 22 Dec 2026. Today: Starter USD 9.99, Advanced USD 19.99, Team USD 29.99 a month a branch; the price follows the country of the salon.
 
 Everything else is built, tested and live at https://www.saloqo.com. These steps need your own logins, so
 they are yours. **You type every password and secret yourself, in the website or your Terminal. Never send them to
