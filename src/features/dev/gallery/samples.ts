@@ -2,7 +2,7 @@
 import { staffColours } from '@/theme';
 
 export const gallerySamples = {
-  owner: 'Tehseem',
+  owner: 'Omar',
   service: { name: 'Haircut', recipe: 'Neck strip 1', durationMin: 30 },
   customer: 'Ahmed Khan',
   staff: [

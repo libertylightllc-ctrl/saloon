@@ -52,7 +52,7 @@ it('no subject line is longer than the 255 characters Supabase takes', () => {
   }
 });
 
-it('the subject lines are Arafath’s: Arabic, Urdu and Hindi, English for everyone else (14 Dec 2026)', () => {
+it('the subject lines are the owner’s: Arabic, Urdu and Hindi, English for everyone else (14 Dec 2026)', () => {
   expect(subjects()).toMatchObject({
     magic_link:
       '{{$l:=printf "%v" .Data.language}}{{if eq $l "ar"}}أكّد بريدك الإلكتروني{{else if eq $l "ur"}}ای میل کی تصدیق کریں{{else if eq $l "hi"}}अपना ईमेल कन्फ़र्म करें{{else}}Confirm your email{{end}}',

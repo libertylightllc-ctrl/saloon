@@ -101,7 +101,7 @@ const confirm = page({
 
 /**
  * The subject lines are templates too, and Supabase takes at most 255 characters for one: a switch over all seven
- * languages came to 424, and Supabase refused it (14 Dec 2026). Arafath's choice (option 1): the subject is in Arabic,
+ * languages came to 424, and Supabase refused it (14 Dec 2026). the owner's choice (option 1): the subject is in Arabic,
  * Urdu or Hindi for those accounts and English for everyone else, in his words (short forms of the app's own). Spanish,
  * French and Portuguese accounts get the English subject; the email itself stays in their language.
  */

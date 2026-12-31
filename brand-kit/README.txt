@@ -1,4 +1,4 @@
-Saloqo logo kit (12 Dec 2026), cut from Arafath's logo artwork.
+Saloqo logo kit (12 Dec 2026), cut from the owner's logo artwork.
 
 saloqo-logo-horizontal-light.png   star + white "Saloqo", for dark/navy backgrounds (website header)
 saloqo-logo-horizontal-dark.png    navy icon + navy "Saloqo", for white/light backgrounds

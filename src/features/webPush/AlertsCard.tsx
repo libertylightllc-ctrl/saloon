@@ -1,5 +1,5 @@
 /**
- * Home card "Get Alerts For New Online Bookings" (Arafath's Web Push brief, 16 Dec 2026). Only on the website, only
+ * Home card "Get Alerts For New Online Bookings" (the owner's Web Push brief, 16 Dec 2026). Only on the website, only
  * for the people who get those alerts (the owner, the branch's managers and front desk, a stylist for their own bookings;
  * the owner's rule of 29 Dec 2026, migration 243), and only until this device is on or the card is dismissed; it comes
  * back 7 days after Not Now. When alerts were on here and stopped by themselves, everyone sees "Alerts Are Off On This

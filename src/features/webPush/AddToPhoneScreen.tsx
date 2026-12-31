@@ -1,5 +1,5 @@
 /**
- * More → Add Saloqo To Your Phone (Arafath's Web Push brief, 16 Dec 2026): how to put the website on this device's
+ * More → Add Saloqo To Your Phone (the owner's Web Push brief, 16 Dec 2026): how to put the website on this device's
  * Home Screen or Dock, so it opens full screen from its own icon. Only this device's steps are shown.
  */
 import { useRouter } from 'expo-router';

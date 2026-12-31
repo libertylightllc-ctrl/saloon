@@ -84,7 +84,7 @@ test('the check itself finds each of the four faults, and passes a page without 
   expect(await on(row('', '<button data-testid="scroll-after">›</button>'))).toEqual([]);
   expect((await on('<div style="width:700px">wide</div>')).join()).toContain('the page is');
   expect((await on('<div style="overflow:hidden;width:200px"><div style="width:600px;display:flex;gap:150px"><b role="tab">One</b><b role="tab">Two</b></div></div>')).join()).toContain('tab:');
-  expect((await on('<div style="width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">RED ROSE PET TEST</div>')).join()).toContain('cut:');
+  expect((await on('<div style="width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">RIVER ROAD PET TEST</div>')).join()).toContain('cut:');
   expect((await on('<div style="display:flex"><div>5</div><div>24 Mar 2027</div></div>')).join()).toContain('touch:');
   expect(await on('<div style="display:flex;gap:16px"><div>5</div><div>24 Mar 2027</div></div>')).toEqual([]);
 });

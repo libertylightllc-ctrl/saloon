@@ -42,7 +42,7 @@ export function useBenefitLabel() {
         )
       : m.benefit === 'unlimited'
         ? t('prepaid.common.unlimited')
-        : // "20% Off" (Arafath, 17 Dec), not "% Off: 20%".
+        : // "20% Off" (the owner, 17 Dec), not "% Off: 20%".
           t('prepaid.common.percentOffValue', { percent: formatBps(m.percent_bps ?? 0) });
 }
 

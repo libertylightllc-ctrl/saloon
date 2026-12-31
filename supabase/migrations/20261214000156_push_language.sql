@@ -1,4 +1,4 @@
--- Pushes in the person's language (Batch 2, item 7, approved by Arafath on 14 Dec 2026). The push sender (send-push)
+-- Pushes in the person's language (Batch 2, item 7, approved by the owner on 14 Dec 2026). The push sender (send-push)
 -- now words each push itself, with the app's own words for the alert, so it needs what the app's alerts list uses:
 -- the alert's details (data), the person's language and the salon's currency and time zone. claim_pending_push gives
 -- them back as well; it still takes a batch in one step exactly as before (20261020000056_push_claim.sql).

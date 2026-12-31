@@ -71,7 +71,7 @@ test('a link changed before old links were kept still brings visitors to the sal
   const owner = await createOwner(mode);
   const { data: first, error } = await owner.client.rpc('set_online_booking', { p_branch: owner.branchId, p_on: true });
   expect(error).toBeNull();
-  // As Red Rose's was on 31 Oct: the link changed, with only the Activity to show for it.
+  // As River Road's was on 31 Oct: the link changed, with only the Activity to show for it.
   const now = `${first.slice(0, 30)}-now`;
   expect((await admin.from('branches').update({ booking_slug: now }).eq('id', owner.branchId)).error).toBeNull();
   expect((await admin.from('booking_old_links').delete().eq('branch_id', owner.branchId)).error).toBeNull();

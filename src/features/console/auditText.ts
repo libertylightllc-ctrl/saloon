@@ -163,7 +163,7 @@ function raw(r: AuditRow, t: Translate): string {
 
 /**
  * A change in the platform owners' log (Console → Changes) as a sentence (final brief E2): "Pilot places: 20 → 15",
- * "Nebriix: free period changed from 1 Nov to 24 Nov 2026 (30-day free period)".
+ * "Cedar Cuts: free period changed from 1 Nov to 24 Nov 2026 (30-day free period)".
  */
 export function auditSentence(r: AuditRow, t: Translate, day: Day, language = 'en'): string {
   const salon = r.salon ?? r.subject ?? '—';
@@ -296,7 +296,7 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day, language = 'e
       return t(a.pilot === true ? 'console.audit.request.pilot' : 'console.audit.request.free', { salon, months, date: long(a.until) });
     }
     case 'payment:mark': {
-      // "Asil Trims: payment of USD 42.99 on 12 Oct 2026 marked Test: paid by us to try it" (owner's brief A4).
+      // "Amber Trims: payment of USD 42.99 on 12 Oct 2026 marked Test: paid by us to try it" (owner's brief A4).
       const code = text(a.currency);
       const amount = typeof a.amount_minor === 'number' && code && isCurrency(code) ? formatMoney(a.amount_minor, code) : '—';
       const values = { salon, amount, date: isDate(a.paid_on) ? long(a.paid_on) : '—', reason: text(a.reason) ?? '—' };

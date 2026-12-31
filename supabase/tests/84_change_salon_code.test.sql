@@ -68,11 +68,11 @@ select pg_temp.staff_login('00000000-0000-0000-0000-0000000084c1', 'desk', curre
 select pg_temp.staff_login('00000000-0000-0000-0000-0000000084f1', 'omar', current_setting('t.e'), 'staff');
 
 select pg_temp.as_uid('00000000-0000-0000-0000-0000000084c1');
-select throws_ok($$ select change_salon_code(current_setting('t.b')::uuid, 'redrose') $$, '42501', null,
+select throws_ok($$ select change_salon_code(current_setting('t.b')::uuid, 'riverroad') $$, '42501', null,
   'only the owner changes the salon code');
 
 select pg_temp.as_user('a0');
-select throws_ok($$ select change_salon_code(current_setting('t.b')::uuid, 'Red Rose!') $$, '22023', 'invalid_salon_code',
+select throws_ok($$ select change_salon_code(current_setting('t.b')::uuid, 'River Road!') $$, '22023', 'invalid_salon_code',
   'letters and numbers only');
 select throws_ok($$ select change_salon_code(current_setting('t.b')::uuid, 'abc') $$, '22023', 'invalid_salon_code',
   'at least 4');
@@ -82,28 +82,28 @@ select throws_ok($$ select change_salon_code(current_setting('t.b')::uuid, curre
   'another salon''s code is taken');
 select is((select code_changed_at from businesses where id = current_setting('t.b')::uuid), null, 'a refused change leaves the salon as it was');
 
-select is(change_salon_code(current_setting('t.b')::uuid, ' RedRose26 '), 'redrose26', 'the owner changes it (spaces and capitals tidied)');
+select is(change_salon_code(current_setting('t.b')::uuid, ' RiverRoad26 '), 'riverroad26', 'the owner changes it (spaces and capitals tidied)');
 select pg_temp.as_admin();
 select is(pg_temp.emails(array['00000000-0000-0000-0000-0000000084b1', '00000000-0000-0000-0000-0000000084c1']::uuid[]),
-  array['desk@redrose26.staff.internal', 'marie@redrose26.staff.internal'], 'every staff login moved to the new code');
+  array['desk@riverroad26.staff.internal', 'marie@riverroad26.staff.internal'], 'every staff login moved to the new code');
 select is((select array_agg(identity_data ->> 'email' order by identity_data ->> 'email') from auth.identities
            where user_id in ('00000000-0000-0000-0000-0000000084b1', '00000000-0000-0000-0000-0000000084c1')),
-  array['desk@redrose26.staff.internal', 'marie@redrose26.staff.internal'], 'with their sign-in identities');
+  array['desk@riverroad26.staff.internal', 'marie@riverroad26.staff.internal'], 'with their sign-in identities');
 select is(pg_temp.emails(array['00000000-0000-0000-0000-0000000084f1']::uuid[]),
   array['omar@' || current_setting('t.other_code') || '.staff.internal'], 'another salon''s logins did not move');
 select is((select email::text from auth.users where id = '00000000-0000-0000-0000-0000000084a0'), 'change-code-a0@test.local',
   'the owner''s own email is unchanged');
 -- (one transaction: every row has the same time, so it is looked up by its words)
 select ok(exists (select 1 from audit_log where business_id = current_setting('t.b')::uuid and entity_type = 'business'
-                    and summary = 'Changed the salon code: ' || current_setting('t.old') || ' → redrose26'),
+                    and summary = 'Changed the salon code: ' || current_setting('t.old') || ' → riverroad26'),
   'the activity says what it was and what it is');
 
 select pg_temp.as_user('a0');
-select throws_ok($$ select change_salon_code(current_setting('t.b')::uuid, 'redrose27') $$, '22023', 'code_changed',
+select throws_ok($$ select change_salon_code(current_setting('t.b')::uuid, 'riverroad27') $$, '22023', 'code_changed',
   'it changes only once');
 -- The new code is now this salon's.
 select pg_temp.as_user('e0');
-select throws_ok($$ select change_salon_code(current_setting('t.e')::uuid, 'redrose26') $$, '23505', 'code_taken',
+select throws_ok($$ select change_salon_code(current_setting('t.e')::uuid, 'riverroad26') $$, '23505', 'code_taken',
   'the new code is taken for everyone else');
 
 select * from finish();

@@ -112,7 +112,7 @@ test('owner reads every report, exports PDF and CSV, closes last month and expor
   await expect(id(page, `report-row-${barberId}`)).toContainText('AED 200.00');
   await expect(id(page, `report-row-${barberId}`)).toContainText('AED 20.00');
   const staffCsv = await download(page, 'report-csv');
-  // Typed lines with a stylist chosen count as services done (Arafath, 17 Dec 2026): his two "Fade & beard" sales.
+  // Typed lines with a stylist chosen count as services done (the owner, 17 Dec 2026): his two "Fade & beard" sales.
   expect(staffCsv).toContain('Rafiq Report,2,200.00,200.00,20.00,0.00');
 
   // Daily closing and cash shortages: the short close with its reason.

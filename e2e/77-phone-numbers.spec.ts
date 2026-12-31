@@ -26,19 +26,19 @@ test('phone numbers in a Qatar salon: checked, saved with +974, and found again'
 
   // A customer typed the local way gets +974, and is found by the number with or without it.
   await page.goto('/customers/form');
-  await field(page, 'name').fill('Red Rose Client');
+  await field(page, 'name').fill('River Road Client');
   await field(page, 'phone').fill('12');
   await id(page, 'customer-save').click();
   await expect(text(page, /That isn't a full phone number/)).toBeVisible();
   await field(page, 'phone').fill('55512345');
   await id(page, 'customer-save').click();
   await expect(text(page, '+974 5551 2345')).toBeVisible();
-  const { data: customer } = await admin.from('customers').select('id, phone').eq('business_id', owner.businessId).eq('name', 'Red Rose Client').single();
+  const { data: customer } = await admin.from('customers').select('id, phone').eq('business_id', owner.businessId).eq('name', 'River Road Client').single();
   expect(customer!.phone).toBe('+974 5551 2345');
   for (const typed of ['55512345', '+974 5551 2345']) {
     await page.goto('/customers');
     await id(page, 'customers-search').fill(typed);
-    await expect(id(page, 'customer-Red Rose Client')).toBeVisible();
+    await expect(id(page, 'customer-River Road Client')).toBeVisible();
   }
 
   // The booking page: the same client types their number the local way and is found, not added again.

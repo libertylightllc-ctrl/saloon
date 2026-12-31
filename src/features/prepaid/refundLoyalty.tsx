@@ -1,5 +1,5 @@
 /**
- * Before a refund is approved (Arafath, 17 Dec 2026): what it would take back that the customer has already used, so
+ * Before a refund is approved (the owner, 17 Dec 2026): what it would take back that the customer has already used, so
  * the person approving sees it ("Points from this sale were already used, worth AED 6.00"). The database works it out
  * (refund_loyalty_preview), by the same rule the refund itself uses. Release 3.1: a sale that used points can give
  * them back with the refund ("Give Back Points Used"); the preview says how many, and what the warning becomes then.

@@ -1,5 +1,5 @@
 /**
- * The Home alerts card's Not Now (Arafath's Web Push brief, 16 Dec 2026): hidden on this device for 7 days, then it
+ * The Home alerts card's Not Now (the owner's Web Push brief, 16 Dec 2026): hidden on this device for 7 days, then it
  * comes back. Kept per person, in this browser only.
  */
 export const CARD_BACK_AFTER_MS = 7 * 24 * 60 * 60 * 1000;

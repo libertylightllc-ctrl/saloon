@@ -9,7 +9,7 @@ import { circlePath, SalonLogo, salonInitials } from './SalonLogo';
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
 let mockBranch: { logo_path: string | null; logo_square_path: string | null };
 jest.mock('@/features/auth/session', () => ({
-  useWorkspace: () => ({ business: { id: 'b-1', name: 'Red Rose Beauty Parlour' }, branch: { id: 'br-1', ...mockBranch } }),
+  useWorkspace: () => ({ business: { id: 'b-1', name: 'River Road Beauty Parlour' }, branch: { id: 'br-1', ...mockBranch } }),
 }));
 jest.mock('@/features/settings/logo', () => ({ logoUrl: (path: string) => `https://logos.test/${path}` }));
 
@@ -20,7 +20,7 @@ beforeEach(() => {
 
 describe("the salon's logo circle (logo brief, 16 Dec 2026)", () => {
   it("shows the salon's initials: the first letters of its first two words", () => {
-    expect(salonInitials('Red Rose Beauty Parlour')).toBe('RR');
+    expect(salonInitials('River Road Beauty Parlour')).toBe('RR');
     expect(salonInitials('Al Barsha Gents')).toBe('AB');
     expect(salonInitials('Jumeirah Ladies Salon & Spa')).toBe('JL');
     expect(salonInitials('OWNER')).toBe('O');
@@ -50,7 +50,7 @@ describe("the salon's logo circle (logo brief, 16 Dec 2026)", () => {
     expect(screen.queryByTestId('salon-logo-letters')).toBeNull();
   });
 
-  it('an older logo, not cropped yet: whole on white when wide (Asil Trims, 600 × 200), filling the circle when square', async () => {
+  it('an older logo, not cropped yet: whole on white when wide (Amber Trims, 600 × 200), filling the circle when square', async () => {
     const sizes: Record<string, [number, number]> = { 'b-1/wide.png': [600, 200], 'b-1/small.png': [240, 240] };
     jest.spyOn(Image, 'getSize').mockImplementation((uri, done) => {
       const [w, h] = sizes[uri.replace('https://logos.test/', '')]!;

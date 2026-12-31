@@ -103,7 +103,7 @@ export function pointsRoom(basket: readonly BasketLine[], rewards: SaleRewards =
 
 /**
  * split_last: `total` split by `weights`, each part rounded down and the last part taking what is left, so the parts
- * add up exactly (Arafath, 17 Dec 2026). All weights 0: even parts.
+ * add up exactly (the owner, 17 Dec 2026). All weights 0: even parts.
  */
 export function splitLast(total: Minor, weights: readonly number[]): Minor[] {
   const w = weights.map((x) => Math.max(x, 0));

@@ -1,5 +1,5 @@
 /**
- * Which device's steps the guides show (Arafath's Web Push brief, 16 Dec 2026): each device sees only its own.
+ * Which device's steps the guides show (the owner's Web Push brief, 16 Dec 2026): each device sees only its own.
  * Real user agents of the browsers named in the brief, and some that cannot add to the Home Screen.
  */
 import { deviceKind, deviceLabel, GUIDE_STEPS, isIos } from './device';

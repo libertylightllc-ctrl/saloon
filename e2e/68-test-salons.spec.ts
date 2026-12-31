@@ -13,7 +13,7 @@ test('a test salon is left out of the Overview, labelled "Test", and counted aga
   const country = mode === 'gents' ? ICELAND : MALTA;
   const dev = await createOwner(mode);
   await makePlatformAdmin(dev.email);
-  const name = `Red Rose ${mode} ${Date.now() % 100_000}`;
+  const name = `River Road ${mode} ${Date.now() % 100_000}`;
   const shop = await createOwner(mode, { country, businessName: name });
 
   await ownerOn(page, mode, dev.email, dev.password);

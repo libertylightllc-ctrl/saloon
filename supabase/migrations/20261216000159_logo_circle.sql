@@ -1,4 +1,4 @@
--- The salon's logo as a round profile picture (Arafath's logo brief, 16 Dec 2026): Home, More and Your Profile show
+-- The salon's logo as a round profile picture (the owner's logo brief, 16 Dec 2026): Home, More and Your Profile show
 -- the logo filling a circle, cut the way the owner chose in a crop step and saved as a 512 × 512 square. Receipts keep
 -- the whole logo (logo_path, unchanged). The branch now keeps three pictures of one logo:
 --   logo_path         the whole logo, receipt size (as before; receipts and the booking page);

@@ -1,4 +1,4 @@
--- Release 3.1 (Arafath, 20 Dec 2026; migrations 20261220000171–174), with the worked figures of the review page. A UAE
+-- Release 3.1 (the owner, 20 Dec 2026; migrations 20261220000171–174), with the worked figures of the review page. A UAE
 -- salon, VAT 5% included in prices; a haircut AED 50, a beard trim AED 30; stylist Sami on 10% commission.
 -- 1. Customer numbers: per salon, C-0042, in the order added, never reused or changed, a merged customer's number finds
 --    the one kept, search by number.

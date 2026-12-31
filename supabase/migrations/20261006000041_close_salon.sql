@@ -1,4 +1,4 @@
--- Closing a salon from the platform console (owner, 2026-10-06: remove the Demo Shop and Red Lion Demo salons, while
+-- Closing a salon from the platform console (owner, 2026-10-06: remove two demo salons, while
 -- the Demo Shop owner's account stays the dev account). Every login of the salon is switched off and its plan ends;
 -- nothing is deleted (financial records are never deleted). A platform owner whose salon is closed keeps the console.
 

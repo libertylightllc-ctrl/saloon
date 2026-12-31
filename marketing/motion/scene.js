@@ -235,10 +235,10 @@ function seek(t) {
   $('stage').style.filter = t > DURATION - 0.6 ? `brightness(${1 - prog(t, DURATION - 0.6, DURATION)})` : 'none';
 }
 
-// The wordmark, lifted out of the logo artwork's navy ground (docs/brand/saloqo-logo.jpg; it sits at 194–702 × 735–851).
+// The wordmark, lifted out of the logo artwork's navy ground (brand-kit/saloqo-logo.jpg; it sits at 194–702 × 735–851).
 async function wordmark() {
   const img = new Image();
-  img.src = '/docs/brand/saloqo-logo.jpg';
+  img.src = '/brand-kit/saloqo-logo.jpg';
   await img.decode();
   const [x, y, w, h] = [184, 725, 528, 136];
   const c = document.createElement('canvas');

@@ -307,7 +307,7 @@
   }
 
   // The salon type tapped: a navy border and a mint tick (premium redesign, 3.6). No card looks chosen until it is
-  // tapped, even when this device already has a type (Arafath, 14 Dec 2026).
+  // tapped, even when this device already has a type (the owner, 14 Dec 2026).
   function markType(mode) {
     document.querySelectorAll('.type-card[data-type]').forEach(function (card) {
       var on = card.getAttribute('data-type') === mode;

@@ -413,12 +413,12 @@ declare
   appt uuid;
   d int;
 begin
-  perform pg_temp.new_user(owner, 'demo-gents@example.com', 'Demo1234!', 'Tehseem');
+  perform pg_temp.new_user(owner, 'demo-gents@example.com', 'Demo1234!', 'Omar');
   perform pg_temp.act_as_service(owner);   -- only the service may mark a salon as a demo (migration 34)
   select (r ->> 'business_id')::uuid, (r ->> 'branch_id')::uuid, (r ->> 'member_id')::uuid
     into biz, br, owner_member
   from public.create_business(jsonb_build_object(
-    'business_name', 'Al Barsha Gents', 'owner_name', 'Tehseem', 'mode', 'gents', 'branch_name', 'Al Barsha Gents',
+    'business_name', 'Al Barsha Gents', 'owner_name', 'Omar', 'mode', 'gents', 'branch_name', 'Al Barsha Gents',
     'address', 'Al Barsha 1, Dubai', 'phone', '+971 4 123 4567', 'vat_mode', 'off', 'opening_cash_minor', 50000,
     'is_demo', true)) r;
   update businesses set code = 'albarsha' where id = biz;

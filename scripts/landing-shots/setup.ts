@@ -171,7 +171,7 @@ export async function makeMonth(owner: Owner, set: CurrencySet, today: string): 
       await must(admin.from('journal_entries').update({ business_date: date }).eq('source_id', expenseId));
     }
   }
-  // Every day of the month closed, oldest first, each at what it should hold (Arafath, 15 Dec 2026: the report's summary
+  // Every day of the month closed, oldest first, each at what it should hold (the owner, 15 Dec 2026: the report's summary
   // no longer lists "13 days not closed"); the figures are the same.
   for (let d = 1; d < days; d += 1) await closeDay(owner, `${month}${String(d).padStart(2, '0')}`);
   await closeDay(owner);

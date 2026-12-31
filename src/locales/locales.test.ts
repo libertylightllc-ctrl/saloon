@@ -86,7 +86,7 @@ describe.each(Object.entries(translations))('%s locale', (code, tree) => {
   });
 });
 
-describe('Move This Booking? in Arabic and Urdu (Arafath, 16 Dec 2026)', () => {
+describe('Move This Booking? in Arabic and Urdu (the owner, 16 Dec 2026)', () => {
   // Brackets around a name flip and look broken in right-to-left text: the From and To lines read like the Now line.
   it.each([
     ['ar', ar.queue.move, 'مع'],

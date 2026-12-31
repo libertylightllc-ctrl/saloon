@@ -67,7 +67,7 @@ export function MembershipCard({
       {steps ? (
         <View style={styles.actions}>
           {m.state === 'grace'
-            ? // In the grace days: was due, pay by the last day (Arafath, 17 Dec).
+            ? // In the grace days: was due, pay by the last day (the owner, 17 Dec).
               remind(
                 t('prepaid.receipt.membershipLate', {
                   membership: m.name,

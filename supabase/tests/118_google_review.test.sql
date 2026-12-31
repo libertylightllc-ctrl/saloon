@@ -1,4 +1,4 @@
--- Asking for a Google review on receipts (Release 2 Part B, Arafath, 16 Dec 2026; migration 20261216000162). Only
+-- Asking for a Google review on receipts (Release 2 Part B, the owner, 16 Dec 2026; migration 20261216000162). Only
 -- Google's links are kept, set by the owner per branch; saving the first link turns the line on. A sale is decided the
 -- first time its receipt is printed, shared or sent, and the answer is kept: every customer at most once every 90 days,
 -- a sale with no customer always, nothing while the line is off or for sales from before it was turned on, refunded

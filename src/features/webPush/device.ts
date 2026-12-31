@@ -1,5 +1,5 @@
 /**
- * Which device and browser this is, for website notifications and the "Add Saloqo To Your Phone" guide (Arafath's Web
+ * Which device and browser this is, for website notifications and the "Add Saloqo To Your Phone" guide (the owner's Web
  * Push brief, 16 Dec 2026): each shows only this device's steps. Pure, so the tests can try every browser.
  */
 

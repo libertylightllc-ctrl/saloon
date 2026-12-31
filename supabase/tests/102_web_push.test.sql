@@ -1,4 +1,4 @@
--- Website notifications (Arafath's Web Push brief, 16 Dec 2026; migration 20261216000160): a browser signs up for the
+-- Website notifications (the owner's Web Push brief, 16 Dec 2026; migration 20261216000160): a browser signs up for the
 -- signed-in person's alerts at one salon; each person reads only their own browsers; signing out removes it; the push
 -- sender gets each person's browsers with their alerts; "Send Me A Test" goes to that browser only; the Home card is
 -- for the people who get "New online booking" alerts (who they are changed on 16 Dec 2026, migration 161; test 117).

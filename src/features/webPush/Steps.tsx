@@ -1,6 +1,6 @@
 /**
  * Numbered steps for the device guides (Add Saloqo To Your Phone, the iPhone guide and the blocked steps on the
- * Notifications screen). Each guide shows only this device's steps (Arafath's Web Push brief, 16 Dec 2026).
+ * Notifications screen). Each guide shows only this device's steps (the owner's Web Push brief, 16 Dec 2026).
  */
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

@@ -172,7 +172,7 @@ window.CUES = [];
 // The wordmark, lifted out of the logo artwork's navy ground (as in scene.js).
 async function wordmark() {
   const img = new Image();
-  img.src = '/docs/brand/saloqo-logo.jpg';
+  img.src = '/brand-kit/saloqo-logo.jpg';
   await img.decode();
   const [x, y, w, h] = [184, 725, 528, 136];
   const c = Object.assign(document.createElement('canvas'), { width: w, height: h });

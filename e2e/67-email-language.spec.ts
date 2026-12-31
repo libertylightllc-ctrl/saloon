@@ -2,7 +2,7 @@
  * Sign-in emails in the person's language (Batch 2, item 6, approved 14 Dec 2026): the password reset email and the
  * "Confirm your email" email in the language saved on the account; Arabic and Urdu right to left; no language saved:
  * English as before. The subject line is in Arabic, Urdu or Hindi, else English (Supabase takes at most 255 characters
- * for a subject: Arafath's choice, 14 Dec 2026), so a Spanish account gets the English subject and a Spanish email.
+ * for a subject: the owner's choice, 14 Dec 2026), so a Spanish account gets the English subject and a Spanish email.
  * The emails come from supabase/templates and config.toml (scripts/auth-emails.mjs).
  */
 import ar from '../src/locales/ar.json';

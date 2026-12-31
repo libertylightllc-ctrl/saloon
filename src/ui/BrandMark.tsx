@@ -7,7 +7,7 @@ import logo from '../../assets/images/logo-light.png';
 import star from '../../assets/images/saloqo-mark.png';
 
 /**
- * The Saloqo star from Arafath's logo kit (scripts/app-brand.py): on its navy tile for light backgrounds, or `bare`
+ * The Saloqo star from the owner's logo kit (scripts/app-brand.py): on its navy tile for light backgrounds, or `bare`
  * (the star alone) on navy, as at the top of the sidebar. The same whichever salon type; the app's name always sits
  * beside it, so it is not read out on its own.
  */
@@ -23,7 +23,7 @@ export function BrandMark({ size = 36, bare = false }: { size?: number; bare?: b
   );
 }
 
-/** The horizontal logo with white "Saloqo" (Arafath's logo kit), for navy backgrounds: the sign-in and sign-up pages. */
+/** The horizontal logo with white "Saloqo" (the owner's logo kit), for navy backgrounds: the sign-in and sign-up pages. */
 export function BrandLogo({ height = 32 }: { height?: number }) {
   return (
     <Image

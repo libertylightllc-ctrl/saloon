@@ -2,7 +2,7 @@ import type { Dashboard } from './api';
 
 /**
  * Home's expected cash is the drawer's running total, reset only when a count is approved, so it carries every earlier
- * day that cash moved on since then (Arafath's answers to the A-to-Z report, 14 Dec 2026). When it does, the card says
+ * day that cash moved on since then (the owner's answers to the A-to-Z report, 14 Dec 2026). When it does, the card says
  * so and names the day of the last approved count. Null when it carries no such day, and when the database is older
  * than migration 157, so the card says nothing it cannot back.
  */

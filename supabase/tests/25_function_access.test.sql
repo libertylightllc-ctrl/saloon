@@ -407,7 +407,7 @@ insert into reviewed values
     ('set_package_users'),
     ('cancel_membership'),
     ('adjust_loyalty'),
-    -- Release 3, Arafath's answers of 17 Dec: a session or visit used by mistake, returned; what a refund would take
+    -- Release 3, the owner's answers of 17 Dec: a session or visit used by mistake, returned; what a refund would take
     -- back that was already used (checks the refund right and the salon).
     ('return_session'),
     ('refund_loyalty_preview'),

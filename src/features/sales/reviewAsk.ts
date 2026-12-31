@@ -1,5 +1,5 @@
 /**
- * Asking for a Google review on receipts (Release 2 Part B, Arafath, 16 Dec 2026). Each branch keeps its own Google
+ * Asking for a Google review on receipts (Release 2 Part B, the owner, 16 Dec 2026). Each branch keeps its own Google
  * review link; a receipt carries one neutral line and a QR code to it, at most once every 90 days per customer. The
  * database decides a sale the first time its receipt is printed, shared or sent, and keeps the answer on the sale, so
  * every later copy is the same (migration 162). The wording is fixed: no gifts, discounts, stars or "rate us".

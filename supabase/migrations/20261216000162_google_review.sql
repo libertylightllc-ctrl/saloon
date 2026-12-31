@@ -1,4 +1,4 @@
--- Release 2, Part B (Arafath's brief, 16 Dec 2026): asking for a Google review on receipts.
+-- Release 2, Part B (the owner's brief, 16 Dec 2026): asking for a Google review on receipts.
 -- * Each branch keeps its own Google review link (each branch has its own Google listing) and an on/off switch, set by
 --   the owner in Settings → Branch. Only Google's own links are kept: g.page, maps.app.goo.gl,
 --   search.google.com/local/writereview and google.com/maps. Saving the first link switches the line on; the switch

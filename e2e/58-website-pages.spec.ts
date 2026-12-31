@@ -354,7 +354,7 @@ test.describe('on a phone', () => {
     await page.evaluate(() => localStorage.setItem('sb-local-auth-token', '{}'));
     await page.goto(`${site}/`);
     await expect(page.locator('#app')).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/');    // The language pages are the website, signed in or not (Arafath's answers to the A-to-Z report, 14 Dec 2026). A new
+    expect(new URL(page.url()).pathname).toBe('/');    // The language pages are the website, signed in or not (the owner's answers to the A-to-Z report, 14 Dec 2026). A new
     // tab, so the once-per-tab rule cannot be what keeps it there.
     const urdu = await page.context().newPage();
     await urdu.goto(`${site}/ur`);

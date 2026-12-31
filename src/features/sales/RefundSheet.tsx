@@ -35,7 +35,7 @@ import { useRefundSale, type PaymentMethod, type SaleDetail } from './api';
  * they rang up or served needs a second person's PIN; the front desk with a manager's or the owner's PIN (brief B2).
  * The tip is the stylist's (owner, 9 Nov 2026): a refund comes out of the services and products, and out of the tip
  * only when "Also refund the tip" is on. Before approval it says what the refund takes back that the customer has
- * already used of the stamps and points this sale earned (Arafath, 17 Dec). Release 3.1: a sale that used points can
+ * already used of the stamps and points this sale earned (the owner, 17 Dec). Release 3.1: a sale that used points can
  * give them back with the refund, in proportion to the money refunded (off unless switched on).
  */
 export function RefundSheet({

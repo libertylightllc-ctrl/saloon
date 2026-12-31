@@ -12,7 +12,7 @@ export type MergedPlanEvent<T> = T & { repeats: number; first_at: string };
 
 /**
  * Console → Plans, newest first, with a request sent again folded into one row (final brief E3): the same salon asking
- * for the same months again before anything was paid or ended (Asil Trims asked twice, 26 seconds apart, before the
+ * for the same months again before anything was paid or ended (Amber Trims asked twice, 26 seconds apart, before the
  * database refused a second request). The row is the latest one, with how many times it was sent and when first.
  * Nothing is removed from the records.
  */

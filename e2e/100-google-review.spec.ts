@@ -1,5 +1,5 @@
 /**
- * Asking for a Google review on receipts (Release 2 Part B, Arafath, 16 Dec 2026). The owner adds the branch's Google
+ * Asking for a Google review on receipts (Release 2 Part B, the owner, 16 Dec 2026). The owner adds the branch's Google
  * review link in Settings → Branch (only Google's links; Open Link tests it; the first link saved turns the line on).
  * Receipts then end with one neutral line and a QR code to it, printed, on WhatsApp and on the receipt link page; a
  * customer sees it at most once every 90 days, a sale with no customer always. Home's Finish Setting Up comes back

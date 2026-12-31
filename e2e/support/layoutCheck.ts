@@ -2,7 +2,7 @@
  * What is wrong with a page's layout right now (owner's layout brief, 28 Dec 2026, point C10). Four faults, each one line:
  *   sideways  something goes on to the side and no round arrow says so, or the page itself is wider than the screen
  *   tab       a tab or a choice that cannot be reached: it is outside what shows, and its row does not scroll
- *   cut       words that do not fit where they stand ("RED ROSE PET...")
+ *   cut       words that do not fit where they stand ("RIVER ROAD PET...")
  *   touch     two columns of a table without clear space between them
  */
 import type { Page } from '@playwright/test';

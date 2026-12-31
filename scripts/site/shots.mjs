@@ -13,7 +13,7 @@ const versions = new Map();
 
 /**
  * A picture's address with a fingerprint of its content (`?v=`): the pictures keep their names and phones keep them
- * for a week (vercel.json), so a retaken picture needs a new address to be seen at once (Arafath, 14 Dec 2026: a phone
+ * for a week (vercel.json), so a retaken picture needs a new address to be seen at once (the owner, 14 Dec 2026: a phone
  * still showed the old purple app).
  */
 export function shotUrl(lang, file) {

@@ -1,7 +1,7 @@
 /**
  * "Add Saloqo To Your Phone" (Web Push brief, 16 Dec 2026): the installed app is named Saloqo, has its icon in every
  * size phones and computers ask for, opens full screen, and starts at the app's Home (or sign-in), not the website's
- * front page (Arafath's answer, 16 Dec). The service worker is always fetched fresh, so a fix reaches every browser.
+ * front page (the owner's answer, 16 Dec). The service worker is always fetched fresh, so a fix reaches every browser.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

@@ -1,4 +1,4 @@
--- Who hears about online bookings (Arafath, 16 Dec 2026; migration 20261216000161). "New online booking", "Moved by
+-- Who hears about online bookings (the owner, 16 Dec 2026; migration 20261216000161). "New online booking", "Moved by
 -- the customer online" and "Online booking cancelled" go to the branch's managers and front desk, the stylist the
 -- booking is with (their own bookings, when they have a login) and, since the owner's decision of 29 Dec 2026 (migration
 -- 243), always the owner; each person once. The owner hears of bookings made in the app too. The Home card follows the same rule.

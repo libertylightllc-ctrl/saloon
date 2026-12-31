@@ -79,7 +79,7 @@ select set_config('role', 'postgres', true);
 update platform_settings set new_plans_on = false where id;
 select pg_temp.from_country('IN');
 select is(jsonb_array_length(public_prices() -> 'prices'), 3, 'while the plans are off, the one price for everybody is given');
-select is(price_list() -> 'plans', 'null'::jsonb, 'and an old page then has no plans, as before');
+select is(price_list() ->> 'new_plans', 'false', 'and an old page then knows that the plans are off, as before');
 select set_config('role', 'postgres', true);
 update platform_settings set new_plans_on = true where id;
 select set_config('role', 'postgres', true);

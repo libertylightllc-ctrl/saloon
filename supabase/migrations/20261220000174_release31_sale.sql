@@ -1,4 +1,4 @@
--- Release 3.1 (Arafath's brief of 20 Dec 2026, parts E and H; choices 4 and 9 agreed the same day): the sale and the
+-- Release 3.1 (the owner's brief of 20 Dec 2026, parts E and H; choices 4 and 9 agreed the same day): the sale and the
 -- refund. create_sale and refund_sale are migration 168's, with only these changes:
 -- * A new membership's joining fee (H 31, choice 4): charged once with its first month on a line of its own, taxed like
 --   the month (on the membership's services), no commission, income when paid, and it earns points.
@@ -365,7 +365,7 @@ begin
          or cm.benefit not in ('visits', 'unlimited') then
         raise exception 'membership_unavailable' using errcode = '22023';
       end if;
-      -- The two reasons the front desk can act on, each its own message (Arafath, 17 Dec).
+      -- The two reasons the front desk can act on, each its own message (the owner, 17 Dec).
       if not (v_service.id = any (cm.service_ids)) then
         raise exception 'membership_not_covered' using errcode = '22023';
       end if;
@@ -517,7 +517,7 @@ begin
   -- front desk with a PIN; stylists never. Both are listed in Reports → Approvals.
   v_limit := (public.branch_control(v_branch, 'discount_limit_bps') #>> '{}')::int;
   -- Release 3: against what is left to pay after the lines' own discounts (a free reward, points, a membership's
-  -- % off), so a line discount never lets a bigger typed discount through without the PIN (Arafath, 17 Dec).
+  -- % off), so a line discount never lets a bigger typed discount through without the PIN (the owner, 17 Dec).
   v_paid_base := v_subtotal - (select coalesce(sum(own_discount), 0) from _sale_lines);
   v_over := v_discount > 0 and v_discount * 10000 > v_limit::bigint * v_paid_base;
   v_discount_bps := case when v_paid_base > 0 then ceil(v_discount * 10000.0 / v_paid_base)::int else 0 end;
@@ -545,7 +545,7 @@ begin
   -- tax becomes part of each line's net, as before, so totals, the journal, commission (on net less tax) and refunds
   -- work the same way for both.
   -- Release 3: a package or a membership is taxed on parts, its price split over its services by their normal prices
-  -- (× sessions for a package), the parts adding up exactly to it with the rounding on the last part (Arafath,
+  -- (× sessions for a package), the parts adding up exactly to it with the rounding on the last part (the owner,
   -- 17 Dec 2026), each in its service's tax category. Other lines are one part each, with their own discount (reward,
   -- points, membership % off); the sale's discount is then spread over all of them by amount.
   drop table if exists _tax_parts;
@@ -966,7 +966,7 @@ begin
 
   -- Loyalty (Release 3): the reward and points used, then what this sale earns. Stamps: one per counted service paid
   -- for (not free, not a session or visit), noted on its line. A package or a membership paid for earns points only,
-  -- no stamps (Arafath, 17 Dec: else a package would give a free reward up front). Points: on what was paid, tax
+  -- no stamps (the owner, 17 Dec: else a package would give a free reward up front). Points: on what was paid, tax
   -- included, without the tip and without gift cards bought (paying with one earns them).
   if v_loyal then
     if v_reward_line is not null then
@@ -1327,7 +1327,7 @@ begin
         jsonb_build_object('points', v_given, 'used', v_used_pts, 'refund_id', v_refund));
     end if;
   end if;
-  -- Stamps and points earned on the refunded part come back off (Arafath, 17 Dec; never below 0).
+  -- Stamps and points earned on the refunded part come back off (the owner, 17 Dec; never below 0).
   perform public.loyalty_refund_takeback(s.id, v_refund, m.id, s.branch_id, v_today);
 
   select * into s from sales where id = s.id;

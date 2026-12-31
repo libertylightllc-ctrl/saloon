@@ -20,7 +20,7 @@ const square: CropView = centredView(300, 512, 512);
 const wideFilled: CropView = zoomView(wide, 1);
 
 describe("the logo's crop (logo brief, 16 Dec 2026)", () => {
-  it('a roughly square logo starts filling the frame; any other starts whole (Arafath, 16 Dec)', () => {
+  it('a roughly square logo starts filling the frame; any other starts whole (the owner, 16 Dec)', () => {
     expect(roughlySquare(400, 500)).toBe(true); // 4 : 5
     expect(roughlySquare(500, 400)).toBe(true); // 5 : 4
     expect(roughlySquare(400, 520)).toBe(false);

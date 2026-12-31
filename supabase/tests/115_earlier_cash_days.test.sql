@@ -1,4 +1,4 @@
--- Home's cash closing figures (migration 157, Arafath's answers to the A-to-Z report): the day of the last approved
+-- Home's cash closing figures (migration 157, the owner's answers to the A-to-Z report): the day of the last approved
 -- count and whether the expected cash carries an earlier day (only approving resets it), and the days older than the
 -- last week that had cash and were never closed (how many, and the oldest), with no day missed or counted twice at
 -- the 7-day boundary.

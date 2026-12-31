@@ -1,5 +1,5 @@
 /**
- * Staff leave (Release 2 Part A, Arafath, 16 Dec 2026). Saloqo sets no rules: the owner names the types, their pay and
+ * Staff leave (Release 2 Part A, the owner, 16 Dec 2026). Saloqo sets no rules: the owner names the types, their pay and
  * how days count. A stylist asks for leave from their own login; the owner (or a manager) approves or declines it, with
  * an alert each way. Approved leave takes the person out of booking times (the server refuses them too), shows "On
  * Leave", and lowers base pay at the day rate for unpaid and half-paid days; a Day Off is a warning with Book Anyway.

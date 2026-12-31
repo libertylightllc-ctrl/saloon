@@ -1,8 +1,8 @@
 /**
- * The salon's logo at the top of Home as a round profile picture (Arafath's logo brief, 16 Dec 2026; it replaces the
+ * The salon's logo at the top of Home as a round profile picture (the owner's logo brief, 16 Dec 2026; it replaces the
  * 15 Dec "whole logo fitted on white"): the logo fills the whole circle, about 64 px, in a thin white ring with a soft
  * shadow. A logo uploaded before the crop step is shown centred: filling the circle when roughly square, whole on white
- * when wide (Arafath, 16 Dec 2026); a cropped one shows the owner's 512 × 512 crop.
+ * when wide (the owner, 16 Dec 2026); a cropped one shows the owner's 512 × 512 crop.
  * Without a logo: the salon's initials in the salon type's own tint and accent. Every salon type; on the right in
  * Arabic and Urdu.
  */

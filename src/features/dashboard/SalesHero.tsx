@@ -136,7 +136,7 @@ function Cash({ data, onClose }: { data: Dashboard; onClose?: () => void }) {
   const yesterday = data.expected_cash_yesterday ?? 0;
   // Whole percent vs yesterday; none when either day is zero (owner's app check A8).
   const change = Math.round((changeBps(cash, yesterday) ?? 0) / 100);
-  // The drawer's total carries every day since the last count (Arafath's answers to the A-to-Z report, 14 Dec 2026).
+  // The drawer's total carries every day since the last count (the owner's answers to the A-to-Z report, 14 Dec 2026).
   const earlier = blind ? null : earlierCash(data.closing);
   const notes = [
     // Below zero only from records made before the drawer was checked (owner's fix list #9): say how to fix it.

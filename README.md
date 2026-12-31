@@ -1,11 +1,8 @@
-# Salon Control (working name)
+# Saloqo
 
 Phone and tablet app that runs a salon day to day, in two looks: **gents** (violet) and
 **ladies** (coral-pink). Expo + React Native + TypeScript, Supabase backend.
 
-- What to build and why: `CLAUDE.md` and `docs/01…05`
-- Decisions made along the way: `docs/DECISIONS.md`
-- How the owner uses this pack: `START-HERE.md`
 
 ## Run it on your phone
 

@@ -10,7 +10,7 @@ warmUpRendering();
 /** The row as wide as four 76-point buttons and the gaps between them. */
 const FOUR = 76 * 4 + spacing.sm * 3;
 
-describe('time buttons in an even grid (Arafath, 16 Dec 2026)', () => {
+describe('time buttons in an even grid (the owner, 16 Dec 2026)', () => {
   it('four to a row, three when a quarter is too narrow for "12:30 PM" (a 320 px phone)', () => {
     expect(slotColumns(FOUR)).toBe(4);
     expect(slotColumns(FOUR - 1)).toBe(3);

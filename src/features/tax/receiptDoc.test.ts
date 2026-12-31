@@ -129,7 +129,7 @@ describe('a Quebec receipt', () => {
     expect(doc.items.map((i) => i.sub)).toEqual([null, null]);
     const html = docHtml(doc, { paper: '80mm', ink: '#000', muted: '#555', line: '#ddd' });
     expect(html).toContain('Reçu / Receipt');
-    // French first: the colon keeps its non-breaking space (Arafath, 15 Dec 2026).
+    // French first: the colon keeps its non-breaking space (the owner, 15 Dec 2026).
     expect(docText(doc)).toContain('*Total\u00a0: CAD 80.48*');
   });
 });

@@ -1,5 +1,5 @@
 /**
- * The salon's logo (owner, 2026-10-19; round profile picture: Arafath's logo brief, 16 Dec 2026). One logo is kept as
+ * The salon's logo (owner, 2026-10-19; round profile picture: the owner's logo brief, 16 Dec 2026). One logo is kept as
  * three pictures in the public `logos` bucket under the business's folder:
  * - the whole logo, shrunk to receipt size (at most 600 × 240, PNG so a see-through background stays see-through):
  *   receipts carry it inside their own HTML (a data: link), so a printout or PDF never waits on a download;

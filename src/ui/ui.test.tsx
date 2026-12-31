@@ -143,7 +143,7 @@ describe('initials', () => {
   });
 });
 
-describe("the salon's mark on Home (Arafath, 15 Dec 2026)", () => {
+describe("the salon's mark on Home (the owner, 15 Dec 2026)", () => {
   it("shows one letter of the salon's name", () => {
     expect(firstLetter('Bella Salon & Spa')).toBe('B');
     expect(firstLetter('  4U Barbers')).toBe('U');

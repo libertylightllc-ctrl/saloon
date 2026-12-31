@@ -148,7 +148,7 @@ begin
   update sales set refunded_minor = refunded_minor + v_amount,
     status = case when refunded_minor + v_amount >= total_minor then 'refunded' else 'partially_refunded' end::sale_status
   where id = s.id;
-  -- Who may give money back (Arafath, 17 Dec): the rule for refunding a sale (brief B2, rule 3). The owner; a manager
+  -- Who may give money back (the owner, 17 Dec): the rule for refunding a sale (brief B2, rule 3). The owner; a manager
   -- with a reason, but not on a sale they rang up or served (a second person's PIN); the front desk with a manager's
   -- or the owner's PIN. Every refund is in Approvals.
   select * into mm from members where id = p_member;
@@ -176,7 +176,7 @@ revoke execute on function public.prepaid_refund(uuid, uuid, uuid, bigint, jsonb
   text, uuid) from public, anon, authenticated;
 
 -- Refund a package's unused sessions: {branch_id, customer_package_id, method, reason, idempotency_key?, approval_id?}.
--- Whoever can refund a sale, the same way (Arafath, 17 Dec).
+-- Whoever can refund a sale, the same way (the owner, 17 Dec).
 -- Each part's unused sessions at their value, and their share of its tax; the package ends.
 create function public.refund_package(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
@@ -211,7 +211,7 @@ begin
   if k.id is null then
     raise exception 'not_found' using errcode = 'P0002';
   end if;
-  -- Ended packages are not refunded (Arafath: "expired sessions are not refunded").
+  -- Ended packages are not refunded (the owner: "expired sessions are not refunded").
   if k.status <> 'active' or k.valid_until < v_today then
     raise exception 'package_ended' using errcode = '22023';
   end if;
@@ -303,7 +303,7 @@ end;
 $$;
 
 -- Who else may use a shared package: {branch_id, customer_package_id, customer_ids, reason, approval_id?}. The owner or a
--- manager with a reason; the front desk with a manager's or the owner's PIN, as stamps by hand (Arafath, 17 Dec).
+-- manager with a reason; the front desk with a manager's or the owner's PIN, as stamps by hand (the owner, 17 Dec).
 create function public.set_package_users(p jsonb) returns void
 language plpgsql security definer set search_path = public as $$
 declare
@@ -355,7 +355,7 @@ create function public.cancel_membership(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
   v_branch uuid := (p ->> 'branch_id')::uuid;
-  -- No money back: owner or manager. This month's money back: whoever can refund a sale (Arafath, 17 Dec).
+  -- No money back: owner or manager. This month's money back: whoever can refund a sale (the owner, 17 Dec).
   m members := public.require_can(v_branch, case when coalesce((p ->> 'refund')::boolean, false) then 'refund'
                                                  else 'manageBalances' end);
   cm customer_memberships;
@@ -472,7 +472,7 @@ end;
 $$;
 
 -- What a sale keeps of the stamps and points it earned once p_refunded of its money (without the tip) has been refunded
--- (Arafath, 17 Dec). Points: their share of the money kept, rounded down as when earned. Stamps: refunded money comes
+-- (the owner, 17 Dec). Points: their share of the money kept, rounded down as when earned. Stamps: refunded money comes
 -- off the services that earn no stamp first; the sale keeps one stamp for each counted service that the money kept
 -- still fully covers, cheapest first. So a haircut and a beard trim (no stamp) with the beard trim refunded keeps the
 -- stamp, and so does a haircut and a dearer hair colour with the colour refunded; the haircut refunded loses it.
@@ -513,7 +513,7 @@ end;
 $$;
 revoke execute on function public.loyalty_kept(uuid, bigint) from public, anon, authenticated;
 
--- Stamps and points back with a refund (Arafath, 17 Dec): each refund takes back what the sale no longer keeps
+-- Stamps and points back with a refund (the owner, 17 Dec): each refund takes back what the sale no longer keeps
 -- (loyalty_kept) and was not taken before. A whole refund takes all. Never below 0: if the customer has already used
 -- them, the balance goes to 0 and the activity log says so; the refund screen said so before approval
 -- (refund_loyalty_preview). Rewards given stay given.
@@ -577,7 +577,7 @@ end;
 $$;
 revoke execute on function public.loyalty_refund_takeback(uuid, uuid, uuid, uuid, date) from public, anon, authenticated;
 
--- Before a refund is approved (Arafath, 17 Dec): what it would take back that the customer has already used, so the
+-- Before a refund is approved (the owner, 17 Dec): what it would take back that the customer has already used, so the
 -- person approving sees it ("Points from this sale were already used, worth AED 6.00"). {branch_id, amount_minor (the
 -- money refunded without the tip), and one of sale_id, customer_package_id (unused sessions) or customer_membership_id
 -- (Refund This Month)}. Returns {stamps_used, points_used, points_used_minor}, all 0 when nothing was used.
@@ -623,7 +623,7 @@ $$;
 revoke execute on function public.refund_loyalty_preview(jsonb) from public, anon;
 grant execute on function public.refund_loyalty_preview(jsonb) to authenticated;
 
--- A session or membership visit used by mistake, returned (Arafath, 17 Dec): {branch_id, sale_line_id, reason}. Owner or
+-- A session or membership visit used by mistake, returned (the owner, 17 Dec): {branch_id, sale_line_id, reason}. Owner or
 -- manager, with a reason, in the activity log. The session goes back on the package (its value from income back to
 -- Prepaid by customers, so the part still ends at exactly 0), or the visit back on its month; the line no longer counts
 -- as a service done, and its commission comes off this month, as a refund's does. The receipt stays as it was.

@@ -10,7 +10,7 @@ import { Button, Card, FormError, SwitchRow, Text, TextField, useToast } from '@
 import { googleReviewOf, useSetGoogleReview } from './googleReview';
 
 /**
- * Settings → Branch → Google Review (Release 2 Part B, Arafath, 16 Dec 2026): the branch's Google review link, an
+ * Settings → Branch → Google Review (Release 2 Part B, the owner, 16 Dec 2026): the branch's Google review link, an
  * Open Link button to test it, and the switch for the line on receipts. Off until a link is saved; the first link
  * saved turns it on. Saved at once.
  */

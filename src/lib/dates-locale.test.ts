@@ -20,7 +20,7 @@ describe('day and month names follow the app language', () => {
     expect(formatBusinessDate('2026-09-01', 'MMMM yyyy', 'ar')).toBe('سبتمبر 2026');
   });
 
-  it('writes each Arabic weekday in full, with "ال", in every pattern (Arafath, 15 Dec 2026)', () => {
+  it('writes each Arabic weekday in full, with "ال", in every pattern (the owner, 15 Dec 2026)', () => {
     const full = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
     // 13 to 19 December 2026: Sunday to Saturday.
     for (const [i, name] of full.entries()) {
@@ -28,7 +28,7 @@ describe('day and month names follow the app language', () => {
       for (const pattern of ['EEE', 'EEEE', 'EEEEEE', 'cccc', 'ccc']) expect(formatBusinessDate(day, pattern, 'ar')).toBe(name);
       expect(formatDayLabel(day, 'ar')).toBe(`${name} ${13 + i} ديسمبر`);
     }
-    // Home's header and Reports' last close, as Arafath wrote them.
+    // Home's header and Reports' last close, as the owner wrote them.
     expect(formatDayLabel('2026-12-15', 'ar')).toBe('الثلاثاء 15 ديسمبر');
     expect(formatBusinessDate('2026-12-14', "'يوم' EEEE d MMM", 'ar')).toBe('يوم الاثنين 14 ديسمبر');
     // The one-letter heads stay one letter; other languages keep their short names.

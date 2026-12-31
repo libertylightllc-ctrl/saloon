@@ -1,5 +1,5 @@
 -- Test salons (owner's final brief E1, 31 Oct 2026). A platform owner marks a salon as a test salon in Console → Salons
--- (Red Rose, Demo Shop, their own test accounts). Test salons are left out of every Overview number — salons, branches,
+-- (River Road, Demo Shop, their own test accounts). Test salons are left out of every Overview number — salons, branches,
 -- plan requests, accounts and sign-ups (an account only in test salons), countries, sales this month, plan payments
 -- received — and of the pilot's places, so a test salon never holds one of them. The salon itself works as before;
 -- nothing is deleted. Only platform owners can see or change the mark; every change goes to Console → Changes.

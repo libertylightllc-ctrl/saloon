@@ -1,4 +1,4 @@
--- Website notifications (Arafath's Web Push brief, 16 Dec 2026). Until now only the phone apps could get pushes
+-- Website notifications (the owner's Web Push brief, 16 Dec 2026). Until now only the phone apps could get pushes
 -- (push_tokens, Expo); no phone app is installed against live, so nobody got alerts on a phone. A browser that the
 -- person allows (More → Notifications, or the Home card) now gets the same alerts through its own free push service.
 -- The private VAPID key that signs them lives only in a Supabase secret for send-push; this table holds what each

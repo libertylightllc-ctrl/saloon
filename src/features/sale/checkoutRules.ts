@@ -1,5 +1,5 @@
 /**
- * Checkout's choices for Release 3.1 (Arafath's brief part E; H 28 and 31), decided as create_sale decides them so the
+ * Checkout's choices for Release 3.1 (the owner's brief part E; H 28 and 31), decided as create_sale decides them so the
  * screen says beforehand what the server would refuse. Pure; tested in checkoutRules.test.ts.
  */
 import type { PaymentMethod } from '@/features/sales/api';

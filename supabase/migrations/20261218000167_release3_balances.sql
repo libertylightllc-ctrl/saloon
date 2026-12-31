@@ -1,5 +1,5 @@
 -- Release 3 (docs/RELEASE-3-PLAN.md): what customers hold. Each copies the terms it was bought with, so later edits of
--- a package or membership never change it (Arafath's brief: "customers who already bought keep what they paid for").
+-- a package or membership never change it (the owner's brief: "customers who already bought keep what they paid for").
 -- * customer_packages / customer_package_items: sessions bought, used, refunded and expired, and each part's value
 --   (what was paid less tax, held in "Prepaid by customers" until a session is used); customer_package_users: who else
 --   may use a shared package.
@@ -110,7 +110,7 @@ create table public.loyalty_entries (
   customer_id uuid not null references public.customers (id),
   kind text not null check (kind in ('stamps', 'points')),
   delta int not null check (delta <> 0),
-  -- refunded: taken back with a refund of the sale that earned them (never below 0; Arafath, 17 Dec).
+  -- refunded: taken back with a refund of the sale that earned them (never below 0; the owner, 17 Dec).
   reason text not null check (reason in ('earned', 'used', 'added', 'taken', 'expired', 'refunded')),
   business_date date not null,
   expires_on date,              -- stamps: when this one expires
@@ -182,7 +182,7 @@ create policy "salon reads membership periods" on public.membership_periods for 
 create policy "salon reads loyalty entries" on public.loyalty_entries for select to authenticated
   using (business_id in (select public.my_business_ids_can('viewSales')));
 
--- Sessions (Arafath, 17 Dec): after k of a part's N sessions, exactly k/N of its value has gone (rounded down), so the
+-- Sessions (the owner, 17 Dec): after k of a part's N sessions, exactly k/N of its value has gone (rounded down), so the
 -- n-th session is worth floor(V·n/N) − floor(V·(n−1)/N) and the last session, refund or expiry takes exactly what
 -- remains: the part ends at exactly 0. The same rule on the price makes a refund an exact share of what was paid.
 -- p_n is the session's number (1 = the first used, refunded or expired).
@@ -196,7 +196,7 @@ language sql immutable set search_path = public as $$
   select (p_value * least(p_done + p_n, p_sessions)) / p_sessions - (p_value * least(p_done, p_sessions)) / p_sessions
 $$;
 
--- A price split over parts by weight, the parts adding up exactly to it, the rounding on the last part (Arafath, 17 Dec).
+-- A price split over parts by weight, the parts adding up exactly to it, the rounding on the last part (the owner, 17 Dec).
 create function public.split_last(p_total bigint, p_weights bigint[]) returns bigint[]
 language plpgsql immutable set search_path = public as $$
 declare

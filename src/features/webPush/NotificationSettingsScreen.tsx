@@ -1,5 +1,5 @@
 /**
- * More → Notifications (Arafath's Web Push brief, 16 Dec 2026): this device's website notifications, On, Off or
+ * More → Notifications (the owner's Web Push brief, 16 Dec 2026): this device's website notifications, On, Off or
  * Blocked. The browser is asked only when the person taps Turn On Notifications. iPhone Safari outside the Home
  * Screen gets the Add to Home Screen guide instead; a blocked browser gets the steps to allow them again.
  */

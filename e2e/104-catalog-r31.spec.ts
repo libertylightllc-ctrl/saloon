@@ -1,5 +1,5 @@
 /**
- * Settings → Packages, Memberships and Loyalty made professional (Release 3.1, Arafath's brief of 20 Dec 2026, parts B,
+ * Settings → Packages, Memberships and Loyalty made professional (Release 3.1, the owner's brief of 20 Dec 2026, parts B,
  * C, D and H 31): lists like Services with Active and Stopped Selling; an empty state with an example and a big button;
  * the form with one service picker, a live summary, validity buttons, Cancel and Save fixed at the bottom and the reason
  * Save is off; Duplicate saved only with Save (choice 8); a delete sheet of its own whose sentence follows who holds it

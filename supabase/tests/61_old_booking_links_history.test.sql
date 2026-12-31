@@ -40,7 +40,7 @@ select set_config('t.first', set_online_booking(current_setting('t.abr')::uuid, 
 select pg_temp.as_user('b0');
 select set_online_booking(current_setting('t.bbr')::uuid, true, 'taken-later');
 
--- A's history as it was before migration 75 (like Red Rose's): the link changed with only the Activity to show for it.
+-- A's history as it was before migration 75 (like River Road's): the link changed with only the Activity to show for it.
 -- A used "taken-later" for a while, and B has it now.
 reset role;
 alter table branches disable trigger branches_keep_old_booking_link;

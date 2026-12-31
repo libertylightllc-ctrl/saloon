@@ -1,5 +1,5 @@
 /**
- * Website notifications' encryption and signature (Arafath's Web Push brief, 16 Dec 2026), checked against the
+ * Website notifications' encryption and signature (the owner's Web Push brief, 16 Dec 2026), checked against the
  * worked example of the standard itself (RFC 8291 §5 and Appendix A), then round trips with fresh keys.
  */
 import { webcrypto } from 'node:crypto';

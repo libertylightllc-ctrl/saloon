@@ -5,7 +5,7 @@ import { GET } from './booking-preview';
 
 const spa = '<!DOCTYPE html><html><head><title>Saloqo</title></head><body><div id="root"></div></body></html>';
 
-// The database as visitors see it: Red Rose's current link, and the link it used before (owner's fix list, 1 Nov).
+// The database as visitors see it: River Road's current link, and the link it used before (owner's fix list, 1 Nov).
 function database(pages: Record<string, unknown>, moved: Record<string, string>) {
   return jest.fn(async (url: string, init?: { body?: string }) => {
     if (url.endsWith('/spa.html')) return new Response(spa);
@@ -28,23 +28,23 @@ describe('a booking link opened by a browser, Google or WhatsApp (owner’s fix 
   });
 
   it('an old link is sent on to the current one for good (301)', async () => {
-    jest.spyOn(global, 'fetch').mockImplementation(database({}, { 'rde-rose-beauty-parlour': 'red-rose-beauty-parlourd' }) as never);
+    jest.spyOn(global, 'fetch').mockImplementation(database({}, { 'rvier-road-beauty-parlour': 'river-road-beauty-parlourd' }) as never);
     const response = await GET(
-      new Request('https://www.saloqo.com/api/booking-preview?slug=rde-rose-beauty-parlour', { headers: { 'user-agent': 'WhatsApp/2.23' } }),
+      new Request('https://www.saloqo.com/api/booking-preview?slug=rvier-road-beauty-parlour', { headers: { 'user-agent': 'WhatsApp/2.23' } }),
     );
     expect(response.status).toBe(301);
-    expect(response.headers.get('location')).toBe('/b/red-rose-beauty-parlourd');
+    expect(response.headers.get('location')).toBe('/b/river-road-beauty-parlourd');
   });
 
   it('the current link gets the page with the salon in it, listed under its own address', async () => {
-    const red = { salon: { business_name: 'Red Rose', branch_name: 'Main', address: 'Al Wasl Road, Dubai', logo_path: null }, services: [{ name: 'Haircut' }] };
-    jest.spyOn(global, 'fetch').mockImplementation(database({ 'red-rose-beauty-parlourd': red }, {}) as never);
-    const current = await GET(new Request('https://www.saloqo.com/api/booking-preview?slug=red-rose-beauty-parlourd'));
+    const red = { salon: { business_name: 'River Road', branch_name: 'Main', address: 'Al Wasl Road, Dubai', logo_path: null }, services: [{ name: 'Haircut' }] };
+    jest.spyOn(global, 'fetch').mockImplementation(database({ 'river-road-beauty-parlourd': red }, {}) as never);
+    const current = await GET(new Request('https://www.saloqo.com/api/booking-preview?slug=river-road-beauty-parlourd'));
     expect(current.status).toBe(200);
     const html = await current.text();
-    expect(html).toContain('<title>Book at Red Rose, Dubai – Saloqo</title>');
-    expect(html).toContain('<meta name="description" content="Book Haircut at Red Rose online. Free booking by Saloqo.">');
-    expect(html).toContain('<link rel="canonical" href="https://www.saloqo.com/b/red-rose-beauty-parlourd">');
+    expect(html).toContain('<title>Book at River Road, Dubai – Saloqo</title>');
+    expect(html).toContain('<meta name="description" content="Book Haircut at River Road online. Free booking by Saloqo.">');
+    expect(html).toContain('<link rel="canonical" href="https://www.saloqo.com/b/river-road-beauty-parlourd">');
     expect(html).not.toContain('noindex');
   });
 
@@ -80,7 +80,7 @@ describe('a booking link opened by a browser, Google or WhatsApp (owner’s fix 
   it('when the database cannot be asked: "try again soon" (503), never "not found"', async () => {
     jest.spyOn(global, 'fetch').mockImplementation((async (url: string) =>
       url.endsWith('/spa.html') ? new Response(spa) : new Response('down', { status: 500 })) as never);
-    const response = await GET(new Request('https://www.saloqo.com/api/booking-preview?slug=red-rose-beauty-parlourd'));
+    const response = await GET(new Request('https://www.saloqo.com/api/booking-preview?slug=river-road-beauty-parlourd'));
     expect(response.status).toBe(503);
     expect(response.headers.get('retry-after')).toBe('120');
     expect(response.headers.get('cache-control')).toBe('no-store');

@@ -1,5 +1,5 @@
 """
-The app's logo pictures from Arafath's logo kit (brand-kit/, 12 Dec 2026; premium redesign, Parts 2 and 4):
+The app's logo pictures from the owner's logo kit (brand-kit/, 12 Dec 2026; premium redesign, Parts 2 and 4):
 
 - assets/images/saloqo-mark.png: the star alone, for the navy sidebar;
 - assets/images/logo-light.png: the horizontal logo with white "Saloqo", for the sign-in and sign-up screens on navy;

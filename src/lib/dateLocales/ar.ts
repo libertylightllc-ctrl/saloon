@@ -1,6 +1,6 @@
 /**
  * Arabic for date-fns, with each weekday's full name wherever a weekday is written: "الثلاثاء 15 ديسمبر", never
- * "ثلاثاء 15 ديسمبر" (Arafath's check of 15 Dec 2026). date-fns's short Arabic names drop the "ال"; Arabic has no
+ * "ثلاثاء 15 ديسمبر" (the owner's check of 15 Dec 2026). date-fns's short Arabic names drop the "ال"; Arabic has no
  * customary short form, so short and full are the same. The one-letter column heads (narrow) stay as date-fns has them.
  * Everything else (months, day periods, parsing) is date-fns's Arabic.
  */

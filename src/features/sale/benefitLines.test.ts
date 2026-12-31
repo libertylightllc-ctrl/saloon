@@ -17,7 +17,7 @@ describe('split_last', () => {
   });
 });
 
-describe('exact session shares (Arafath, 17 Dec)', () => {
+describe('exact session shares (the owner, 17 Dec)', () => {
   it('8 unused sessions of an AED 400, 10-session package refund exactly 320.00', () => {
     expect(sessionsValue(40000, 10, 2, 8)).toBe(32000);
     expect(unusedValue([{ id: 'i', name: 'Haircut', sessions: 10, left: 8, paid_minor: 40000 }])).toBe(32000);

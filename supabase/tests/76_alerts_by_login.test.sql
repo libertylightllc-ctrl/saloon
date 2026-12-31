@@ -1,7 +1,7 @@
 -- Part B, step 8 (owner's app check, 10 Nov 2026; brief B6 and E1): who gets which alert. Each login type gets only its
 -- own alerts; an alert meant for a login type the branch does not have goes to the owner; nobody is alerted about what
 -- they did themselves; booking, walk-in and arrival alerts end with the booking, the visit or the day. Online bookings
--- (Arafath, 16 Dec 2026; migration 161): the managers, the front desk and the booked stylist, each once; the owner only
+-- (the owner, 16 Dec 2026; migration 161): the managers, the front desk and the booked stylist, each once; the owner only
 -- when the branch has no manager and no front desk login (more in test 117).
 begin;
 create extension if not exists pgtap with schema extensions;

@@ -1,4 +1,4 @@
--- Who hears about online bookings (Arafath, 16 Dec 2026). "New online booking", "Moved by the customer online" and
+-- Who hears about online bookings (the owner, 16 Dec 2026). "New online booking", "Moved by the customer online" and
 -- "Online booking cancelled" go to:
 -- * the managers and the front desk of the booking's branch;
 -- * the stylist the booking is with, for their own bookings only (when they have a login);

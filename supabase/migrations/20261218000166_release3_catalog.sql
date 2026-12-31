@@ -1,4 +1,4 @@
--- Release 3 (Arafath's brief of 17 Dec 2026; docs/RELEASE-3-PLAN.md): what a salon sets up.
+-- Release 3 (the owner's brief of 17 Dec 2026; docs/RELEASE-3-PLAN.md): what a salon sets up.
 -- * Packages: services with a number of sessions each, a price, months it lasts (or no expiry), shared or not.
 -- * Memberships (screens say "Memberships"; "plan" stays Saloqo's own plan): a monthly price and one benefit
 --   (visits a month, unlimited, or a % off), grace days, carry over.
@@ -14,10 +14,10 @@
 insert into public.role_capabilities (capability, role, level) values
   ('managePrepaid', 'owner', 'yes'),
   ('adjustLoyalty', 'owner', 'reason'), ('adjustLoyalty', 'manager', 'reason'), ('adjustLoyalty', 'cashier', 'pin'),
-  -- Who can use a shared package (Arafath, 17 Dec): owner and manager with a reason, the front desk with a manager's or
+  -- Who can use a shared package (the owner, 17 Dec): owner and manager with a reason, the front desk with a manager's or
   -- the owner's PIN, as stamps by hand.
   ('sharePackage', 'owner', 'reason'), ('sharePackage', 'manager', 'reason'), ('sharePackage', 'cashier', 'pin'),
-  -- Owner or manager (Arafath, 17 Dec): cancel a membership with no money back; return a session or visit used by
+  -- Owner or manager (the owner, 17 Dec): cancel a membership with no money back; return a session or visit used by
   -- mistake. Money back (unused sessions, this month) follows the refund rule, as refunding a sale.
   ('manageBalances', 'owner', 'yes'), ('manageBalances', 'manager', 'yes');
 

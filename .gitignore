@@ -58,3 +58,9 @@ e2e-results/
 
 # Vercel CLI link (local only)
 .vercel
+
+# The owner's notes and plans are kept in a private place, never in this public code.
+/docs/
+/CLAUDE.md
+/START-HERE.md
+/ROADMAP.md

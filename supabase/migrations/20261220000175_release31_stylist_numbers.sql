@@ -1,4 +1,4 @@
--- Release 3.1, part H item 27 (approved by Arafath 20 Dec 2026): the customer's number wherever a customer shows, on
+-- Release 3.1, part H item 27 (approved by the owner 20 Dec 2026): the customer's number wherever a customer shows, on
 -- stylists' queue and calendar rows too. A stylist can't read the customer book itself, so their rows had no number.
 -- Like the Member badge (customer_member_status, 173), this gives everyone who may see customers (owner, manager, front
 -- desk, a stylist for their own clients; not the accountant) the number of each customer already on their screen, and

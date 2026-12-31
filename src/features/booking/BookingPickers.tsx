@@ -129,7 +129,7 @@ export function TimeGrid({
   onChange: (startsAt: string) => void;
 }) {
   const dates = useDates();
-  // The same even grid as the staff Move sheet (Arafath, 16 Dec 2026: no rows of two next to rows of three).
+  // The same even grid as the staff Move sheet (the owner, 16 Dec 2026: no rows of two next to rows of three).
   return (
     <>
       <SalonTime timeZone={timeZone} at={slots[0]?.starts_at} />

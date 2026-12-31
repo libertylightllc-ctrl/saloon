@@ -1,4 +1,4 @@
--- Release 3 (Arafath, 17 Dec 2026; migrations 20261218000165–170): packages, memberships and loyalty, with the worked
+-- Release 3 (the owner, 17 Dec 2026; migrations 20261218000165–170): packages, memberships and loyalty, with the worked
 -- figures of the review page. A UAE salon, VAT 5% included in prices; a haircut AED 50, a beard trim AED 30; stylist
 -- Sami on 10% commission.
 -- 1. Setting up: owner only, branches, edit, delete (gone if never sold, else stopped and hidden).
@@ -177,7 +177,7 @@ select is((select paid_minor || ' ' || tax_minor || ' ' || value_minor || ' ' ||
            from customer_packages where sale_id = current_setting('t.s1')::uuid), '40000 1905 38095 true',
   'Rania holds it: AED 380.95 of sessions, valid for 3 months');
 select is(pg_temp.prepaid(), 38095::bigint, 'its value is in Prepaid by customers, not income');
-select is(pg_temp.card('cr'), '0 400', 'a package paid for earns points on the AED 400 paid, and no stamps (Arafath, 17 Dec)');
+select is(pg_temp.card('cr'), '0 400', 'a package paid for earns points on the AED 400 paid, and no stamps (the owner, 17 Dec)');
 select set_config('t.ia', (select i.id::text from customer_package_items i join customer_packages k on k.id = i.customer_package_id
                            where k.sale_id = current_setting('t.s1')::uuid), false);
 select set_config('t.ka', (select id::text from customer_packages where sale_id = current_setting('t.s1')::uuid), false);
@@ -199,7 +199,7 @@ select is(pg_temp.prepaid(), 34286::bigint, 'the session''s value moved out of P
 select throws_ok(format($$ select pg_temp.sale('b2', '{"customer_id":"%s","lines":[{"kind":"package_use",
   "customer_package_item_id":"%s"}]}') $$, current_setting('t.cl'), current_setting('t.ia')),
   '22023', 'package_unavailable', 'only Rania may use it, until she shares it');
--- Who can use it (Arafath, 17 Dec): the owner or a manager with a reason, the front desk with a manager's or the owner's PIN.
+-- Who can use it (the owner, 17 Dec): the owner or a manager with a reason, the front desk with a manager's or the owner's PIN.
 select pg_temp.as_user('b2');
 select throws_ok(format($$ select set_package_users('{"branch_id":"%s","customer_package_id":"%s","customer_ids":["%s"],
   "reason":"Her sister"}') $$, current_setting('t.br'), current_setting('t.ka'), current_setting('t.cl')),
@@ -486,7 +486,7 @@ select pg_temp.as_admin();
 select is((select status from customer_packages where id = current_setting('t.k5')::uuid), 'active',
   'while Omar''s sessions keep working');
 
--- 7. Exact shares (Arafath, 17 Dec) ----------------------------------------------------------------------------------
+-- 7. Exact shares (the owner, 17 Dec) ----------------------------------------------------------------------------------
 -- An AED 400 package of 10 haircuts, three ways. What the customer sees is an exact share of the price; the last
 -- session, refund or expiry takes what remains, so the package's Prepaid by customers ends at exactly 0.00 and the VAT
 -- kept and refunded adds up to the AED 19.05 charged.
@@ -560,7 +560,7 @@ select is((select sum(l.debit_minor)::bigint from journal_entries e join journal
 select is(pg_temp.prepaid() - current_setting('t.p0')::bigint, 0::bigint, 'its Prepaid by customers ends at exactly 0.00');
 select is(pg_temp.vat() - current_setting('t.v0')::bigint, 1905::bigint, 'and the VAT is the AED 19.05 charged');
 
--- 8. Return Session (Arafath, 17 Dec) --------------------------------------------------------------------------------
+-- 8. Return Session (the owner, 17 Dec) --------------------------------------------------------------------------------
 -- A session used by mistake goes back on the package: owner or manager, with a reason, in the activity log. Its value
 -- goes from income back to Prepaid by customers, its commission comes off this month, and it is no longer a service done.
 select pg_temp.customer('x4', 'Exact Four');
@@ -618,7 +618,7 @@ select is((select (current_setting('t.vu')::int - p.visits_used) || ' '
            from membership_periods p join sale_lines l on l.membership_period_id = p.id where l.id = current_setting('t.l7')::uuid),
   '1 357', 'a membership visit returned: the visit back on its month, Sami''s AED 3.57 on it off this month');
 
--- 9. Stamps and points back with a refund (Arafath, 17 Dec) ---------------------------------------------------------
+-- 9. Stamps and points back with a refund (the owner, 17 Dec) ---------------------------------------------------------
 -- What the refunded part earned comes back off; if she has used them, the balance goes to 0, never below, and the
 -- activity log says so. Rewards already given stay given.
 select pg_temp.customer('ly', 'Loyal Lina');
@@ -645,7 +645,7 @@ select set_config('t.s16', pg_temp.sale('b2', jsonb_build_object('customer_id', 
   'stamp_reward', jsonb_build_object('line', 1))) ->> 'sale_id', false);
 select pg_temp.as_admin();
 select is(pg_temp.card('ly'), '0 40', 'she used 100 points, then the free haircut (the points haircut earned a stamp and 40)');
--- Before approval, the refund screen says what was already used (Arafath, 17 Dec): 2 stamps and 100 points are due
+-- Before approval, the refund screen says what was already used (the owner, 17 Dec): 2 stamps and 100 points are due
 -- back, she has 0 and 40, so 2 stamps and 60 points (worth AED 6.00) were already used.
 select pg_temp.as_user('a0');
 select is((select (x ->> 'stamps_used') || ' ' || (x ->> 'points_used') || ' ' || (x ->> 'points_used_minor')
@@ -675,7 +675,7 @@ select refund_sale(jsonb_build_object('sale_id', current_setting('t.s17'), 'amou
 select pg_temp.as_admin();
 select is(pg_temp.card('ly'), '1 50', 'a small part refunded (the wax): the stamp stays, 10 of the 60 points come off');
 
--- Two services, one refunded (Arafath, 17 Dec, for the review page). A haircut (AED 50, earns a stamp) and a beard
+-- Two services, one refunded (the owner, 17 Dec, for the review page). A haircut (AED 50, earns a stamp) and a beard
 -- trim (AED 30, earns none) paid together: 1 stamp, 80 points. Refunded money comes off the service that earns no
 -- stamp first; the stamp stays while the money kept still fully covers the haircut. Points: the share kept, rounded
 -- down.
@@ -750,7 +750,7 @@ select pg_temp.as_admin();
 select is(pg_temp.drawer() - current_setting('t.d0')::bigint, 19000::bigint,
   'its 9 unused sessions refunded in cash: AED 360 out of the drawer (400 + 150 - 360 = 190)');
 
--- 10. Line discounts can't get around the discount PIN (Arafath, 17 Dec) ----------------------------------------------
+-- 10. Line discounts can't get around the discount PIN (the owner, 17 Dec) ----------------------------------------------
 -- The server checks every reward, points and membership line itself: the customer really has that reward, those
 -- points, or that membership, running, at this branch, for that service. The discount limit is measured on what is
 -- left to pay after the lines' own discounts, and the stamp and points balance is locked while a sale spends it.
@@ -797,7 +797,7 @@ select is(pg_temp.card('fk'), '0 27', 'the reward used her 3 stamps; the AED 27 
 select ok(pg_get_functiondef('public.loyalty_balance(uuid,date,boolean)'::regprocedure) ~ 'for update',
   'spending stamps or points locks the customer first: two sales at once can''t spend the same reward');
 
--- Return Visit after the membership ended (Arafath, 17 Dec): allowed, it only corrects a mistake.
+-- Return Visit after the membership ended (the owner, 17 Dec): allowed, it only corrects a mistake.
 select pg_temp.as_admin();
 update membership_periods set starts_on = pg_temp.today() - 31, ends_on = pg_temp.today() - 1
 where customer_membership_id = current_setting('t.cm1')::uuid

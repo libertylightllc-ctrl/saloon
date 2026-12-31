@@ -21,7 +21,7 @@ warmUpRendering();
 beforeEach(() => mockMutate.mockReset());
 
 it('is off for a real salon and marks it as a test salon', async () => {
-  await renderInApp(<TestSalonSwitch salon={{ business_id: 'b-real', name: 'Asil Trims' }} />);
+  await renderInApp(<TestSalonSwitch salon={{ business_id: 'b-real', name: 'Amber Trims' }} />);
   const toggle = screen.getByTestId('console-test-salon');
   expect(toggle.props.value).toBe(false);
   expect(screen.getByText(/Left out of the Overview numbers and the pilot’s places/)).toBeTruthy();
@@ -30,7 +30,7 @@ it('is off for a real salon and marks it as a test salon', async () => {
 });
 
 it('is on for a test salon and unmarks it', async () => {
-  await renderInApp(<TestSalonSwitch salon={{ business_id: 'b-test', name: 'Red Rose' }} />);
+  await renderInApp(<TestSalonSwitch salon={{ business_id: 'b-test', name: 'River Road' }} />);
   const toggle = screen.getByTestId('console-test-salon');
   expect(toggle.props.value).toBe(true);
   await fireEvent(toggle, 'valueChange', false);

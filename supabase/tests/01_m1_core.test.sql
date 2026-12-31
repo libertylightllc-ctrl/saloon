@@ -46,7 +46,7 @@ $$;
 
 -- ── Setup ───────────────────────────────────────────────────────────────────────────────
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
-select set_config('t.a', (create_business('{"business_name":"Al Barsha Gents","owner_name":"Tehseem","mode":"gents",
+select set_config('t.a', (create_business('{"business_name":"Al Barsha Gents","owner_name":"Omar","mode":"gents",
   "branch_name":"Al Barsha","vat_mode":"off","opening_cash_minor":10000}') ->> 'business_id'), false);
 select set_config('t.a_branch', (select id::text from branches where business_id = current_setting('t.a')::uuid), false);
 

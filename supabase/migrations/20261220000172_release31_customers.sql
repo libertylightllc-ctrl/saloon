@@ -1,4 +1,4 @@
--- Release 3.1 (Arafath's brief of 20 Dec 2026, part H): customers easy to tell apart and easy to recognise.
+-- Release 3.1 (the owner's brief of 20 Dec 2026, part H): customers easy to tell apart and easy to recognise.
 -- * 27. A customer number for every customer, per salon, shown as C-0042 in every language (choice 1): existing
 --   customers numbered in the order they were added, then each new one the next number. Never reused or changed. A
 --   merged customer keeps its row and its number (it points at the customer kept: customer_now), so the other number

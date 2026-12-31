@@ -1,5 +1,5 @@
 /**
- * The salon's logo as a round profile picture (Arafath's logo brief, 16 Dec 2026): the owner's camera button on Your
+ * The salon's logo as a round profile picture (the owner's logo brief, 16 Dec 2026): the owner's camera button on Your
  * Profile opens the picture, a crop step under a round frame (drag and zoom), then Save. Three pictures are kept: the
  * whole logo for receipts (600 × 200 here), the crop as a 512 × 512 square, and the picture as picked so it can be
  * cropped again. A wide logo starts whole inside the circle, on white (16 Dec 2026), and can be zoomed in to fill it.

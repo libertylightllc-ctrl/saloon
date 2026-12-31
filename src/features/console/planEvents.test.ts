@@ -13,8 +13,8 @@ const ids = (rows: { id: string; repeats: number }[]) => rows.map((r) => `${r.id
 
 describe('Console → Plans folds a request sent again (final brief E3)', () => {
   it('two identical requests before anything is paid are one row: the latest, sent twice, first at the first', () => {
-    // Newest first, as the console gets them: Asil Trims paid on 6 Oct, then asked for 1 month twice on 20 Oct.
-    const rows = [ev('r2', 'asil', 'request', '20T17:33:44'), ev('r1', 'asil', 'request', '20T17:33:18'), ev('p1', 'asil', 'activate', '05T22:26:25')];
+    // Newest first, as the console gets them: Amber Trims paid on 6 Oct, then asked for 1 month twice on 20 Oct.
+    const rows = [ev('r2', 'amber', 'request', '20T17:33:44'), ev('r1', 'amber', 'request', '20T17:33:18'), ev('p1', 'amber', 'activate', '05T22:26:25')];
     const merged = mergeRepeatRequests(rows);
     expect(ids(merged)).toEqual(['r2×2', 'p1×1']);
     expect(merged[0]!.first_at).toBe('2026-10-20T17:33:18Z');

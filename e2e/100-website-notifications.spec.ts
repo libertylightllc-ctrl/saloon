@@ -1,5 +1,5 @@
 /**
- * Website notifications (Arafath's Web Push brief, 16 Dec 2026): the browser is asked only when the person taps Turn On;
+ * Website notifications (the owner's Web Push brief, 16 Dec 2026): the browser is asked only when the person taps Turn On;
  * this device is signed up; "Send Me A Test" reaches this browser only, in the person's language; an online booking
  * reaches the browser with the same words as the phone app; signing out removes the subscription. An iPhone outside the
  * Home Screen gets the guide, a blocked browser the steps to allow, and "Add Saloqo To Your Phone" this device's steps.

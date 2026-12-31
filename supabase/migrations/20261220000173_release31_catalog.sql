@@ -1,4 +1,4 @@
--- Release 3.1 (Arafath's brief of 20 Dec 2026, parts B, D, F and H; choices agreed the same day).
+-- Release 3.1 (the owner's brief of 20 Dec 2026, parts B, D, F and H; choices agreed the same day).
 -- * B. Packages and memberships: what stopped selling can be sold again; each one's active and sold counts.
 -- * D. Loyalty points in the salon's own numbers: "Earn 200 points for every QAR 200" (points_earn for every
 --   points_earn_minor), whole numbers only. The old rate (points per 1 of the currency) is filled from it and kept for
@@ -243,7 +243,7 @@ create or replace function public.cancel_membership(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
   v_branch uuid := (p ->> 'branch_id')::uuid;
-  -- No money back: owner or manager. This month's money back: whoever can refund a sale (Arafath, 17 Dec).
+  -- No money back: owner or manager. This month's money back: whoever can refund a sale (the owner, 17 Dec).
   m members := public.require_can(v_branch, case when coalesce((p ->> 'refund')::boolean, false) then 'refund'
                                                  else 'manageBalances' end);
   cm customer_memberships;

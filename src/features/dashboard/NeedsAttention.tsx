@@ -80,7 +80,7 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
     for (const day of closing.unclosed_days) {
       items.push({
         key: `unclosed-${day}`,
-        // Arabic: "لم يُغلق يوم السبت 12 ديسمبر", like the older days' line (Arafath, 14 Dec 2026).
+        // Arabic: "لم يُغلق يوم السبت 12 ديسمبر", like the older days' line (the owner, 14 Dec 2026).
         title: t('home.attention.unclosed', { date: dates.day(day, t('home.attention.dayPattern')) }),
         sub: t('home.attention.unclosedSub'),
         status: 'overdue',

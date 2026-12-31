@@ -1,5 +1,5 @@
 /**
- * French puts a non-breaking space before : ; ? and ! (Arafath, 15 Dec 2026), so a line never starts with one. The
+ * French puts a non-breaking space before : ; ? and ! (the owner, 15 Dec 2026), so a line never starts with one. The
  * texts carry it themselves (src/locales/fr.json, checked by punctuation.test.ts); this is for a label and its value
  * joined in code, such as a receipt's "Pourboires : USD 10.00".
  */

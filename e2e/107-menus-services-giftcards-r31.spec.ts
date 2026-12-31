@@ -1,5 +1,5 @@
 /**
- * Release 3.1 (Arafath, 20 Dec 2026), parts A and F and the Gift Cards page:
+ * Release 3.1 (the owner, 20 Dec 2026), parts A and F and the Gift Cards page:
  * - More and the computer sidebar have a "Customers & Loyalty" group after Business: Packages, Memberships, Loyalty
  *   (the owner) and Gift Cards (everyone who sells); Home shows the owner a one-time card until something is set up or
  *   Not Now, which closes it on that device for good.

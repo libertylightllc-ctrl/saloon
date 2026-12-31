@@ -14,7 +14,7 @@ function texts(node: unknown, path = ''): [string, string][] {
 // Notes for translators ("_review") are not shown to anyone.
 const french = texts(fr).filter(([key]) => !key.split('.').some((part) => part.startsWith('_')));
 
-describe('French spacing before : ; ? ! (Arafath, 15 Dec 2026)', () => {
+describe('French spacing before : ; ? ! (the owner, 15 Dec 2026)', () => {
   it('reads every French text', () => {
     expect(french.length).toBeGreaterThan(4000);
   });
@@ -31,7 +31,7 @@ describe('French spacing before : ; ? ! (Arafath, 15 Dec 2026)', () => {
     expect(wrong).toEqual([]);
   });
 
-  it('keeps the examples Arafath saw on one line with their words', () => {
+  it('keeps the examples the owner saw on one line with their words', () => {
     expect(fr.home.setup.body).toContain(`Suivante${NBSP}: {{next}}`);
     expect(fr.home.tipsPart).toBe(`Pourboires${NBSP}: {{amount}}`);
   });

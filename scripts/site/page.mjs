@@ -64,7 +64,7 @@ export function renderFooter(args) {
  *   which signs the person in;
  * - someone signed in on this device who opens "/" goes into the app (the `sq_in` cookie tells Vercel to serve the app
  *   at "/"; once per tab, so a stale session cannot loop). The language pages (/ar, /ur …) stay the website for them
- *   too: they are what people share and what Google shows (Arafath's answers to the A-to-Z report, 14 Dec 2026);
+ *   too: they are what people share and what Google shows (the owner's answers to the A-to-Z report, 14 Dec 2026);
  * - "/" opens in the visitor's language (their earlier choice, else their device's), as the app picks it;
  * - whether the visitor is in the UAE (`data-uae`, for the comparison table only; prices are USD for
  *   everyone, global pricing brief of 12 Dec 2026, A1): a guess from the time zone until /api/geo answers with the

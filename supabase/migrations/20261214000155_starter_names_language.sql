@@ -1,4 +1,4 @@
--- Starter names in the owner's language (Batch 2, item 8, approved by Arafath on 14 Dec 2026: "written once in the
+-- Starter names in the owner's language (Batch 2, item 8, approved by the owner on 14 Dec 2026: "written once in the
 -- owner's language when the salon is made"; existing salons keep theirs). Setup sends the names of the new salon's
 -- starter categories, stock items, services and rooms in the language the owner set it up in
 -- (src/features/setup/starterNames.ts), keyed by the English name: { "category": { "Hair": "شعر", ... }, "item": ...,

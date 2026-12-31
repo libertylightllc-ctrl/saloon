@@ -1,5 +1,5 @@
 /**
- * Home names cash days that were never closed (Arafath's answers to the A-to-Z report, 14 Dec 2026): the Expected Cash
+ * Home names cash days that were never closed (the owner's answers to the A-to-Z report, 14 Dec 2026): the Expected Cash
  * card says it includes earlier days and when the drawer was last counted, and "Needs attention" names a day older than
  * the last week, with how many more after it.
  */

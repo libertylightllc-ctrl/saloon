@@ -240,7 +240,7 @@ function PackageForm({
         disabled={!reasonOk}
         loading={share.isPending}
         onPress={async () => {
-          // The front desk with a manager's or the owner's PIN; the owner or a manager with the reason (Arafath, 17 Dec).
+          // The front desk with a manager's or the owner's PIN; the owner or a manager with the reason (the owner, 17 Dec).
           const pin = levelOf(role, 'sharePackage') === 'pin';
           const summary = `${t('prepaid.packages.whoCanUse')} · ${step.pkg.name}`;
           const approved = pin

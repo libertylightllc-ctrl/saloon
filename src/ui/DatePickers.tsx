@@ -154,7 +154,7 @@ export function slotColumns(width: number): 3 | 4 {
 
 /**
  * Time buttons in an even grid (staff Move sheet and new booking, the customer's booking and Change Time pages):
- * every button the same width, every row lined up, the last row too (Arafath, 16 Dec 2026: "a neat grid").
+ * every button the same width, every row lined up, the last row too (the owner, 16 Dec 2026: "a neat grid").
  */
 export function SlotButtons({ items }: { items: readonly SlotButton[] }) {
   const theme = useTheme();

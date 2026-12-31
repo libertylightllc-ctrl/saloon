@@ -1,9 +1,9 @@
 /**
- * The maths of the logo's crop step (Arafath's logo brief, 16 Dec 2026): a picture under a round frame, dragged and
+ * The maths of the logo's crop step (the owner's logo brief, 16 Dec 2026): a picture under a round frame, dragged and
  * zoomed; what is under the frame becomes the 512 × 512 circle picture, white where the picture does not reach.
  *
  * At zoom 1 the picture's shorter side just fills the frame (like "cover"); the owner zooms in up to 4 times, and out
- * until the whole picture sits inside the circle (Arafath, 16 Dec 2026: name-only logos like a 600 × 200 one must be
+ * until the whole picture sits inside the circle (the owner, 16 Dec 2026: name-only logos like a 600 × 200 one must be
  * able to show whole). `x` and `y` are how far the picture's middle sits from the frame's middle, in screen points.
  */
 export const MAX_ZOOM = 4;
@@ -39,7 +39,7 @@ export interface CropPlan {
   at: { x: number; y: number };
 }
 
-/** Roughly square (between 4 : 5 and 5 : 4): such a logo fills the circle; any other shows whole (Arafath, 16 Dec). */
+/** Roughly square (between 4 : 5 and 5 : 4): such a logo fills the circle; any other shows whole (the owner, 16 Dec). */
 export function roughlySquare(width: number, height: number): boolean {
   const ratio = width / Math.max(1, height);
   return ratio >= 0.8 && ratio <= 1.25;

@@ -1,5 +1,5 @@
 /**
- * Changing the salon's logo (owner; Arafath's logo brief, 16 Dec 2026), from the camera button on Your Profile and
+ * Changing the salon's logo (the owner's logo brief, 16 Dec 2026), from the camera button on Your Profile and
  * from Branch Settings → Logo. Without a logo it goes straight to picking a picture; with one, a small sheet offers a
  * new logo, cropping the saved one again, or taking it off. Every new picture goes through the crop step.
  */

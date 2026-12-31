@@ -1,5 +1,5 @@
 /**
- * Website notifications (Web Push; Arafath's brief of 16 Dec 2026), with the browsers' own free push services and no
+ * Website notifications (Web Push; the owner's brief of 16 Dec 2026), with the browsers' own free push services and no
  * outside library: the message is encrypted for the one browser it is for (RFC 8291, "aes128gcm") and signed with the
  * salon app's VAPID key (RFC 8292), using only the Web Crypto API, so the same code runs in send-push (Deno), in the
  * local push stand-in, and in the app's tests (Node). The private key lives only in a Supabase secret.

@@ -1,4 +1,4 @@
--- Capital letters (Arafath's brief of 13 Dec 2026, approved with fixes the same day). Two changes, both copies of the
+-- Capital letters (the owner's brief of 13 Dec 2026, approved with fixes the same day). Two changes, both copies of the
 -- functions as they were, with only these words changed:
 -- 1. The starter categories a NEW salon gets read in capitals: Lashes & Brows, Skincare & Facials, Waxing & Threading,
 --    Spa & Massage (from 20261023000063_salon_types_at_work.sql). Only the setup of a new salon calls this, so the

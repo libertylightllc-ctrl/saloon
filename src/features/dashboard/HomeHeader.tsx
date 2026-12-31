@@ -45,7 +45,7 @@ function Bell({ variant }: { variant: 'surface' | 'plain' }) {
   );
 }
 
-/** The salon's logo at the top of Home: a round profile picture (Arafath's logo brief, 16 Dec 2026; SalonLogo). */
+/** The salon's logo at the top of Home: a round profile picture (the owner's logo brief, 16 Dec 2026; SalonLogo). */
 function SalonMark({ size }: { size: number }) {
   return <SalonLogo size={size} testID="home-salon-mark" />;
 }

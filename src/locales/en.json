@@ -806,7 +806,7 @@
       "feedback": "Sheets, Toasts And Empty States"
     },
     "buttonContrast": "White on the filled button: {{ratio}}:1 (target 4.5:1)",
-    "typeSample": "Good afternoon, Tehseem",
+    "typeSample": "Good afternoon, Omar",
     "variants": {
       "primary": "Primary",
       "secondary": "Secondary",

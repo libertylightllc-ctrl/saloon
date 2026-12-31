@@ -1,5 +1,5 @@
 -- Owner's fix list, 1 Nov 2026 (D3 not working): a salon's old booking links must keep working. Migration 75 kept an
--- old link only when it was changed after that migration went live, so links changed before it (Red Rose's on 20 and
+-- old link only when it was changed after that migration went live, so links changed before it (River Road's on 20 and
 -- 31 Oct) were lost and showed "This booking page is not available". Now:
 --   1. every change of a branch's link keeps the old one, whatever makes the change;
 --   2. the old links are found again in the salons' Activity ("Online booking on: …") and kept;

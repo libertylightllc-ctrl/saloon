@@ -1,6 +1,6 @@
 /**
  * A sale's line done with a package session or a membership visit (Release 3): how it was paid, "Returned" once given
- * back, and for the owner or a manager "Return Session" / "Return Visit" for one used by mistake (Arafath, 17 Dec): with
+ * back, and for the owner or a manager "Return Session" / "Return Visit" for one used by mistake (the owner, 17 Dec): with
  * a reason, logged; the session goes back on the package, stops counting as a service done, and its commission comes
  * off this month as a refund's does. Release 3.1: the return is a clear button under the line.
  */

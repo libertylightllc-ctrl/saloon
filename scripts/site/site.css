@@ -158,7 +158,7 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .quote img{width:44px;height:44px;border-radius:50%}
 /* Cards: white, a hairline, 16 px corners, no shadow. */
 .box{border-radius:16px;border:1px solid var(--hairline);background:var(--white)}
-/* Features: every card the same; on a phone one under the other (Arafath, 14 Dec 2026: no sideways rows). */
+/* Features: every card the same; on a phone one under the other (the owner, 14 Dec 2026: no sideways rows). */
 .bigs,.smalls{display:flex;flex-direction:column;gap:12px}
 .big{position:relative;display:flex;flex-direction:column;max-height:470px;overflow:hidden}
 .big-copy{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:12px;padding:28px}

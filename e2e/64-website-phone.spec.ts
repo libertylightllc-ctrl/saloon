@@ -1,7 +1,7 @@
 /**
  * The home page on a phone (owner's fix list round 2, Part B, from a check of the live site on 28 Oct 2026: 10,041 px
  * tall at 390 px wide, the pilot form starting at 6,575 px). The plans
- * one under the other (Arafath, 14 Dec 2026; before: one sideways row) and every feature behind a button; three comparison rows and six questions, the rest behind a
+ * one under the other (the owner, 14 Dec 2026; before: one sideways row) and every feature behind a button; three comparison rows and six questions, the rest behind a
  * button; three sections the rest of the page repeats left out (computers keep the page as it was); a WhatsApp button
  * and footer link once Console → Settings → Contact has a number (final brief A4). The page: 9,750 px or less.
  */
@@ -46,7 +46,7 @@ async function withWhatsApp(page: Page, lang = 'en', { built = NUMBER, now }: { 
 test.describe('on a phone in the UAE', () => {
   test.use({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', locale: 'en-US' });
 
-  test('B2: the three plans one under the other (Arafath, 14 Dec 2026); every feature waits behind "See Everything Included"', async ({ page }) => {
+  test('B2: the three plans one under the other (the owner, 14 Dec 2026); every feature waits behind "See Everything Included"', async ({ page }) => {
     await page.goto(`${site()}/`);
     const plan = (months: number) => page.getByTestId(`plan-${months}`);
     await plan(1).scrollIntoViewIfNeeded();
@@ -111,7 +111,7 @@ test.describe('on a phone in the UAE', () => {
 
   // 6,500 px before the premium redesign of 12 Dec 2026 and its strip under the hero; about 7,300 with 48 px between
   // sections on a phone (owner's review, 13 Dec 2026); about 9,500 with the features, salon types and plans one under
-  // the other (Arafath, 14 Dec 2026; docs/DECISIONS.md).
+  // the other (the owner, 14 Dec 2026; docs/DECISIONS.md).
   test('the page is 9,750 px tall or less; the sections the features, sign-up and FAQ repeat are left out', async ({ page }) => {
     await page.goto(`${site()}/`);
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(9750);
@@ -156,7 +156,7 @@ test.describe('on a phone in the UAE', () => {
     expect(box.x).toBeLessThan(40);
   });
 
-  test('French (Arafath, 15 Dec 2026): "Essai gratuit" in the header, "Essayez gratuitement" on the big buttons, and a non-breaking space before : ; ? !', async ({ page }) => {
+  test('French (the owner, 15 Dec 2026): "Essai gratuit" in the header, "Essayez gratuitement" on the big buttons, and a non-breaking space before : ; ? !', async ({ page }) => {
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(`${site()}/fr`);

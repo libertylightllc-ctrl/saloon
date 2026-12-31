@@ -1,5 +1,5 @@
 /**
- * The logo's crop step (Arafath's logo brief, 16 Dec 2026), like choosing a profile picture: the picture under a round
+ * The logo's crop step (the owner's logo brief, 16 Dec 2026), like choosing a profile picture: the picture under a round
  * frame; drag it to move it, zoom with two fingers, the slider, the − / + buttons or (on a computer) the mouse wheel;
  * Save keeps what is inside the frame as a 512 × 512 square. Zoomed out, a wide logo shows whole, on white as in the
  * circle (16 Dec 2026); a wide logo starts that way, a roughly square one fills the frame.

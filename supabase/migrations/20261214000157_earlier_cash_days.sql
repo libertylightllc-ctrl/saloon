@@ -1,4 +1,4 @@
--- Arafath's answers to the A-to-Z report (14 Dec 2026), the database part: Home's cash closing figures gain
+-- the owner's answers to the A-to-Z report (14 Dec 2026), the database part: Home's cash closing figures gain
 -- * last_count and earlier_cash, by the rule that resets the expected cash (only approving a count does: it posts the
 --   difference; a count waiting for approval has not, and one sent back is a draft again): the day of the last
 --   approved count, and whether the expected cash carries a day before today that cash moved on since then. The

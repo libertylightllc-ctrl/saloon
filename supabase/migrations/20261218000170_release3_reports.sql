@@ -1,5 +1,5 @@
 -- Release 3 (docs/RELEASE-3-PLAN.md): reports and the rest of the app.
--- * Sales counted once (Arafath, 17 Dec 2026): money counts in Sales on the day it is paid. Spending a gift card or
+-- * Sales counted once (the owner, 17 Dec 2026): money counts in Sales on the day it is paid. Spending a gift card or
 --   using a package session or membership visit later is not new sales: Sales = total − tip − paid by gift card, on
 --   Home, the Monthly report and the daily digest; a visit paid only with sessions is not counted as a sale.
 -- * Services done (Staff report, Home, Monthly): price-list services, typed lines with a stylist chosen, and sessions
@@ -10,7 +10,7 @@
 -- * The receipt link knows each line's package or reward; the private booking link shows the customer's balances.
 
 -- A line that counts as a service done: a price-list service, a session or membership visit, or a typed line with a
--- stylist chosen (Arafath, 17 Dec 2026: "Walk-in service AED 30" with a stylist counts; with none, it doesn't). A typed
+-- stylist chosen (the owner, 17 Dec 2026: "Walk-in service AED 30" with a stylist counts; with none, it doesn't). A typed
 -- line the front desk rang up for itself has no stylist. A session or visit returned as used by mistake was not done.
 create function public.is_service_done(p_kind public.sale_line_kind, p_employee uuid, p_returned date default null)
 returns boolean

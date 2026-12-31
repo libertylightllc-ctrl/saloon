@@ -45,10 +45,10 @@ select set_config('t.b', (create_business('{"business_name":"Phone Rules Salon",
 select set_config('t.br', (select id::text from branches where business_id = current_setting('t.b')::uuid), false);
 select is((select phone from branches where id = current_setting('t.br')::uuid), '+974 4444 1234',
   'the branch number from setup is saved with the country code');
-insert into customers (business_id, name, phone) values (current_setting('t.b')::uuid, 'Red Rose client', '55512345');
-select is((select phone from customers where business_id = current_setting('t.b')::uuid and name = 'Red Rose client'),
+insert into customers (business_id, name, phone) values (current_setting('t.b')::uuid, 'River Road client', '55512345');
+select is((select phone from customers where business_id = current_setting('t.b')::uuid and name = 'River Road client'),
   '+974 5551 2345', 'a new customer''s number gets the country code');
-select is((select phone_digits from customers where business_id = current_setting('t.b')::uuid and name = 'Red Rose client'),
+select is((select phone_digits from customers where business_id = current_setting('t.b')::uuid and name = 'River Road client'),
   '97455512345', 'and is searchable by its digits');
 select throws_ok($$ insert into customers (business_id, name, phone) values (current_setting('t.b')::uuid, 'X', '000000000') $$,
   '22023', 'invalid_phone', 'all one digit is refused');

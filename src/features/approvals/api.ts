@@ -24,7 +24,7 @@ export interface ApprovalRequest {
   reason?: string | null;
   details?: { [key: string]: Json };
   summary: string;
-  /** Shown under the summary before approval: what a refund takes back that was already used (Arafath, 17 Dec). */
+  /** Shown under the summary before approval: what a refund takes back that was already used (the owner, 17 Dec). */
   warning?: string | null;
 }
 

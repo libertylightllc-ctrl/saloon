@@ -101,27 +101,27 @@ it('a message to an owner says how and what ends when (owner’s brief, Part B6)
 });
 
 it('a corrected free period names the salon, both dates and its length', () => {
-  const r = row('free_period:record', { note: '7-day free trial', until: '2026-11-01' }, { note: '30-day free period', until: '2026-11-24' }, { salon: 'Nebriix', actor: null });
-  expect(say(r)).toBe('Nebriix: free period changed from 1 Nov to 24 Nov 2026 (30-day free period)');
+  const r = row('free_period:record', { note: '7-day free trial', until: '2026-11-01' }, { note: '30-day free period', until: '2026-11-24' }, { salon: 'Cedar Cuts', actor: null });
+  expect(say(r)).toBe('Cedar Cuts: free period changed from 1 Nov to 24 Nov 2026 (30-day free period)');
   expect(say({ ...r, after: { note: '30-day free period', until: '2027-01-05' } })).toBe(
-    'Nebriix: free period changed from 1 Nov 2026 to 5 Jan 2027 (30-day free period)',
+    'Cedar Cuts: free period changed from 1 Nov 2026 to 5 Jan 2027 (30-day free period)',
   );
 });
 
 it('a salon’s access, the pilot codes and applications', () => {
   const access = (action: string, after: Record<string, unknown>, before: Record<string, unknown> = { access_type: 'trial', free_until: '2026-11-24', admin_note: null }) =>
-    say(row(`access:${action}`, before, { access_type: 'trial', admin_note: null, ...after }, { salon: 'Asil Trims' }));
-  expect(access('pilot', { access_type: 'pilot', free_until: '2027-01-29' })).toBe('Asil Trims: pilot salon, free until 29 Jan 2027');
-  expect(access('extend', { free_until: '2026-12-24' })).toBe('Asil Trims: free time extended to 24 Dec 2026');
-  expect(access('set_end', { free_until: '2026-12-01' })).toBe('Asil Trims: free until 1 Dec 2026 (was 24 Nov 2026)');
-  expect(access('set_end', { free_until: '2026-12-01' }, { access_type: 'trial', free_until: null, admin_note: null })).toBe('Asil Trims: free until 1 Dec 2026');
-  expect(access('end_now', { free_until: '2026-10-27' })).toBe('Asil Trims: free time ended');
-  expect(access('comp', { access_type: 'comp' })).toBe('Asil Trims: free for good');
-  expect(access('note', { admin_note: 'Paid cash at the shop' })).toBe('Asil Trims: note “Paid cash at the shop”');
-  expect(access('note', { admin_note: null })).toBe('Asil Trims: note removed');
+    say(row(`access:${action}`, before, { access_type: 'trial', admin_note: null, ...after }, { salon: 'Amber Trims' }));
+  expect(access('pilot', { access_type: 'pilot', free_until: '2027-01-29' })).toBe('Amber Trims: pilot salon, free until 29 Jan 2027');
+  expect(access('extend', { free_until: '2026-12-24' })).toBe('Amber Trims: free time extended to 24 Dec 2026');
+  expect(access('set_end', { free_until: '2026-12-01' })).toBe('Amber Trims: free until 1 Dec 2026 (was 24 Nov 2026)');
+  expect(access('set_end', { free_until: '2026-12-01' }, { access_type: 'trial', free_until: null, admin_note: null })).toBe('Amber Trims: free until 1 Dec 2026');
+  expect(access('end_now', { free_until: '2026-10-27' })).toBe('Amber Trims: free time ended');
+  expect(access('comp', { access_type: 'comp' })).toBe('Amber Trims: free for good');
+  expect(access('note', { admin_note: 'Paid cash at the shop' })).toBe('Amber Trims: note “Paid cash at the shop”');
+  expect(access('note', { admin_note: null })).toBe('Amber Trims: note removed');
 
-  expect(say(row('pilot_code:create', null, { days: 90, max_uses: 1, expires_on: '2026-11-30' }, { subject: 'RED-ROSE' }))).toBe(
-    'Pilot code RED-ROSE made: 90-day free period, for 1 salon, valid until 30 Nov 2026',
+  expect(say(row('pilot_code:create', null, { days: 90, max_uses: 1, expires_on: '2026-11-30' }, { subject: 'RIVER-ROAD' }))).toBe(
+    'Pilot code RIVER-ROAD made: 90-day free period, for 1 salon, valid until 30 Nov 2026',
   );
   expect(say(row('pilot_code:create', null, { days: 90, max_uses: 5, expires_on: null }, { subject: 'DXB5' }))).toBe('Pilot code DXB5 made: 90-day free period, for 5 salons');
   expect(say(row('pilot_code:disable', null, null, { subject: 'DXB5' }))).toBe('Pilot code DXB5 switched off');
@@ -132,8 +132,8 @@ it('a salon’s access, the pilot codes and applications', () => {
 });
 
 it('a salon marked as a test salon, and back (final brief E1)', () => {
-  expect(say(row('salon:test', { test: false }, { test: true }, { salon: 'Red Rose' }))).toBe('Red Rose: marked as a test salon');
-  expect(say(row('salon:test', { test: true }, { test: false }, { salon: 'Red Rose' }))).toBe('Red Rose: no longer a test salon');
+  expect(say(row('salon:test', { test: false }, { test: true }, { salon: 'River Road' }))).toBe('River Road: marked as a test salon');
+  expect(say(row('salon:test', { test: true }, { test: false }, { salon: 'River Road' }))).toBe('River Road: no longer a test salon');
 });
 
 it('a plan request declined or answered with free time (owner’s brief C4)', () => {
@@ -174,7 +174,7 @@ it('a kind of change it does not know keeps the old form rather than hiding it',
 
 it('in Arabic, with its own number forms', () => {
   expect(say(row('settings', settings, { ...settings, pilot_max_salons: 15 }), 'ar')).toMatch(/^\u2068?أماكن البرنامج التجريبي\u2069?: \u2068?20\u2069? ← \u2068?15\u2069?$/);
-  const free = (days: number) => say(row('free_period:record', { note: '7-day free trial', until: '2026-11-01' }, { note: `${days}-day free period`, until: '2026-11-24' }, { salon: 'Nebriix' }), 'ar');
+  const free = (days: number) => say(row('free_period:record', { note: '7-day free trial', until: '2026-11-01' }, { note: `${days}-day free period`, until: '2026-11-24' }, { salon: 'Cedar Cuts' }), 'ar');
   expect(free(30)).toContain('فترة مجانية مدتها');
   expect(free(30)).toMatch(/30\u2069? يومًا\u2069?\)$/);
   expect(free(7)).toMatch(/7\u2069? أيام\u2069?\)$/);
@@ -184,11 +184,11 @@ it('a payment marked Test or Void, or counted again, reads as a sentence (owner�
   const pay = { amount_minor: 4299, currency: 'USD', months: 1, paid_on: '2026-10-12', reason: 'Paid by us to try it' };
   // Money is written with a no-break space after the currency.
   const plain = (r: AuditRow) => say(r).replace(/\u00a0/g, ' ');
-  expect(plain(row('payment:mark', { mark: null }, { ...pay, mark: 'test' }, { salon: 'Asil Trims' }))).toBe(
-    'Asil Trims: payment of USD 42.99 on 12 Oct 2026 marked Test (Paid by us to try it)',
+  expect(plain(row('payment:mark', { mark: null }, { ...pay, mark: 'test' }, { salon: 'Amber Trims' }))).toBe(
+    'Amber Trims: payment of USD 42.99 on 12 Oct 2026 marked Test (Paid by us to try it)',
   );
-  expect(plain(row('payment:mark', { mark: 'test' }, { ...pay, mark: null, reason: 'It was real' }, { salon: 'Asil Trims' }))).toBe(
-    'Asil Trims: payment of USD 42.99 on 12 Oct 2026 counted again (It was real)',
+  expect(plain(row('payment:mark', { mark: 'test' }, { ...pay, mark: null, reason: 'It was real' }, { salon: 'Amber Trims' }))).toBe(
+    'Amber Trims: payment of USD 42.99 on 12 Oct 2026 counted again (It was real)',
   );
 });
 

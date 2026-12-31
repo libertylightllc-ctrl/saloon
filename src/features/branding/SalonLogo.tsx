@@ -1,9 +1,9 @@
 /**
- * The salon's logo as a round profile picture (Arafath's logo brief, 16 Dec 2026), the same for owners and staff:
+ * The salon's logo as a round profile picture (the owner's logo brief, 16 Dec 2026), the same for owners and staff:
  * Home's header (64), the More card (72, with the signed-in person's initials on its corner) and Your Profile (112,
  * with the owner's camera button). The logo fills the whole circle (the owner's 512 × 512 crop), inside a thin white
  * ring with a soft shadow. An older logo, not cropped yet: centred, filling the circle when roughly square, else whole
- * on white as before (Arafath, 16 Dec 2026). Without a logo: the salon's initials in the salon type's tint and accent.
+ * on white as before (the owner, 16 Dec 2026). Without a logo: the salon's initials in the salon type's tint and accent.
  */
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +16,7 @@ import { Icon, initials, Text } from '@/ui';
 
 import { roughlySquare, wholeBox } from './cropMath';
 
-/** A salon's initials: the first letters of its first two words ("Red Rose Beauty Parlour" → "RR"). */
+/** A salon's initials: the first letters of its first two words ("River Road Beauty Parlour" → "RR"). */
 export function salonInitials(name: string): string {
   return name
     .trim()

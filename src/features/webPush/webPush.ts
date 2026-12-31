@@ -1,5 +1,5 @@
 /**
- * Website notifications on this device (Arafath's Web Push brief, 16 Dec 2026), with the browser's own free push
+ * Website notifications on this device (the owner's Web Push brief, 16 Dec 2026), with the browser's own free push
  * service. The browser is asked only when the person taps Turn On, never on page load. The service worker
  * (public/sw.js) only shows notifications and opens the right screen; it keeps no pages and no offline copy.
  * Phones running the store app use their own pushes (../notifications/usePush.ts); there everything here is "unsupported".

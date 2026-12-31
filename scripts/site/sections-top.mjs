@@ -37,7 +37,7 @@ export const waHref = (c, text) => ` href="${esc(c.wa(text ?? c.waMessage))}" da
 
 /**
  * The page's buttons: always real links. `kind`: teal (mint, the main one), outline (on navy) or line (on white).
- * `short`: a shorter label for phones, when the language has one (French header: "Essai gratuit", Arafath 15 Dec 2026).
+ * `short`: a shorter label for phones, when the language has one (French header: "Essai gratuit", the owner 15 Dec 2026).
  */
 const labelHtml = (label, short) =>
   short && short !== label ? `<span class="not-phone">${esc(label)}</span><span class="phone-only">${esc(short)}</span>` : esc(label);
@@ -204,7 +204,7 @@ const BIG = [
 ];
 
 /** Features (Part 3.5): every card white with a hairline, one teal line icon and a navy title; on a phone one under
- *  the other (Arafath, 14 Dec 2026: no sideways rows). */
+ *  the other (the owner, 14 Dec 2026: no sideways rows). */
 export function features(c) {
   const t = c.t;
   // One text for every visitor (global pricing brief, A1.8): the WPS and tax lines name the UAE as one example.
