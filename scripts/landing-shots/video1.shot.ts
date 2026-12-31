@@ -49,11 +49,20 @@ test('help video 1', async ({ browser }) => {
     localStorage.setItem('device.salonType', 'ladies');
     localStorage.setItem('settings.language', 'en');
   });
+  // Google sign-in is on at saloqo.com and off on a test machine: the page as owners see it.
+  await page.route('**/auth/v1/settings*', async (route) => {
+    const answer = await route.fetch();
+    const body = await answer.json();
+    await route.fulfill({ response: answer, json: { ...body, external: { ...body.external, google: true } } });
+  });
   await page.goto('/sign-in');
   await id(page, 'sign-in-as-owner').click();
   const email = field(page, 'email');
   const password = field(page, 'password');
   await expect(email).toBeVisible();
+  const google = id(page, 'google-sign-in');
+  await expect(google).toBeVisible();
+  await shot(page, 'sign-in-google', google);
   await shot(page, 'sign-in-empty', email);
   const typed = 'maria@example.com';
   for (const n of [3, 6, 10, 13, typed.length]) {
