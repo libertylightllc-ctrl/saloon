@@ -1,5 +1,5 @@
--- Platform console, still-open brief of 29 Nov (migration 131), Part 2.1: the price list. Anyone reads it (the website);
--- only platform owners change it, a whole currency at a time, with a reason, each change in Changes with the old and
+-- Platform console, still-open brief of 29 Nov (migration 131), Part 2.1: the price list. Saloqo's own server
+-- functions read it; only platform owners change it, a whole currency at a time, with a reason, each change in Changes with the old and
 -- new prices. A salon is billed in its own currency once the list has it, otherwise in USD; card payments are always
 -- USD; a period asked for keeps the price it was asked at; AED and USD cannot be taken off. Made-up salons.
 -- The list is set to known prices first (undone at the end), and only this test's lines in Changes are counted.
@@ -55,12 +55,12 @@ select current_setting('t.qa')::uuid, pg_temp.u('c' || n), 'staff', 'Barber ' ||
        (select id from branches where business_id = current_setting('t.qa')::uuid)
 from generate_series(0, 4) n;
 
--- 1. Anyone reads the list; only platform owners read the console's view or change it.
-select pg_temp.as_anon();
-select is(jsonb_array_length(price_list()->'prices'), 6, 'a visitor reads the list: AED and USD, three lengths each');
+-- 1. The list (closed to visitors since migration 250); only platform owners read the console's view or change it.
+select is(jsonb_array_length(price_list()->'prices'), 6, 'the list: AED and USD, three lengths each');
 select is((select (p->>'branch_minor')::bigint from jsonb_array_elements(price_list()->'prices') p
            where p->>'currency' = 'USD' and p->>'months' = '6'), 7555::bigint, 'USD 75.55 a branch for 6 months');
 select is((price_list()->>'included_people')::int, 4, 'with the logins included per branch');
+select pg_temp.as_anon();
 select throws_ok($$ select admin_price_list() $$, '42501', null, 'a visitor cannot open the console''s list');
 select throws_ok($$ select admin_set_price('AED', null, 'x') $$, '42501', null, 'or change it');
 select pg_temp.as_user('b1');

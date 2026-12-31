@@ -312,8 +312,8 @@ insert into reviewed values
     ('site_contact'),
     -- What the website prints about the company (not the licence date or the TRN).
     ('site_company'),
-    -- The price list the website and the plan page show (prices only).
-    ('price_list'),
+    -- The price for the visitor's own country, or for a country chosen at sign-up (one price list, prices only).
+    ('public_prices'),
     ('pilot_status'),
     ('set_online_booking'),
     ('set_branch_mode'),
@@ -460,18 +460,18 @@ select is(
   -- for the holder of its secret link (2026-10-20); the pilot's form and places on the website (2026-10-25); the
   -- WhatsApp number on the website, and yes/no on whether a number already has a salon, 10 an hour (2026-10-31).
   -- Where a salon's old booking link leads now (2026-11-01), and whether a link is on, moved, off or unknown. The
-  -- company details the website prints (29 Nov 2026), and its price list. The date of the current terms (Part 3.4).
+  -- company details the website prints (29 Nov 2026), and the price for the visitor's country (1 Jan 2027). The date of the current terms (Part 3.4).
   -- Free times and Change Time for the holder of a booking's secret link (15 Dec 2026). A customer's card for the holder
   -- of its secret link (Release 3.1). The travel fee for a pin, from the booking page (Release 4).
   -- The waitlist: joining when a day is full, and leaving with the entry's own link (Release 7).
-  array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_book_guests', 'public_book_pets', 'public_booking',
+  array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'public_book', 'public_book_guests', 'public_book_pets', 'public_booking',
         'public_booking_cancel', 'public_booking_link', 'public_booking_move', 'public_booking_move_slots',
         'public_booking_page', 'public_booking_slots',
         'public_booking_status', 'public_booking_times', 'public_card', 'public_gift_card', 'public_group', 'public_group_cancel', 'public_group_move',
-        'public_group_times', 'public_guest_move', 'public_guest_move_times', 'public_guest_times', 'public_home_quote', 'public_pet_slots', 'public_pets', 'public_receipt', 'public_remind_me', 'public_remind_off', 'public_report_card', 'public_waitlist_join', 'public_waitlist_leave', 'site_company', 'site_contact', 'support_guest_send',
+        'public_group_times', 'public_guest_move', 'public_guest_move_times', 'public_guest_times', 'public_home_quote', 'public_pet_slots', 'public_pets', 'public_prices', 'public_receipt', 'public_remind_me', 'public_remind_off', 'public_report_card', 'public_waitlist_join', 'public_waitlist_leave', 'site_company', 'site_contact', 'support_guest_send',
         'support_guest_thread', 'terms_version']::text[],
   'signed-out visitors can call only the visitor support chat, the receipt link, the booking page (and changing a booking''s
-  time), the customer card link, the gift card page, the pilot form, the WhatsApp number, the company details, the price list, the sign-up number check
+  time), the customer card link, the gift card page, the pilot form, the WhatsApp number, the company details, the price for their country, the sign-up number check
   and the terms date');
 
 select is(
