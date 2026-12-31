@@ -107,9 +107,8 @@ function calculator(c) {
 </form>${moreButton(c, 'calc', t('auth.landing.calc.title'))}</div>`;
 }
 
-/** What the price depends on; and, only when the visitor's price can't be read, that they see it before they pay. */
-export const priceLines = (c, cls) =>
-  `<p class="${cls} price-later" data-testid="price-later">${esc(c.t('auth.landing.plans.later'))}</p>\n<p class="${cls}">${esc(c.t('auth.landing.plans.depends'))}</p>`;
+/** Only when the visitor's price can't be read (client.js): that they see it before they pay, in place of the amounts. */
+export const priceLater = (c, cls = 't-lead center') => `<p class="${cls} price-later">${esc(c.t('auth.landing.plans.later'))}</p>`;
 
 /** The home page's price section. */
 export function planPricing(c) {
@@ -118,8 +117,9 @@ export function planPricing(c) {
 <p class="label center">${esc(t('auth.landing.nav.pricing'))}</p>
 <h2 class="t-section center">${esc(t('auth.landing.pricing.title'))}</h2>
 <p class="t-lead center" data-testid="landing-trial">${esc(t('auth.landing.pricing.trial'))}</p>
+${priceLater(c)}
 <div class="plans-wrap"><div class="plans">${PLANS.map((p) => card(c, p)).join('')}</div></div>
-${priceLines(c, 'center t-small muted')}
+<p class="center t-small muted">${esc(t('auth.landing.plans.depends'))}</p>
 <p class="center t-small muted">${esc(t('auth.landing.plans.same'))}</p>
 <p class="promises t-small center">${esc(t('auth.landing.pricing.promises'))}</p>
 ${calculator(c)}

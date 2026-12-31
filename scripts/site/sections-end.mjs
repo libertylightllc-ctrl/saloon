@@ -5,7 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 
-import { FIGS, planFigures, planPricing, withFigs } from './plans.mjs';
+import { FIGS, planFigures, planPricing, withFigs, priceLater } from './plans.mjs';
 import { button, logo, moreButton, waHref } from './sections-top.mjs';
 import { esc, LANGUAGES, pathOf } from './text.mjs';
 import { mark } from './icons.mjs';
@@ -162,7 +162,7 @@ const FAQ_FIRST = 6;
 export function faq(c) {
   const items = FAQ_KEYS.map((k, i) => {
     let answer = PRICED.includes(k) && c.plans ? withFigs(c, planAnswer(c, k, FIGS)) : PRICED.includes(k) && c.prices ? priced(c, (p) => faqAnswer(c, k, p)) : esc(faqAnswer(c, k, null));
-    return `<details class="faq-item${i < FAQ_FIRST ? '' : ' more-extra'}" data-faq="${k}"><summary><span>${esc(faqQuestion(c, k))}</span>${c.icon('plus', { size: 20, cls: 'plus' })}${c.icon('minus', { size: 20, cls: 'minus' })}</summary><p class="muted">${answer}</p></details>`;
+    return `<details class="faq-item${i < FAQ_FIRST ? '' : ' more-extra'}" data-faq="${k}"><summary><span>${esc(faqQuestion(c, k))}</span>${c.icon('plus', { size: 20, cls: 'plus' })}${c.icon('minus', { size: 20, cls: 'minus' })}</summary><p class="muted">${answer}</p>${c.plans && PRICED.includes(k) && answer.includes('data-fig') ? priceLater(c, 'muted') : ''}</details>`;
   }).join('');
   return `<section class="band alt section faq" id="faq"><div class="inner stack" data-more><h2 class="t-section center">${esc(c.t('auth.landing.faq.title'))}</h2><div class="faq-list">${items}</div>${moreButton(c, 'questions')}</div></section>`;
 }

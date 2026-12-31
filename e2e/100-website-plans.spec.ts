@@ -73,8 +73,8 @@ for (const [country, name, starter, team, total] of [
     await expect(page.getByTestId('plan-team').locator('.plan-price')).toHaveText(`USD\u00a0${team} a month`);
     await expect(page.locator('html')).not.toHaveAttribute('data-prices');
     // The questions, the starting price and the calculator say the same.
-    await expect(page.locator('details[data-faq="price"] p')).toContainText(`Starter is USD\u00a0${starter} a month`);
-    await expect(page.locator('details[data-faq="cost"] p')).toContainText(`starts at USD\u00a0${starter} a month`);
+    await expect(page.locator('details[data-faq="price"] p').first()).toContainText(`Starter is USD\u00a0${starter} a month`);
+    await expect(page.locator('details[data-faq="cost"] p').first()).toContainText(`starts at USD\u00a0${starter} a month`);
     await expect(page.getByTestId('start-price')).toHaveText(`From USD\u00a0${starter} a month, billed every 3 months`);
     await expect(page.locator('[data-calc-total]')).toHaveText(`Total: USD\u00a0${total}`);
     const text = await page.locator('body').evaluate((b) => (b as HTMLElement).innerText + [...b.querySelectorAll('details,[hidden]')].map((e) => e.textContent).join(' '));
@@ -124,7 +124,9 @@ test('while the price is on its way its place is empty, and the first amount tha
   const amount = page.getByTestId('plan-starter').locator('.amt');
   await page.waitForTimeout(2500); // longer than the old wait of a second and a half
   await expect(amount).toBeHidden();
-  await expect(page.getByTestId('price-later')).toBeHidden();
+  await expect(page.getByTestId('start-price')).toBeHidden();
+  await expect(page.locator('#pricing .price-later')).toBeHidden();
+  if (process.env.E2E_SHOTS) await page.addStyleTag({ content: '.site-header{position:static!important}.floating{display:none!important}' });
   if (process.env.E2E_SHOTS) await page.locator('#pricing').screenshot({ path: 'e2e-results/shots/prices-waiting-390.png' });
   await expect(amount).toHaveText('USD\u00a05.99', { timeout: 10_000 });
   await expect(amount).toBeVisible();
@@ -138,14 +140,22 @@ test('no answer at all: no amount, a kind sentence, and the right price when the
   await page.route('**/api/geo', (route) => route.fulfill({ json: { country: 'IN' } }));
   await page.route('**/rest/v1/rpc/public_prices*', (route) => (down ? route.abort() : route.fulfill({ json: ownPrices('IN') })));
   await page.goto(`${site()}/`);
-  await expect(page.getByTestId('price-later')).toHaveText('You see your price before you pay.', { timeout: 15_000 });
+  const later = page.locator('#pricing .price-later');
+  await expect(later).toBeVisible({ timeout: 15_000 });
+  await expect(later).toHaveText('You see your price before you pay.');
+  // No half sentence: the lines with an amount and the calculator are gone, and the question about the price answers kindly.
+  await expect(page.getByTestId('plan-starter').locator('.plan-price')).toBeHidden();
+  await expect(page.getByTestId('start-price')).toBeHidden();
+  await page.locator('details[data-faq="price"] summary').click();
+  await expect(page.locator('details[data-faq="price"] p').filter({ visible: true })).toHaveText('You see your price before you pay.');
   const amount = page.getByTestId('plan-starter').locator('.amt');
   await expect(amount).toBeHidden();
+  if (process.env.E2E_SHOTS) await page.addStyleTag({ content: '.site-header{position:static!important}.floating{display:none!important}' });
   if (process.env.E2E_SHOTS) await page.locator('#pricing').screenshot({ path: 'e2e-results/shots/prices-no-answer-390.png' });
   down = false;
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
   await expect(amount).toHaveText('USD\u00a05.99');
-  await expect(page.getByTestId('price-later')).toBeHidden();
+  await expect(page.locator('#pricing .price-later')).toBeHidden();
 });
 
 test('nothing in any page, for search engines or for AI tools names lower prices or their countries', async ({ request }) => {

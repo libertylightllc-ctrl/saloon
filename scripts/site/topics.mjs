@@ -5,7 +5,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 
-import { aboutFig, FIGS, priceLines, withFigs } from './plans.mjs';
+import { aboutFig, FIGS, priceLater, withFigs } from './plans.mjs';
 import { shotUrl } from './shots.mjs';
 import { button, DEMO_TEXT, waHref } from './sections-top.mjs';
 import { esc } from './text.mjs';
@@ -53,8 +53,9 @@ function priceBand(c, topic) {
   ].map(([name, plan, count]) => `<div class="topic-price"><h3 class="t-h4">${name}</h3><p class="amount">${withFigs(c, FIGS[plan])} <span>a month</span></p>${about(c, topic, plan)}<p>Up to ${count} people who sign in</p></div>`).join('');
   return `<section class="band navy section" id="price"><div class="inner stack center-items"><h2 class="t-section center">One Clear Price For Each Branch</h2>
 <p class="topic-free">${c.icon('check', { size: 20 })}<span>No commission on bookings</span></p>
+${priceLater(c)}
 <div class="topic-prices">${tiles}</div>
-${priceLines(c, 'center narrow')}
+<p class="center narrow">${esc(c.t('auth.landing.plans.depends'))}</p>
 <p class="center narrow">Billed every 3, 6 or 12 months. Prices exclude VAT and other taxes. No contract and no automatic renewal.</p>
 <div class="ctas">${start(c, topic, `${topic.path}-price`)}${button(c, { label: 'See All Prices', href: '/#pricing', kind: 'outline' })}</div></div></section>`;
 }

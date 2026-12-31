@@ -234,6 +234,9 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 /* Starter, Advanced and Team (22 Dec 2026). The amounts are a quiet empty place until the visitor's own price is
    there (client.js); when it can't be read, a sentence says so and no amount shows. */
 html[data-prices] :is([data-fig],.calc-out,.calc-branch-price){visibility:hidden}
+/* The whole line waits with its amount, so no half sentence stands there. */
+html[data-prices] :is(p,li,.compare-table .us span):has([data-fig]){visibility:hidden}
+html[data-prices=later] :is(p,li):has([data-fig]),html[data-prices=later] .calc-more{display:none}
 html:not([data-prices=later]) .price-later{display:none}
 .plan-lengths{display:flex;flex-direction:column;gap:4px;color:var(--navy-950);font-variant-numeric:tabular-nums}
 .plan.dark .plan-lengths,.plan.dark .plan-points li{color:var(--on-dark)}
