@@ -10,6 +10,7 @@
     "linkedin": "",
     "facebook": "https://www.facebook.com/saloqo"
   },
+  "sameAsOnly": ["https://www.youtube.com/@saloqoapp"],
   "organization": {
     "addressLocality": "Dubai",
     "addressCountry": "AE"

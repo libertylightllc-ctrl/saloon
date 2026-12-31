@@ -15,7 +15,7 @@ function channels(hex: string): number[] {
 }
 
 /** `share` of `a` mixed with the rest of `b`, as #RRGGBB. */
-function mix(a: string, b: string, share: number): string {
+export function mix(a: string, b: string, share: number): string {
   const [x, y] = [channels(a), channels(b)];
   return `#${x.map((v, i) => Math.round(v * share + y[i]! * (1 - share)).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
 }

@@ -207,7 +207,7 @@ export function SetupWizard() {
           onBack={step > 0 ? () => setStep(step - 1) : () => void signOut()}
         >
           <View style={styles.dashes}>
-            <ProgressDashes total={STEPS.length} current={step} />
+            <ProgressDashes total={STEPS.length} current={step} onHeader />
           </View>
         </HeaderBand>
       }

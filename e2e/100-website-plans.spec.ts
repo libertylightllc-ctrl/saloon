@@ -5,6 +5,8 @@
  */
 import type { Server } from 'node:http';
 
+import type { Page } from '@playwright/test';
+
 import { expect, test } from './support/fixtures';
 import { ownPrices, plansApi, visitorFrom } from './support/plansApi';
 import { useSite } from './support/site';
@@ -104,6 +106,14 @@ test('nothing on the page, in its address or on the device asks for another coun
   await expect(page.locator('.topic-price .about').first()).toHaveText('about AED\u00a037 a month');
 });
 
+/** Without amounts nothing is said about them: taxes and dollars wait too; what the plans have in common stays. */
+async function noPriceNotes(page: Page) {
+  const pricing = page.locator('#pricing');
+  await expect(pricing.getByText('Prices exclude VAT, GST and other taxes.').filter({ visible: true })).toHaveCount(0);
+  await expect(pricing.getByText('All prices are in US dollars.').filter({ visible: true })).toHaveCount(0);
+  await expect(pricing.getByText('Same features on Advanced and Team.')).toBeVisible();
+}
+
 test('while the price is on its way its place is empty, and the first amount that shows is the right one', async ({ page }) => {
   await page.route('**/api/geo', (route) => route.fulfill({ json: { country: 'IN' } }));
   await page.route('**/rest/v1/rpc/public_prices*', async (route) => {
@@ -125,6 +135,7 @@ test('while the price is on its way its place is empty, and the first amount tha
   await page.waitForTimeout(2500); // longer than the old wait of a second and a half
   await expect(amount).toBeHidden();
   await expect(page.getByTestId('start-price')).toBeHidden();
+  await noPriceNotes(page);
   await expect(page.locator('#pricing .price-later')).toBeHidden();
   if (process.env.E2E_SHOTS) await page.addStyleTag({ content: '.site-header{position:static!important}.floating{display:none!important}' });
   if (process.env.E2E_SHOTS) await page.locator('#pricing').screenshot({ path: 'e2e-results/shots/prices-waiting-390.png' });
@@ -146,6 +157,7 @@ test('no answer at all: no amount, a kind sentence, and the right price when the
   // No half sentence: the lines with an amount and the calculator are gone, and the question about the price answers kindly.
   await expect(page.getByTestId('plan-starter').locator('.plan-price')).toBeHidden();
   await expect(page.getByTestId('start-price')).toBeHidden();
+  await noPriceNotes(page);
   await page.locator('details[data-faq="price"] summary').click();
   await expect(page.locator('details[data-faq="price"] p').filter({ visible: true })).toHaveText('You see your price before you pay.');
   const amount = page.getByTestId('plan-starter').locator('.amt');
@@ -155,6 +167,8 @@ test('no answer at all: no amount, a kind sentence, and the right price when the
   down = false;
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
   await expect(amount).toHaveText('USD\u00a05.99');
+  await expect(page.locator('#pricing').getByText('All prices are in US dollars.')).toBeVisible();
+  await expect(page.getByTestId('plan-starter').getByText('Prices exclude VAT, GST and other taxes.')).toBeVisible();
   await expect(page.locator('#pricing .price-later')).toBeHidden();
 });
 

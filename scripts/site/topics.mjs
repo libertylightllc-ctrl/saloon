@@ -56,7 +56,7 @@ function priceBand(c, topic) {
 ${priceLater(c)}
 <div class="topic-prices">${tiles}</div>
 <p class="center narrow">${esc(c.t('auth.landing.plans.depends'))}</p>
-<p class="center narrow">Billed every 3, 6 or 12 months. Prices exclude VAT and other taxes. No contract and no automatic renewal.</p>
+<p class="center narrow">Billed every 3, 6 or 12 months. <span class="price-note">Prices exclude VAT and other taxes. </span>No contract and no automatic renewal.</p>
 <div class="ctas">${start(c, topic, `${topic.path}-price`)}${button(c, { label: 'See All Prices', href: '/#pricing', kind: 'outline' })}</div></div></section>`;
 }
 

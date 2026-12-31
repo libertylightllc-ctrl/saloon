@@ -236,6 +236,9 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 html[data-prices] :is([data-fig],.calc-out,.calc-branch-price){visibility:hidden}
 /* The whole line waits with its amount, so no half sentence stands there. */
 html[data-prices] :is(p,li,.compare-table .us span):has([data-fig]){visibility:hidden}
+/* What is said about the prices (taxes, dollars) comes and goes with them (owner, 1 Jan 2027). */
+html[data-prices] .price-note{visibility:hidden}
+html[data-prices=later] .price-note{display:none}
 html[data-prices=later] :is(p,li):has([data-fig]),html[data-prices=later] .calc-more{display:none}
 html:not([data-prices=later]) .price-later{display:none}
 .plan-lengths{display:flex;flex-direction:column;gap:4px;color:var(--navy-950);font-variant-numeric:tabular-nums}

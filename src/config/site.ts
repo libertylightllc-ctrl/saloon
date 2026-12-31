@@ -13,6 +13,7 @@
  *   which ended round 2's A1, "no page says where Saloqo is made")
  * - social: the profiles' addresses; the website shows Instagram and Facebook as icons in its footer and lists every one
  *   set as `sameAs` in its structured data (website fixes of 12 Dec 2026, C). Real profiles only, never guessed
+ * - sameAsOnly: more real profiles for `sameAs` only, shown nowhere on the page (YouTube; owner, 1 Jan 2027)
  * - organization: the city and country (ISO code) in the website's Organization data (C1)
  * - googleSiteVerification: Google Search Console's ownership token, put in the website's home pages (Search Console
  *   brief, A1); public by design (Google reads it from the page)

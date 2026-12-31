@@ -2,10 +2,12 @@ import { contrastRatio } from './contrast';
 import { gents } from './gents';
 import { ladies } from './ladies';
 import { midnight } from './midnight';
+import { mix } from './salonLook';
 import { avatarPalette, brandPalette, chartSeries, neutrals, semantic, staffColours, type Theme } from './tokens';
 import { pets } from './pets';
 import { unisex } from './unisex';
 import { wellness } from './wellness';
+import { HEADER_DASH_FADE } from '@/ui/ProgressDashes';
 
 /** Every key path in an object, so the two themes can be compared structurally. */
 function shape(value: unknown, prefix = ''): string[] {
@@ -126,6 +128,12 @@ describe.each(themes)('%s text pairs (4.5:1)', (_name, theme) => {
     expect(contrastRatio(colors.navMark, colors.band)).toBeGreaterThanOrEqual(3);
     expect(contrastRatio(colors.navMark, colors.bandRaised)).toBeGreaterThanOrEqual(3);
     expect(contrastRatio(colors.headerMark, colors.header)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('sign-up steps on the title bar: the current one is clear, the others are quieter but still there', () => {
+    const others = mix(colors.headerMark, colors.header, HEADER_DASH_FADE);
+    expect(contrastRatio(others, colors.header)).toBeGreaterThanOrEqual(1.5);
+    expect(contrastRatio(colors.headerMark, others)).toBeGreaterThanOrEqual(2);
   });
 });
 

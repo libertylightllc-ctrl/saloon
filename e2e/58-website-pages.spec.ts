@@ -88,7 +88,9 @@ test('search engines read the words, the price and the questions without JavaScr
   expect(html).toContain('"address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"}');
   expect(html).toContain('"contactType":"sales"');
   expect(html).toContain('"availableLanguage":["English","Arabic","Hindi","Urdu","Spanish","French","Portuguese"]');
-  expect(html).toContain('"sameAs":["https://www.instagram.com/saloqosq","https://www.facebook.com/saloqo"]');
+  expect(html).toContain('"sameAs":["https://www.instagram.com/saloqosq","https://www.facebook.com/saloqo","https://www.youtube.com/@saloqoapp"]');
+  // YouTube is for search engines only (owner, 1 Jan 2027): no link on the page.
+  expect(html).not.toContain('href="https://www.youtube.com');
   expect(html).toContain('<link rel="canonical" href="https://www.saloqo.com/">');
   expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
   expect(html.match(/rel="alternate" hreflang=/g)).toHaveLength(8);

@@ -84,7 +84,7 @@ export function organization(c) {
   const email = c.company?.support_email || c.brand.supportEmail;
   const telephone = (c.whatsappDigits ?? '').length >= 8 ? `+${c.whatsappDigits}` : null;
   const place = c.site.organization ?? {};
-  const sameAs = SOCIAL_ORDER.map((k) => c.site.social?.[k]).filter(Boolean);
+  const sameAs = SOCIAL_ORDER.map((k) => c.site.social?.[k]).concat(c.site.sameAsOnly ?? []).filter(Boolean);
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',

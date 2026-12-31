@@ -76,7 +76,7 @@ function card(c, plan) {
 <p class="plan-price">${[rest(before), withFigs(c, fig(plan, 'm'), 'amt'), rest(after)].filter(Boolean).join(' ')}</p>
 <p class="t-small muted">${withFigs(c, who)}</p>
 <ul class="plan-lengths t-small"><li>${withFigs(c, t('auth.landing.plans.billed', { total: fig(plan, '3') }))}</li><li>${withFigs(c, t('auth.landing.plans.six', { total: fig(plan, '6') }))}</li><li>${withFigs(c, t('auth.landing.plans.twelve', { total: fig(plan, '12') }))}</li></ul>
-<p class="t-small plan-tax">${esc(t('plan.taxLine'))}</p>
+<p class="t-small plan-tax price-note">${esc(t('plan.taxLine'))}</p>
 <ul class="plan-points">${POINTS[plan].map((k) => `<li>${tick}<span>${esc(t(`plan.points.${k}`))}</span></li>`).join('')}</ul>
 ${button(c, { label: c.startLabel, href: '#types', kind: dark ? 'teal' : 'line', attrs: ` data-start="pricing-${plan}"`, cls: 'plan-btn' })}
 </article>`;
@@ -103,7 +103,7 @@ function calculator(c) {
 <p class="t-small" data-calc-team hidden>${esc(t('auth.landing.plans.needsTeam'))}</p>
 <p class="t-small" data-calc-small hidden>${esc(t('auth.landing.plans.teamSmall'))}</p>
 <output class="calc-out" data-calc-out aria-live="polite"><strong data-calc-total></strong><span data-calc-each></span></output>
-<p class="calc-who t-small">${esc(t('plan.taxLine'))}</p>
+<p class="calc-who t-small price-note">${esc(t('plan.taxLine'))}</p>
 </form>${moreButton(c, 'calc', t('auth.landing.calc.title'))}</div>`;
 }
 
@@ -120,7 +120,7 @@ export function planPricing(c) {
 ${priceLater(c)}
 <div class="plans-wrap"><div class="plans">${PLANS.map((p) => card(c, p)).join('')}</div></div>
 <p class="center t-small muted">${esc(t('auth.landing.plans.depends'))}</p>
-<p class="center t-small muted">${esc(t('auth.landing.plans.same'))}</p>
+<p class="center t-small muted">${esc(t('auth.landing.plans.same'))} <span class="price-note">${esc(t('auth.landing.plans.dollars'))}</span></p>
 <p class="promises t-small center">${esc(t('auth.landing.pricing.promises'))}</p>
 ${calculator(c)}
 </div></section>`;

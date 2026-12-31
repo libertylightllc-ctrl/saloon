@@ -106,6 +106,11 @@ for (const [here, pickCode, search, lang] of [['IN', 'AE', 'AE', 'en'], ['AE', '
     await shown.scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
     await page.screenshot({ path: `e2e-results/shots/signup-${pickCode}-from-${here}-${lang}-${mode}.png` });
+    // The whole title bar with its steps.
+    await id(page, 'setup-country-search').press('Tab');
+    await page.getByRole('progressbar').first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `e2e-results/shots/steps-${lang}-${here}-${mode}.png` });
   });
 
 test('Privacy, Terms and Contact end with the website’s footer, in every language and size', async ({ page, mode }) => {
