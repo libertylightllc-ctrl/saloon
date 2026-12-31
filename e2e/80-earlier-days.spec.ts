@@ -21,9 +21,10 @@ async function cashOn(owner: Owner, daysAgo: number, cash: number): Promise<stri
   return day;
 }
 
-/** "Sat 3 Oct" as Home writes it in English, with the year when it is not this year's. */
-function label(day: string): string {
-  const year = day.slice(0, 4) !== dubaiDate().slice(0, 4);
+/** "Sat 3 Oct" as Home writes it in English, with the year when it is not this year's. A day of the last week never has
+ *  the year (pass `lastWeek`): on 1 January "Wed 30 Dec" is clear without it. */
+function label(day: string, lastWeek = false): string {
+  const year = !lastWeek && day.slice(0, 4) !== dubaiDate().slice(0, 4);
   return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' })
     .format(new Date(`${day}T00:00:00Z`))
     .replace(/,/g, '');
@@ -53,7 +54,7 @@ test('Home says the expected cash includes earlier days, and names an old day th
   // Leaves the sheet of the "?".
   await page.goto('/');
   await expect(id(page, 'attention-unclosed-older')).toContainText(`${label(oldest)} and 1 more day were not closed`);
-  await expect(id(page, `attention-unclosed-${recent}`)).toContainText(`${label(recent)} was not closed`);
+  await expect(id(page, `attention-unclosed-${recent}`)).toContainText(`${label(recent, true)} was not closed`);
   await id(page, 'attention-unclosed-older-action').click();
   await expect(page).toHaveURL(new RegExp(`/cash-closing/${oldest}$`));
 });
