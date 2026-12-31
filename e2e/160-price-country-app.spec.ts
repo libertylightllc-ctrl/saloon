@@ -29,6 +29,12 @@ for (const [country, starter, team, other] of [
     await expect(answer).toContainText(`USD\u00a0${team}`);
     await expect(answer).not.toContainText(other);
     await expect(answer).not.toContainText(NAMED);
+    if (process.env.E2E_SHOTS) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await answer.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(500);
+      await page.screenshot({ path: `e2e-results/shots/contact-${country ?? 'unknown'}.png` });
+    }
   });
 }
 
@@ -73,6 +79,34 @@ for (const [here, india] of [['GB', false], ['IN', true]] as const) test(`setup 
     await page.screenshot({ path: `e2e-results/shots/setup-price-page-from-${here}-${mode}.png` });
   }
 });
+
+// Review pictures, only when asked for (E2E_SHOTS=1): a UAE salon from India, an India salon from the UAE, in English and Arabic.
+for (const [here, pickCode, search, lang] of [['IN', 'AE', 'AE', 'en'], ['AE', 'IN', 'IN', 'en'], ['AE', 'IN', 'IN', 'ar'], ['IN', 'AE', 'AE', 'ar']] as const)
+  test(`pictures: sign-up of a salon in ${pickCode} from ${here}, ${lang}`, async ({ page, mode }) => {
+    test.skip(!process.env.E2E_SHOTS, 'review pictures only');
+    await from(page, here);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/sign-in');
+    await page.evaluate((l) => localStorage.setItem('settings.language', l), lang);
+    await chooseType(page, mode);
+    await id(page, 'link-sign-up').click();
+    await field(page, 'name').fill('Price Owner');
+    await field(page, 'email').fill(`price-${uid()}@e2e.test`);
+    await field(page, 'password').fill('Owner1234!');
+    await id(page, 'sign-up-submit').click();
+    await id(page, 'setup-next').click({ timeout: 30_000 });
+    await field(page, 'businessName').fill('Price Test Salon');
+    if (await field(page, 'ownerPhone').count()) await field(page, 'ownerPhone').fill('');
+    await id(page, 'setup-next').click();
+    await id(page, 'setup-country-search').fill(new Intl.DisplayNames([lang], { type: 'region' }).of(search)!);
+    await id(page, `setup-country-${pickCode}`).click();
+    const shown = id(page, pickCode === 'AE' ? 'setup-price' : 'setup-price-later');
+    await expect(shown).toBeVisible();
+    if (pickCode === 'AE') await expect(id(page, 'setup-price-starter')).toContainText('9.99');
+    await shown.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `e2e-results/shots/signup-${pickCode}-from-${here}-${lang}-${mode}.png` });
+  });
 
 test('Privacy, Terms and Contact end with the website’s footer, in every language and size', async ({ page, mode }) => {
   test.setTimeout(400_000);
