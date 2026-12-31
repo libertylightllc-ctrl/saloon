@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { ConfirmEmailPlanNote, useEmailConfirmation } from '@/features/auth/ConfirmEmail';
 import { useWorkspace } from '@/features/auth/session';
-import { isUae } from '@/lib/countries';
+import { countryInText, isUae, OTHER_COUNTRY } from '@/lib/countries';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { semantic, spacing } from '@/theme';
@@ -52,7 +52,7 @@ const INCLUDED: { key: string; icon: IconName }[] = [
 
 /** Plan & billing: the salon's access, and (billing on; in the free time too, not when free for good) the plans and how to pay. */
 export function PlanScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const dates = useDates();
   const toast = useToast();
   const { business, role } = useWorkspace();
@@ -135,7 +135,13 @@ export function PlanScreen() {
             {owner && billing && offers ? (
               <PlanChooser offers={offers} choice={choice} months={length} onMonths={setLength} onPlan={setPlan} />
             ) : null}
-            {/* A lower price needs the owner's mobile from that country: asked here, not after "Pay". */}
+            {/* Whose prices these are (owner, 31 Dec 2026). */}
+            {owner && billing && offers?.price_country && offers.price_country !== OTHER_COUNTRY ? (
+              <Text variant="small" color="textSecondary" testID="plan-country">
+                {t('auth.landing.plans.forCountry', { country: countryInText(offers.price_country, i18n.language) })}
+              </Text>
+            ) : null}
+            {/* Some prices need the owner's mobile from the salon's country: asked here, not after "Pay". */}
             {owner && billing && phoneNeeded ? (
               <PlanPhone businessId={business.id} country={offers!.price_country} state={phoneNeeded} />
             ) : null}

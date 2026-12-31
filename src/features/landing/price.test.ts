@@ -1,4 +1,4 @@
-import { publicPlans } from '@/features/plan/api';
+import { plansFor, publicPlans } from '@/features/plan/api';
 
 import { planFigures } from './price';
 
@@ -23,4 +23,10 @@ it('keeps the one price while the plans are off, or a price is missing', () => {
   expect(publicPlans({ new_plans: false, plans: all })).toBeNull();
   expect(publicPlans({ new_plans: true, plans: all.slice(1) })).toBeNull();
   expect(publicPlans({})).toBeNull();
+});
+
+it('gives a country only its own prices, and the standard ones while it is not known', () => {
+  const p = publicPlans({ new_plans: true, plans: all, lower_countries: ['IN', 'PK'] })!;
+  expect(['IN', 'PK'].map((c) => planFigures(plansFor(p, c)).starter)).toEqual(['USD\u00a05.99', 'USD\u00a05.99']);
+  expect(['AE', 'GB', 'ZZ', null, undefined].map((c) => planFigures(plansFor(p, c)).starter)).toEqual(Array(5).fill('USD\u00a09.99'));
 });

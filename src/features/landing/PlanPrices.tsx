@@ -1,10 +1,11 @@
-/** Starter, Advanced and Team on the app's own welcome page (22 Dec 2026), once they are on sale: the standard prices a
- *  month, what 3 months cost, and the countries with lower ones (as scripts/site/plans.mjs). */
+/** Starter, Advanced and Team on the app's own welcome page (22 Dec 2026), once they are on sale: the prices a
+ *  month and what 3 months cost, in the visitor's country (as scripts/site/plans.mjs). */
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { priceText } from '@/config/pricing';
-import type { PublicPlans } from '@/features/plan/api';
+import type { PublicPlanList } from '@/features/plan/api';
+import { countryInText } from '@/lib/countries';
 import { brandPalette as B, spacing } from '@/theme';
 import { Text } from '@/ui';
 
@@ -12,9 +13,9 @@ import { planFigures } from './price';
 
 const PLANS = ['starter', 'advanced', 'team'] as const;
 
-export function PlanPrices({ plans }: { plans: PublicPlans }) {
-  const { t } = useTranslation();
-  const figures = planFigures(plans.standard);
+export function PlanPrices({ plans, country }: { plans: PublicPlanList; country: string | null }) {
+  const { t, i18n } = useTranslation();
+  const figures = planFigures(plans);
   return (
     <View style={styles.list}>
       {PLANS.map((plan) => (
@@ -35,16 +36,16 @@ export function PlanPrices({ plans }: { plans: PublicPlans }) {
                 : t('auth.landing.plans.upTo', { people: 5 })}
           </Text>
           <Text variant="small" style={styles.muted}>
-            {t('auth.landing.plans.billed', { total: priceText(plans.standard[plan][3].branch_minor, 'USD') })}
+            {t('auth.landing.plans.billed', { total: priceText(plans[plan][3].branch_minor, 'USD') })}
           </Text>
         </View>
       ))}
       <Text variant="small" style={styles.muted}>
         {t('plan.taxLine')}
       </Text>
-      {plans.countries.length ? (
-        <Text variant="small" style={styles.muted} testID="landing-lower">
-          {`${t('auth.landing.plans.lowerTitle', { count: plans.countries.length })}. ${t('auth.landing.plans.yourCountry')}`}
+      {country ? (
+        <Text variant="small" style={styles.muted} testID="landing-country">
+          {t('auth.landing.plans.forCountry', { country: countryInText(country, i18n.language) })}
         </Text>
       ) : null}
     </View>

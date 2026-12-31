@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { brand } from '@/config/brand';
 import { site } from '@/config/site';
 import { useSiteCompany } from '@/features/company/api';
+import { SiteFooter } from '@/features/landing/SiteFooter';
 import { useTermsVersion } from '@/features/legal/consents';
 import { addressLine, companyIn, operatorLine } from '@/features/company/text';
 import { usePageMeta } from '@/lib/pageMeta';
@@ -54,7 +55,7 @@ export function LegalScreen({ kind }: { kind: LegalKind }) {
   const planPath = `${t('tabs.more')} ${isRtl ? '←' : '→'} ${t('more.rows.plan')}`;
 
   return (
-    <Screen header={<HeaderBand title={t(`legal.${kind}.title`)} onBack />}>
+    <Screen header={<HeaderBand title={t(`legal.${kind}.title`)} onBack />} pageEnd={<SiteFooter />}>
       <View style={styles.body} testID={`legal-${kind}`}>
         <Text variant="small" color="textSecondary">
           {t('legal.updated', { date: dates.day(updated, 'd MMMM yyyy') })}

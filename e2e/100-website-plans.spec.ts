@@ -1,12 +1,12 @@
 /**
  * The website with Starter, Advanced and Team on sale (22 Dec 2026), built against a stand-in price list: the three
- * plans and their prices, the lower prices first for a visitor in one of the 20 countries, /lower-prices in every
- * language, the calculator (its Plan box is always the plan priced) and no old price or claim left on the page.
+ * plans and their prices, each visitor the price for their own country and no word about any other (owner, 31 Dec 2026),
+ * the calculator (its Plan box is always the plan priced) and no old price or claim left on the page.
  */
 import type { Server } from 'node:http';
 
 import { expect, test } from './support/fixtures';
-import { LOWER, plansApi } from './support/plansApi';
+import { LOWER, plansApi, pricesFor } from './support/plansApi';
 import { useSite } from './support/site';
 
 let api: Server;
@@ -28,8 +28,15 @@ test.afterAll(() => {
   api?.close();
 });
 
-const from = (page: import('@playwright/test').Page, country: string) =>
-  page.route('**/api/geo', (route) => route.fulfill({ json: { country } }));
+/** A visitor whose connection is in this country (null: it cannot be told), as Vercel's two functions answer. */
+const from = async (page: import('@playwright/test').Page, country: string | null) => {
+  await page.route('**/api/geo', (route) => route.fulfill({ json: { country } }));
+  await page.route('**/api/prices*', (route) => route.fulfill({ json: pricesFor(new URL(route.request().url()).searchParams.get('country') ?? country) }));
+};
+const LANGS = ['', 'ar', 'hi', 'ur', 'es', 'fr', 'pt'];
+const TOPICS = ['pet-grooming-software', 'barbershop-software', 'beauty-salon-software', 'spa-and-nail-salon-software', 'salon-software-uae'];
+/** Words that would say that prices differ, in the page's languages. */
+const LOWER_WORDS = /lower prices?|lower-prices|cheaper|costs? less|20 countries|16 more|standard prices?|أسعار أقل|سعر أقل|कम कीमत|کم قیمت|precios? más bajos?|prix réduits?|preços? menor/i;
 
 test('the three standard prices, billed every 3 months, before tax; no old price or claim', async ({ page }) => {
   await from(page, 'GB');
@@ -40,53 +47,103 @@ test('the three standard prices, billed every 3 months, before tax; no old price
     ['advanced', '19.99', '59.97', '107.95', '191.90'],
     ['team', '29.99', '89.97', '161.95', '287.90'],
   ]) {
-    const card = page.getByTestId(`plan-standard-${plan}`);
+    const card = page.getByTestId(`plan-${plan}`);
     await expect(card.locator('.plan-price')).toHaveText(`USD\u00a0${month} a month`);
     await expect(card).toContainText(`Billed every 3 months: USD\u00a0${three}`);
     await expect(card).toContainText(`6 months: USD\u00a0${six} · save 10%`);
     await expect(card).toContainText(`12 months: USD\u00a0${twelve} · save 20%`);
     await expect(card).toContainText('Prices exclude VAT, GST and other taxes.');
   }
-  await expect(page.getByTestId('plan-lower-starter')).toBeHidden();
-  await expect(page.getByTestId('lower-link')).toContainText('Lower prices in India, Pakistan, Egypt, Brazil and 16 more countries');
+  await expect(page.getByTestId('price-country')).toContainText('Prices are for salons in the United Kingdom.');
   await expect(pricing).not.toContainText(/Every Feature On Every Plan|in every plan|139\.90|2\.99 a month for each extra person/);
   await expect(page.locator('details[data-faq="cost"]')).not.toContainText('every feature in every plan');
 });
 
-// 27 Dec 2026: AI tools read the text alone, where both lists stand one after the other.
-test('both price lists carry their name in every language; search engines get the standard monthly prices', async ({ request, page }) => {
-  for (const [lang, standard] of [['', 'Standard Prices'], ['ar', 'الأسعار العادية'], ['hi', 'सामान्य कीमतें'], ['ur', 'عام قیمتیں'], ['es', 'Precios estándar'], ['fr', 'Prix standard'], ['pt', 'Preços padrão']] as const) {
-    const html = await (await request.get(`${site()}/${lang}`)).text();
-    const names = new Intl.DisplayNames([lang || 'en'], { type: 'region' });
-    const list = (name: string) => html.match(new RegExp(`data-testid="list-${name}">(.*?)</div>`, 's'))?.[1] ?? '';
-    expect(list('standard')).toContain(standard);
-    for (const code of LOWER) expect(list('lower')).toContain(names.of(code)!);
-    // Each price in the answers has its list's name before it.
-    expect(html).toMatch(new RegExp(`data-faq="price".*?<span class="p-std"><strong>${standard}\u00a0?:</strong>.*?<span class="p-low"><strong>`, 's'));
-    const app = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)![1]!) as { offers: { name: string; price: string; description: string; priceSpecification: { price: string; unitCode: string } }[] };
-    expect(app.offers.map((o) => [o.name, o.price, o.priceSpecification.price, o.priceSpecification.unitCode])).toEqual([['Starter', '9.99', '9.99', 'MON'], ['Advanced', '19.99', '19.99', 'MON'], ['Team', '29.99', '29.99', 'MON']]);
-    for (const o of app.offers) expect(o.description).toContain(standard);
-    expect(JSON.stringify(app.offers)).not.toMatch(/13\.99|5\.99/);
-  }
-  const llms = await (await request.get(`${site()}/llms.txt`)).text();
-  expect(llms).toContain('- Standard prices: Starter USD 9.99 a month per branch for up to 5 people, then USD 2.99 for each person more; Advanced USD 19.99 a month per branch for up to 5 people; Team USD 29.99 a month per branch for 6 to 10 people');
-  expect(llms).toMatch(/- Lower prices in 20 countries \(Argentina, .*India, .*Vietnam\), by the salon's country: Starter USD 5\.99 /);
-  // A visitor sees one list and its name.
+for (const [country, name, starter, team, total] of [
+  ['AE', 'the United Arab Emirates', '9.99', '29.99', '29.97'],
+  ['IN', 'India', '5.99', '13.99', '17.97'],
+  ['PK', 'Pakistan', '5.99', '13.99', '17.97'],
+  ['GB', 'the United Kingdom', '9.99', '29.99', '29.97'],
+  [null, null, '9.99', '29.99', '29.97'],
+] as const) {
+  test(`a visitor from ${name ?? 'an unknown country'} sees one price everywhere on the page, and whose it is`, async ({ page }) => {
+    await from(page, country);
+    await page.goto(`${site()}/`);
+    await expect(page.getByTestId('plan-starter').locator('.plan-price')).toHaveText(`USD\u00a0${starter} a month`);
+    await expect(page.getByTestId('plan-team').locator('.plan-price')).toHaveText(`USD\u00a0${team} a month`);
+    await expect(page.locator('html')).not.toHaveAttribute('data-prices');
+    await expect(page.locator('[data-country-line]')).toHaveText(name ? `Prices are for salons in ${name}.` : 'Choose your country to see the price for your salon.');
+    await expect(page.locator('[data-country]')).toHaveValue(country ?? '');
+    // The questions, the starting price and the calculator say the same.
+    await expect(page.locator('details[data-faq="price"] p')).toContainText(`Starter is USD\u00a0${starter} a month`);
+    await expect(page.locator('details[data-faq="cost"] p')).toContainText(`starts at USD\u00a0${starter} a month`);
+    await expect(page.getByTestId('start-price')).toHaveText(`From USD\u00a0${starter} a month, billed every 3 months`);
+    await expect(page.locator('[data-calc-total]')).toHaveText(`Total: USD\u00a0${total}`);
+    const text = await page.locator('body').evaluate((b) => (b as HTMLElement).innerText + [...b.querySelectorAll('details,[hidden]')].map((e) => e.textContent).join(' '));
+    expect(text).not.toContain(starter === '9.99' ? '5.99' : '9.99');
+    expect(text).not.toMatch(LOWER_WORDS);
+  });
+}
+
+test('Change Country: every country, A to Z, without a price or a mark; the choice changes the prices and stays for the visit', async ({ page }) => {
   await from(page, 'GB');
   await page.goto(`${site()}/`);
-  await expect(page.getByTestId('list-standard')).toBeVisible();
-  await expect(page.getByTestId('list-lower')).toBeHidden();
+  const pick = page.locator('[data-country]');
+  await expect(page.locator('.country-pick')).toContainText('Change Country');
+  const options = await pick.locator('option').evaluateAll((all) => all.slice(1).map((o) => ({ code: (o as HTMLOptionElement).value, text: o.textContent!, html: o.outerHTML })));
+  expect(options.length).toBeGreaterThan(190);
+  const names = options.map((o) => o.text);
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en')));
+  for (const code of LOWER) expect(options.map((o) => o.code)).toContain(code);
+  for (const o of options) expect(o.html).toMatch(/^<option value="[A-Z]{2}"( data-in="the [^"]+")?>[^<]*<\/option>$/);
+  expect(names.join()).not.toMatch(/USD|\d/);
+  await pick.selectOption('BR');
+  await expect(page.locator('[data-country-line]')).toHaveText('Prices are for salons in Brazil.');
+  await expect(page.getByTestId('plan-starter').locator('.plan-price')).toHaveText('USD\u00a05.99 a month');
+  await page.goto(`${site()}/barbershop-software`);
+  await expect(page.locator('[data-country-line]')).toHaveText('Prices are for salons in Brazil.');
+  await expect(page.locator('.topic-price .amount').first()).toHaveText('USD\u00a05.99 a month');
+  await page.locator('[data-country]').selectOption('GB');
+  await expect(page.locator('.topic-price .amount').first()).toHaveText('USD\u00a09.99 a month');
+  // The page about the UAE says the same amount in dirhams.
+  await page.goto(`${site()}/salon-software-uae`);
+  await expect(page.locator('.topic-price .about').first()).toHaveText('about AED\u00a037 a month');
 });
 
-test('a visitor in a lower-price country sees those prices first, and can see the standard ones', async ({ page }) => {
-  await from(page, 'IN');
+test('no answer about the country: the standard prices show after a moment, and the choice still works', async ({ page }) => {
+  await page.route('**/api/prices*', (route) => route.abort());
   await page.goto(`${site()}/`);
-  await expect(page.getByTestId('plan-lower-starter').locator('.plan-price')).toHaveText('USD\u00a05.99 a month');
-  await expect(page.getByTestId('plan-standard-starter')).toBeHidden();
-  await expect(page.getByTestId('your-country')).toContainText('Your price is set by your salon’s country.');
-  await page.locator('[data-standard]').click();
-  await expect(page.getByTestId('plan-standard-starter')).toBeVisible();
-  await expect(page.getByTestId('plan-lower-starter')).toBeHidden();
+  await expect(page.getByTestId('plan-starter').locator('.amt')).toBeVisible();
+  await expect(page.getByTestId('plan-starter').locator('.plan-price')).toHaveText('USD\u00a09.99 a month');
+  await expect(page.locator('[data-country-line]')).toContainText('Choose your country');
+});
+
+test('nothing in any page, for search engines or for AI tools names lower prices or their countries', async ({ request }) => {
+  const read = async (path: string) => (await request.get(`${site()}${path}`)).text();
+  for (const path of [...LANGS.map((l) => `/${l}`), ...TOPICS.map((t) => `/${t}`)]) {
+    const html = await read(path);
+    // The list of all countries is on the page; everything else on it is checked.
+    const rest = html.replace(/<option value="[A-Z]{2}".*?<\/option>/g, '');
+    expect(rest, path).not.toMatch(LOWER_WORDS);
+    expect(rest, path).not.toMatch(/data-lower|p-low|"lower"|USD.(5\.99|13\.99)|(?<!\d)(1797|4197)(?!\d)/);
+    const lang = LANGS.includes(path.slice(1)) ? path.slice(1) || 'en' : 'en';
+    const names = new Intl.DisplayNames([lang], { type: 'region' });
+    for (const code of ['PK', 'BR', 'NP', 'VN']) expect(rest, `${path} ${code}`).not.toContain(names.of(code)!);
+  }
+  const app = JSON.parse((await read('/')).match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)![1]!) as { offers: { name: string; price: string; priceSpecification: { price: string; unitCode: string } }[] };
+  expect(app.offers.map((o) => [o.name, o.price, o.priceSpecification.price, o.priceSpecification.unitCode])).toEqual([['Starter', '9.99', '9.99', 'MON'], ['Advanced', '19.99', '19.99', 'MON'], ['Team', '29.99', '29.99', 'MON']]);
+  const llms = await read('/llms.txt');
+  expect(llms).toContain('- Prices: Starter USD 9.99 a month per branch for up to 5 people, then USD 2.99 for each person more; Advanced USD 19.99 a month per branch for up to 5 people; Team USD 29.99 a month per branch for 6 to 10 people');
+  expect(llms).toContain('The price follows the country of the salon.');
+  for (const text of [llms, await read('/sitemap.xml'), await read('/robots.txt')]) expect(text).not.toMatch(LOWER_WORDS);
+});
+
+test('/lower-prices leads for good to the prices on the home page, in the same language', async ({ request }) => {
+  for (const lang of LANGS) {
+    const answer = await request.get(`${site()}${lang && `/${lang}`}/lower-prices`, { maxRedirects: 0 });
+    expect(answer.status()).toBe(308);
+    expect(answer.headers().location).toBe(`/${lang}#pricing`);
+  }
 });
 
 // Owner, 31 Dec 2026: the page got a bigger footer, so on a phone four feature cards and the calculator wait behind a
@@ -97,7 +154,7 @@ test('a phone: 9,750 px or less, the starting price before the calculator, and n
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(9750);
   const start = page.getByTestId('start-price');
   const calc = page.locator('[data-more-btn="calc"]');
-  await expect(start.locator('span:visible')).toHaveText('From USD\u00a09.99 a month, billed every 3 months');
+  await expect(start).toHaveText('From USD\u00a09.99 a month, billed every 3 months');
   await expect(calc).toHaveText('Work Out Your Price');
   expect((await start.boundingBox())!.y).toBeLessThan((await calc.boundingBox())!.y);
   await expect(page.locator('[data-calc-form]')).toBeHidden();
@@ -116,25 +173,13 @@ test('a phone: 9,750 px or less, the starting price before the calculator, and n
 
   await from(page, 'IN');
   await page.goto(`${site()}/`);
-  await expect(start.locator('span:visible')).toHaveText('From USD\u00a05.99 a month, billed every 3 months');
+  await expect(start).toHaveText('From USD\u00a05.99 a month, billed every 3 months');
   // A computer shows all of it at once, without buttons.
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(cards.filter({ visible: true })).toHaveCount(6);
   await expect(page.locator('[data-calc-form]')).toBeVisible();
   await expect(calc).toBeHidden();
   await expect(start).toBeHidden();
-});
-
-test('/lower-prices lists every country in each language, fits a phone, and keeps the language', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 700 });
-  await from(page, 'GB');
-  for (const lang of ['', '/ar', '/hi', '/ur', '/es', '/fr', '/pt']) {
-    await page.goto(`${site()}${lang}/lower-prices`);
-    await expect(page.getByTestId('lower-countries').locator('li')).toHaveCount(LOWER.length);
-    await expect(page.getByTestId('plan-lower-team').locator('.amt')).toHaveText('USD\u00a013.99');
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
-    await expect(page.locator('footer .langs a[data-lang="ar"]')).toHaveAttribute('href', '/ar/lower-prices');
-  }
 });
 
 test('the calculator prices the plan in its box: Starter grows, Advanced turns into Team, Team as before', async ({ page }) => {
@@ -186,29 +231,29 @@ test('the calculator prices the plan in its box: Starter grows, Advanced turns i
 test('the Starter card says what each person above 5 costs', async ({ page }) => {
   await from(page, 'GB');
   await page.goto(`${site()}/`);
-  await expect(page.getByTestId('plan-standard-starter')).toContainText('up to 5 people who sign in, then USD\u00a02.99 a month for each person more');
-  await expect(page.getByTestId('plan-lower-starter')).toContainText('then USD\u00a01.99 a month');
-  await expect(page.getByTestId('plan-standard-advanced')).not.toContainText('for each person more');
+  await expect(page.getByTestId('plan-starter')).toContainText('up to 5 people who sign in, then USD\u00a02.99 a month for each person more');
+  await expect(page.getByTestId('plan-advanced')).not.toContainText('for each person more');
 });
 
-// Review pictures, only when asked for (E2E_SHOTS=1): the price section and /lower-prices, two widths, five languages.
+// Review pictures, only when asked for (E2E_SHOTS=1): the price section on a phone and a computer.
 test('pictures of the prices', async ({ page, mode }) => {
   test.skip(!process.env.E2E_SHOTS || mode === 'ladies', 'review pictures only; the website has one look');
   test.setTimeout(400_000);
-  let country = 'GB';
+  let country: string | null = 'GB';
   await page.route('**/api/geo', (route) => route.fulfill({ json: { country } }));
-  for (const lang of ['en', 'ar', 'ur', 'es', 'pt']) {
-    const base = `${site()}${lang === 'en' ? '' : `/${lang}`}`;
-    for (const width of [390, 320]) {
-      await page.setViewportSize({ width, height: width === 390 ? 844 : 700 });
-      for (const [name, at, from] of [['web-prices', '/', 'GB'], ['web-prices-india', '/', 'IN'], ['web-lower', '/lower-prices', 'GB']] as const) {
-        country = from;
-        await page.goto(`${base}${at}`);
-        const target = at === '/' ? page.locator('#pricing') : page.locator('main');
-        await target.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(700);
-        await target.screenshot({ path: `e2e-results/plans/web/${name}-${lang}-${width}.jpg`, type: 'jpeg', quality: 70 });
-      }
-    }
-  }
+  await page.route('**/api/prices*', (route) => route.fulfill({ json: pricesFor(new URL(route.request().url()).searchParams.get('country') ?? country) }));
+  const shoot = async (name: string, path: string, from: string | null, width: number, part = '#pricing') => {
+    country = from;
+    await page.setViewportSize({ width, height: width > 900 ? 860 : 844 });
+    await page.goto(`${site()}${path}`);
+    await page.locator(part).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(700);
+    await page.locator(part).screenshot({ path: `e2e-results/shots/prices-${name}-${width}.png` });
+  };
+  for (const [name, from] of [['uae', 'AE'], ['india', 'IN'], ['pakistan', 'PK'], ['uk', 'GB'], ['unknown', null]] as const) await shoot(name, '/', from, 390);
+  await shoot('uae', '/', 'AE', 1280);
+  await shoot('india', '/', 'IN', 1280);
+  for (const [lang, from] of [['ar', 'AE'], ['hi', 'IN'], ['ur', 'PK'], ['es', 'MX'], ['fr', 'FR'], ['pt', 'BR']] as const) await shoot(lang, `/${lang}`, from, 390);
+  await shoot('topic', '/barbershop-software', 'IN', 390, '#price');
+  await shoot('topic-uae', '/salon-software-uae', 'AE', 390, '#price');
 });

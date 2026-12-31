@@ -96,15 +96,14 @@ const turns = (w: Waiting) =>
     content: m.author === 'user' ? mask(m.body) : m.body,
   }));
 
-/** Today's plan prices, as the website shows them; nothing when they can't be read (the AI then quotes no price). */
-async function pricesNow(admin: SupabaseClient): Promise<string> {
+/** Today's plan prices for one country, as the website shows them there; nothing when they can't be read (the AI then
+ *  quotes no price). */
+async function pricesNow(admin: SupabaseClient): Promise<(country: string | null) => string> {
   const [{ data: list }, { data: s }] = await Promise.all([
     admin.rpc('price_list'),
     admin.from('platform_settings').select('billing_enabled').single(),
   ]);
-  if (!list || !s) return '';
-  const names = new Intl.DisplayNames(['en'], { type: 'region' });
-  return planFacts(list as PriceList, s.billing_enabled, (code) => names.of(code) ?? code);
+  return (country) => (list && s ? planFacts(list as PriceList, s.billing_enabled, country) : '');
 }
 
 Deno.serve(async (req) => {
@@ -140,7 +139,7 @@ Deno.serve(async (req) => {
     (threads ?? []).map((t) => [t.id as string, t.business_id as string | null]),
   );
   let ai = providers();
-  let plan: string | null = null;
+  let prices: ((country: string | null) => string) | null = null;
   const problems: string[] = [];
 
   const logFor =
@@ -178,7 +177,8 @@ Deno.serve(async (req) => {
     if (!ai.length) return handover;
     const ids = top.map((i) => HELP_PACK.articles[i]!.id);
     const aboutPlan = ids.some((id) => PLAN_ARTICLES.has(id));
-    if (aboutPlan && plan === null) plan = await pricesNow(admin);
+    if (aboutPlan) prices ??= await pricesNow(admin);
+    const plan = aboutPlan && prices ? prices(w.country_code ?? null) : '';
     const sources = top.length
       ? top.map((i) => articleForAi(HELP_PACK, lang, i)).join('\n\n')
       : '(No article matches this question.)';
@@ -186,7 +186,7 @@ Deno.serve(async (req) => {
     const messages = [
       {
         role: 'system',
-        content: `${INSTRUCTIONS}\n\n${words}\n\nHelp articles:\n${sources}${aboutPlan && plan ? `\n\n${plan}` : ''}`,
+        content: `${INSTRUCTIONS}\n\n${words}\n\nHelp articles:\n${sources}${plan ? `\n\n${plan}` : ''}`,
       },
       ...turns(w),
       { role: 'system', content: aboutThem(w, lang) },

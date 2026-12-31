@@ -22,6 +22,8 @@ export interface ScreenProps {
   header?: ReactNode;
   children: ReactNode;
   scroll?: boolean;
+  /** After everything else, over the full width, scrolling with the page (the website's footer on Privacy, Terms, Contact). */
+  pageEnd?: ReactNode;
   /** Sticky bar at the bottom (checkout, save…). */
   footer?: ReactNode;
   refreshing?: boolean;
@@ -50,6 +52,7 @@ export function Screen({
   header,
   children,
   scroll = true,
+  pageEnd,
   footer,
   refreshing = false,
   onRefresh,
@@ -99,6 +102,7 @@ export function Screen({
       <PageWidthContext.Provider value={maxWidth}>
         {header}
         {body}
+        {pageEnd}
       </PageWidthContext.Provider>
     </HeaderOverlapContext.Provider>
   );

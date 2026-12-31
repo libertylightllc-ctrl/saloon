@@ -43,7 +43,7 @@ test.afterAll(() => {
 
 test('the same footer on every page: the four buttons, the five cards and the lists lead to the right places', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of [...HOMES, ...TOPICS, '/lower-prices']) {
+  for (const path of [...HOMES, ...TOPICS]) {
     await page.goto(`${site}${path}`);
     const footer = page.locator('footer.footer');
     await expect(footer, path).toHaveCount(1);
@@ -104,7 +104,7 @@ test('the last line: the company from the Console, its new name at once, and the
   // One minute before and after midnight in Dubai, on a page built years earlier.
   for (const [now, year] of [['2031-12-31T19:59:00Z', 2031], ['2031-12-31T20:01:00Z', 2032]] as const) {
     await page.clock.setFixedTime(new Date(now));
-    for (const path of ['/site/en.html', '/barbershop-software', '/lower-prices']) {
+    for (const path of ['/site/en.html', '/barbershop-software']) {
       await page.goto(`${site}${path}`);
       await expect(line, path).toHaveText(`© ${year} NEBRIIX L.L.C-FZ · ${app} NEBRIIX L.L.C-FZ, Dubai, UAE`);
     }

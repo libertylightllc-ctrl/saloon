@@ -11,7 +11,7 @@ export const SLUG = /^[a-z0-9-]{3,40}$/;
 /** The answer (null: the database answered "nothing"), or `failed` when it could not be asked. */
 type Answer<T> = { value: T | null; failed: boolean };
 
-async function rpc<T>(name: string, body: Record<string, unknown>): Promise<Answer<T>> {
+export async function rpc<T>(name: string, body: Record<string, unknown>): Promise<Answer<T>> {
   const base = (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').replace(/\/$/, '');
   const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
   if (!base.startsWith('https://') || !key) return { value: null, failed: true };

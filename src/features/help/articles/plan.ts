@@ -398,11 +398,11 @@ export const PLAN_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Why your price follows your salon’s country',
         short:
-          'Saloqo costs less in 20 countries. Your price follows the country of your salon, not where you are when you pay.',
+          'Your price follows the country of your salon, not where you are when you pay.',
         steps: [
-          'See the countries and prices at www.saloqo.com/lower-prices.',
           'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.plan]] to see the price for your salon.',
-          'To pay a lower price, your mobile number must be from the same country. If the app asks, type it and tap [[plan.choose.addPhone]].',
+          'The final price shows there before you pay.',
+          'If the app asks for a mobile number from the country of your salon, type it and tap [[plan.choose.addPhone]].',
         ],
         problems: [
           {
@@ -416,12 +416,8 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         ],
         searchWords: [
           'country price',
-          'lower price',
-          'cheaper',
-          'discount country',
-          'india price',
-          'pakistan price',
           'mobile number',
+          'price in my country',
         ],
       },
     },

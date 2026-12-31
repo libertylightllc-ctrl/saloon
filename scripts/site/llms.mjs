@@ -5,7 +5,7 @@
  * could not be read is left out rather than guessed. robots.txt lets crawlers read it (build.mjs, `robots`).
  */
 import { priceSet } from './page.mjs';
-import { lowerPath, planFigures, planSet } from './plans.mjs';
+import { planFigures, planSet } from './plans.mjs';
 import { LANGUAGES, pathOf } from './text.mjs';
 import { topicPath, TOPICS } from './topics.mjs';
 
@@ -31,9 +31,6 @@ export function llmsText({ brand, site, row, contact, company, socialOrder }) {
   const prices = priceSet(row);
   const plans = planSet(row);
   const figures = plans && planFigures(plans.standard);
-  const lower = plans?.countries.length ? planFigures(plans.lower) : null;
-  const region = new Intl.DisplayNames(['en'], { type: 'region' });
-  const countries = (plans?.countries ?? []).map((code) => region.of(code) ?? code).sort((a, b) => a.localeCompare(b, 'en')).join(', ');
   const email = company?.support_email || brand.supportEmail;
   const whatsapp = phoneText(contact?.whatsapp_number);
   const languages = LANGUAGES.map((l) => ({ en: 'English', ar: 'Arabic', hi: 'Hindi', ur: 'Urdu', es: 'Spanish', fr: 'French', pt: 'Portuguese' })[l.code]);
@@ -50,10 +47,10 @@ export function llmsText({ brand, site, row, contact, company, socialOrder }) {
     `- Website: ${home}`,
     plans
       ? [
-          `- Standard prices: ${listText(figures, plans)}`,
-          lower ? `- Lower prices in ${plans.countries.length} countries (${countries}), by the salon's country: ${listText(lower, plans)}` : null,
+          `- Prices: ${listText(figures, plans)}`,
+          '- The price follows the country of the salon. The website shows the price for each country.',
           '- Every plan: billed every 3, 6 or 12 months. Prices exclude VAT, GST and other taxes. Free trial, no card needed. No booking commission.',
-        ].filter(Boolean).join('\n')
+        ].join('\n')
       : prices
       ? `- Price: ${plain(prices.price)} a month per branch for up to ${prices.people} people; ${plain(prices.extra)} a month for each extra person. Free trial, no card needed. No booking commission.`
       : '- Price: free trial, no card needed. No booking commission.',
@@ -64,7 +61,6 @@ export function llmsText({ brand, site, row, contact, company, socialOrder }) {
     '## Pages',
     `- [Home (English)](${home}): features, pricing, FAQ`,
     `- [Pricing](${home}#pricing)`,
-    plans ? `- [Lower prices by country](${brand.website}${lowerPath('en')})` : null,
     ...TOPICS.map((x) => `- [${x.link}](${brand.website}${topicPath(x)}): ${x.description}`),
     `- ${others}`,
     `- [Contact](${brand.website}/contact)`,

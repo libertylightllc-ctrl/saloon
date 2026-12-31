@@ -5,6 +5,7 @@
  * standard rate at the time of writing; reduced rates for salon services exist in some countries, so the owner
  * confirms the rate at setup. Any other country: pick "Other" and enter currency, time zone and tax yourself.
  */
+import siteCountries from '@/config/siteCountries.json';
 import type { CurrencyCode } from './currencies';
 
 export interface TaxDefaults {
@@ -158,6 +159,12 @@ export function countryName(code: string, language: string): string {
   } catch {
     return countryOf(code)?.name ?? code;
   }
+}
+
+/** The name as a sentence has it after "in": "the United Arab Emirates" in English, the plain name in the other languages. */
+export function countryInText(code: string, language: string): string {
+  const name = countryName(code, language);
+  return language === 'en' && siteCountries.the.split(' ').includes(code) ? `the ${name}` : name;
 }
 
 /** Features that only exist in the UAE: WPS salary transfers and Montaji cosmetic product registration. */

@@ -4,7 +4,7 @@
  * apps describe the UAE market ("usually English and Arabic"); the branch row is the USD price every visitor sees. On a phone three rows show and the rest
  * wait behind "Compare all" (owner's fix list round 2, B3).
  */
-import { planFigures } from './plans.mjs';
+import { FIGS, withFigs } from './plans.mjs';
 import { moreButton } from './sections-top.mjs';
 import { esc } from './text.mjs';
 
@@ -18,7 +18,7 @@ export function compare(c) {
   const k = (key) => `auth.landing.compare.${key}`;
   const us = (row) =>
     c.plans && row === 'branch'
-      ? t('auth.landing.plans.compare.branch', { price: planFigures(c.plans.standard).starter })
+      ? t('auth.landing.plans.compare.branch', { price: FIGS.starter })
       : c.plans && row === 'reminders'
         ? t('auth.landing.plans.compare.reminders')
         : row === 'branch' ? t(k('rows.branch.us'), { price: c.prices.price, people: c.prices.people }) : t(k(`rows.${row}.us`));
@@ -26,7 +26,7 @@ export function compare(c) {
   // With Starter, Advanced and Team some features do need a higher plan: that row goes.
   const rows = ROWS.filter((row) => !(c.plans && row === 'locked')).map(
     (row) => `<tr${FIRST.includes(row) ? '' : ' class="more-extra"'}><th scope="row">${esc(t(k(`rows.${row}.label`)))}</th>
-<td class="us"><span class="mark">${tick}</span><span>${esc(us(row))}</span></td>
+<td class="us"><span class="mark">${tick}</span><span>${c.plans ? withFigs(c, us(row)) : esc(us(row))}</span></td>
 <td class="them">${esc(t(k(`rows.${row}.them`)))}</td></tr>`,
   ).join('\n');
   return `<section class="band card section rule-top compare uae" aria-labelledby="compare-title"><div class="inner stack" data-more>

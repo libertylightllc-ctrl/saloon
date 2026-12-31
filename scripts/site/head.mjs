@@ -4,7 +4,7 @@
  * company behind it as structured data, the colours and the fonts for the page's script, and Vercel Web Analytics
  * (no cookies).
  */
-import { lowerPath, planOffers } from './plans.mjs';
+import { planOffers } from './plans.mjs';
 import { readFileSync } from 'node:fs';
 
 import { FAQ_KEYS, faqAnswer, faqQuestion, SOCIAL_ORDER } from './sections-end.mjs';
@@ -62,7 +62,14 @@ function fonts(lang) {
   };
   const set = sets[lang] ?? sets.latin;
   const preload = set.preload.map((f) => `<link rel="preload" href="/site/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('');
-  return { css: `${set.faces.join('')}:root{--font-body:${set.body};--font-head:${set.head};--font-price:"Fraunces",${SERIF}}`, preload };
+  const vars = `--font-body:${set.body};--font-head:${set.head};--font-price:"Fraunces",${SERIF}`;
+  return { css: `${set.faces.join('')}:root{${vars}}`, preload, faces: set.faces.join(''), vars };
+}
+
+/** One language's fonts, and every colour and font name as CSS variables, for the footer on its own (page.mjs). */
+export function siteTokens(lang) {
+  const { faces, vars } = fonts(lang);
+  return { faces, vars: `${tokenCss().replace(/^:root\{|\}$/g, '')};${vars}` };
 }
 
 /** The languages as schema.org's `availableLanguage` names them (English names). */
@@ -131,12 +138,11 @@ const verification = (token) =>
   /^[A-Za-z0-9_-]{20,100}$/.test(token ?? '') ? `\n<meta name="google-site-verification" content="${token}" />` : '';
 
 export function head(c, css, earlyScript) {
-  // /lower-prices (22 Dec 2026) has its own address, title and description.
-  // So has each page about one kind of salon (topics.mjs), in English only: no other language versions to name.
-  const path = c.topic ? () => topicPath(c.topic) : c.lowerPage ? lowerPath : pathOf;
+  // Its own address, title and description for each page about one kind of salon (topics.mjs), in English only: no other language versions to name.
+  const path = c.topic ? () => topicPath(c.topic) : pathOf;
   const url = `${c.brand.website}${path(c.lang)}`;
-  const title = c.topic?.title ?? c.t(c.lowerPage ? 'auth.landing.plans.metaTitle' : 'meta.welcome.title');
-  const description = c.topic?.description ?? c.t(c.lowerPage ? 'auth.landing.plans.metaDescription' : 'meta.welcome.description');
+  const title = c.topic?.title ?? c.t('meta.welcome.title');
+  const description = c.topic?.description ?? c.t('meta.welcome.description');
   const f = fonts(c.lang);
   const alternates = (c.topic ? [] : [...LANGUAGES.map((l) => [l.code, l.code]), ['x-default', 'en']])
     .map(([hreflang, code]) => `<link rel="alternate" hreflang="${hreflang}" href="${c.brand.website}${path(code)}">`)
@@ -170,6 +176,6 @@ ${alternates}${verification(c.site?.googleSiteVerification)}
 ${f.preload}
 <script>${earlyScript}</script>
 <style>${tokenCss()}${f.css}${css}</style>
-${c.topic ? topicData(c, c.topic, url) : c.lowerPage ? '' : structuredData(c, url)}
+${c.topic ? topicData(c, c.topic, url) : structuredData(c, url)}
 </head>`;
 }

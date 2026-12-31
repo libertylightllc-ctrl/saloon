@@ -32,3 +32,12 @@ export function plansApi(port: number, more: Record<string, unknown> = {}): Prom
   });
   return new Promise((done) => server.listen(port, '127.0.0.1', () => done(server)));
 }
+
+/** What /api/prices (api/prices.ts, which only Vercel serves) answers, for the website's tests. */
+export function pricesFor(country: string | null) {
+  if (!country) return { country: null, plans: null };
+  const name = LOWER.includes(country) ? 'lower' : 'standard';
+  const plans: Record<string, Record<number, { branch: number; person: number }>> = {};
+  for (const r of PRICES.plans) if (r.list === name) (plans[r.plan] ??= {})[r.months] = { branch: r.branch_minor!, person: r.person_minor! };
+  return { country, plans };
+}

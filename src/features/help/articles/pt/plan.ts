@@ -309,12 +309,11 @@ export const PT_PLAN: HelpTexts = {
   },
   'price-country': {
     title: 'Por que seu preço depende do país do salão',
-    short:
-      'O Saloqo custa menos em 20 países. Seu preço depende do país do salão, não de onde você está ao pagar.',
+    short: 'Seu preço depende do país do salão, não de onde você está ao pagar.',
     steps: [
-      'Veja os países e preços em www.saloqo.com/lower-prices.',
       'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.plan]] para ver o preço do seu salão.',
-      'Para pagar um preço menor, seu celular deve ser do mesmo país. Se o app pedir, digite e toque em [[plan.choose.addPhone]].',
+      'O preço final aparece ali antes do pagamento.',
+      'Se o app pedir um celular do país do salão, digite e toque em [[plan.choose.addPhone]].',
     ],
     problems: [
       {
@@ -328,11 +327,10 @@ export const PT_PLAN: HelpTexts = {
     ],
     searchWords: [
       'preço por país',
-      'preço menor',
-      'mais barato',
-      'desconto por país',
-      'preço no brasil',
       'número de celular',
+      'preço no meu país',
+      'mudar de país',
+      'quanto custa',
     ],
   },
 };

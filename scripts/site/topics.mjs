@@ -5,7 +5,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 
-import { planFigures, planMonths } from './plans.mjs';
+import { aboutFig, countryPick, FIGS, withFigs } from './plans.mjs';
 import { shotUrl } from './shots.mjs';
 import { button, DEMO_TEXT, waHref } from './sections-top.mjs';
 import { esc } from './text.mjs';
@@ -17,7 +17,7 @@ export const topicPath = (topic) => `/${topic.path}`;
 /** Dirhams for a dollar: the fixed rate the database counts with too (src/config/fixedRates.test.ts holds them together). */
 const RATES = JSON.parse(readFileSync(new URL('../../src/config/fixedRates.json', import.meta.url), 'utf8'));
 /** "about AED 37 a month", in whole dirhams, for a page about a country whose money has a fixed rate. */
-const about = (topic, minor) => (topic.currency ? `<p class="about">about ${topic.currency}\u00a0${Math.round((minor * RATES[topic.currency]) / 100)} a month</p>` : '');
+const about = (c, topic, plan) => (topic.currency ? `<p class="about">about ${aboutFig(c, plan, topic.currency, RATES[topic.currency])} a month</p>` : '');
 
 const SHOTS = new URL('../../assets/site/shots/en/usd/', import.meta.url);
 const external = ' target="_blank" rel="noopener noreferrer"';
@@ -42,22 +42,19 @@ const plus = '<span class="plus-tag">In Advanced And Team</span>';
 
 /**
  * The price part (owner, 30 Dec 2026): the real prices of the price list, for the visitor's country as on the home page
- * (plans.mjs: the standard list, or the lower one in the countries that have it). Without a price list it is left out.
+ * (plans.mjs). Without a price list it is left out.
  */
 function priceBand(c, topic) {
-  const { people, countries } = c.plans;
-  const tiles = (cls, set) => {
-    const f = planFigures(set);
-    const m = planMonths(set);
-    return `<div class="topic-prices ${cls}">${[
-      ['Starter', f.starter, `Up to ${people.small} people who sign in`, m.starter],
-      ['Advanced', f.advanced, `Up to ${people.small} people who sign in`, m.advanced],
-      ['Team', f.team, `Up to ${people.team} people who sign in`, m.team],
-    ].map(([name, amount, who, minor]) => `<div class="topic-price"><h3 class="t-h4">${name}</h3><p class="amount"><bdi>${esc(amount)}</bdi> <span>a month</span></p>${about(topic, minor)}<p>${who}</p></div>`).join('')}</div>`;
-  };
+  const { people } = c.plans;
+  const tiles = [
+    ['Starter', 'starter', people.small],
+    ['Advanced', 'advanced', people.small],
+    ['Team', 'team', people.team],
+  ].map(([name, plan, count]) => `<div class="topic-price"><h3 class="t-h4">${name}</h3><p class="amount">${withFigs(c, FIGS[plan])} <span>a month</span></p>${about(c, topic, plan)}<p>Up to ${count} people who sign in</p></div>`).join('');
   return `<section class="band navy section" id="price"><div class="inner stack center-items"><h2 class="t-section center">One Clear Price For Each Branch</h2>
 <p class="topic-free">${c.icon('check', { size: 20 })}<span>No commission on bookings</span></p>
-${tiles('p-std', c.plans.standard)}${countries.length ? tiles('p-low', c.plans.lower) : ''}
+<div class="topic-prices">${tiles}</div>
+${countryPick(c)}
 <p class="center narrow">Billed every 3, 6 or 12 months. Prices exclude VAT and other taxes. No contract and no automatic renewal.</p>
 <div class="ctas">${start(c, topic, `${topic.path}-price`)}${button(c, { label: 'See All Prices', href: '/#pricing', kind: 'outline' })}</div></div></section>`;
 }

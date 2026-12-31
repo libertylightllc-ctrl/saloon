@@ -7,11 +7,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { compare } from './compare.mjs';
-import { head } from './head.mjs';
+import { head, siteTokens } from './head.mjs';
 import { icon } from './icons.mjs';
 import { faq, finalCall, floating, footer, pricing, steps, trust, types } from './sections-end.mjs';
 import { button, factsStrip, features, hero, HERO_SIZES, keep, owners, proof, siteHeader, video } from './sections-top.mjs';
-import { lowerPrices, onLowerPage, planScript, planSet } from './plans.mjs';
+import { planScript, planSet } from './plans.mjs';
 import { shotUrl, tour } from './shots.mjs';
 import { LANGUAGES, lengthOffer, money, translator } from './text.mjs';
 import { onTopicPage, topicMain } from './topics.mjs';
@@ -20,6 +20,42 @@ const here = dirname(fileURLToPath(import.meta.url));
 const minify = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '');
 const CSS = minify(['site.css', 'tour.css', 'topics.css'].map((f) => readFileSync(join(here, f), 'utf8')).join('\n'));
 const CLIENT = readFileSync(join(here, 'client.js'), 'utf8');
+
+/** The footer's own styles (site.css, between its two marks) with the few basics it stands on. */
+const FOOTER_CSS = (() => {
+  const css = readFileSync(join(here, 'site.css'), 'utf8');
+  const from = css.indexOf('/* The footer (owner');
+  const to = css.indexOf('/* "See everything included"', from);
+  if (from < 0 || to < 0) throw new Error('site.css: the footer part was not found (page.mjs FOOTER_CSS).');
+  const base = `:host{display:block;--gutter:20px;font:400 16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+h2,p{margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.i{flex-shrink:0;display:block}
+[dir=rtl] .flip{transform:scaleX(-1)}
+[dir=rtl]{line-height:1.75}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px;border-radius:6px}
+.navy{background:var(--navy-950);color:var(--on-dark-body)}
+.inner{position:relative;width:100%;max-width:calc(1200px + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+@media (min-width:980px){:host{--gutter:40px}}
+`;
+  return minify(base + css.slice(from, to));
+})();
+
+/**
+ * The website's footer on its own (dist/site/footer-<lang>.html), for the public pages the app draws: Privacy, Terms and
+ * Contact (owner, 31 Dec 2026). src/features/landing/SiteFooter.tsx puts it under them inside a shadow root, so the
+ * footer is written once and neither page's styles touch the other. Two parts: the fonts (for the page), the footer.
+ */
+export function renderFooter(args) {
+  const c = pageContext(args);
+  const { faces, vars } = siteTokens(c.lang);
+  return onTopicPage(`<style data-fonts>${faces}</style>
+<style>:host{${vars}}${FOOTER_CSS}</style>
+<div lang="${c.lang}" dir="${c.rtl ? 'rtl' : 'ltr'}" data-site-footer>${footer(c)}</div>
+`);
+}
 
 /**
  * Runs first, in <head>:
@@ -33,16 +69,18 @@ const CLIENT = readFileSync(join(here, 'client.js'), 'utf8');
  * - whether the visitor is in the UAE (`data-uae`, for the comparison table only; prices are USD for
  *   everyone, global pricing brief of 12 Dec 2026, A1): a guess from the time zone until /api/geo answers with the
  *   country. The old stored currency choice is cleared; the hero's largest picture starts loading at once;
+ * - the amounts wait (at most a second and a half) for the prices of the visitor's country (client.js, plans.mjs);
  * - Vercel Web Analytics only on a real address (a server on this computer has no /_vercel/).
  */
-const early = (lang, lower = false, stay = false) => `(function(){var d=document.documentElement,s=null;d.classList.add('js');try{s=localStorage}catch(e){}
+const early = (lang, stay = false, prices = false) => `(function(){var d=document.documentElement,s=null;d.classList.add('js');try{s=localStorage}catch(e){}
 if(/(^|[#&])(access_token|error_description|error)=/.test(location.hash)||/[?&](code|token_hash)=/.test(location.search)){location.replace('/auth-callback'+location.search+location.hash);return}
 try{if(s&&location.pathname==='/')for(var i=0;i<s.length;i++){if(/^sb-.+-auth-token$/.test(s.key(i))){if(!sessionStorage.getItem('sq.toApp')){sessionStorage.setItem('sq.toApp','1');document.cookie='sq_in=1; path=/; max-age=31536000; samesite=lax; secure';location.replace('/');return}break}}}catch(e){}
 var codes=${JSON.stringify(LANGUAGES.map((l) => l.code))};
-if(${JSON.stringify(stay ? '' : lang)}==='en'){var want=null;try{want=s&&s.getItem('settings.language')}catch(e){}if(!want){var l=navigator.languages||[navigator.language];for(var j=0;j<l.length;j++){var c=String(l[j]||'').slice(0,2).toLowerCase();if(codes.indexOf(c)>=0){want=c;break}}}if(want&&want!=='en'&&codes.indexOf(want)>=0){location.replace('/'+want+${JSON.stringify(lower ? '/lower-prices' : '')}+location.search+location.hash);return}}
+if(${JSON.stringify(stay ? '' : lang)}==='en'){var want=null;try{want=s&&s.getItem('settings.language')}catch(e){}if(!want){var l=navigator.languages||[navigator.language];for(var j=0;j<l.length;j++){var c=String(l[j]||'').slice(0,2).toLowerCase();if(codes.indexOf(c)>=0){want=c;break}}}if(want&&want!=='en'&&codes.indexOf(want)>=0){location.replace('/'+want+location.search+location.hash);return}}
 try{s&&s.removeItem('sq.currency')}catch(e){}
 var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}d.setAttribute('data-uae',z==='Asia/Dubai'?'1':'0');
-${lower ? '' : `var p=document.createElement('link');p.rel='preload';p.as='image';p.href=${JSON.stringify(shotUrl(lang, 'ladies-home.webp'))};p.setAttribute('imagesrcset',${JSON.stringify(`${shotUrl(lang, 'ladies-home-360.webp')} 360w, ${shotUrl(lang, 'ladies-home.webp')} 600w`)});p.setAttribute('imagesizes',${JSON.stringify(HERO_SIZES)});p.setAttribute('fetchpriority','high');document.head.appendChild(p);`}
+${prices ? "d.setAttribute('data-prices','wait');setTimeout(function(){d.removeAttribute('data-prices')},1500);" : ''}
+${stay ? '' : `var p=document.createElement('link');p.rel='preload';p.as='image';p.href=${JSON.stringify(shotUrl(lang, 'ladies-home.webp'))};p.setAttribute('imagesrcset',${JSON.stringify(`${shotUrl(lang, 'ladies-home-360.webp')} 360w, ${shotUrl(lang, 'ladies-home.webp')} 600w`)});p.setAttribute('imagesizes',${JSON.stringify(HERO_SIZES)});p.setAttribute('fetchpriority','high');document.head.appendChild(p);`}
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 if(!/^(localhost|127\\.|\\[::1\\]|10\\.|192\\.168\\.)|\\.local$/.test(location.hostname)){var a=document.createElement('script');a.defer=true;a.src='/_vercel/insights/script.js';document.head.appendChild(a)}})();`;
 
@@ -90,13 +128,14 @@ export function priceSet(row) {
   return usd ? { people, ...usd } : null;
 }
 
-export function renderPage({ root, lang, row, contact, company, api, brand, site, supabase, year, lowerPage = false, topic = null }) {
+/** What every part of a page needs to know. */
+function pageContext({ root, lang, row, contact, company, brand, site, year, topic = null }) {
   const t = translator(root, lang);
   const rtl = LANGUAGES.find((l) => l.code === lang).rtl;
   // WhatsApp (owner's fix list A4): the number and message from Console → Settings → Contact as the build read them;
   // the page script reads them again when the page opens, so a change shows without a new build.
   const digits = (contact?.whatsapp_number ?? '').replace(/\D/g, '');
-  const c = {
+  return {
     t,
     lang,
     rtl,
@@ -108,7 +147,6 @@ export function renderPage({ root, lang, row, contact, company, api, brand, site
     prices: priceSet(row),
     // Starter, Advanced and Team, once they are on sale; null keeps the one price.
     plans: planSet(row),
-    lowerPage,
     topic,
     // A new salon's free days ("Free days for a new salon"); null when the settings could not be read.
     freeDays: row?.public_free_days == null ? null : Number(row.public_free_days),
@@ -121,6 +159,12 @@ export function renderPage({ root, lang, row, contact, company, api, brand, site
     madeIn: site.madeIn === 'Dubai, UAE' ? t('auth.landing.place.dubai') : site.madeIn,
     icon: (name, options) => icon(root, name, options),
   };
+}
+
+export function renderPage(args) {
+  const { root, lang, row, api, brand, year, topic = null } = args;
+  const c = pageContext(args);
+  const { t, rtl } = c;
   // For the page script: the calculator's prices and words (RTL values isolated as the translator does).
   const own = JSON.parse(readFileSync(join(root, 'src', 'locales', `${lang}.json`), 'utf8'));
   const mine = (key) => key.split('.').reduce((n, k) => n?.[k], own);
@@ -146,7 +190,7 @@ export function renderPage({ root, lang, row, contact, company, api, brand, site
   if (topic) {
     return onTopicPage(`<!doctype html>
 <html lang="en" dir="ltr"${c.hasWhatsApp ? ' data-wa' : ''}>
-${head(c, CSS, early(lang, true, true))}
+${head(c, CSS, early(lang, true, Boolean(c.plans)))}
 <body>
 ${siteHeader(c)}
 ${topicMain(c, topic)}
@@ -158,29 +202,9 @@ ${floating(c)}
 </html>
 `);
   }
-  if (lowerPage) {
-    return onLowerPage(
-      `<!doctype html>
-<html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}" data-lower="1" data-lower-page${c.hasWhatsApp ? ' data-wa' : ''}>
-${head(c, CSS, early(lang, true))}
-<body>
-${siteHeader(c)}
-<main>
-${lowerPrices(c)}
-</main>
-${footer(c)}
-${floating(c)}
-<script>window.SQ=${JSON.stringify(sq).replace(/</g, '\\u003c')}</script>
-<script>${CLIENT}</script>
-</body>
-</html>
-`,
-      lang,
-    );
-  }
   return `<!doctype html>
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}"${c.hasWhatsApp ? ' data-wa' : ''}>
-${head(c, CSS, early(lang))}
+${head(c, CSS, early(lang, false, Boolean(c.plans)))}
 <body>
 ${siteHeader(c)}
 ${hero(c)}

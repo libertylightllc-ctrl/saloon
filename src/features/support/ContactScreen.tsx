@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { brand } from '@/config/brand';
+import { SiteFooter } from '@/features/landing/SiteFooter';
 import { usePageMeta } from '@/lib/pageMeta';
 import { spacing } from '@/theme';
 import { HeaderBand, Screen, Text, TextField } from '@/ui';
@@ -32,7 +33,7 @@ export function ContactScreen() {
   const messages = thread.data?.messages ?? [];
   const started = messages.length > 0;
   return (
-    <Screen header={<HeaderBand title={t('support.contactTitle')} onBack />}>
+    <Screen header={<HeaderBand title={t('support.contactTitle')} onBack />} pageEnd={<SiteFooter />}>
       <View style={styles.body}>
         <Text color="textSecondary">{t('support.contactIntro')}</Text>
         {!started ? (

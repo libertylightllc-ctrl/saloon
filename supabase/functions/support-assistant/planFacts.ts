@@ -1,4 +1,5 @@
-/** Today's plan prices for the AI, from price_list() — what the website shows. No salon and no country is ever sent. */
+/** Today's plan prices for the AI, from price_list(): only the ones for the salon's own country, as the website shows them
+ *  there (owner, 31 Dec 2026). No salon is ever sent. */
 export interface PriceList {
   billing_enabled?: boolean;
   public_free_days: number;
@@ -47,15 +48,15 @@ function list(p: PriceList, which: string): string {
     .join('; ');
 }
 
-export function planFacts(p: PriceList, billingOn: boolean, country: (code: string) => string): string {
+export function planFacts(p: PriceList, billingOn: boolean, country: string | null): string {
   const lines = [
     `Plan settings now: billing is ${billingOn ? 'on' : 'off (nobody pays; no prices show in the app)'}. New salons are free for ${p.public_free_days} days.`,
   ];
   if (p.new_plans && p.plans?.length) {
     lines.push(
-      `Price per branch for 3 / 6 / 12 months, before any tax: ${list(p, 'standard')}.`,
-      `Lower prices when the salon's country is ${(p.lower_countries ?? []).map(country).join(', ')}: ${list(p, 'lower')}.`,
-      'Salons that already paid before these plans keep their earlier price; Plan & Billing shows it. Never guess which list applies: say both, or send them to Plan & Billing.',
+      `Price per branch for 3 / 6 / 12 months, before any tax${country ? ", for this salon's country" : ''}: ${list(p, country && p.lower_countries?.includes(country) ? 'lower' : 'standard')}.`,
+      "The price follows the salon's country. Quote only the prices above. If they ask about another country, say that www.saloqo.com shows the price for each country under Change Country; never say that a country pays more or less, and never name such countries.",
+      'Salons that already paid before these plans keep their earlier price; Plan & Billing shows it and the final price before paying.',
     );
   } else {
     const usd = p.prices?.find((x) => x.currency === 'USD' && x.months === 1);

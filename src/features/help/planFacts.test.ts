@@ -4,20 +4,23 @@ import { planFacts, PLAN_ARTICLES, type PriceList } from '../../../supabase/func
 import { ALL_HELP_ARTICLES } from './articles/all';
 
 const LIST = PRICES as PriceList;
-const name = (code: string) => (code === 'IN' ? 'India' : code);
 
-it('quotes both price lists, before tax, and never the old price', () => {
-  const text = planFacts(LIST, true, name);
-  expect(text).toContain('Starter (up to 5 people) USD 29.97 / USD 53.95 / USD 95.90, each person above 5 adds USD 8.97 / USD 16.15 / USD 28.70');
-  expect(text).toContain('Team (up to 10 people) USD 89.97 / USD 161.95 / USD 287.90, each person above 10 adds USD 8.97 / USD 16.15 / USD 28.70');
-  expect(text).toContain('Starter (up to 5 people) USD 17.97 / USD 32.35 / USD 57.50, each person above 5 adds USD 5.97 / USD 10.75 / USD 19.10');
-  expect(text).toContain('India, ');
-  expect(text).toContain('before any tax');
-  expect(text).not.toContain('13.99');
+it('quotes only the prices of the salon’s own country, before tax, and never the old price', () => {
+  const uk = planFacts(LIST, true, 'GB');
+  expect(uk).toContain('Starter (up to 5 people) USD 29.97 / USD 53.95 / USD 95.90, each person above 5 adds USD 8.97 / USD 16.15 / USD 28.70');
+  expect(uk).toContain('Team (up to 10 people) USD 89.97 / USD 161.95 / USD 287.90, each person above 10 adds USD 8.97 / USD 16.15 / USD 28.70');
+  expect(uk).toContain('before any tax');
+  expect(uk).not.toMatch(/17\.97|13\.99/);
+  const india = planFacts(LIST, true, 'IN');
+  expect(india).toContain('Starter (up to 5 people) USD 17.97 / USD 32.35 / USD 57.50, each person above 5 adds USD 5.97 / USD 10.75 / USD 19.10');
+  expect(india).not.toContain('89.97');
+  // Not known (a visitor): the standard prices. No text names a country or a second list.
+  expect(planFacts(LIST, true, null)).toContain('USD 89.97');
+  for (const text of [uk, india, planFacts(LIST, true, null)]) expect(text).not.toMatch(/India|Pakistan|Egypt|Brazil|lower price|20 countries/i);
 });
 
 it('quotes the one price while the plans are off', () => {
-  const text = planFacts({ ...LIST, new_plans: false }, true, name);
+  const text = planFacts({ ...LIST, new_plans: false }, true, null);
   expect(text).toContain('for up to 4 people who sign in: USD 13.99; each extra person USD 2.99');
   expect(text).not.toContain('Starter');
 });

@@ -381,6 +381,10 @@ export function publicPlans(r: { new_plans?: boolean; plans?: PlanRow[] | null; 
   return standard && lower ? { standard, lower, countries: r.lower_countries ?? [] } : null;
 }
 
+/** The prices for a salon in this country; the standard ones while the country is unknown (owner, 31 Dec 2026). */
+export const plansFor = (plans: PublicPlans, country: string | null | undefined): PublicPlanList =>
+  country && plans.countries.includes(country) ? plans.lower : plans.standard;
+
 /** What anyone may read about prices (the landing page, the FAQ): price_list(). */
 export function usePublicPrices() {
   return useQuery({

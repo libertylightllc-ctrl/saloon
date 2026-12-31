@@ -52,6 +52,6 @@ export function useGuestFaq(): FaqAudience {
     asker: 'guest',
     plans,
     billing: false,
-    price: p && plans ? { price: p.price, extra: p.extra, people: p.people, ...(p.plans ? { plans: planFigures(p.plans.standard) } : {}) } : null,
+    price: p && plans ? { price: p.price, extra: p.extra, people: p.people, ...(p.plans ? { plans: planFigures(p.plans) } : {}) } : null,
   };
 }

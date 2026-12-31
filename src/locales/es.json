@@ -120,7 +120,7 @@
       "ladies": "Salón y spa",
       "unisex": "Salón",
       "wellness": "Estudio",
-      "pets": "Peluquería canina"
+      "pets": "Peluquería de mascotas"
     },
     "anyStaff": {
       "gents": "Cualquier barbero",
@@ -1279,12 +1279,11 @@
         "starterWho": "Una sucursal, hasta {{people}} personas que inician sesión, luego {{extra}} al mes por cada persona más",
         "upTo": "Una sucursal, hasta {{people}} personas que inician sesión",
         "team": "Una sucursal con 6 a {{people}} personas, luego {{extra}} al mes por cada persona más",
-        "lowerLink": "Precios más bajos en {{countries}} y {{count}} países más",
-        "standardTitle": "Precios estándar",
-        "lowerTitle": "Precios más bajos en {{count}} países",
-        "yourCountry": "Tu precio depende del país de tu salón.",
-        "phone": "Para pagar un precio más bajo, el móvil del dueño debe ser del país del salón.",
-        "seeStandard": "¿Tu salón está en otro país? Ver los precios estándar",
+        "forCountry": "Los precios son para salones de este país: {{country}}.",
+        "choose": "Elige tu país",
+        "chooseLine": "Elige tu país para ver el precio de tu salón.",
+        "changeCountry": "Cambiar de país",
+        "follows": "El precio depende del país de tu salón. Antes de pagar, podemos pedirte un móvil de ese país.",
         "same": "Las mismas funciones en Advanced y Team. Todos los precios en dólares estadounidenses.",
         "plan": "Plan",
         "needsTeam": "Advanced es para sucursales de hasta 5 personas, así que el plan ahora es Team.",
@@ -1297,9 +1296,7 @@
         "compare": {
           "branch": "Desde {{price}} al mes, con pago cada 3 meses",
           "reminders": "En Advanced y Team"
-        },
-        "metaTitle": "Precios más bajos por país – Saloqo",
-        "metaDescription": "Los países donde Saloqo cuesta menos y sus precios de Starter, Advanced y Team. Tu precio depende del país de tu salón."
+        }
       }
     },
     "google": {
@@ -1401,7 +1398,12 @@
       "notSupported": "Los recibos con impuestos aún no están disponibles para este país: se imprimen como comprobantes de pago, sin impuestos. Todo lo demás funciona.",
       "idLater": "Puedes añadirlo después en Ajustes → Impuestos y recibos."
     },
-    "chooseType": "Elige el tipo de tu salón para continuar."
+    "chooseType": "Elige el tipo de tu salón para continuar.",
+    "price": {
+      "title": "Tu precio después del periodo gratis",
+      "now": "Ahora no pagas nada. Eliges un plan solo cuando termina tu periodo gratis.",
+      "phone": "Al pagar, usa un móvil del país de tu salón."
+    }
   },
   "validation": {
     "required": "Obligatorio",
@@ -1660,8 +1662,8 @@
     "plan_change_waiting": "Ya pagaste un cambio de plan. Podrás elegir de nuevo cuando haya empezado.",
     "old_price_ended": "Tu precio anterior ha terminado. Elige Starter, Advanced o Team.",
     "credit_over_price": "Tus días sin usar valen más que esto. Elige un periodo más largo.",
-    "phone_missing": "Tu país tiene un precio más bajo. Añade tu móvil de ese país para pagarlo.",
-    "phone_other_country": "El precio más bajo necesita un móvil del país de tu salón. Cambia el número o escríbenos.",
+    "phone_missing": "Tu precio es para salones de tu país. Para pagarlo, añade tu móvil del país de tu salón.",
+    "phone_other_country": "Este móvil no es del país de tu salón. Añade un número de allí, o escríbenos y te ayudamos con gusto.",
     "country_paid": "El país queda fijo tras el primer pago del plan. Escríbenos si no es correcto.",
     "commission_already_paid": "La comisión de este mes ya está marcada como pagada.",
     "commission_in_payroll": "La comisión de este mes ya está en una nómina aprobada.",

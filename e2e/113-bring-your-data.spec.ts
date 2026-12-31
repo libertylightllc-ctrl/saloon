@@ -249,9 +249,10 @@ test('Do It For Me: given with permission, opened on record, imported by the tea
   await card.getByTestId('console-import-close-yes').click();
   await expect(card.getByTestId('console-import-open')).toHaveCount(0);
   expect((await customers(owner.businessId)).map((c) => c.name)).toEqual(['Lina Sample', 'Omar Sample']);
-  // The file is gone.
-  const { data: after } = await admin.from('import_requests').select('status, file_path').eq('id', request!.id).single();
-  expect(after).toEqual({ status: 'done', file_path: null });
+  // The file is gone. The save goes on for a moment after the screen has closed.
+  await expect
+    .poll(async () => (await admin.from('import_requests').select('status, file_path').eq('id', request!.id).single()).data)
+    .toEqual({ status: 'done', file_path: null });
   await team.goto('/console?tab=audit');
   await expect(id(team, 'audit-import:open_file').first()).toContainText('import file opened');
 

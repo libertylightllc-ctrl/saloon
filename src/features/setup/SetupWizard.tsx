@@ -39,6 +39,7 @@ import {
 import { CountryStep, startingCountry } from './CountryStep';
 import { SetupContact, useHasContact } from './SetupContact';
 import { ModeCard } from './ModeCard';
+import { SetupPrice } from './SetupPrice';
 import { starterNamesFor } from './starterNames';
 
 /** "Asia/Dubai", "America/Argentina/Buenos_Aires", "UTC"; the server checks it is a real one. */
@@ -234,7 +235,12 @@ export function SetupWizard() {
           </>
         ) : null}
 
-        {current.key === 'country' ? <CountryStep control={form.control} setValue={form.setValue} /> : null}
+        {current.key === 'country' ? (
+          <>
+            <CountryStep control={form.control} setValue={form.setValue} />
+            <SetupPrice country={country} />
+          </>
+        ) : null}
 
         {current.key === 'mode' ? (
           <Controller

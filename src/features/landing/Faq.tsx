@@ -41,7 +41,7 @@ export function Faq({ onOpen }: { onOpen?: (key: string) => void }) {
   // "How long is it free?" says the days from the settings (owner's fix list round 2, A2).
   const answer = (k: (typeof FAQ_KEYS)[number]) =>
     price?.plans && (k === 'price' || k === 'cost' || k === 'branches')
-      ? t(`auth.landing.plans.faq.${k}`, planFigures(price.plans.standard))
+      ? t(`auth.landing.plans.faq.${k}`, planFigures(price.plans))
       : k === 'price' && !price
       ? t('auth.landing.faq.price.aNoPrice')
       : k === 'free' && price

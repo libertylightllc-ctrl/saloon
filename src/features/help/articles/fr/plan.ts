@@ -315,12 +315,11 @@ export const FR_PLAN: HelpTexts = {
   },
   'price-country': {
     title: 'Pourquoi votre prix dépend du pays de votre salon',
-    short:
-      'Saloqo coûte moins cher dans 20 pays. Votre prix dépend du pays de votre salon, pas de l’endroit où vous payez.',
+    short: 'Votre prix dépend du pays de votre salon, pas de l’endroit où vous payez.',
     steps: [
-      'Voyez les pays et les prix sur www.saloqo.com/lower-prices.',
       'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.plan]] pour voir le prix de votre salon.',
-      'Pour payer un prix réduit, votre mobile doit être du même pays. Si l’app le demande, tapez-le et touchez [[plan.choose.addPhone]].',
+      'Le prix final s’y affiche avant le paiement.',
+      'Si l’app demande un mobile du pays de votre salon, tapez-le et touchez [[plan.choose.addPhone]].',
     ],
     problems: [
       {
@@ -334,11 +333,11 @@ export const FR_PLAN: HelpTexts = {
     ],
     searchWords: [
       'prix par pays',
-      'prix réduit',
-      'moins cher',
-      'remise par pays',
-      'prix au maroc',
       'numéro de mobile',
+      'prix dans mon pays',
+      'prix selon le pays',
+      'changer de pays',
+      'combien ça coûte',
     ],
   },
 };

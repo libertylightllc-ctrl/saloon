@@ -1279,12 +1279,11 @@
         "starterWho": "A branch, up to {{people}} people who sign in, then {{extra}} a month for each person more",
         "upTo": "A branch, up to {{people}} people who sign in",
         "team": "A branch with 6 to {{people}} people, then {{extra}} a month for each person more",
-        "lowerLink": "Lower prices in {{countries}} and {{count}} more countries",
-        "standardTitle": "Standard Prices",
-        "lowerTitle": "Lower Prices In {{count}} Countries",
-        "yourCountry": "Your price is set by your salon’s country.",
-        "phone": "To pay a lower price, the owner’s mobile number must be from the salon’s country.",
-        "seeStandard": "Salon in another country? See the standard prices",
+        "forCountry": "Prices are for salons in {{country}}.",
+        "choose": "Choose Your Country",
+        "chooseLine": "Choose your country to see the price for your salon.",
+        "changeCountry": "Change Country",
+        "follows": "The price follows the country of your salon. Before you pay, we may ask for a mobile number from that country.",
         "same": "Same features on Advanced and Team. All prices are in US dollars.",
         "plan": "Plan",
         "needsTeam": "Advanced is for branches with up to 5 people, so the plan is now Team.",
@@ -1297,9 +1296,7 @@
         "compare": {
           "branch": "From {{price}} a month, billed every 3 months",
           "reminders": "In Advanced and Team"
-        },
-        "metaTitle": "Lower prices by country – Saloqo",
-        "metaDescription": "The countries where Saloqo costs less, and the Starter, Advanced and Team prices there. Your price is set by your salon’s country."
+        }
       }
     },
     "google": {
@@ -1401,7 +1398,12 @@
       "notSupported": "Tax receipts aren't available for this country yet: receipts print as payment records, with no tax. You can still use everything else.",
       "idLater": "You can add it later in Settings → Tax & Receipts."
     },
-    "chooseType": "Choose your salon type to go on."
+    "chooseType": "Choose your salon type to go on.",
+    "price": {
+      "title": "Your Price After The Free Time",
+      "now": "Nothing to pay now. You choose a plan only when your free time ends.",
+      "phone": "When you pay, please use a mobile number from the country of your salon."
+    }
   },
   "validation": {
     "required": "Required",
@@ -1660,8 +1662,8 @@
     "plan_change_waiting": "You already paid for a change of plan. You can choose again once it has started.",
     "old_price_ended": "Your earlier price has ended. Choose Starter, Advanced or Team.",
     "credit_over_price": "Your unused days are worth more than this. Choose a longer period.",
-    "phone_missing": "Your country has a lower price. Add your mobile number from that country to pay it.",
-    "phone_other_country": "The lower price needs a mobile number from your salon’s country. Change the number, or write to us.",
+    "phone_missing": "Your price is for salons in your country. To pay it, please add your mobile number from the country of your salon.",
+    "phone_other_country": "This mobile number is not from the country of your salon. Please add a number from there, or write to us and we will gladly help.",
     "country_paid": "The country is locked after the first plan payment. Write to us if it is wrong.",
     "commission_already_paid": "This month’s commission is already marked as paid.",
     "commission_in_payroll": "This month’s commission is already in an approved pay run.",

@@ -19,21 +19,62 @@
     } catch (e) {}
   };
 
-  // The two price lists of the new plans (plans.mjs): html[data-lower] shows the lower one (site.css).
-  var standardAsked = /[?&]prices=standard(&|$)/.test(location.search);
-  var showLower = function (on) {
-    if (on) doc.setAttribute('data-lower', '1');
-    else doc.removeAttribute('data-lower');
+  // The plan prices (plans.mjs) for the visitor's country, or the one picked under "Change Country" (owner, 31 Dec 2026).
+  // The page has the standard prices; /api/prices answers with one country's, and every amount is filled in. No answer or
+  // an unknown country: the standard prices stay, and the page asks for the country. The choice is kept for this visit.
+  var P = SQ.plans;
+  var picks = [].slice.call(document.querySelectorAll('[data-country]'));
+  var visit = null;
+  try {
+    visit = window.sessionStorage;
+  } catch (e) {}
+  var shownCountry = '';
+  var turn = 0;
+  function showPrices(g) {
+    P.set = g.plans;
+    shownCountry = g.country;
+    document.querySelectorAll('[data-fig]').forEach(function (el) {
+      var key = el.getAttribute('data-fig').split('.');
+      var p = P.set[key[0]];
+      var minor = key[1] === 'm' ? Math.round(p[3].branch / 3) : key[1] === 'x' ? Math.round(p[3].person / 3) : p[key[1]].branch;
+      var rate = Number(el.getAttribute('data-rate'));
+      el.textContent = rate ? el.getAttribute('data-currency') + '\u00a0' + Math.round((minor * rate) / 100) : price(minor, 'USD');
+    });
+    picks.forEach(function (s) {
+      s.value = g.country;
+      var o = s.options[s.selectedIndex];
+      if (!o || o.value !== g.country) { s.selectedIndex = 0; return; }
+      var name = o.getAttribute('data-in') || o.textContent;
+      s.closest('.price-country').querySelector('[data-country-line]').textContent = P.forCountry.replace(/\{\{\s*country\s*\}\}/, SQ.rtl ? '\u2068' + name + '\u2069' : name);
+    });
     if (form) recalc();
-  };
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-standard]');
-    if (!a) return;
-    e.preventDefault();
-    standardAsked = true;
-    showLower(false);
-    document.getElementById('pricing').scrollIntoView();
-  });
+  }
+  function askPrices(code) {
+    var mine = ++turn;
+    var done = function () { if (mine === turn) doc.removeAttribute('data-prices'); };
+    fetch('/api/prices' + (code ? '?country=' + code : ''))
+      .then(function (r) { return r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null; })
+      .then(function (g) {
+        if (mine !== turn) return;
+        if (g && g.country && g.plans) {
+          showPrices(g);
+          if (code && visit) try { visit.setItem('sq.country', code); } catch (e) {}
+        } else picks.forEach(function (s) { s.value = shownCountry; });
+        done();
+      })
+      .catch(function () {
+        if (mine === turn) picks.forEach(function (s) { s.value = shownCountry; });
+        done();
+      });
+  }
+  if (P && window.fetch) {
+    var before = '';
+    try {
+      before = (visit && visit.getItem('sq.country')) || '';
+    } catch (e) {}
+    askPrices(/^[A-Z]{2}$/.test(before) ? before : '');
+    picks.forEach(function (s) { s.addEventListener('change', function () { askPrices(s.value); }); });
+  } else doc.removeAttribute('data-prices');
 
   // Whether the visitor is in the UAE, by country (Vercel's /api/geo), else the time zone guess already made in <head>:
   // only the comparison table depends on it (global pricing brief of 12 Dec 2026, A1.9).
@@ -45,8 +86,6 @@
       .then(function (g) {
         if (!g || !/^[A-Z]{2}$/.test(g.country || '')) return;
         doc.setAttribute('data-uae', g.country === 'AE' ? '1' : '0');
-        // A visitor in a lower-price country sees those prices first (22 Dec 2026), unless they asked for the standard.
-        if (SQ.plans && !standardAsked && SQ.plans.countries.indexOf(g.country) >= 0) showLower(true);
       })
       .catch(function () {});
   }
@@ -93,8 +132,7 @@
   // each person above 10 is extra.
   var movedToTeam = false;
   function planCalc(e) {
-    var P = SQ.plans;
-    var set = doc.getAttribute('data-lower') === '1' ? P.lower : P.standard;
+    var set = P.set;
     var isolate = function (v) { return SQ.rtl ? '\u2068' + v + '\u2069' : v; };
     var box = form.querySelector('[data-calc="plan"]');
     if (e && e.target === box) movedToTeam = false;
@@ -125,7 +163,7 @@
     form.querySelector('[data-calc-total]').textContent = fill(SQ.texts.total, price(total, 'USD'));
     form.querySelector('[data-calc-each]').textContent = fill(P.month, price(Math.round(total / months), 'USD'));
   }
-  function recalc(e) { (SQ.plans ? planCalc : calc)(e); }
+  function recalc(e) { (P ? planCalc : calc)(e); }
   if (form) {
     form.addEventListener('change', recalc);
     form.querySelectorAll('[data-calc-people]').forEach(function (s) { s.value = String(SQ.people); });

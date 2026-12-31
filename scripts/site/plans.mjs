@@ -1,17 +1,19 @@
 /**
  * Starter, Advanced and Team on the website (22 Dec 2026), once Console → Settings → Plans has them on sale
- * (price_list().new_plans); until then the page keeps the one price (sections-end.mjs). Both price lists are in the
- * page: the standard one shows, and a visitor in a lower-price country (Vercel's country, client.js) sees the lower one
- * first with "Your price is set by your salon's country."; /lower-prices always shows the lower one with its countries.
- * Each list says which one it is (27 Dec 2026): a reader of the text alone (an AI tool, a search engine) gets both.
+ * (price_list().new_plans); until then the page keeps the one price (sections-end.mjs).
+ *
+ * Prices by country (owner, 31 Dec 2026): each visitor sees only the price for their own country. The page is built with
+ * the standard prices alone; its script asks /api/prices for the visitor's country, or the one picked under "Change
+ * Country", and fills in every amount (the elements with data-fig). Nothing on the website, seen or hidden, says that
+ * another country pays less, or which.
  */
+import { readFileSync } from 'node:fs';
+
 import { button, moreButton } from './sections-top.mjs';
-import { esc, LANGUAGES, money, pathOf } from './text.mjs';
+import { esc, money } from './text.mjs';
 
 const PLANS = ['starter', 'advanced', 'team'];
 const MONTHS = [3, 6, 12];
-/** The countries named in "Lower prices in …" (the brief's four), while they are on the list. */
-const NAMED = ['IN', 'PK', 'EG', 'BR'];
 /** As the app's plan page (src/features/plan/PlanChooser.tsx POINTS). */
 const POINTS = {
   starter: ['queue', 'sale', 'products', 'commission', 'money'],
@@ -19,9 +21,7 @@ const POINTS = {
   team: ['advanced'],
 };
 
-export const lowerPath = (code) => `${code === 'en' ? '' : `/${code}`}/lower-prices`;
-
-/** { standard, lower: { starter: { 3: {branch, person}, … }, … }, people, countries } or null while they are not on sale. */
+/** { standard: { starter: { 3: {branch, person}, … }, … }, people } or null while they are not on sale. */
 export function planSet(row) {
   if (!row?.new_plans || !Array.isArray(row.plans)) return null;
   const list = (name) => {
@@ -37,83 +37,77 @@ export function planSet(row) {
     return out;
   };
   const standard = list('standard');
-  const lower = list('lower');
-  if (!standard || !lower) return null;
+  if (!standard) return null;
   const included = (plan) => Number(row.plans.find((x) => x.list === 'standard' && x.plan === plan).included_people);
-  return { standard, lower, people: { small: included('starter'), team: included('team') }, countries: row.lower_countries ?? [] };
+  return { standard, people: { small: included('starter'), team: included('team') } };
 }
 
 const usd = (minor) => money(minor, 'USD');
-/** A month's share of the 3-month price, which every "a month" on the page is. */
-const monthMinor = (p) => Math.round(p[3].branch / 3);
-const month = (p) => usd(monthMinor(p));
-/** The same months in US cents, to say about how much they are in another money. */
-export const planMonths = (set) => ({ starter: monthMinor(set.starter), advanced: monthMinor(set.advanced), team: monthMinor(set.team) });
+/** One amount of a plan, in US cents: its month (a third of the 3-month price, which every "a month" on the page is), each
+ *  person more a month ("x"), or a whole length ("3", "6", "12"). As client.js. */
+const minorOf = (set, plan, k) => (k === 'm' ? Math.round(set[plan][3].branch / 3) : k === 'x' ? Math.round(set[plan][3].person / 3) : set[plan][k].branch);
+const month = (p) => usd(Math.round(p[3].branch / 3));
 
+/** An amount inside a sentence: a mark that `withFigs` turns into an element the page script can fill in. */
+export const fig = (plan, k) => `\u0001${plan}.${k}\u0002`;
+/** The text made safe for HTML, with its marks as elements holding the standard price. */
+export const withFigs = (c, text, cls = '') =>
+  esc(text).replace(/\u0001(\w+)\.(\w+)\u0002/g, (_, plan, k) => `<bdi${cls ? ` class="${cls}"` : ''} data-fig="${plan}.${k}">${usd(minorOf(c.plans.standard, plan, k))}</bdi>`);
+/** As planFigures, for sentences on the page. */
+export const FIGS = { starter: fig('starter', 'm'), advanced: fig('advanced', 'm'), team: fig('team', 'm'), extra: fig('team', 'x'), starterExtra: fig('starter', 'x') };
+/** "about AED 37 a month": the same amount in another money at its fixed rate, in whole units. */
+export const aboutFig = (c, plan, currency, rate) =>
+  `<span data-fig="${plan}.m" data-currency="${currency}" data-rate="${rate}">${currency}\u00a0${Math.round((minorOf(c.plans.standard, plan, 'm') * rate) / 100)}</span>`;
 /** The figures the questions and search engines use, for one list. */
 export function planFigures(set) {
   return { starter: month(set.starter), advanced: month(set.advanced), team: month(set.team), extra: usd(Math.round(set.team[3].person / 3)), starterExtra: usd(Math.round(set.starter[3].person / 3)) };
 }
 
-/** What each price list is called: "Standard Prices" and "Lower Prices In 20 Countries". */
-const listTitle = (c, list) => (list === 'lower' ? c.t('auth.landing.plans.lowerTitle', { count: c.plans.countries.length }) : c.t('auth.landing.plans.standardTitle'));
-
-/** One text per list, each with the list's name before it; the page shows the visitor's (site.css). The same text for
- *  both, or no lower list, is written once. */
-export const both = (c, pick) => {
-  const [standard, lower] = [pick(planFigures(c.plans.standard)), pick(planFigures(c.plans.lower))];
-  if (standard === lower || !c.plans.countries.length) return esc(standard);
-  const one = (cls, list, text) => `<span class="${cls}"><strong>${esc(listTitle(c, list))}${c.lang === 'fr' ? '\u00a0' : ''}:</strong> ${esc(text)}</span>`;
-  return `${one('p-std', 'standard', standard)} ${one('p-low', 'lower', lower)}`;
-};
-
-const names = (c, codes) => {
-  const region = new Intl.DisplayNames([c.lang], { type: 'region' });
-  return codes.map((code) => region.of(code) ?? code);
-};
-const joined = (c, list) => list.join(c.rtl ? '، ' : ', ');
-/** The lower-price countries' names, A to Z in the page's language. */
-const countryNames = (c) => names(c, c.plans.countries).sort((a, b) => a.localeCompare(b, c.lang));
-
-function card(c, list, plan) {
+/** Under the prices: whose they are, and the choice of another country (the page script fills it in). All countries, A to
+ *  Z in the page's language, without a word about their prices. */
+const COUNTRIES = JSON.parse(readFileSync(new URL('../../src/config/siteCountries.json', import.meta.url), 'utf8'));
+export function countryPick(c) {
   const t = c.t;
-  const set = c.plans[list];
-  const p = set[plan];
+  const region = new Intl.DisplayNames([c.lang], { type: 'region' });
+  const the = c.lang === 'en' ? COUNTRIES.the.split(' ') : [];
+  const options = COUNTRIES.codes
+    .split(' ')
+    // The Hindi sign for a shortened word is not in our font (font-cuts.mjs): a full stop, as people type it.
+    .map((code) => [code, (region.of(code) ?? code).replace(/॰/g, '.')])
+    .sort((a, b) => a[1].localeCompare(b[1], c.lang))
+    .map(([code, name]) => `<option value="${code}"${the.includes(code) ? ` data-in="the ${esc(name)}"` : ''}>${esc(name)}</option>`)
+    .join('');
+  return `<div class="price-country" data-testid="price-country"><p class="center" data-country-line aria-live="polite">${esc(t('auth.landing.plans.chooseLine'))}</p>
+<label class="country-pick"><span>${esc(t('auth.landing.plans.changeCountry'))}</span><select data-country autocomplete="off"><option value="" disabled selected>${esc(t('auth.landing.plans.choose'))}</option>${options}</select></label></div>`;
+}
+
+function card(c, plan) {
+  const t = c.t;
   const dark = plan === 'advanced';
   const MARK = '\u0000';
   const [before, after] = t('auth.landing.plans.month', { price: MARK }).split(MARK).map((w) => w.replace(/[\u2066-\u2069]/g, '').trim());
   const rest = (w) => (w ? `<span class="plan-rest">${esc(w)}</span>` : '');
-  const extra = usd(Math.round(p[3].person / 3));
+  const extra = fig(plan, 'x');
   const who = plan === 'team' ? t('auth.landing.plans.team', { people: c.plans.people.team, extra })
     : plan === 'starter' ? t('auth.landing.plans.starterWho', { people: c.plans.people.small, extra })
     : t('auth.landing.plans.upTo', { people: c.plans.people.small });
   const tick = `<span class="tick" style="--s:20px">${c.icon('check', { size: 12, stroke: 2.4 })}</span>`;
-  return `<article class="plan box${dark ? ' dark' : ''}" data-testid="plan-${list}-${plan}">
+  return `<article class="plan box${dark ? ' dark' : ''}" data-testid="plan-${plan}">
 <h3 class="t-h3">${esc(t(`plan.names.${plan}`))}</h3>
-<p class="plan-price">${[rest(before), `<bdi class="amt">${esc(month(p))}</bdi>`, rest(after)].filter(Boolean).join(' ')}</p>
-<p class="t-small muted">${esc(who)}</p>
-<ul class="plan-lengths t-small"><li>${esc(t('auth.landing.plans.billed', { total: usd(p[3].branch) }))}</li><li>${esc(t('auth.landing.plans.six', { total: usd(p[6].branch) }))}</li><li>${esc(t('auth.landing.plans.twelve', { total: usd(p[12].branch) }))}</li></ul>
+<p class="plan-price">${[rest(before), withFigs(c, fig(plan, 'm'), 'amt'), rest(after)].filter(Boolean).join(' ')}</p>
+<p class="t-small muted">${withFigs(c, who)}</p>
+<ul class="plan-lengths t-small"><li>${withFigs(c, t('auth.landing.plans.billed', { total: fig(plan, '3') }))}</li><li>${withFigs(c, t('auth.landing.plans.six', { total: fig(plan, '6') }))}</li><li>${withFigs(c, t('auth.landing.plans.twelve', { total: fig(plan, '12') }))}</li></ul>
 <p class="t-small plan-tax">${esc(t('plan.taxLine'))}</p>
 <ul class="plan-points">${POINTS[plan].map((k) => `<li>${tick}<span>${esc(t(`plan.points.${k}`))}</span></li>`).join('')}</ul>
 ${button(c, { label: c.startLabel, href: '#types', kind: dark ? 'teal' : 'line', attrs: ` data-start="pricing-${plan}"`, cls: 'plan-btn' })}
 </article>`;
 }
 
-/** The three cards of one list. `named` (the home page): the list's name above them, the lower one with its countries. */
-const cards = (c, list, named = false) => {
-  const lower = list === 'lower';
-  const title = named && c.plans.countries.length
-    ? `<div class="list-name center" data-testid="list-${list}"><h3 class="t-h3">${esc(listTitle(c, list))}</h3>${lower ? `<p class="t-small muted">${esc(joined(c, countryNames(c)))}</p>` : ''}</div>`
-    : '';
-  return `<div class="plans-wrap ${lower ? 'p-low' : 'p-std'}">${title}<div class="plans">${PLANS.map((p) => card(c, list, p)).join('')}</div></div>`;
-};
-
 /** The calculator. On a phone it opens with a button, and the starting price stands before it (owner, 31 Dec 2026); on a
  *  wider screen, and without the page script, it is simply there. */
 function calculator(c) {
   const t = c.t;
-  const from = (list) => esc(t('auth.landing.plans.compare.branch', { price: planFigures(c.plans[list]).starter }));
-  const start = c.plans.countries.length ? `<span class="p-std">${from('standard')}</span><span class="p-low">${from('lower')}</span>` : from('standard');
+  const start = withFigs(c, t('auth.landing.plans.compare.branch', { price: FIGS.starter }));
   const options = (list) => list.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
   const range = (n) => Array.from({ length: n }, (_, i) => [i + 1, String(i + 1)]);
   const select = (name, label, list) => `<label><span>${esc(label)}</span><select name="${name}" data-calc="${name}">${options(list)}</select></label>`;
@@ -134,69 +128,35 @@ function calculator(c) {
 </form>${moreButton(c, 'calc', t('auth.landing.calc.title'))}</div>`;
 }
 
-const countryLine = (c) => {
-  const { countries } = c.plans;
-  const shown = NAMED.filter((code) => countries.includes(code));
-  if (!shown.length || countries.length <= shown.length) return c.t('auth.landing.plans.lowerTitle', { count: countries.length });
-  return c.t('auth.landing.plans.lowerLink', { countries: joined(c, names(c, shown)), count: countries.length - shown.length });
-};
-
 /** The home page's price section. */
 export function planPricing(c) {
   const t = c.t;
-  const lower = c.plans.countries.length > 0;
   return `<section class="band alt section pricing" id="pricing"><div class="inner stack center-items">
 <p class="label center">${esc(t('auth.landing.nav.pricing'))}</p>
 <h2 class="t-section center">${esc(t('auth.landing.pricing.title'))}</h2>
 <p class="t-lead center" data-testid="landing-trial">${esc(t('auth.landing.pricing.trial'))}</p>
-${lower ? `<p class="center p-low your-country" data-testid="your-country">${esc(t('auth.landing.plans.yourCountry'))} ${esc(t('auth.landing.plans.phone'))}</p>` : ''}
-${cards(c, 'standard', true)}${lower ? cards(c, 'lower', true) : ''}
+<div class="plans-wrap"><div class="plans">${PLANS.map((p) => card(c, p)).join('')}</div></div>
+${countryPick(c)}
+<p class="center t-small muted">${esc(t('auth.landing.plans.follows'))}</p>
 <p class="center t-small muted">${esc(t('auth.landing.plans.same'))}</p>
-${lower ? `<a class="go p-std" href="${lowerPath(c.lang)}" data-testid="lower-link">${esc(countryLine(c))}${c.icon('chevronRight', { size: 18, flip: true })}</a><a class="go p-low" href="${pathOf(c.lang)}#pricing" data-standard>${esc(t('auth.landing.plans.seeStandard'))}${c.icon('chevronRight', { size: 18, flip: true })}</a>` : ''}
 <p class="promises t-small center">${esc(t('auth.landing.pricing.promises'))}</p>
 ${calculator(c)}
 </div></section>`;
 }
 
-/** /lower-prices: the countries and the three lower prices. */
-export function lowerPrices(c) {
-  const t = c.t;
-  const list = countryNames(c);
-  return `<section class="band alt section pricing" id="pricing"><div class="inner stack center-items">
-<p class="label center">${esc(t('auth.landing.nav.pricing'))}</p>
-<h1 class="t-section center">${esc(t('auth.landing.plans.lowerTitle', { count: list.length }))}</h1>
-<p class="t-lead center your-country" data-testid="your-country">${esc(t('auth.landing.plans.yourCountry'))} ${esc(t('auth.landing.plans.phone'))}</p>
-<ul class="country-list" data-testid="lower-countries">${list.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
-<p class="center" data-testid="landing-trial">${esc(t('auth.landing.pricing.trial'))}</p>
-${cards(c, 'lower')}
-<p class="center t-small muted">${esc(t('auth.landing.plans.same'))}</p>
-<a class="go" href="${pathOf(c.lang)}?prices=standard#pricing">${esc(t('auth.landing.plans.seeStandard'))}${c.icon('chevronRight', { size: 18, flip: true })}</a>
-<p class="promises t-small center">${esc(t('auth.landing.pricing.promises'))}</p>
-${calculator(c)}
-</div></section>`;
-}
-
-/** What the page script needs: both lists in cents, the countries and the words. */
+/** What the page script needs: the standard prices in cents, how many people a branch includes, and the words. */
 export const planScript = (c, raw) =>
   c.plans && {
-    standard: c.plans.standard,
-    lower: c.plans.lower,
+    set: c.plans.standard,
     small: c.plans.people.small,
     team: c.plans.people.team,
-    countries: c.plans.countries,
     month: raw('auth.landing.plans.month'),
+    forCountry: raw('auth.landing.plans.forCountry'),
   };
 
-/** The header and footer on /lower-prices: "#types" and the like are on the home page, languages keep the page. */
-export function onLowerPage(html, lang) {
-  let out = html.replace(/href="#(?!pricing|top)([\w-]+)"/g, `href="${pathOf(lang)}#$1"`);
-  for (const l of LANGUAGES) out = out.replaceAll(`href="${pathOf(l.code)}" hreflang=`, `href="${lowerPath(l.code)}" hreflang=`);
-  return out;
-}
-
 /**
- * The plans for search engines (head.mjs): the standard price of each, a month a branch as the page's big figure, never
- * the lower one; how it is billed beside it. Before 27 Dec 2026 `price` was the 3-month total.
+ * The plans for search engines (head.mjs): the standard price of each, a month a branch as the page's big figure;
+ * how it is billed beside it. Before 27 Dec 2026 `price` was the 3-month total.
  */
 export function planOffers(c, url) {
   const t = c.t;
@@ -215,7 +175,7 @@ export function planOffers(c, url) {
       price,
       priceCurrency: 'USD',
       url: `${url}#pricing`,
-      description: [t('auth.landing.plans.standardTitle'), t('auth.landing.plans.month', { price: usd(Math.round(p[3].branch / 3)) }), who, t('auth.landing.plans.billed', { total: usd(p[3].branch) }), t('plan.taxLine')]
+      description: [t('auth.landing.plans.month', { price: usd(Math.round(p[3].branch / 3)) }), who, t('auth.landing.plans.billed', { total: usd(p[3].branch) }), t('plan.taxLine')]
         .map((w) => w.replace(/[\u2066-\u2069]/g, '').replace(/\u00a0/g, ' ').replace(/[.।۔]$/, '')).join(' · '),
       priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' }, valueAddedTaxIncluded: false },
     };
