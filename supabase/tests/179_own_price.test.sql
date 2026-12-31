@@ -1,8 +1,8 @@
 -- The price for the visitor's own country (migrations 249 and 250): the database reads the country from the connection;
--- nobody can ask for another country's lower price, and the whole list is closed.
+-- nobody can ask for another country's lower price, the whole list is closed, and a page opened earlier still gets its own price.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(25);
+select plan(33);
 
 update platform_settings set new_plans_on = true where id;
 create function pg_temp.from_country(p text) returns void language plpgsql as $$
@@ -52,15 +52,36 @@ select is(public_prices() ->> 'known', 'false', 'so does the Tor network');
 select pg_temp.from_country('India');
 select is(public_prices() ->> 'known', 'false', 'and anything that is not two letters');
 
+-- The one price from before the plans is given only while the plans are not on sale: with them on, no other amount goes out.
+select is(public_prices() -> 'prices', '[]'::jsonb, 'with the plans on sale the old price is not given');
+select is(public_prices('IN') -> 'prices', '[]'::jsonb, 'also not when no price may be shown');
+
+-- A page opened before the change asks price_list() and reads its two lists: it gets its visitor's own price in both.
+create function pg_temp.old_page(r jsonb, p_list text) returns bigint language sql as $$
+  select (x ->> 'branch_minor')::bigint from jsonb_array_elements(r -> 'plans') x
+  where x ->> 'list' = p_list and x ->> 'plan' = 'starter' and x ->> 'months' = '3'
+$$;
 select pg_temp.from_country('IN');
-select throws_ok($$ select price_list() $$, '42501', null, 'a visitor cannot read the whole list');
+select is(array[pg_temp.old_page(price_list(), 'standard'), pg_temp.old_page(price_list(), 'lower')], (select array[low, low] from want), 'an old page in India: its own price');
+select pg_temp.from_country('AE');
+select is(array[pg_temp.old_page(price_list(), 'standard'), pg_temp.old_page(price_list(), 'lower')], (select array[std, std] from want), 'an old page in the UAE: its own price');
+select is(price_list() -> 'lower_countries', '[]'::jsonb, 'and no list of countries');
+select is(jsonb_array_length(price_list() -> 'plans'), 18, 'the shape the old page reads: two lists of nine');
+select throws_ok($$ select price_list_full() $$, '42501', null, 'a visitor cannot read the whole list');
 select throws_ok($$ select request_country() $$, '42501', null, 'or ask for the country on its own');
 select set_config('role', 'postgres', true);
 select set_config('role', 'authenticated', true);
-select throws_ok($$ select price_list() $$, '42501', null, 'nor can somebody signed in');
+select throws_ok($$ select price_list_full() $$, '42501', null, 'nor can somebody signed in');
 select set_config('role', 'postgres', true);
 select set_config('role', 'service_role', true);
-select ok(price_list() ? 'lower_countries', 'our own server functions still read it');
+select ok(price_list_full() ? 'lower_countries', 'our own server functions still read it');
+select set_config('role', 'postgres', true);
+update platform_settings set new_plans_on = false where id;
+select pg_temp.from_country('IN');
+select is(jsonb_array_length(public_prices() -> 'prices'), 3, 'while the plans are off, the one price for everybody is given');
+select is(price_list() -> 'plans', 'null'::jsonb, 'and an old page then has no plans, as before');
+select set_config('role', 'postgres', true);
+update platform_settings set new_plans_on = true where id;
 select set_config('role', 'postgres', true);
 select set_config('request.headers', '', true);
 select is(pg_temp.starter(public_prices()), (select std from want), 'without a request (a job) it is the standard price');

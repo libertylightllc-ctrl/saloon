@@ -37,12 +37,13 @@ export function useLandingPrice(): LandingPrice | null {
   const p = usePublicPrices().data;
   if (!p) return null;
   const currency = SITE_CURRENCY;
+  // The one price from before the plans: the server gives it only while the plans are not on sale.
   const month = listPrice(p.prices, currency, 1);
-  if (!month) return null;
+  if (!p.plans && !month) return null;
   return {
-    price: priceText(month.branch_minor, currency),
-    extra: priceText(month.login_minor, currency),
-    perDay: priceText(perDayUnder(month.branch_minor, currency), currency),
+    price: month ? priceText(month.branch_minor, currency) : '',
+    extra: month ? priceText(month.login_minor, currency) : '',
+    perDay: month ? priceText(perDayUnder(month.branch_minor, currency), currency) : '',
     people: p.included_people,
     freeDays: p.public_free_days,
     plans: p.plans,

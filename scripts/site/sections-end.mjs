@@ -148,7 +148,7 @@ const planAnswer = (c, k, figures) => c.t(`auth.landing.plans.faq.${k}`, figures
 /** One answer as plain text, with one region's prices (`p` a price set, or null without prices). */
 export function faqAnswer(c, k, p) {
   if (c.plans && PRICED.includes(k)) return planAnswer(c, k, planFigures(c.plans.standard));
-  if (k === 'price' && !p) return c.t('auth.landing.faq.price.aNoPrice');
+  if (PRICED.includes(k) && !p) return c.t('auth.landing.faq.price.aNoPrice');
   if (k === 'free' && freeParts(c)) return freeParts(c).filter(Boolean).join(' ');
   return c.t(`auth.landing.faq.${k}.a`, { price: p?.price ?? '', people: c.prices?.people ?? 4, extra: p?.extra ?? '' });
 }

@@ -1280,6 +1280,7 @@
         "upTo": "A branch, up to {{people}} people who sign in",
         "team": "A branch with 6 to {{people}} people, then {{extra}} a month for each person more",
         "depends": "Your price depends on where your salon works.",
+        "later": "You see your price before you pay.",
         "same": "Same features on Advanced and Team. All prices are in US dollars.",
         "plan": "Plan",
         "needsTeam": "Advanced is for branches with up to 5 people, so the plan is now Team.",

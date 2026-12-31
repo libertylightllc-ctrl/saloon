@@ -21,17 +21,20 @@
 
   // The database's public functions (the public key, as the app's own page has it).
   var api = SQ && SQ.api;
-  var call = function (fn, body) {
+  var call = function (fn, body, signal) {
     return fetch(api.url + '/rest/v1/rpc/' + fn, {
       method: 'POST',
       headers: { apikey: api.key, Authorization: 'Bearer ' + api.key, 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
+      body: JSON.stringify(body),
+      signal: signal || undefined
     }).then(function (r) { return r.ok ? r.json() : null; });
   };
 
-  // The plan prices (plans.mjs) for the visitor's country (owner, 1 Jan 2027). The page has its usual prices; the
+  // The plan prices (plans.mjs) for the visitor's country (owner, 1 Jan 2027). The amounts are hidden from the start; the
   // database takes the country from the connection itself and answers with one price, and every amount is filled in.
-  // Nothing on the page, in its address or on the device asks for another country. No answer: the usual prices stay.
+  // Nothing on the page, in its address or on the device asks for another country. Until the answer the places stay
+  // empty: never one price first and then another. Without an answer after three tries a sentence says that the price
+  // shows before paying, and the page asks again when the connection or the visitor comes back.
   var P = SQ.plans;
   // The choice of a country that this page offered for a day (31 Dec 2026) is forgotten.
   try {
@@ -43,7 +46,7 @@
       (set[r.plan] = set[r.plan] || {})[r.months] = { branch: Number(r.branch_minor), person: Number(r.person_minor) };
     });
     // Every price or none: never a mix of two answers.
-    for (var plan in P.set) for (var months in P.set[plan]) if (!set[plan] || !set[plan][months]) return;
+    for (var plan in P.set) for (var months in P.set[plan]) if (!set[plan] || !set[plan][months]) return false;
     P.set = set;
     document.querySelectorAll('[data-fig]').forEach(function (el) {
       var key = el.getAttribute('data-fig').split('.');
@@ -53,14 +56,37 @@
       el.textContent = rate ? el.getAttribute('data-currency') + '\u00a0' + Math.round((minor * rate) / 100) : price(minor, 'USD');
     });
     if (form) recalc();
+    return true;
   }
-  var pricesShown = function () { doc.removeAttribute('data-prices'); };
+  var tries = 0;
+  var asking = false;
+  function askPrices() {
+    asking = true;
+    tries++;
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, 8000);
+    call('public_prices', {}, stop && stop.signal).then(function (r) {
+      clearTimeout(timer);
+      if (!r || !r.new_plans || !r.plans || !showPrices(r.plans)) throw new Error('no price');
+      asking = false;
+      doc.removeAttribute('data-prices');
+    }).catch(function () {
+      clearTimeout(timer);
+      if (tries < 3) return void setTimeout(askPrices, tries * 1000);
+      asking = false;
+      doc.setAttribute('data-prices', 'later');
+    });
+  }
+  function askAgain() {
+    if (asking || doc.getAttribute('data-prices') !== 'later') return;
+    tries = 2;
+    askPrices();
+  }
   if (P && api && window.fetch) {
-    call('public_prices', {}).then(function (r) {
-      if (r && r.new_plans && r.plans) showPrices(r.plans);
-      pricesShown();
-    }).catch(pricesShown);
-  } else pricesShown();
+    askPrices();
+    window.addEventListener('online', askAgain);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) askAgain(); });
+  } else if (P) doc.setAttribute('data-prices', 'later');
 
   // Whether the visitor is in the UAE, by country (Vercel's /api/geo), else the time zone guess already made in <head>:
   // only the comparison table depends on it (global pricing brief of 12 Dec 2026, A1.9).

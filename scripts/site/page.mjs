@@ -69,7 +69,7 @@ export function renderFooter(args) {
  * - whether the visitor is in the UAE (`data-uae`, for the comparison table only; prices are USD for
  *   everyone, global pricing brief of 12 Dec 2026, A1): a guess from the time zone until /api/geo answers with the
  *   country. The old stored currency choice is cleared; the hero's largest picture starts loading at once;
- * - the amounts wait (at most a second and a half) for the prices of the visitor's country (client.js, plans.mjs);
+ * - the amounts stay an empty place until the price for the visitor's country is there (client.js, plans.mjs);
  * - Vercel Web Analytics only on a real address (a server on this computer has no /_vercel/).
  */
 const early = (lang, stay = false, prices = false) => `(function(){var d=document.documentElement,s=null;d.classList.add('js');try{s=localStorage}catch(e){}
@@ -79,7 +79,7 @@ var codes=${JSON.stringify(LANGUAGES.map((l) => l.code))};
 if(${JSON.stringify(stay ? '' : lang)}==='en'){var want=null;try{want=s&&s.getItem('settings.language')}catch(e){}if(!want){var l=navigator.languages||[navigator.language];for(var j=0;j<l.length;j++){var c=String(l[j]||'').slice(0,2).toLowerCase();if(codes.indexOf(c)>=0){want=c;break}}}if(want&&want!=='en'&&codes.indexOf(want)>=0){location.replace('/'+want+location.search+location.hash);return}}
 try{s&&s.removeItem('sq.currency')}catch(e){}
 var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}d.setAttribute('data-uae',z==='Asia/Dubai'?'1':'0');
-${prices ? "d.setAttribute('data-prices','wait');setTimeout(function(){d.removeAttribute('data-prices')},1500);" : ''}
+${prices ? "d.setAttribute('data-prices','wait');" : ''}
 ${stay ? '' : `var p=document.createElement('link');p.rel='preload';p.as='image';p.href=${JSON.stringify(shotUrl(lang, 'ladies-home.webp'))};p.setAttribute('imagesrcset',${JSON.stringify(`${shotUrl(lang, 'ladies-home-360.webp')} 360w, ${shotUrl(lang, 'ladies-home.webp')} 600w`)});p.setAttribute('imagesizes',${JSON.stringify(HERO_SIZES)});p.setAttribute('fetchpriority','high');document.head.appendChild(p);`}
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 if(!/^(localhost|127\\.|\\[::1\\]|10\\.|192\\.168\\.)|\\.local$/.test(location.hostname)){var a=document.createElement('script');a.defer=true;a.src='/_vercel/insights/script.js';document.head.appendChild(a)}})();`;

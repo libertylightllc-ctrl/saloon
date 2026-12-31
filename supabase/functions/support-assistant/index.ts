@@ -100,7 +100,7 @@ const turns = (w: Waiting) =>
  *  quotes no price). */
 async function pricesNow(admin: SupabaseClient): Promise<(country: string | null) => string> {
   const [{ data: list }, { data: s }] = await Promise.all([
-    admin.rpc('price_list'),
+    admin.rpc('price_list_full'),
     admin.from('platform_settings').select('billing_enabled').single(),
   ]);
   return (country) => (list && s ? planFacts(list as PriceList, s.billing_enabled, country) : '');

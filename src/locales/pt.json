@@ -1280,6 +1280,7 @@
         "upTo": "Uma filial, até {{people}} pessoas que entram no app",
         "team": "Uma filial com 6 a {{people}} pessoas, depois {{extra}} por mês por pessoa a mais",
         "depends": "Seu preço depende de onde seu salão funciona.",
+        "later": "Você vê seu preço antes de pagar.",
         "same": "Os mesmos recursos no Advanced e no Team. Todos os preços em dólares americanos.",
         "plan": "Plano",
         "needsTeam": "O Advanced é para filiais com até 5 pessoas, então o plano agora é o Team.",

@@ -12571,6 +12571,7 @@ export type Database = {
       prepaid_report: { Args: { p_business: string }; Returns: Json };
       price_delivery: { Args: { p: Json }; Returns: Json };
       price_list: { Args: Record<PropertyKey, never>; Returns: Json };
+      price_list_full: { Args: Record<PropertyKey, never>; Returns: Json };
       public_balances: { Args: { p_branch: string; p_customer: string }; Returns: Json };
       public_book: { Args: { p: Json }; Returns: Json };
       public_book_guests: { Args: { p: Json }; Returns: Json };

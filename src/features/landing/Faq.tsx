@@ -42,7 +42,7 @@ export function Faq({ onOpen }: { onOpen?: (key: string) => void }) {
   const answer = (k: (typeof FAQ_KEYS)[number]) =>
     price?.plans && (k === 'price' || k === 'cost' || k === 'branches')
       ? t(`auth.landing.plans.faq.${k}`, planFigures(price.plans))
-      : k === 'price' && !price
+      : !price && (k === 'price' || k === 'cost' || k === 'branches')
       ? t('auth.landing.faq.price.aNoPrice')
       : k === 'free' && price
         ? [price.freeDays > 0 ? t('auth.landing.faq.free.newDays', { count: price.freeDays }) : '', t('auth.landing.faq.free.rest')].filter(Boolean).join(' ')

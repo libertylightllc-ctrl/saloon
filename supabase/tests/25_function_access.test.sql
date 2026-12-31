@@ -313,7 +313,8 @@ insert into reviewed values
     -- What the website prints about the company (not the licence date or the TRN).
     ('site_company'),
     -- The price for the visitor's own country, or for a country chosen at sign-up (one price list, prices only).
-    ('public_prices'),
+    -- price_list: the same in the shape that pages opened before 1 Jan 2027 read.
+    ('public_prices'), ('price_list'),
     ('pilot_status'),
     ('set_online_booking'),
     ('set_branch_mode'),
@@ -464,7 +465,7 @@ select is(
   -- Free times and Change Time for the holder of a booking's secret link (15 Dec 2026). A customer's card for the holder
   -- of its secret link (Release 3.1). The travel fee for a pin, from the booking page (Release 4).
   -- The waitlist: joining when a day is full, and leaving with the entry's own link (Release 7).
-  array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'public_book', 'public_book_guests', 'public_book_pets', 'public_booking',
+  array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_book_guests', 'public_book_pets', 'public_booking',
         'public_booking_cancel', 'public_booking_link', 'public_booking_move', 'public_booking_move_slots',
         'public_booking_page', 'public_booking_slots',
         'public_booking_status', 'public_booking_times', 'public_card', 'public_gift_card', 'public_group', 'public_group_cancel', 'public_group_move',

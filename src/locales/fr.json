@@ -1280,6 +1280,7 @@
         "upTo": "Un établissement, jusqu’à {{people}} personnes qui se connectent",
         "team": "Un établissement de 6 à {{people}} personnes, puis {{extra}} par mois par personne en plus",
         "depends": "Votre prix dépend du lieu où travaille votre salon.",
+        "later": "Vous voyez votre prix avant de payer.",
         "same": "Mêmes fonctionnalités dans Advanced et Team. Tous les prix sont en dollars américains.",
         "plan": "Formule",
         "needsTeam": "Advanced est réservé aux établissements de 5 personnes au plus\u00a0: la formule est donc maintenant Team.",

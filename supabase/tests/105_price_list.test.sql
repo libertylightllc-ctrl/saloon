@@ -56,10 +56,10 @@ select current_setting('t.qa')::uuid, pg_temp.u('c' || n), 'staff', 'Barber ' ||
 from generate_series(0, 4) n;
 
 -- 1. The list (closed to visitors since migration 250); only platform owners read the console's view or change it.
-select is(jsonb_array_length(price_list()->'prices'), 6, 'the list: AED and USD, three lengths each');
-select is((select (p->>'branch_minor')::bigint from jsonb_array_elements(price_list()->'prices') p
+select is(jsonb_array_length(price_list_full()->'prices'), 6, 'the list: AED and USD, three lengths each');
+select is((select (p->>'branch_minor')::bigint from jsonb_array_elements(price_list_full()->'prices') p
            where p->>'currency' = 'USD' and p->>'months' = '6'), 7555::bigint, 'USD 75.55 a branch for 6 months');
-select is((price_list()->>'included_people')::int, 4, 'with the logins included per branch');
+select is((price_list_full()->>'included_people')::int, 4, 'with the logins included per branch');
 select pg_temp.as_anon();
 select throws_ok($$ select admin_price_list() $$, '42501', null, 'a visitor cannot open the console''s list');
 select throws_ok($$ select admin_set_price('AED', null, 'x') $$, '42501', null, 'or change it');

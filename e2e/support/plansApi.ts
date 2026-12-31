@@ -39,9 +39,9 @@ export function plansApi(port: number, more: Record<string, unknown> = {}): Prom
 export function ownPrices(here: string | null, chosen?: string | null) {
   const country = chosen ?? here;
   const list = !country || !LOWER.includes(country) ? 'standard' : country === here ? 'lower' : null;
-  const { included_people, public_free_days, new_plans, prices } = PRICES;
+  const { included_people, public_free_days, new_plans } = PRICES;
   const plans = list && PRICES.plans.filter((r) => r.list === list).map(({ list: _, ...r }) => r);
-  return { known: here !== null, included_people, public_free_days, new_plans, prices, plans };
+  return { known: here !== null, included_people, public_free_days, new_plans, prices: [], plans };
 }
 
 /** A visitor whose connection is in this country (null: it cannot be told). `asked`: what the page sent, to check it. */

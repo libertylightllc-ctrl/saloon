@@ -13,7 +13,7 @@ const ROWS = ['locked', 'branch', 'commission', 'languages', 'closing', 'reminde
 const FIRST = ['commission', 'branch', 'closing'];
 
 export function compare(c) {
-  if (!c.prices) return '';
+  if (!c.prices && !c.plans) return '';
   const t = c.t;
   const k = (key) => `auth.landing.compare.${key}`;
   const us = (row) =>

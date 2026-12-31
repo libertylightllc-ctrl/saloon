@@ -146,10 +146,12 @@ test('every page says, in its language, that Saloqo is for salons around the wor
     '/fr': 'Pour les salons, barbiers, spas et salons de toilettage du monde entier.',
     '/pt': 'Para salões, barbearias, spas e salões de banho e tosa do mundo todo.',
   };
+  // The year in Dubai, where the company is, as the website counts it (not this machine's).
+  const year = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Dubai', year: 'numeric' }).format(new Date());
   for (const [path, line] of Object.entries(lines)) {
     const html = await (await request.get(`${site}${path}`)).text();
     expect(html, path).toContain(`<p class="areas">${line}</p>`);
-    expect(html, path).toContain(`<p class="company"><span data-company-line>© ${new Date().getFullYear()} Saloqo</span></p>`);
+    expect(html, path).toContain(`<p class="company"><span data-company-line>© ${year} Saloqo</span></p>`);
     expect(html, path).toContain('<a class="talk" href="https://www.instagram.com/saloqosq" target="_blank" rel="noopener noreferrer">');
     expect(html, path).toContain('<a class="talk" href="https://www.facebook.com/saloqo" target="_blank" rel="noopener noreferrer">');
     // The pilot offer is off the website (owner, 30 Dec 2026): no bar, menu link, section, form or word of it.

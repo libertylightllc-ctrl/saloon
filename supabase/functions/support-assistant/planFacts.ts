@@ -1,4 +1,4 @@
-/** Today's plan prices for the AI, from price_list(): only the ones for the salon's own country (owner, 31 Dec 2026). A visitor's
+/** Today's plan prices for the AI, from price_list_full(): only the ones for the salon's own country (owner, 31 Dec 2026). A visitor's
  *  country is not known here, so they get no amount and are sent to the website. No salon is ever sent. */
 export interface PriceList {
   billing_enabled?: boolean;
