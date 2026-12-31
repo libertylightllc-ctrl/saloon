@@ -165,7 +165,7 @@ test('nothing in any page, for search engines or for AI tools names lower prices
   expect(app.offers.map((o) => [o.name, o.price, o.priceSpecification.price, o.priceSpecification.unitCode])).toEqual([['Starter', '9.99', '9.99', 'MON'], ['Advanced', '19.99', '19.99', 'MON'], ['Team', '29.99', '29.99', 'MON']]);
   const llms = await read('/llms.txt');
   expect(llms).toContain('- Prices: Starter USD 9.99 a month per branch for up to 5 people, then USD 2.99 for each person more; Advanced USD 19.99 a month per branch for up to 5 people; Team USD 29.99 a month per branch for 6 to 10 people');
-  expect(llms).toContain('The price depends on where the salon works.');
+  expect(llms).toContain('- Your price depends on where your salon works.');
   for (const text of [llms, await read('/sitemap.xml'), await read('/robots.txt')]) expect(text).not.toMatch(LOWER_WORDS);
 });
 
