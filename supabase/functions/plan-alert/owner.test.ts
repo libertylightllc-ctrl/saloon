@@ -70,7 +70,7 @@ it('in the owner’s language: Arabic, with its own menu path and Western digits
   expect(m.subject).toBe('وقت مجاني إضافي على Saloqo');
   expect(m.text).toMatch(/^مرحبًا Layla،\n\nلدى Palm Salon وقت مجاني إضافي على Saloqo حتى 28 /);
   const no = ownerEmailMessage({ ...base, language: 'ar' }, OWNER_EMAIL_TEXT.ar);
-  expect(no.text).toContain('المزيد → الخطة والفوترة');
+  expect(no.text).toContain('المزيد ← الإعدادات ← الخطة والفوترة');
 });
 
 it('a disputed card payment (console Part 2.4): the salon works until the date, and where to pay again', () => {
