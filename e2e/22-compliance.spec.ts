@@ -1,7 +1,7 @@
 /** Compliance: the register fills from the template, a licence with its dates is valid, a staff health card is
  * renewed as version 2, the cashier signs the hygiene log, the binder exports, Montaji numbers are added,
  * readiness moves and Home asks for what is missing. */
-import { admin, createOwner, createStaff, dubaiDate } from './support/api';
+import { createOwner, createStaff, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { back, id, ownerOn, pickDate, printedText, staffOn, tab, text } from './support/ui';
 

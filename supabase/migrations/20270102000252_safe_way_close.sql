@@ -61,6 +61,10 @@ $o$, $n$  if v_reason not in ('missed_visits', 'late_cancellation', 'other') the
   end if;
 $n$,
   $o$c.name || ' (' || v_reason || ')',$o$, $n$c.name || ' (' || replace(v_reason, '_', ' ') || ')',$n$);
+-- The history says "missed visits" in words, so a customer deleted on request loses the words there too.
+select pg_temp.patch('public.forget_flags(uuid,uuid)',
+  $o$summary = replace(summary, coalesce(before ->> 'reason', after ->> 'reason'), '—'),$o$,
+  $n$summary = replace(replace(summary, coalesce(before ->> 'reason', after ->> 'reason'), '—'), replace(coalesce(before ->> 'reason', after ->> 'reason'), '_', ' '), '—'),$n$);
 
 -- ── 3. Papers: no copy, no number ───────────────────────────────────────────────────────────────────────────────────
 drop policy "documents by login type: upload" on storage.objects;
