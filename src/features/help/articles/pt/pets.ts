@@ -125,11 +125,11 @@ export const PT_PETS: HelpTexts = {
       'Escolha o [[pets.parent]] e toque nos pets que vêm.',
       'Confira o tamanho de cada pet e escolha os serviços. O preço e o tempo seguem o tamanho e a pelagem.',
       'Com mais de um pet, escolha [[pets.visit.after]] ou [[pets.visit.together]].',
-      'Escolha o dia e um horário livre, adicione o sinal se foi pago e toque em [[queue.book]].',
+      'Escolha o dia e um horário livre, adicione o pagamento antecipado, se houve e toque em [[queue.book]].',
     ],
     problems: [
       {
-        q: 'Quantos sinais uma família paga?',
+        q: 'Quantos pagamentos antecipados uma família faz?',
         a: 'Um só, para todos os pets. Ele é descontado da conta no pagamento.',
       },
       {

@@ -124,4 +124,7 @@ export const ES_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'atender a otro cliente mientras actua el tinte', id: 'free-time' },
   { q: 'reservas antiguas siguen apareciendo como las cierro', id: 'queue' },
   { q: 'ver otro estilista en el calendario', id: 'queue' },
+  { q: 'subir una copia de mi licencia', id: 'compliance' },
+  { q: 'anotar alergias de un cliente', id: 'customer-details' },
+  { q: 'el salón cancela, devolver el anticipo', id: 'queue' },
 ];

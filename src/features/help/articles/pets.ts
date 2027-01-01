@@ -164,11 +164,11 @@ export const PETS_ARTICLES: HelpArticle[] = [
           'Choose the [[pets.parent]], then tap the pets that are coming.',
           'For each pet, check the size and choose its services. The price and the time follow the size and coat.',
           'With more than one pet, choose [[pets.visit.after]] or [[pets.visit.together]].',
-          'Choose the day and a free time, add a deposit if one was paid, and tap [[queue.book]].',
+          'Choose the day and a free time, add an advance payment if there was one, and tap [[queue.book]].',
         ],
         problems: [
           {
-            q: 'How many deposits does a family pay?',
+            q: 'How many advance payments does a family make?',
             a: 'One, for all the pets. It is used on the bill when they pay.',
           },
           {

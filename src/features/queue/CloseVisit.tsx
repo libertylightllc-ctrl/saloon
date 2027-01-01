@@ -14,6 +14,7 @@ import { useQueueAction, type Appointment } from './api';
 import type { CloseWay } from './notClosed';
 import { useCloseWays } from './useNotClosed';
 import { useTakesPayment } from './useTakesPayment';
+import { asksWhoCancels, WhoCancels, type CancelledBy } from './WhoCancels';
 
 export type OnClose = (item: Appointment, way: CloseWay) => void;
 
@@ -30,12 +31,14 @@ export function useCloseVisit() {
   const action = useQueueAction(branch.id);
   const [asked, setAsked] = useState<{ item: Appointment; way: Exclude<CloseWay, 'bill'> } | null>(null);
   const [reason, setReason] = useState('');
+  const [by, setBy] = useState<CancelledBy | null>(null);
   const { mode } = useTheme();
   const ways = useCloseWays();
 
   const close = () => {
     setAsked(null);
     setReason('');
+    setBy(null);
     action.reset();
   };
   const onClose: OnClose = (item, way) => (way === 'bill' ? pay.open(item.id) : setAsked({ item, way }));
@@ -45,12 +48,13 @@ export function useCloseVisit() {
   const name = item ? visitName(item, t('queue.guest')) : '';
   const cancels = way === 'cancel' || way === 'cancelStarted';
   const asksReason = cancels || way === 'noBill';
+  const asksWho = way === 'cancel' && asksWhoCancels(item);
   const cutoff = Number((branch.settings as Record<string, unknown>).cancel_cutoff_hours ?? 12);
 
   const run = () => {
     if (!item || !way) return;
     action.mutate(
-      { action: way === 'left' ? 'cancel' : way, id: item.id, reason: way === 'left' ? LEFT : reason.trim() },
+      { action: way === 'left' ? 'cancel' : way, id: item.id, reason: way === 'left' ? LEFT : reason.trim(), by: way === 'left' ? 'customer' : (by ?? undefined) },
       {
         onSuccess: (result) => {
           void client.invalidateQueries({ queryKey: keys.customers(business.id) });
@@ -92,13 +96,14 @@ export function useCloseVisit() {
         {item?.deposit_status === 'held' ? (
           <Text color="textSecondary">{t('queue.depositRule', { amount: formatMoney(item.deposit_minor), hours: cutoff })}</Text>
         ) : null}
-        {asksReason ? <TextField label={t(cancels ? 'queue.cancelReason' : 'notClosed.reason')} value={reason} onChangeText={setReason} placeholder={way === 'noBill' ? t('notClosed.reasonExample', { context: mode }) : undefined} autoFocus={cancels} testID="close-reason" /> : null}
+        {asksWho && item ? <WhoCancels item={item} value={by} onChange={setBy} /> : null}
+        {asksReason ? <TextField label={t(cancels ? 'queue.cancelReason' : 'notClosed.reason')} value={reason} onChangeText={setReason} placeholder={way === 'noBill' ? t('notClosed.reasonExample', { context: mode }) : undefined} autoFocus={cancels && !asksWho} testID="close-reason" /> : null}
         <FormError error={action.error} />
         <Button
           label={t(way === 'noShow' ? 'queue.actions.noShow' : way === 'left' || way === 'noBill' ? `notClosed.${way}` : way === 'cancelStarted' ? 'queue.actions.cancelVisit' : 'queue.confirmCancel')}
           variant={way === 'left' || way === 'noBill' ? 'primary' : 'danger'}
           loading={action.isPending}
-          disabled={asksReason && reason.trim().length < 3}
+          disabled={(asksReason && reason.trim().length < 3) || (asksWho && !by)}
           onPress={run}
           testID="close-confirm"
         />

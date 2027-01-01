@@ -1,5 +1,5 @@
 // Writes supabase/functions/support-assistant/appWords.ts from the app's translations (src/locales/*.json): the words
-// the app shows for its tabs, menus, buttons and the owner's agreed terms (Walk-in, Clock In, Deposit …) in each
+// the app shows for its tabs, menus, buttons and the owner's agreed terms (Walk-in, Clock In, Advance Payment …) in each
 // language, so the help assistant answers with exactly those words and menu paths (owner's word list, 14 Dec 2026).
 // Run after changing those keys: node scripts/assistant-words.mjs. A test (src/locales/assistantWords.test.ts) fails
 // while the file is out of date.

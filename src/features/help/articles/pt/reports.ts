@@ -76,6 +76,10 @@ export const PT_REPORTS: HelpTexts = {
         q: 'Apaguei um registro por engano.',
         a: 'Nada se perde. Encontre o registro em [[compliance.removed]], no fim da lista, e toque em [[compliance.restore]].',
       },
+      {
+        q: 'Posso enviar uma cópia do meu alvará?',
+        a: 'Não. O Saloqo não guarda cópias nem números, só as datas. Abra [[more.rows.compliance]], toque no alvará em [[compliance.tabs.register]], toque em [[compliance.addDetails]], escolha [[compliance.fields.expires]] e toque em [[common.save]]. Guarde o papel na sua loja.',
+      },
     ],
     searchWords: [
       'alvara',

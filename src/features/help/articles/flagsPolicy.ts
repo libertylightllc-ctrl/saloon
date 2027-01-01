@@ -11,7 +11,7 @@ export const FLAGS_ARTICLES: HelpArticle[] = [
     related: ['cancellation-policy', 'queue', 'booking-page'],
     text: {
       en: {
-        title: 'Booking Flags: ask a customer for a deposit, or stop their online bookings',
+        title: 'Booking Flags: ask a customer for an advance payment, or stop their online bookings',
         short: 'The owner or a manager can mark a customer who misses bookings. The front desk sees the flag, but not the reason. A flag stays until someone removes it.',
         steps: [
           'Open [[tabs.customers]] and tap the customer.',
@@ -34,7 +34,7 @@ export const FLAGS_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'What does [[flags.deposit]] do?',
-            a: 'Your team sees a note when they book this customer, so they take a deposit first. Your booking page does not ask for a deposit.',
+            a: 'Your team sees a note when they book this customer, so they take an advance payment first. Your booking page does not ask for an advance payment.',
           },
           {
             q: 'Why does a block not work?',
@@ -57,6 +57,7 @@ export const FLAGS_ARTICLES: HelpArticle[] = [
           'no shows again and again',
           'stop someone booking online',
           'deposit required',
+          'advance payment required',
           'unblock customer',
         ],
       },

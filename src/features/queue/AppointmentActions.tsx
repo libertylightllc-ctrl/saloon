@@ -29,6 +29,7 @@ import { UndoNoShow } from './UndoNoShow';
 import { useTakesPayment } from './useTakesPayment';
 import { isRequest } from './visitServices';
 import { VisitPolicy } from './VisitPolicy';
+import { asksWhoCancels, WhoCancels, type CancelledBy } from './WhoCancels';
 
 /** The "…" menu on a queue row: the less common actions, each doing its real job; for a booking, its WhatsApp
  *  message and Move (Release 1). */
@@ -55,6 +56,7 @@ export function AppointmentActions({
   const cancelRest = useCancelSeries(branch.id);
   const [cancelling, setCancelling] = useState(false);
   const [reason, setReason] = useState('');
+  const [by, setBy] = useState<CancelledBy | null>(null);
   const pay = useTakesPayment();
   const [petSheet, setPetSheet] = useState<PetSheet | null>(null);
   const [addressOf, setAddressOf] = useState<Appointment | null>(null);
@@ -62,6 +64,7 @@ export function AppointmentActions({
   const close = () => {
     setCancelling(false);
     setReason('');
+    setBy(null);
     action.reset();
     cancelRest.reset();
     onClose();
@@ -75,12 +78,14 @@ export function AppointmentActions({
   const cutoff = Number((branch.settings as Record<string, unknown>).cancel_cutoff_hours ?? 12);
   const started = startedWays(item, role);
   const guests = isGuestVisit(item);
+  const asksWho = !started && asksWhoCancels(item);
+  const notReady = reason.trim().length < 3 || (asksWho && !by);
   const name = item ? visitName(item, t('queue.guest')) : '';
 
   const run = (kind: 'start' | 'noShow' | 'undoNoShow' | 'cancel' | 'putBack' | 'cancelStarted', group?: string) => {
     if (!item) return;
     action.mutate(
-      { action: kind, id: item.id, reason, group },
+      { action: kind, id: item.id, reason, group, by: by ?? undefined },
       {
         onSuccess: (result) => {
           const outcome = kind === 'cancel' && (result === 'refund' || result === 'forfeit') ? result : null;
@@ -105,11 +110,12 @@ export function AppointmentActions({
         {cancelling ? (
           <View style={styles.stack}>
             {started ? <Text testID="cancel-sure">{t('queue.sureCancelVisit')}</Text> : null}
+            {asksWho && item ? <WhoCancels item={item} value={by} onChange={setBy} /> : null}
             <TextField
               label={t('queue.cancelReason')}
               value={reason}
               onChangeText={setReason}
-              autoFocus
+              autoFocus={!asksWho}
               testID="cancel-reason"
             />
             <FormError error={action.error ?? cancelRest.error} />
@@ -117,7 +123,7 @@ export function AppointmentActions({
               label={t(started ? 'queue.actions.cancelVisit' : 'queue.confirmCancel')}
               variant="danger"
               loading={action.isPending}
-              disabled={reason.trim().length < 3}
+              disabled={notReady}
               onPress={() => run(started ? 'cancelStarted' : 'cancel')}
               testID="confirm-cancel"
             />
@@ -126,7 +132,7 @@ export function AppointmentActions({
                 label={t(guests ? 'groups.cancel' : 'pets.group.cancel')}
                 variant="danger"
                 loading={action.isPending}
-                disabled={reason.trim().length < 3}
+                disabled={notReady}
                 onPress={() => run('cancel', item.group_id!)}
                 testID="confirm-cancel-all"
               />
@@ -136,10 +142,10 @@ export function AppointmentActions({
                 label={t('repeat.cancelRest')}
                 variant="danger"
                 loading={cancelRest.isPending}
-                disabled={reason.trim().length < 3}
+                disabled={notReady}
                 onPress={() =>
                   cancelRest.mutate(
-                    { id: item.id, reason: reason.trim() },
+                    { id: item.id, reason: reason.trim(), by: by ?? undefined },
                     {
                       onSuccess: ({ cancelled, deposit }) => {
                         toast([t('repeat.cancelled', { count: cancelled }), deposit === 'none' ? null : t(`queue.toast.cancel_${deposit}`, { name })].filter(Boolean).join(' · '));

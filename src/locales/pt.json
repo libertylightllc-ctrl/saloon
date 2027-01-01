@@ -285,7 +285,7 @@
       "cash": "Dinheiro",
       "card": "Cartão",
       "wallet": "Carteira digital",
-      "deposits": "Sinais utilizados"
+      "deposits": "Pagamentos antecipados utilizados"
     },
     "staffToday": "Equipe hoje",
     "staffLine": "{{services}} · {{sales}}",
@@ -390,14 +390,14 @@
       "waiting": "Aguardando {{n}} · maior espera {{time}}",
       "booked": "Agendados {{n}}",
       "completed": "Concluídos {{n}}",
-      "deposits": "Sinais recebidos {{amount}}"
+      "deposits": "Pagamentos antecipados recebidos {{amount}}"
     },
     "badges": {
       "walk_in": "Sem agendamento",
       "preferred": "Preferido",
       "patch_test": "Teste de alergia antes da coloração",
       "second_no_show": "Não compareceu (2ª vez)",
-      "deposit": "Sinal pago",
+      "deposit": "Pago antecipadamente",
       "online": "Online",
       "imported": "Importada"
     },
@@ -426,8 +426,8 @@
       "walkIn": "{{name}} entrou na fila",
       "noShow": "Registrado: {{name}} não compareceu",
       "cancel": "Agendamento de {{name}} cancelado",
-      "cancel_refund": "Agendamento de {{name}} cancelado. Sinal reembolsado.",
-      "cancel_forfeit": "Agendamento de {{name}} cancelado. Sinal retido.",
+      "cancel_refund": "Agendamento de {{name}} cancelado. O pagamento antecipado é devolvido.",
+      "cancel_forfeit": "Agendamento de {{name}} cancelado. O pagamento antecipado fica com o salão.",
       "cancel_none": "Agendamento de {{name}} cancelado",
       "undoNoShow": "{{name}} voltou para a fila",
       "putBack": "{{name}} voltou a como estava antes de iniciar",
@@ -438,8 +438,23 @@
     "addWalkIn": "Adicionar cliente sem agendamento",
     "lateTime": "{{time}} de atraso",
     "noServices": "Nenhum serviço escolhido",
-    "depositHeld": "Sinal {{amount}}",
-    "depositRule": "Sinal de {{amount}}: reembolsado se cancelado com {{hours}} h ou mais de antecedência; retido se cancelado depois disso ou se o cliente não comparecer.",
+    "depositHeld": "Pagamento antecipado {{amount}}",
+    "depositRule": "Pagamento antecipado de {{amount}}: devolvido por inteiro se o salão cancelar, ou se o cliente cancelar com {{hours}} h ou mais de antecedência. Fica com o salão se o cliente cancelar depois disso ou não comparecer.",
+    "whoCancels": {
+      "title": "Quem cancela?",
+      "customer": "O cliente",
+      "salon": "O salão",
+      "money": {
+        "salon": "O cliente recebe de volta o valor inteiro: {{amount}}.",
+        "inTime": "Dentro do prazo: o cliente recebe {{amount}} de volta.",
+        "late": "Menos de {{hours}} h antes da visita: {{amount}} ficam com o salão."
+      },
+      "how": "Devolva da forma como foi pago: {{method}}.",
+      "group": {
+        "salon": "Se o seu salão cancelar o grupo inteiro, o pagamento antecipado é devolvido por inteiro.",
+        "customer": "Se o grupo inteiro for cancelado com {{hours}} h ou mais de antecedência, o pagamento antecipado é devolvido. Depois disso, fica com o salão."
+      }
+    },
     "cancelReason": "Motivo do cancelamento",
     "confirmCancel": "Cancelar agendamento",
     "sureCancelVisit": "Tem certeza? Não dá para desfazer. A visita fica na lista como cancelada e nenhuma conta é criada.",
@@ -456,8 +471,8 @@
     "date": "Data",
     "time": "Horário",
     "noSlots": "Nenhum horário livre neste dia. Tente outro dia.",
-    "deposit": "Sinal",
-    "depositAmount": "Valor do sinal (opcional)",
+    "deposit": "Pagamento antecipado",
+    "depositAmount": "Pagamento antecipado (opcional)",
     "notes": "Observações",
     "summaryLine": "{{minutes}} min · {{amount}}",
     "guestName": "Nome do cliente (opcional)",
@@ -546,7 +561,7 @@
       "card": "Cartão",
       "wallet": "Carteira digital",
       "split": "Dividido",
-      "deposit": "Sinal",
+      "deposit": "Pagamento antecipado",
       "gift_card": "Cartão-presente"
     },
     "subtotal": "Subtotal",
@@ -570,7 +585,7 @@
     "customPrice": "Preço",
     "addToBasket": "Adicionar ao carrinho",
     "splitRemaining": "Falta distribuir: {{amount}}",
-    "depositApplied": "Sinal utilizado",
+    "depositApplied": "Pagamento antecipado utilizado",
     "willUpdateStaff": "Ao salvar, o dinheiro esperado, a comissão de {{staff}} e o estoque ({{stock}}) são atualizados.",
     "noStock": "nenhum produto",
     "printReceipt": "Imprimir recibo",
@@ -726,6 +741,10 @@
       "yes": "Sim, remover a nota antiga",
       "sure": "A nota antiga não pode ser recuperada.",
       "removed": "Nota antiga removida",
+      "alert": "Há algum produto que sua equipe não deve usar neste cliente? Escreva aqui. Se não houver, desligue este alerta.",
+      "alertOff": "Este alerta é antigo e não é mais usado. Desligue-o aqui.",
+      "nothing": "Nada a evitar",
+      "off": "Alerta desligado",
       "list": "Notas antigas de alergia: {{n}}"
     },
     "offers": {
@@ -959,7 +978,7 @@
       "features": {
         "queue": {
           "title": "Clientes sem agendamento e agendamentos",
-          "body": "Uma fila ao vivo que todos os celulares veem em segundos, com sinais, clientes que não compareceram e alertas de tempo de espera."
+          "body": "Uma fila ao vivo que todos os celulares veem em segundos, com pagamentos antecipados, clientes que não compareceram e alertas de tempo de espera."
         },
         "sale": {
           "title": "Venda rápida e recibos",
@@ -1497,12 +1516,12 @@
     "time_required": "Escolha um horário.",
     "slot_taken": "Esse horário acabou de ser agendado. Escolha outro.",
     "room_required": "Este serviço precisa de uma sala. Escolha uma.",
-    "deposit_method_required": "Escolha como o sinal foi pago.",
+    "deposit_method_required": "Escolha como o pagamento antecipado foi feito.",
     "invalid_status": "Alguém já alterou isto. Puxe para baixo para atualizar.",
     "visit_has_bill": "Já existe uma conta desta visita. Reembolse a conta.",
     "visit_is_ready": "Este pet está marcado como pronto ou entregue. Desfaça isso primeiro.",
     "visit_is_done": "Esta visita em domicílio está concluída. Agora só dá para receber o pagamento.",
-    "visit_has_deposit": "Esta visita tem um sinal. Primeiro desfaça o início e depois cancele como sempre. A sua regra de sinal decide sobre o dinheiro.",
+    "visit_has_deposit": "Esta visita tem um pagamento antecipado. Primeiro desfaça o início e depois cancele como sempre. Aí você escolhe quem cancela, e isso decide sobre o dinheiro.",
     "reason_required": "Escreva um motivo com palavras (pelo menos 3 letras).",
     "lines_required": "Adicione pelo menos um serviço.",
     "invalid_line": "Uma das linhas não é válida.",
@@ -1819,7 +1838,7 @@
     "taxInvoice": "Fatura fiscal",
     "sale": "Venda",
     "vatIncluded": "{{tax}} incluído ({{rate}})",
-    "deposit": "Sinal utilizado",
+    "deposit": "Pagamento antecipado utilizado",
     "total": "Total",
     "paid": "Pago",
     "refunded": "Reembolsado",
@@ -1959,7 +1978,9 @@
       "vatHint": "O caixa cobra o imposto e os recibos mostram seu {{taxId}}.",
       "waitTarget": "Meta de espera (min)",
       "cutoff": "Cancelamento grátis (horas antes)",
-      "deposit": "Sinal padrão",
+      "cutoffHint": "Sugerimos 24 horas.",
+      "deposit": "Pagamento antecipado padrão",
+      "depositHint": "Sugerimos no máximo 30% do preço.",
       "staffCanSell": "A equipe pode receber pagamentos",
       "blockStock": "Bloquear vendas sem estoque",
       "blockStockHint": "Se desativado, a venda é concluída e mostra um aviso de estoque baixo.",
@@ -1990,7 +2011,7 @@
       "save": "Mudar país",
       "changed": "País alterado",
       "locked": "Definido ao criar o salão. Não pode mais mudar porque já há dinheiro registrado (uma venda, despesa, compra ou o saldo inicial do caixa).",
-      "hint": "Isso muda a moeda, o fuso horário e o imposto de todas as filiais. Preços, salários e sinais que você inseriu são convertidos aproximadamente para a nova moeda — confira depois em Serviços, Estoque e Equipe."
+      "hint": "Isso muda a moeda, o fuso horário e o imposto de todas as filiais. Preços, salários e pagamentos antecipados que você inseriu são convertidos aproximadamente para a nova moeda — confira depois em Serviços, Estoque e Equipe."
     },
     "seller": {
       "title": "Nos seus recibos e notas",
@@ -2094,7 +2115,7 @@
       "inventory": "Estoque",
       "staff_advances": "Adiantamentos à equipe",
       "supplier_payable": "Fornecedores a pagar",
-      "deposits_held": "Sinais de clientes a utilizar",
+      "deposits_held": "Pagamentos antecipados de clientes a utilizar",
       "tips_payable": "Gorjetas a pagar à equipe",
       "salaries_payable": "Salários a pagar",
       "vat_payable": "{{tax}} a recolher",
@@ -2102,7 +2123,7 @@
       "owner_drawings": "Retiradas do proprietário",
       "service_revenue": "Receita de serviços",
       "product_revenue": "Receita de produtos",
-      "other_income": "Outras receitas (sinais retidos)",
+      "other_income": "Outras receitas (pagamentos antecipados retidos)",
       "consumables_used": "Produtos usados nos serviços",
       "cost_of_goods_sold": "Custo dos produtos vendidos",
       "salaries_expense": "Salários",
@@ -2122,9 +2143,9 @@
       "balance_cancel": "Saldo cancelado",
       "sale": "Vendas",
       "refund": "Reembolsos",
-      "deposit": "Sinais recebidos",
-      "deposit_refund": "Sinais reembolsados",
-      "deposit_forfeit": "Sinais retidos",
+      "deposit": "Pagamentos antecipados recebidos",
+      "deposit_refund": "Pagamentos antecipados devolvidos",
+      "deposit_forfeit": "Pagamentos antecipados retidos",
       "opening_cash": "Saldo inicial do caixa",
       "opening_stock": "Estoque inicial",
       "brought_forward": "Saldo transportado",
@@ -2141,7 +2162,7 @@
       "staff_advance_reversal": "Adiantamentos estornados",
       "payroll": "Folha de pagamento",
       "payroll_payment": "Salários pagos",
-      "deposit_forfeit_reversal": "Sinais retidos (desfeito)",
+      "deposit_forfeit_reversal": "Pagamentos antecipados retidos (desfeito)",
       "cash_added": "Dinheiro adicionado",
       "stock_recost": "Estoque recusteado",
       "stock_difference": "Diferenças de estoque",
@@ -2225,11 +2246,11 @@
       "cashAddedOwner": "Dinheiro adicionado pelo proprietário",
       "openingCash": "Saldo inicial do caixa",
       "openingStock": "Estoque inicial",
-      "depositTaken": "Sinal recebido",
-      "depositRefunded": "Sinal reembolsado",
-      "depositForfeited": "Sinal retido (não compareceu)",
-      "depositAboveBill": "Sinal acima da conta",
-      "depositKeptUndone": "Sinal retido — “não compareceu” desfeito",
+      "depositTaken": "Pagamento antecipado recebido",
+      "depositRefunded": "Pagamento antecipado devolvido",
+      "depositForfeited": "Pagamento antecipado retido",
+      "depositAboveBill": "Pagamento antecipado acima da conta",
+      "depositKeptUndone": "Pagamento antecipado retido — “não compareceu” desfeito",
       "stockCount": "Contagem de estoque",
       "stockDifference": "Diferença de estoque",
       "stockRecost": "Estoque usado abaixo de zero, custo recalculado",
@@ -3339,9 +3360,9 @@
       "tax2Generic": "segundo imposto",
       "revenueSub": "Após reembolsos e descontos",
       "noShows": "Não compareceram",
-      "depositsKept": "Sinais retidos",
-      "depositsKeptSub": "{{count}} sinais retidos",
-      "depositsKeptSub_one": "1 sinal retido",
+      "depositsKept": "Pagamentos antecipados retidos",
+      "depositsKeptSub": "{{count}} pagamentos antecipados retidos",
+      "depositsKeptSub_one": "1 pagamento antecipado retido",
       "taxTotal": "Impostos cobrados",
       "taxOffice": "Devido a {{office}}",
       "leaveDays": "Dias de licença",
@@ -3409,8 +3430,8 @@
       "taxable": "Valor sem {{tax}}",
       "vat": "{{tax}}",
       "revenueNet": "Receita após reembolsos",
-      "deposit": "Sinal",
-      "depositStatus": "Situação do sinal",
+      "deposit": "Pagamento antecipado",
+      "depositStatus": "Situação do pagamento antecipado",
       "office": "Pago a",
       "tax": "Imposto",
       "rate": "Taxa",
@@ -3479,7 +3500,7 @@
     },
     "vsMonth": "{{pct}} vs. {{month}}",
     "depositStatus": {
-      "none": "Sem sinal",
+      "none": "Sem pagamento antecipado",
       "held": "Retido",
       "applied": "Usado na conta",
       "forfeited": "Retido",
@@ -5500,12 +5521,12 @@
     "row": {
       "calendar": "Ver a agenda e a fila do dia",
       "addBookings": "Adicionar, mover e cancelar horários e clientes sem agendamento",
-      "noShowDeposit": "Marcar como não compareceu, cobrar sinal",
+      "noShowDeposit": "Marcar como não compareceu, cobrar pagamento antecipado",
       "checkout": "Fechar a conta e receber",
       "discount": "Desconto",
       "changePrice": "Mudar o preço de um serviço na cobrança",
       "refund": "Reembolsar ou anular uma venda salva",
-      "refundDeposit": "Devolver um sinal",
+      "refundDeposit": "Devolver um pagamento antecipado",
       "receipts": "Recibos (imprimir, WhatsApp)",
       "countDrawer": "Contar o caixa e fechar o dia",
       "seeExpected": "Ver o dinheiro esperado antes de contar",
@@ -5641,7 +5662,7 @@
     "count_one": "1 aprovação",
     "discount": "Desconto {{pct}}",
     "refund": "Reembolso {{amount}}",
-    "depositRefund": "Sinal devolvido {{amount}}",
+    "depositRefund": "Pagamento antecipado devolvido {{amount}}",
     "clockOther": "Ponto batido para outra pessoa",
     "byPin": "Pedido por {{asked}} · aprovado por {{approved}} com o PIN",
     "byReason": "Por {{name}}, com motivo",
@@ -6517,13 +6538,13 @@
       "text": "Agendamento online bloqueado: {{name}} ({{reason}})"
     },
     "flagDeposit": {
-      "text": "Sinal obrigatório: {{name}} ({{reason}})"
+      "text": "Pagamento antecipado obrigatório: {{name}} ({{reason}})"
     },
     "flagUnblocked": {
       "text": "Agendamento online liberado: {{name}}"
     },
     "flagNoDeposit": {
-      "text": "Sinal não é mais obrigatório: {{name}}"
+      "text": "Pagamento antecipado não é mais obrigatório: {{name}}"
     },
     "wpsSent": {
       "text": "Transferência WPS marcada como enviada"
@@ -6533,6 +6554,12 @@
     },
     "oldAllergyRemoved": {
       "text": "Nota antiga de alergia de {{name}} removida"
+    },
+    "salonCancelled": {
+      "text": "O salão cancelou o agendamento de {{name}}: {{reason}}"
+    },
+    "nothingToAvoid": {
+      "text": "Nada a evitar para {{name}}: alerta antigo desligado"
     }
   },
   "ownerEmail": {
@@ -8030,7 +8057,7 @@
         "break": "Durante uma pausa",
         "staff": "Não trabalha nessa hora"
       },
-      "cancelAsk": "Cancelar o agendamento de {{name}}? O sinal fica marcado como devolvido."
+      "cancelAsk": "Cancelar o agendamento de {{name}}? Um pagamento antecipado é devolvido por inteiro."
     },
     "share": {
       "short": "Compartilhar",
@@ -8184,7 +8211,7 @@
       "together": "Ao mesmo tempo",
       "guest": "Pet sem cadastro",
       "chooseFirst": "Escolha os pets e os serviços para ver os horários livres.",
-      "oneDeposit": "Um único sinal para todos os pets.",
+      "oneDeposit": "Um único pagamento antecipado para todos os pets.",
       "reason": "Motivo para deixar o pet entrar"
     },
     "prices": {
@@ -9148,7 +9175,7 @@
     "same": "Uma pessoa não pode atender dois convidados ao mesmo tempo. Escolha outra pessoa ou “Um depois do outro”.",
     "pickFirst": "Dê um nome e serviços a cada convidado para ver os horários livres.",
     "noTimes": "Nenhum horário serve para todos neste dia. Tente outro dia ou “Um depois do outro”.",
-    "oneDeposit": "Um único sinal para todo o grupo.",
+    "oneDeposit": "Um único pagamento antecipado para todo o grupo.",
     "count": "{{count}} convidados",
     "count_one": "{{count}} convidado",
     "badge": "Grupo",
@@ -9219,24 +9246,24 @@
   },
   "flags": {
     "title": "Avisos de agendamento",
-    "deposit": "Sinal obrigatório",
+    "deposit": "Pagamento antecipado obrigatório",
     "blocked": "Sem agendamento online",
     "blockedShort": "Online bloqueado",
     "hint": {
-      "deposit": "Sua equipe vê isto ao agendar. Receba um sinal antes de guardar o horário.",
+      "deposit": "Sua equipe vê isto ao agendar. Receba um pagamento antecipado antes de guardar o horário.",
       "blocked": "A página de agendamento pede para ligar para você. Sua equipe ainda pode agendar, e os agendamentos já feitos continuam."
     },
     "set": {
-      "deposit": "Pedir sinal",
+      "deposit": "Pedir pagamento antecipado",
       "blocked": "Bloquear agendamento online"
     },
     "noNumber": "Este bloqueio ainda não funciona: o cliente não tem um número de telefone válido. Ele começa assim que você adicionar um.",
     "reason": "Motivo",
     "reasonHint": "Só o dono e os gerentes veem.",
     "since": "Desde {{date}}",
-    "suggest": "Faltou a {{count}} agendamentos. Você pode pedir um sinal ou bloquear o agendamento online.",
-    "suggest_one": "Faltou a {{count}} agendamento. Você pode pedir um sinal ou bloquear o agendamento online.",
-    "bookNote": "Sinal obrigatório: receba um sinal antes de guardar o horário.",
+    "suggest": "Faltou a {{count}} agendamentos. Você pode pedir um pagamento antecipado ou bloquear o agendamento online.",
+    "suggest_one": "Faltou a {{count}} agendamento. Você pode pedir um pagamento antecipado ou bloquear o agendamento online.",
+    "bookNote": "Pagamento antecipado obrigatório: receba-o antes de guardar o horário.",
     "saved": "Aviso salvo",
     "removed": "Aviso removido",
     "reasons": {
@@ -9279,7 +9306,7 @@
     "reasonExample": "Exemplo: Correção gratuita do último corte",
     "reasonExample_pets": "Exemplo: Correção gratuita da última tosa",
     "reason": "Motivo",
-    "undoHint": "A falta sai do número do cliente. A visita volta a ficar aberta em “Não encerradas”. Um depósito que ficou com o salão volta a ficar retido, com a data de hoje.",
+    "undoHint": "A falta sai do número do cliente. A visita volta a ficar aberta em “Não encerradas”. Um pagamento antecipado que ficou com o salão volta a ficar guardado, com a data de hoje.",
     "undone": "{{name}}: falta desfeita"
   },
   "consoleLogin": {

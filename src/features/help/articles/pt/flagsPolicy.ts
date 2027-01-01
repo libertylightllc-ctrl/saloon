@@ -3,7 +3,7 @@ import type { HelpTexts } from '../../model';
 
 export const PT_FLAGS: HelpTexts = {
   'customer-flags': {
-    title: 'Avisos de agendamento: pedir sinal a um cliente ou parar os agendamentos online dele',
+    title: 'Avisos de agendamento: pedir pagamento antecipado a um cliente ou parar os agendamentos online dele',
     short: 'O proprietário ou um gerente pode marcar um cliente que falta aos agendamentos. A recepção vê o aviso, mas não o motivo. O aviso fica até alguém remover.',
     steps: [
       'Abra [[tabs.customers]] e toque no cliente.',
@@ -26,7 +26,7 @@ export const PT_FLAGS: HelpTexts = {
       },
       {
         q: 'O que faz [[flags.deposit]]?',
-        a: 'Sua equipe vê uma nota ao agendar para esse cliente e recebe um sinal antes. Sua página de agendamento não pede sinal.',
+        a: 'Sua equipe vê uma nota ao agendar para esse cliente e recebe um pagamento antecipado antes. Sua página de agendamento não pede pagamento antecipado.',
       },
       {
         q: 'Por que um bloqueio não funciona?',
@@ -49,6 +49,7 @@ export const PT_FLAGS: HelpTexts = {
       'faltas repetidas',
       'impedir agendamento online',
       'pedir sinal',
+      'pedir pagamento antecipado',
       'desbloquear cliente',
     ],
   },

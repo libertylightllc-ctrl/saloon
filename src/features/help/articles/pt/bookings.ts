@@ -104,7 +104,7 @@ export const PT_BOOKINGS: HelpTexts = {
       'Em [[queue.services]], toque em um ou mais serviços. Eles ficam em grupos, e uma lista longa tem um campo de busca.',
       'Toque na pessoa da equipe, ou deixe em Qualquer.',
       'Escolha a [[queue.date]] e um [[queue.time]] livre.',
-      'Se o cliente pagou um sinal, digite o valor em [[queue.deposit]] e escolha como foi pago.',
+      'Se o cliente pagou antecipadamente, digite o valor em [[queue.deposit]] e escolha como foi pago.',
       'Toque em [[queue.book]]. Depois você pode mandar o horário para o cliente pelo WhatsApp.',
     ],
     problems: [
@@ -195,7 +195,7 @@ export const PT_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Toquei em [[queue.actions.start]] por engano. E agora?',
-        a: 'O proprietário ou um gerente toca no botão … dessa visita. [[queue.actions.putBack]] deixa a visita como estava antes. [[queue.actions.cancelVisit]] cancela com um motivo, e não dá para desfazer. Uma visita com sinal: primeiro desfaça o início e depois cancele. Depois que a conta é criada, só é possível reembolsar.',
+        a: 'O proprietário ou um gerente toca no botão … dessa visita. [[queue.actions.putBack]] deixa a visita como estava antes. [[queue.actions.cancelVisit]] cancela com um motivo, e não dá para desfazer. Uma visita com pagamento antecipado: primeiro desfaça o início e depois cancele. Depois que a conta é criada, só é possível reembolsar.',
       },
       {
         q: 'Por que não consigo marcar não compareceu ou cancelar?',
@@ -228,6 +228,10 @@ export const PT_BOOKINGS: HelpTexts = {
       {
         q: 'O que é [[notClosed.heading]]?',
         a: 'São visitas de dias anteriores que ninguém concluiu. Para um agendamento, toque em [[notClosed.bill]], [[queue.actions.noShow]] ou [[queue.actions.cancel]]. Para quem chegou sem agendar, toque em [[notClosed.bill]] ou [[notClosed.left]]. A conta leva a data de hoje e mostra também o dia da visita. O dono e os gerentes também podem tocar em [[notClosed.noBill]] e escrever um motivo, exceto se a visita tiver um depósito. Ela conta no dia da visita e não é uma venda. O cliente pagou? Então faça sempre a conta, ou o dinheiro vai faltar nas suas vendas e no caixa. O relatório mensal mostra ao dono quantas visitas foram concluídas sem conta, e o histórico mostra cada motivo. O Saloqo nunca encerra uma visita nem conta uma falta sozinho.',
+      },
+      {
+        q: 'Meu salão precisa cancelar. O cliente recebe o pagamento antecipado de volta?',
+        a: 'Sim, sempre por inteiro. Toque no botão … da visita, toque em [[queue.actions.cancel]] e escolha [[queue.whoCancels.salon]]. Depois devolva o dinheiro da forma como foi pago. Se o cliente cancelar, valem as suas horas de cancelamento grátis nas configurações da filial. Sugerimos 24 horas.',
       },
     ],
     searchWords: [

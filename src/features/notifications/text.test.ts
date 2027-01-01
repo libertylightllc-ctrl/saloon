@@ -49,7 +49,7 @@ it("the owner's money alerts: cash differences, refunds and discounts over the l
     body: 'Rana · approved by Mona · Reason: Unhappy',
   });
   expect(words('refund_made', { action: 'deposit_refund', amount: 2000, by: 'Mona', approved_by: 'Mona', reason: null })).toEqual({
-    title: 'Deposit given back AED\u00a020.00',
+    title: 'Advance payment given back AED\u00a020.00',
     body: 'Mona',
   });
   expect(words('discount_over_limit', { action: 'discount', amount: 2500, limit: 1000, by: 'Rana', approved_by: 'Mona', reason: null }).title).toBe(

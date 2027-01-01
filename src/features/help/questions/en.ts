@@ -144,4 +144,7 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'take another client during processing time', id: 'free-time' },
   { q: 'old bookings still show, how do i close them', id: 'queue' },
   { q: 'see another stylist in the calendar', id: 'queue' },
+  { q: 'can i upload a copy of my licence', id: 'compliance' },
+  { q: 'write down a customer allergy', id: 'customer-details' },
+  { q: 'salon cancels does customer get the deposit back', id: 'queue' },
 ];

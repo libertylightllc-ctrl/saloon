@@ -77,6 +77,10 @@ export const ES_REPORTS: HelpTexts = {
         q: 'Borré un registro por error.',
         a: 'No se pierde nada. Búscalo en [[compliance.removed]], al final del registro, y toca [[compliance.restore]].',
       },
+      {
+        q: '¿Puedo subir una copia de mi licencia?',
+        a: 'No. Saloqo no guarda copias ni números, solo las fechas. Abre [[more.rows.compliance]], toca la licencia en [[compliance.tabs.register]], toca [[compliance.addDetails]], elige [[compliance.fields.expires]] y toca [[common.save]]. Guarda el papel en tu local.',
+      },
     ],
     searchWords: [
       'licencia',

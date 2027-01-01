@@ -125,4 +125,7 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'خدمة عميل اخر أثناء تفاعل الصبغة', id: 'free-time' },
   { q: 'حجوزات قديمة ما زالت تظهر كيف أغلقها', id: 'queue' },
   { q: 'رؤية موظف آخر في التقويم', id: 'queue' },
+  { q: 'هل أرفع نسخة من الرخصة', id: 'compliance' },
+  { q: 'كتابة حساسية العميل', id: 'customer-details' },
+  { q: 'الصالون يلغي هل يعود العربون للعميل', id: 'queue' },
 ];

@@ -188,6 +188,14 @@ export const PT_IMPORT: HelpTexts = {
         q: 'O cliente recebe um e-mail ou mensagem de aniversário?',
         a: 'Não. O Saloqo só guarda esses dados para você.',
       },
+      {
+        q: 'Posso anotar as alergias de um cliente?',
+        a: 'Escreva só o produto a evitar, por exemplo “tintura sem amônia”, não o motivo. Abra o cliente, toque em [[common.edit]] e use [[customers.fields.avoid]]. Sua equipe vê isso na próxima visita. As alergias de um pet continuam na página do pet.',
+      },
+      {
+        q: 'Por que não vejo o campo de produtos a evitar?',
+        a: 'No Catar esse campo está desligado. Nos outros lugares, o proprietário, os gerentes e a recepção o veem ao editar um cliente.',
+      },
     ],
     searchWords: ['aniversário', 'data de nascimento', 'produtos a evitar', 'alergia', 'etiqueta', 'cliente vip', 'e-mail do cliente'],
   },

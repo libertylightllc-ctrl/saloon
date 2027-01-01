@@ -126,4 +126,7 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'atender outro cliente durante a pausa da tinta', id: 'free-time' },
   { q: 'agendamentos antigos ainda aparecem como encerro', id: 'queue' },
   { q: 'ver outro profissional no calendário', id: 'queue' },
+  { q: 'enviar cópia do alvará', id: 'compliance' },
+  { q: 'anotar alergias de um cliente', id: 'customer-details' },
+  { q: 'o salão cancela, devolver o pagamento antecipado', id: 'queue' },
 ];

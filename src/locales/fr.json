@@ -439,7 +439,22 @@
     "lateTime": "{{time}} de retard",
     "noServices": "Aucun service choisi",
     "depositHeld": "Acompte {{amount}}",
-    "depositRule": "Acompte {{amount}}\u00a0: remboursé en cas d’annulation au moins {{hours}} h avant, conservé si l’annulation est plus tardive ou si le client est absent.",
+    "depositRule": "Acompte {{amount}} : remboursé en entier si le salon annule, ou si le client annule au moins {{hours}} h avant. Conservé si le client annule plus tard ou ne vient pas.",
+    "whoCancels": {
+      "title": "Qui annule ?",
+      "customer": "Le client",
+      "salon": "Le salon",
+      "money": {
+        "salon": "Le client récupère la totalité : {{amount}}.",
+        "inTime": "Dans les temps : le client récupère {{amount}}.",
+        "late": "Moins de {{hours}} h avant la visite : {{amount}} restent au salon."
+      },
+      "how": "Rendez-le comme il a été payé : {{method}}.",
+      "group": {
+        "salon": "Si votre salon annule tout le groupe, l’acompte est remboursé en entier.",
+        "customer": "Si tout le groupe est annulé au moins {{hours}} h avant, l’acompte est remboursé. Plus tard, il reste au salon."
+      }
+    },
     "cancelReason": "Motif d’annulation",
     "confirmCancel": "Annuler le rendez-vous",
     "sureCancelVisit": "Êtes-vous sûr\u00a0? C’est définitif. La visite reste dans la liste comme annulée, et aucune note n’est créée.",
@@ -726,6 +741,10 @@
       "yes": "Oui, supprimer l’ancienne note",
       "sure": "L’ancienne note ne pourra pas être récupérée.",
       "removed": "Ancienne note supprimée",
+      "alert": "Y a-t-il un produit que votre équipe ne doit pas utiliser pour ce client ? Écrivez-le ici. S’il n’y en a pas, désactivez cette alerte.",
+      "alertOff": "Cette alerte date d’avant et ne sert plus. Désactivez-la ici.",
+      "nothing": "Rien à éviter",
+      "off": "Alerte désactivée",
       "list": "Anciennes notes d’allergie : {{n}}"
     },
     "offers": {
@@ -1502,7 +1521,7 @@
     "visit_has_bill": "Une note existe déjà pour cette visite. Remboursez-la plutôt.",
     "visit_is_ready": "Cet animal est marqué prêt ou récupéré. Annulez d’abord cela.",
     "visit_is_done": "Cette visite à domicile est terminée. On peut seulement l’encaisser.",
-    "visit_has_deposit": "Cette visite a un acompte. Annulez d’abord le début, puis annulez-la comme d’habitude. Votre règle d’acompte décide alors pour l’argent.",
+    "visit_has_deposit": "Cette visite a un acompte. Annulez d’abord le début, puis annulez-la comme d’habitude. Vous choisissez alors qui annule, et cela décide pour l’argent.",
     "reason_required": "Écrivez un motif avec des mots (au moins 3 lettres).",
     "lines_required": "Ajoutez au moins un service.",
     "invalid_line": "L’une des lignes n’est pas valide.",
@@ -1959,7 +1978,9 @@
       "vatHint": "La caisse l’applique et les reçus affichent votre {{taxId}}.",
       "waitTarget": "Attente cible (min)",
       "cutoff": "Annulation gratuite (heures avant)",
+      "cutoffHint": "Nous suggérons 24 heures.",
       "deposit": "Acompte par défaut",
+      "depositHint": "Nous suggérons au plus 30 % du prix.",
       "staffCanSell": "L’équipe peut encaisser",
       "blockStock": "Bloquer les ventes sans stock",
       "blockStockHint": "Si désactivé, la vente passe et affiche une alerte de stock bas.",
@@ -6533,6 +6554,12 @@
     },
     "oldAllergyRemoved": {
       "text": "Ancienne note d’allergie de {{name}} supprimée"
+    },
+    "salonCancelled": {
+      "text": "Le salon a annulé la visite de {{name}} : {{reason}}"
+    },
+    "nothingToAvoid": {
+      "text": "Rien à éviter pour {{name}} : ancienne alerte désactivée"
     }
   },
   "ownerEmail": {
@@ -8030,7 +8057,7 @@
         "break": "Pendant une pause",
         "staff": "Ne travaille pas à ce moment"
       },
-      "cancelAsk": "Annuler la réservation de {{name}}\u00a0? L’acompte est noté comme rendu."
+      "cancelAsk": "Annuler la réservation de {{name}} ? Un acompte est remboursé en entier."
     },
     "share": {
       "short": "Partager",

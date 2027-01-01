@@ -242,10 +242,10 @@ export function BranchSettingsScreen() {
               <FormTextField control={form.control} name="waiting_target_min" label={t('branch.fields.waitTarget')} keyboardType="number-pad" />
             </View>
             <View style={styles.flex}>
-              <FormTextField control={form.control} name="cancel_cutoff_hours" label={t('branch.fields.cutoff')} keyboardType="number-pad" />
+              <FormTextField control={form.control} name="cancel_cutoff_hours" label={t('branch.fields.cutoff')} hint={t('branch.fields.cutoffHint')} keyboardType="number-pad" />
             </View>
           </View>
-          <FormMoneyField control={form.control} name="default_deposit_minor" label={t('branch.fields.deposit')} />
+          <FormMoneyField control={form.control} name="default_deposit_minor" label={t('branch.fields.deposit')} hint={t('branch.fields.depositHint')} />
           <FormTextField
             control={form.control}
             name="reminder_note"

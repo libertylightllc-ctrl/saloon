@@ -83,7 +83,7 @@ function BookingCard({ booking: b, cancelled = false, onLeave, onCancelled }: { 
               onPress={() =>
                 action.mutate(
                   // Kept with the booking and in the activity list, in English like the rest of that list.
-                  { action: 'cancel', id: b.id, reason: 'The salon changed its hours' },
+                  { action: 'cancel', id: b.id, reason: 'The salon changed its hours', by: 'salon' },
                   {
                     onSuccess: () => {
                       toast(t('queue.toast.cancel', { name }));

@@ -51,7 +51,7 @@ test('a deposit is kept on no-show (+1 no-show) and refunded on an early cancel'
   await expectMoney(page, 'kpi-expected-cash-value', DEPOSIT);
 
   await openMenu(page, late);
-  await expect(text(page, /refunded if cancelled 12 h or more before/)).toBeVisible();
+  await expect(text(page, /customer cancels 24 h or more before/)).toBeVisible();
   await id(page, 'action-no-show').click();
   await expect(text(page, `Marked ${late} as no-show`)).toBeVisible();
   const noShow = await appointmentFor(owner.branchId, late);
@@ -63,7 +63,7 @@ test('a deposit is kept on no-show (+1 no-show) and refunded on an early cancel'
   await expect(id(page, 'customer-no-shows-value')).toHaveText('1');
   await page.getByRole('button', { name: 'Back' }).filter({ visible: true }).first().click();
 
-  // Booking 2 → cancelled two days ahead (before the 12 h cut-off): the deposit goes back.
+  // Booking 2 → cancelled two days ahead (before the 24 h cut-off): the deposit goes back.
   const early = `Early ${uid().slice(-4)}`;
   await book(page, svc.name, early, '11:00');
   await tab(page, 'index');
@@ -72,8 +72,11 @@ test('a deposit is kept on no-show (+1 no-show) and refunded on an early cancel'
   await id(page, 'action-cancel').click();
   await expect(id(page, 'confirm-cancel')).toHaveAttribute('aria-disabled', 'true'); // needs a reason
   await id(page, 'cancel-reason').fill('Customer travelling');
+  await expect(id(page, 'confirm-cancel')).toHaveAttribute('aria-disabled', 'true'); // and who cancels
+  await id(page, 'who-cancels-customer').click();
+  await expect(id(page, 'who-cancels-money')).toContainText('In time');
   await id(page, 'confirm-cancel').click();
-  await expect(text(page, `Cancelled ${early}. Deposit refunded.`)).toBeVisible();
+  await expect(text(page, `Cancelled ${early}. The advance payment goes back.`)).toBeVisible();
   const cancelled = await appointmentFor(owner.branchId, early);
   expect(cancelled.status).toBe('cancelled');
   expect(cancelled.deposit_status).toBe('refunded');

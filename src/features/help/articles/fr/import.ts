@@ -188,6 +188,14 @@ export const FR_IMPORT: HelpTexts = {
         q: "Le client reçoit-il un e-mail ou un message d'anniversaire ?",
         a: 'Non. Saloqo garde simplement ces informations pour vous.',
       },
+      {
+        q: 'Puis-je noter les allergies d’un client ?',
+        a: 'Écrivez seulement le produit à éviter, par exemple « pas de coloration à l’ammoniaque », pas la raison. Ouvrez le client, touchez [[common.edit]] et utilisez [[customers.fields.avoid]]. Votre équipe le voit à la prochaine visite. Les allergies d’un animal restent sur la page de l’animal.',
+      },
+      {
+        q: 'Pourquoi je ne vois pas la case des produits à éviter ?',
+        a: 'Au Qatar, cette case est désactivée. Partout ailleurs, le propriétaire, les gérants et l’accueil la voient en modifiant un client.',
+      },
     ],
     searchWords: ['anniversaire', 'date de naissance', 'à éviter', 'allergie', 'étiquette', 'client vip', 'e-mail du client'],
   },

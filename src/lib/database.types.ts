@@ -301,6 +301,7 @@ export type Database = {
           business_date: string;
           business_id: string;
           cancel_reason: string | null;
+          cancelled_by: string | null;
           checked_in_at: string | null;
           completed_at: string | null;
           created_at: string;
@@ -369,6 +370,7 @@ export type Database = {
             business_date: string;
             business_id: string;
             cancel_reason: string | null;
+            cancelled_by: string | null;
             checked_in_at: string | null;
             completed_at: string | null;
             created_at: string;
@@ -421,6 +423,7 @@ export type Database = {
           business_date: string;
           business_id: string;
           cancel_reason?: string | null;
+          cancelled_by?: string | null;
           checked_in_at?: string | null;
           completed_at?: string | null;
           created_at?: string;
@@ -473,6 +476,7 @@ export type Database = {
           business_date?: string;
           business_id?: string;
           cancel_reason?: string | null;
+          cancelled_by?: string | null;
           checked_in_at?: string | null;
           completed_at?: string | null;
           created_at?: string;
@@ -10632,6 +10636,7 @@ export type Database = {
           business_date: string;
           business_id: string;
           cancel_reason: string | null;
+          cancelled_by: string | null;
           checked_in_at: string | null;
           completed_at: string | null;
           created_at: string;
@@ -10945,13 +10950,14 @@ export type Database = {
       can_see_pay: { Args: { p_employee: string }; Returns: boolean };
       can_use_branch: { Args: { p_branch: string }; Returns: boolean };
       cancel_appointment: {
-        Args: { p_approval?: string; p_id: string; p_reason: string; p_refund_deposit?: boolean };
+        Args: { p_approval?: string; p_by?: string; p_id: string; p_reason: string; p_refund_deposit?: boolean };
         Returns: string;
       };
       cancel_delivery: { Args: { p_delivery: string; p_reason: string }; Returns: undefined };
       cancel_group: {
         Args: {
           p_approval?: string;
+          p_by?: string;
           p_group: string;
           p_reason: string;
           p_refund_deposit?: boolean;
@@ -10961,7 +10967,7 @@ export type Database = {
       cancel_leave: { Args: { p_id: string; p_reason?: string }; Returns: undefined };
       cancel_membership: { Args: { p: Json }; Returns: Json };
       cancel_opening_balance: { Args: { p: Json }; Returns: Json };
-      cancel_series: { Args: { p_id: string; p_reason: string }; Returns: Json };
+      cancel_series: { Args: { p_by?: string; p_id: string; p_reason: string }; Returns: Json };
       card_checkout_opened: { Args: { p_checkout_id: string; p_id: string }; Returns: undefined };
       card_checkout_start: {
         Args: { p_business: string; p_months: number; p_plan?: string };
@@ -11749,6 +11755,7 @@ export type Database = {
           business_date: string;
           business_id: string;
           cancel_reason: string | null;
+          cancelled_by: string | null;
           checked_in_at: string | null;
           completed_at: string | null;
           created_at: string;
@@ -12116,6 +12123,7 @@ export type Database = {
         };
         Returns: number;
       };
+      nothing_to_avoid: { Args: { p_branch: string; p_customer: string }; Returns: undefined };
       notify_bills_due: { Args: { p_now?: string }; Returns: number };
       notify_documents_due: { Args: { p_today?: string }; Returns: number };
       notify_long_waits: { Args: { p_now?: string }; Returns: number };

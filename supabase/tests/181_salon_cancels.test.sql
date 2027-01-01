@@ -1,0 +1,121 @@
+-- Who cancels (migration 254): the salon cancels, the advance payment always goes back in full; the customer cancels, the
+-- salon's own hours decide; 24 hours for a new salon; and "Nothing To Avoid" for the old alert with no old text.
+begin;
+create extension if not exists pgtap with schema extensions;
+select set_config('salon.plan_check', 'off', false);
+select no_plan();
+grant execute on function public.branch_today(uuid) to authenticated, anon;
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at, raw_app_meta_data, raw_user_meta_data)
+select ('00000000-0000-0000-0000-0000002540' || n)::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+       'cancel-254-' || n || '@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{}', '{}' from unnest(array['a0', 'b2', 'b3', 'c0']) n;
+create function pg_temp.as_user(p text) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', ('00000000-0000-0000-0000-0000002540' || p)::uuid, 'role', 'authenticated')::text, true);
+  perform set_config('role', 'authenticated', true);
+end $$;
+create function pg_temp.as_admin() returns void language plpgsql as $$
+begin
+  perform set_config('role', 'postgres', true); perform set_config('request.jwt.claims', '', true);
+end $$;
+create function pg_temp.s(p text) returns uuid language sql as $$ select nullif(current_setting('t.' || p, true), '')::uuid $$;
+create function pg_temp.put(p text, v text) returns void language sql as $$ select set_config('t.' || p, coalesce(v, ''), false) $$;
+
+select pg_temp.as_user('c0');
+select pg_temp.put('b2', create_business('{"business_name":"Elsewhere 254","owner_name":"Other","mode":"gents"}') ->> 'business_id');
+select pg_temp.put('br2', (select id::text from branches where business_id = pg_temp.s('b2')));
+select pg_temp.as_user('a0');
+select pg_temp.put('b', create_business('{"business_name":"Cancel Salon","owner_name":"Owner","mode":"gents","vat_mode":"off"}') ->> 'business_id');
+select pg_temp.put('br', (select id::text from branches where business_id = pg_temp.s('b')));
+select is((select settings ->> 'cancel_cutoff_hours' from branches where id = pg_temp.s('br')), '24', 'a new salon starts with 24 hours');
+select pg_temp.as_admin();
+update branches set opening_hours = '{"days":[0,1,2,3,4,5,6]}' where id = pg_temp.s('br');
+do $$
+declare v uuid; n text; r text;
+begin
+  foreach n in array array['b2:cashier:Dina', 'b3:staff:Sami'] loop
+    r := split_part(n, ':', 2);
+    insert into members (business_id, user_id, role, display_name, username) values (pg_temp.s('b'), ('00000000-0000-0000-0000-0000002540' || split_part(n, ':', 1))::uuid,
+      r::member_role, split_part(n, ':', 3), lower(split_part(n, ':', 3)) || '254') returning id into v;
+    insert into member_branches (member_id, branch_id) values (v, pg_temp.s('br'));
+    if r = 'staff' then
+      insert into employees (business_id, branch_id, member_id, full_name, role_title) values (pg_temp.s('b'), pg_temp.s('br'), v, split_part(n, ':', 3), 'staff') returning id into v;
+      perform pg_temp.put('e', v::text);
+    end if;
+  end loop;
+end $$;
+select pg_temp.put('svc', (select id::text from services where business_id = pg_temp.s('b') and status = 'active' order by name limit 1));
+insert into customers (business_id, name, phone) values (pg_temp.s('b'), 'Sara', '+971501110254');
+select pg_temp.put('c', (select id::text from customers where business_id = pg_temp.s('b') and name = 'Sara'));
+
+-- Six bookings paid in advance; the late ones are moved to two hours from now, as if the day had come.
+select pg_temp.as_user('a0');
+do $$
+declare i int;
+begin
+  for i in 1..6 loop
+    perform pg_temp.put('v' || i, create_appointment(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'customer_id', pg_temp.s('c'), 'employee_id', pg_temp.s('e'),
+      'service_ids', jsonb_build_array(pg_temp.s('svc')), 'scheduled_at', (branch_today(pg_temp.s('br')) + 2 + i + time '12:00') at time zone 'Asia/Dubai', 'deposit_minor', 2000, 'deposit_method', 'cash'))::text);
+  end loop;
+end $$;
+select pg_temp.as_admin();
+update appointments set scheduled_at = now() + interval '2 hours' where id in (pg_temp.s('v1'), pg_temp.s('v2'), pg_temp.s('v3'));
+create function pg_temp.v(p text) returns text language sql security definer as $$
+  select concat_ws(' | ', status, deposit_status, coalesce(cancelled_by, '-')) from public.appointments where id = nullif(current_setting('t.' || p, true), '')::uuid $$;
+create function pg_temp.books(p text) returns text language sql security definer as $$
+  select string_agg(a.code || ':' || l.debit_minor || '/' || l.credit_minor, ' ' order by l.debit_minor desc) from public.journal_entries e join public.journal_lines l on l.entry_id = e.id
+  join public.accounts a on a.id = l.account_id where e.source_id = nullif(current_setting('t.' || p, true), '')::uuid and e.source_type in ('deposit_refund', 'deposit_forfeit') $$;
+
+select pg_temp.as_user('b2');
+select throws_ok(format($$ select cancel_appointment('%s', 'Broken chair', p_by => 'nobody') $$, pg_temp.s('v1')), '22023', 'invalid_input', 'only the customer or the salon');
+select throws_ok(format($$ select cancel_appointment('%s', '', p_by => 'salon') $$, pg_temp.s('v1')), '22023', 'reason_required', 'a reason is still asked');
+select is(cancel_appointment(pg_temp.s('v1'), 'Broken chair', p_by => 'salon'), 'refund', 'two hours before, the salon cancels: the money goes back');
+select is(pg_temp.v('v1'), 'cancelled | refunded | salon', 'and who cancelled is saved');
+select is(cancel_appointment(pg_temp.s('v2'), 'Is ill', p_by => 'customer'), 'forfeit', 'two hours before, the customer cancels: the salon keeps it');
+select is(pg_temp.v('v2'), 'cancelled | forfeited | customer', 'saved too');
+select is(cancel_appointment(pg_temp.s('v3'), 'Old app'), 'forfeit', 'an app still open from before: the rule as it was');
+select is(pg_temp.v('v3'), 'cancelled | forfeited | -', 'with no answer');
+select is(cancel_appointment(pg_temp.s('v4'), 'Travelling', p_by => 'customer'), 'refund', 'the customer in time: the money goes back');
+select is(cancel_appointment(pg_temp.s('v5'), 'Closed that day', p_by => 'salon'), 'refund', 'the salon in time: the money goes back');
+select pg_temp.as_user('b3');
+select throws_ok(format($$ select cancel_appointment('%s', 'Not me', p_by => 'salon') $$, pg_temp.s('v6')), '42501', 'not_allowed', 'a barber cannot cancel');
+select pg_temp.as_admin();
+select is((select count(*)::int from journal_entries e where e.source_id = pg_temp.s('v1') and e.source_type = 'deposit_refund'), 1, 'one entry in the books for the money that goes back');
+select is((select sum(l.debit_minor - l.credit_minor)::bigint from journal_entries e join journal_lines l on l.entry_id = e.id where e.source_id = pg_temp.s('v1')), 0::bigint, 'and the books balance');
+select is((select count(*)::int from audit_log where business_id = pg_temp.s('b') and summary = 'The salon cancelled Sara: Broken chair'), 1, 'the history says that the salon cancelled');
+select is((select count(*)::int from audit_log where business_id = pg_temp.s('b') and summary = 'Cancelled Sara: Is ill'), 1, 'and as before for the customer');
+select throws_ok(format($$ update appointments set cancelled_by = 'x' where id = '%s' $$, pg_temp.s('v6')), '23514', null, 'nothing else can be written there');
+
+-- Repeat bookings: the same answer for this one and all after it.
+select pg_temp.as_user('a0');
+select pg_temp.put('r1', save_repeat(jsonb_build_object('branch_id', pg_temp.s('br'), 'customer_id', pg_temp.s('c'), 'service_ids', jsonb_build_array(pg_temp.s('svc')), 'employee_id', pg_temp.s('e'),
+  'every_weeks', 1, 'dates', to_jsonb(array[(branch_today(pg_temp.s('br')) + 20 + time '15:00') at time zone 'Asia/Dubai', (branch_today(pg_temp.s('br')) + 27 + time '15:00') at time zone 'Asia/Dubai',
+  (branch_today(pg_temp.s('br')) + 34 + time '15:00') at time zone 'Asia/Dubai']))) -> 'ids' ->> 0);
+select is(cancel_series(pg_temp.s('r1'), 'Moving shop', p_by => 'salon') ->> 'deposit', 'refund', 'all of them: the money goes back');
+select is((select count(*)::int from appointments where series_id = (select series_id from appointments where id = pg_temp.s('r1')) and cancelled_by = 'salon'), 3, 'and who cancelled is saved with each');
+
+-- ── Nothing To Avoid ────────────────────────────────────────────────────────────────────────────────────────────────
+select pg_temp.as_admin();
+select set_config('saloqo.keep_customer', '1', false);
+alter table customers disable trigger customers_safe_way;
+insert into customers (business_id, name, allergies, risk_flags) values (pg_temp.s('b'), 'Only Alert', null, '{allergy,patch_test}'), (pg_temp.s('b'), 'Old Note', 'Nuts', '{allergy}');
+alter table customers enable trigger customers_safe_way;
+select set_config('saloqo.keep_customer', '', false);
+select pg_temp.put('al', (select id::text from customers where name = 'Only Alert' and business_id = pg_temp.s('b'))), pg_temp.put('on', (select id::text from customers where name = 'Old Note' and business_id = pg_temp.s('b')));
+select pg_temp.as_user('b3');
+select throws_ok(format($$ select nothing_to_avoid('%s', '%s') $$, pg_temp.s('br'), pg_temp.s('al')), '42501', 'not_allowed', 'not for a barber');
+select pg_temp.as_user('c0');
+select throws_ok(format($$ select nothing_to_avoid('%s', '%s') $$, pg_temp.s('br2'), pg_temp.s('al')), 'P0002', 'not_found', 'not for another salon');
+select pg_temp.as_user('b2');
+select throws_ok(format($$ update customers set risk_flags = '{patch_test}' where id = '%s' $$, pg_temp.s('al')), '22023', 'avoid_first', 'the alert cannot just be taken off');
+select throws_ok(format($$ select nothing_to_avoid('%s', '%s') $$, pg_temp.s('br'), pg_temp.s('on')), '22023', 'avoid_first', 'an old text stays until a product is written');
+select lives_ok(format($$ select nothing_to_avoid('%s', '%s') $$, pg_temp.s('br'), pg_temp.s('al')), 'Nothing To Avoid');
+select lives_ok(format($$ select nothing_to_avoid('%s', '%s') $$, pg_temp.s('br'), pg_temp.s('al')), 'a second tap does no harm');
+select throws_ok(format($$ update customers set risk_flags = '{allergy,patch_test}' where id = '%s' $$, pg_temp.s('al')), '22023', 'allergies_closed', 'and the switch is closed again behind it');
+select pg_temp.as_admin();
+select is((select risk_flags::text || ' ' || coalesce(avoid_products, '-') from customers where id = pg_temp.s('al')), '{patch_test} -', 'only the old alert is gone');
+select is((select allergies || ' ' || risk_flags::text from customers where id = pg_temp.s('on')), 'Nuts {allergy}', 'the other customer is as before');
+select is((select count(*)::int from audit_log a join members m on m.id = a.actor_member_id where a.business_id = pg_temp.s('b') and a.summary = 'Nothing to avoid for Only Alert' and m.display_name = 'Dina'), 1, 'who did it is saved, once');
+select ok(not has_function_privilege('anon', 'public.nothing_to_avoid(uuid,uuid)', 'execute') and not has_function_privilege('anon', 'public.cancel_appointment(uuid,text,boolean,uuid,text)', 'execute')
+  and not has_function_privilege('anon', 'public.cancel_group(uuid,text,boolean,uuid,text)', 'execute') and not has_function_privilege('anon', 'public.cancel_series(uuid,text,text)', 'execute'), 'nothing for visitors');
+select * from finish();
+rollback;

@@ -75,6 +75,10 @@ export const AR_REPORTS: HelpTexts = {
         q: 'حذفت سجلًا بالخطأ.',
         a: 'لم يضِع شيء. ابحث عنه تحت [[compliance.removed]] في آخر السجل واضغط [[compliance.restore]].',
       },
+      {
+        q: 'هل يمكنني رفع نسخة من رخصتي؟',
+        a: 'لا. لا يحتفظ Saloqo بالنسخ ولا بالأرقام، بل بالتواريخ فقط. افتح [[more.rows.compliance]]، واضغط الرخصة تحت [[compliance.tabs.register]]، ثم [[compliance.addDetails]]، واختر [[compliance.fields.expires]] واضغط [[common.save]]. احتفظ بالورقة نفسها في محلك.',
+      },
     ],
     searchWords: [
       'رخصة',

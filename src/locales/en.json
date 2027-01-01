@@ -285,7 +285,7 @@
       "cash": "Cash",
       "card": "Card",
       "wallet": "Wallet",
-      "deposits": "Deposits Used"
+      "deposits": "Advance Payments Used"
     },
     "staffToday": "Staff Today",
     "staffLine": "{{services}} · {{sales}}",
@@ -390,14 +390,14 @@
       "waiting": "Waiting {{n}} · Longest {{time}}",
       "booked": "Booked {{n}}",
       "completed": "Completed {{n}}",
-      "deposits": "Deposits Held {{amount}}"
+      "deposits": "Advance Payments Held {{amount}}"
     },
     "badges": {
       "walk_in": "Walk-in",
       "preferred": "Preferred",
       "patch_test": "Patch Test Before Colour",
       "second_no_show": "2nd no-show",
-      "deposit": "Deposit held",
+      "deposit": "Paid in advance",
       "online": "Online",
       "imported": "Imported"
     },
@@ -426,8 +426,8 @@
       "walkIn": "{{name}} added to the queue",
       "noShow": "Marked {{name}} as no-show",
       "cancel": "Cancelled {{name}}",
-      "cancel_refund": "Cancelled {{name}}. Deposit refunded.",
-      "cancel_forfeit": "Cancelled {{name}}. Deposit kept.",
+      "cancel_refund": "Cancelled {{name}}. The advance payment goes back.",
+      "cancel_forfeit": "Cancelled {{name}}. The advance payment is kept.",
       "cancel_none": "Cancelled {{name}}",
       "undoNoShow": "{{name}} is back in the queue",
       "putBack": "{{name}} is back, as before Start",
@@ -438,8 +438,23 @@
     "addWalkIn": "Add Walk-in",
     "lateTime": "{{time}} late",
     "noServices": "No service picked",
-    "depositHeld": "Deposit {{amount}}",
-    "depositRule": "Deposit {{amount}}: refunded if cancelled {{hours}} h or more before, kept if later or no-show.",
+    "depositHeld": "Advance Payment {{amount}}",
+    "depositRule": "Advance payment {{amount}}: it goes back in full if the salon cancels, or if the customer cancels {{hours}} h or more before. It is kept if the customer cancels later or doesn’t come.",
+    "whoCancels": {
+      "title": "Who cancels?",
+      "customer": "The Customer",
+      "salon": "The Salon",
+      "money": {
+        "salon": "The customer gets the full {{amount}} back.",
+        "inTime": "In time: the customer gets {{amount}} back.",
+        "late": "Less than {{hours}} h before the visit: {{amount}} stays with the salon."
+      },
+      "how": "Give it back the way it was paid: {{method}}.",
+      "group": {
+        "salon": "When your salon cancels the whole group, the advance payment goes back in full.",
+        "customer": "When the whole group is cancelled {{hours}} h or more before, the advance payment goes back. Later, it stays with the salon."
+      }
+    },
     "cancelReason": "Reason For Cancelling",
     "confirmCancel": "Cancel Appointment",
     "sureCancelVisit": "Are you sure? This can't be undone. The visit stays in the list as cancelled, and no bill is made.",
@@ -456,8 +471,8 @@
     "date": "Date",
     "time": "Time",
     "noSlots": "No free times this day. Try another day.",
-    "deposit": "Deposit",
-    "depositAmount": "Deposit Amount (optional)",
+    "deposit": "Advance Payment",
+    "depositAmount": "Advance Payment (optional)",
     "notes": "Notes",
     "summaryLine": "{{minutes}} min · {{amount}}",
     "guestName": "Guest Name (optional)",
@@ -546,7 +561,7 @@
       "card": "Card",
       "wallet": "Wallet",
       "split": "Split",
-      "deposit": "Deposit",
+      "deposit": "Advance Payment",
       "gift_card": "Gift Card"
     },
     "subtotal": "Subtotal",
@@ -570,7 +585,7 @@
     "customPrice": "Price",
     "addToBasket": "Add To Basket",
     "splitRemaining": "Left to allocate: {{amount}}",
-    "depositApplied": "Deposit Used",
+    "depositApplied": "Advance Payment Used",
     "willUpdateStaff": "Saving updates expected cash, {{staff}}'s commission and stock ({{stock}}).",
     "noStock": "no products",
     "printReceipt": "Print Receipt",
@@ -726,6 +741,10 @@
       "yes": "Yes, Remove Old Note",
       "sure": "The old note can’t be brought back.",
       "removed": "Old note removed",
+      "alert": "Is there a product your team must not use for this customer? Write it here. If there is none, switch this alert off.",
+      "alertOff": "This alert is from before and is not used any more. Switch it off here.",
+      "nothing": "Nothing To Avoid",
+      "off": "Alert switched off",
       "list": "Old Allergy Notes: {{n}}"
     },
     "offers": {
@@ -959,7 +978,7 @@
       "features": {
         "queue": {
           "title": "Walk-ins And Bookings",
-          "body": "One live queue every phone sees within seconds, with deposits, no-shows and waiting-time alerts."
+          "body": "One live queue every phone sees within seconds, with advance payments, no-shows and waiting-time alerts."
         },
         "sale": {
           "title": "Quick Sale And Receipts",
@@ -1490,12 +1509,12 @@
     "time_required": "Pick a time.",
     "slot_taken": "That time was just booked. Pick another slot.",
     "room_required": "This service needs a room. Pick one.",
-    "deposit_method_required": "Choose how the deposit was paid.",
+    "deposit_method_required": "Choose how the advance payment was paid.",
     "invalid_status": "Someone already changed this. Pull down to refresh.",
     "visit_has_bill": "A bill was made for this visit. Refund the bill instead.",
     "visit_is_ready": "This pet is marked as ready or picked up. Take that back first.",
     "visit_is_done": "This home visit is marked as done. It can only be paid now.",
-    "visit_has_deposit": "This visit has a deposit. Put it back first, then cancel it as usual. Your deposit rule then decides about the money.",
+    "visit_has_deposit": "This visit has an advance payment. Put it back first, then cancel it as usual. Then you choose who cancels, and the money follows.",
     "reason_required": "Write a reason in words (at least 3 letters).",
     "lines_required": "Add at least one service.",
     "invalid_line": "One of the lines is not valid.",
@@ -1819,7 +1838,7 @@
     "taxInvoice": "Tax Invoice",
     "sale": "Sale",
     "vatIncluded": "{{tax}} included ({{rate}})",
-    "deposit": "Deposit Used",
+    "deposit": "Advance Payment Used",
     "total": "Total",
     "paid": "Paid",
     "refunded": "Refunded",
@@ -1959,7 +1978,9 @@
       "vatHint": "Checkout charges it and receipts show your {{taxId}}.",
       "waitTarget": "Wait Target (min)",
       "cutoff": "Free Cancel (hours before)",
-      "deposit": "Default Deposit",
+      "cutoffHint": "We suggest 24 hours.",
+      "deposit": "Default Advance Payment",
+      "depositHint": "We suggest at most 30% of the price.",
       "staffCanSell": "Staff can take payments",
       "blockStock": "Block Sales Without Stock",
       "blockStockHint": "When off, the sale goes through and shows a low-stock warning.",
@@ -1990,7 +2011,7 @@
       "save": "Change Country",
       "changed": "Country changed",
       "locked": "Set when the salon was created. It can no longer change, because money has been recorded (a sale, expense, purchase or opening cash).",
-      "hint": "This changes the currency, time zone and tax for every branch. Prices, salaries and deposits you have entered are converted roughly into the new currency — check them in Services, Inventory and Staff afterwards."
+      "hint": "This changes the currency, time zone and tax for every branch. Prices, salaries and advance payments you have entered are converted roughly into the new currency — check them in Services, Inventory and Staff afterwards."
     },
     "seller": {
       "title": "On Your Receipts And Invoices",
@@ -2094,7 +2115,7 @@
       "inventory": "Stock",
       "staff_advances": "Staff Advances",
       "supplier_payable": "Owed To Suppliers",
-      "deposits_held": "Deposits Held",
+      "deposits_held": "Advance Payments Held",
       "tips_payable": "Tips Owed To Staff",
       "salaries_payable": "Salaries Owed",
       "vat_payable": "{{tax}} owed",
@@ -2102,7 +2123,7 @@
       "owner_drawings": "Owner Drawings",
       "service_revenue": "Service Revenue",
       "product_revenue": "Product Revenue",
-      "other_income": "Other Income (kept deposits)",
+      "other_income": "Other Income (kept advance payments)",
       "consumables_used": "Products Used In Services",
       "cost_of_goods_sold": "Cost Of Products Sold",
       "salaries_expense": "Salaries",
@@ -2119,9 +2140,9 @@
     "sources": {
       "sale": "Sales",
       "refund": "Refunds",
-      "deposit": "Deposits Taken",
-      "deposit_refund": "Deposits Refunded",
-      "deposit_forfeit": "Deposits Kept",
+      "deposit": "Advance Payments Taken",
+      "deposit_refund": "Advance Payments Given Back",
+      "deposit_forfeit": "Advance Payments Kept",
       "opening_cash": "Opening Cash",
       "opening_stock": "Opening Stock",
       "brought_forward": "Brought Forward",
@@ -2138,7 +2159,7 @@
       "staff_advance_reversal": "Reversed Advances",
       "payroll": "Payroll",
       "payroll_payment": "Salaries Paid",
-      "deposit_forfeit_reversal": "Deposits Kept (undone)",
+      "deposit_forfeit_reversal": "Advance Payments Kept (undone)",
       "cash_added": "Cash Added",
       "stock_recost": "Stock Costed Again",
       "stock_difference": "Stock Differences",
@@ -2217,11 +2238,11 @@
       "cashAddedOwner": "Cash added from the owner",
       "openingCash": "Opening cash",
       "openingStock": "Opening stock",
-      "depositTaken": "Deposit taken",
-      "depositRefunded": "Deposit refunded",
-      "depositForfeited": "Deposit kept (no-show)",
-      "depositAboveBill": "Deposit above the bill",
-      "depositKeptUndone": "Deposit kept — no-show undone",
+      "depositTaken": "Advance payment taken",
+      "depositRefunded": "Advance payment given back",
+      "depositForfeited": "Advance payment kept",
+      "depositAboveBill": "Advance payment above the bill",
+      "depositKeptUndone": "Advance payment kept — no-show undone",
       "stockCount": "Stock count",
       "stockDifference": "Stock difference",
       "stockRecost": "Stock used below zero, costed again",
@@ -3338,9 +3359,9 @@
       "tax2Generic": "second tax",
       "revenueSub": "After refunds and discounts",
       "noShows": "No-shows",
-      "depositsKept": "Deposits Kept",
-      "depositsKeptSub": "{{count}} deposits kept",
-      "depositsKeptSub_one": "1 deposit kept",
+      "depositsKept": "Advance Payments Kept",
+      "depositsKeptSub": "{{count}} advance payments kept",
+      "depositsKeptSub_one": "1 advance payment kept",
       "taxTotal": "Tax Collected",
       "taxOffice": "Owed To {{office}}",
       "leaveDays": "Leave Days",
@@ -3408,8 +3429,8 @@
       "taxable": "Amount Without {{tax}}",
       "vat": "{{tax}}",
       "revenueNet": "Revenue After Refunds",
-      "deposit": "Deposit",
-      "depositStatus": "Deposit Status",
+      "deposit": "Advance Payment",
+      "depositStatus": "Advance Payment Status",
       "office": "Paid To",
       "tax": "Tax",
       "rate": "Rate",
@@ -3478,7 +3499,7 @@
     },
     "vsMonth": "{{pct}} vs {{month}}",
     "depositStatus": {
-      "none": "No Deposit",
+      "none": "No Advance Payment",
       "held": "Held",
       "applied": "Used For The Bill",
       "forfeited": "Kept",
@@ -5498,12 +5519,12 @@
     "row": {
       "calendar": "See The Day's Calendar And Queue",
       "addBookings": "Add, Move And Cancel Bookings And Walk-ins",
-      "noShowDeposit": "Mark No-shows, Take A Deposit",
+      "noShowDeposit": "Mark No-shows, Take An Advance Payment",
       "checkout": "Checkout And Take Payment",
       "discount": "Discount",
       "changePrice": "Change A Service Price At Checkout",
       "refund": "Refund Or Void A Saved Sale",
-      "refundDeposit": "Refund A Deposit",
+      "refundDeposit": "Give Back An Advance Payment",
       "receipts": "Receipts (print, WhatsApp)",
       "countDrawer": "Count The Drawer And Close The Day",
       "seeExpected": "See Expected Cash Before Counting",
@@ -5639,7 +5660,7 @@
     "count_one": "1 approval",
     "discount": "Discount {{pct}}",
     "refund": "Refund {{amount}}",
-    "depositRefund": "Deposit given back {{amount}}",
+    "depositRefund": "Advance payment given back {{amount}}",
     "clockOther": "Clocked in or out for someone else",
     "byPin": "Asked by {{asked}} · approved by {{approved}} with their PIN",
     "byReason": "By {{name}}, with a reason",
@@ -6515,13 +6536,13 @@
       "text": "Blocked from online booking: {{name}} ({{reason}})"
     },
     "flagDeposit": {
-      "text": "Deposit required: {{name}} ({{reason}})"
+      "text": "Advance payment required: {{name}} ({{reason}})"
     },
     "flagUnblocked": {
       "text": "No longer blocked from online booking: {{name}}"
     },
     "flagNoDeposit": {
-      "text": "Deposit no longer required: {{name}}"
+      "text": "Advance payment no longer required: {{name}}"
     },
     "wpsSent": {
       "text": "Marked a WPS transfer as sent"
@@ -6531,6 +6552,12 @@
     },
     "oldAllergyRemoved": {
       "text": "Removed the old allergy note of {{name}}"
+    },
+    "salonCancelled": {
+      "text": "The salon cancelled {{name}}: {{reason}}"
+    },
+    "nothingToAvoid": {
+      "text": "Nothing to avoid for {{name}}: old alert switched off"
     }
   },
   "ownerEmail": {
@@ -8028,7 +8055,7 @@
         "break": "During A Break",
         "staff": "Not Working Then"
       },
-      "cancelAsk": "Cancel the booking of {{name}}? A deposit is marked as given back."
+      "cancelAsk": "Cancel the booking of {{name}}? An advance payment goes back in full."
     },
     "share": {
       "short": "Share",
@@ -8182,7 +8209,7 @@
       "together": "Side By Side",
       "guest": "Guest's Pet",
       "chooseFirst": "Choose the pets and their services to see the free times.",
-      "oneDeposit": "One deposit for all the pets.",
+      "oneDeposit": "One advance payment for all the pets.",
       "reason": "Reason For Letting The Pet In"
     },
     "prices": {
@@ -9146,7 +9173,7 @@
     "same": "One person cannot serve two guests at the same time. Choose someone else, or One After The Other.",
     "pickFirst": "Give each guest a name and services to see the free times.",
     "noTimes": "No time fits everyone on this day. Try another day, or One After The Other.",
-    "oneDeposit": "One deposit for the whole group.",
+    "oneDeposit": "One advance payment for the whole group.",
     "count": "{{count}} guests",
     "count_one": "{{count}} guest",
     "badge": "Group",
@@ -9217,24 +9244,24 @@
   },
   "flags": {
     "title": "Booking Flags",
-    "deposit": "Deposit Required",
+    "deposit": "Advance Payment Required",
     "blocked": "Blocked From Online Booking",
     "blockedShort": "Blocked Online",
     "hint": {
-      "deposit": "Your team sees this when they book. Take a deposit before you keep the time.",
+      "deposit": "Your team sees this when they book. Take an advance payment before you keep the time.",
       "blocked": "The booking page asks them to call you instead. Your team can still book them, and bookings already made stay."
     },
     "set": {
-      "deposit": "Require A Deposit",
+      "deposit": "Require An Advance Payment",
       "blocked": "Block From Online Booking"
     },
     "noNumber": "This block can't work yet: the customer has no valid phone number. It starts as soon as you add one.",
     "reason": "Reason",
     "reasonHint": "Only the owner and managers see it.",
     "since": "Since {{date}}",
-    "suggest": "{{count}} bookings missed. You can require a deposit or block online booking.",
-    "suggest_one": "{{count}} booking missed. You can require a deposit or block online booking.",
-    "bookNote": "Deposit Required: take a deposit before you keep the time.",
+    "suggest": "{{count}} bookings missed. You can require an advance payment or block online booking.",
+    "suggest_one": "{{count}} booking missed. You can require an advance payment or block online booking.",
+    "bookNote": "Advance Payment Required: take it before you keep the time.",
     "saved": "Flag saved",
     "removed": "Flag removed",
     "reasons": {
@@ -9277,7 +9304,7 @@
     "reasonExample": "Example: Free correction of the last haircut",
     "reasonExample_pets": "Example: Free correction of the last grooming",
     "reason": "Reason",
-    "undoHint": "The no-show comes off the customer’s number. The visit is open again under “Not Closed”. A deposit that was kept is held again, dated today.",
+    "undoHint": "The no-show comes off the customer’s number. The visit is open again under “Not Closed”. An advance payment that was kept is held again, dated today.",
     "undone": "{{name}}: no-show undone"
   },
   "consoleLogin": {

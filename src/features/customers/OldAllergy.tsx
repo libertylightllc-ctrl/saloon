@@ -1,4 +1,5 @@
-/** An allergy text from before: the salon writes the product to avoid, then removes the old words itself (The Safe Way). */
+/** An allergy text from before: the salon writes the product to avoid, then removes the old words itself (The Safe Way).
+ *  The old alert alone, with no words: a product to avoid, or "Nothing To Avoid". */
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -12,7 +13,7 @@ import { supabase } from '@/lib/supabase';
 import { spacing } from '@/theme';
 import { Button, Card, FormError, Text, useToast } from '@/ui';
 
-export function OldAllergy({ customer }: { customer: { id: string; allergies: string | null; avoid_products: string | null } }) {
+export function OldAllergy({ customer }: { customer: { id: string; allergies: string | null; avoid_products: string | null; risk_flags: readonly string[] } }) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const toast = useToast();
@@ -29,7 +30,32 @@ export function OldAllergy({ customer }: { customer: { id: string; allergies: st
       return client.invalidateQueries({ queryKey: keys.customers(business.id) });
     },
   });
-  if (!customer.allergies) return null;
+  const nothing = useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.rpc('nothing_to_avoid', { p_branch: branch.id, p_customer: customer.id });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast(t('customers.oldAllergy.off'));
+      return client.invalidateQueries({ queryKey: keys.customers(business.id) });
+    },
+  });
+  const write = () => router.push({ pathname: '/customers/form', params: { id: customer.id } });
+  if (!customer.allergies) {
+    if (!customer.risk_flags.includes('allergy') || customer.avoid_products) return null;
+    // No products to avoid at salons in Qatar: there the alert can only be switched off.
+    const writes = business.country_code !== 'QA';
+    return (
+      <Card variant="tinted" style={styles.card} testID="old-alert">
+        <Text>{t(writes ? 'customers.oldAllergy.alert' : 'customers.oldAllergy.alertOff')}</Text>
+        <FormError error={nothing.error} />
+        <View style={styles.row}>
+          {writes ? <Button label={t('customers.oldAllergy.write')} size="md" onPress={write} testID="old-alert-write" /> : null}
+          <Button label={t('customers.oldAllergy.nothing')} size="md" variant="outline" loading={nothing.isPending} onPress={() => nothing.mutate()} testID="old-alert-nothing" />
+        </View>
+      </Card>
+    );
+  }
   return (
     <Card variant="tinted" style={styles.card} testID="old-allergy">
       {asking && customer.avoid_products ? (
@@ -48,7 +74,7 @@ export function OldAllergy({ customer }: { customer: { id: string; allergies: st
           <Button
             label={t('customers.oldAllergy.write')}
             size="md"
-            onPress={() => router.push({ pathname: '/customers/form', params: { id: customer.id } })}
+            onPress={write}
             testID="old-allergy-write"
           />
         ) : asking ? (

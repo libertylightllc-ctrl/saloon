@@ -60,5 +60,7 @@
  * 252 and 253 (The Safe Way, 2 Jan 2027): compliance, hygiene-log, payroll, customer-details and customer-flags say what changed
  * (only dates of papers, a tick for a WPS salary, products to avoid, a reason from the list); the others only share the
  * customer's page, Home or the import, and still hold.
+ * 254 (who cancels, 3 Jan 2027): queue says what happens to an advance payment when the salon cancels; customer-details says what
+ * to do with an allergy; "deposit" is "advance payment" everywhere; the others only share the queue or the customer's page.
  */
-export const HELP_REVIEWED_AT = 253;
+export const HELP_REVIEWED_AT = 254;

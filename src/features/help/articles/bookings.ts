@@ -124,7 +124,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           'Under [[queue.services]], tap one or more services. They are in groups, and a long list has a search box.',
           'Tap the staff member, or leave it on Any.',
           'Choose the [[queue.date]] and a free [[queue.time]].',
-          'If the customer paid a deposit, type it under [[queue.deposit]] and choose how it was paid.',
+          'If the customer paid in advance, type it under [[queue.deposit]] and choose how it was paid.',
           'Tap [[queue.book]]. You can then send the customer the time on WhatsApp.',
         ],
         problems: [
@@ -227,7 +227,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'I tapped [[queue.actions.start]] by mistake. What now?',
-            a: 'The owner or a manager taps the … button on that visit. [[queue.actions.putBack]] makes it as it was before Start. [[queue.actions.cancelVisit]] takes it off with a reason, and that can’t be undone. A visit with a deposit is put back first and then cancelled. Once a bill is made, only a refund is possible.',
+            a: 'The owner or a manager taps the … button on that visit. [[queue.actions.putBack]] makes it as it was before Start. [[queue.actions.cancelVisit]] takes it off with a reason, and that can’t be undone. A visit with an advance payment is put back first and then cancelled. Once a bill is made, only a refund is possible.',
           },
           {
             q: "Why can't I mark a no-show or cancel?",
@@ -259,7 +259,11 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'What is [[notClosed.heading]]?',
-            a: 'Visits from earlier days that nobody finished. For a booking tap [[notClosed.bill]], [[queue.actions.noShow]] or [[queue.actions.cancel]]. For a walk-in tap [[notClosed.bill]] or [[notClosed.left]]. The bill is dated today and also shows the day of the visit. The owner and managers can also tap [[notClosed.noBill]] and write a reason, unless the visit has a deposit. It counts on the day of the visit, and it is not a sale. Did the customer pay? Then always make the bill, or the money is missing from your sales and cash. The monthly report shows the owner how many visits were completed without a bill, and the history shows each reason. Saloqo never closes a visit or counts a no-show by itself.',
+            a: 'Visits from earlier days that nobody finished. For a booking tap [[notClosed.bill]], [[queue.actions.noShow]] or [[queue.actions.cancel]]. For a walk-in tap [[notClosed.bill]] or [[notClosed.left]]. The bill is dated today and also shows the day of the visit. The owner and managers can also tap [[notClosed.noBill]] and write a reason, unless the visit has an advance payment. It counts on the day of the visit, and it is not a sale. Did the customer pay? Then always make the bill, or the money is missing from your sales and cash. The monthly report shows the owner how many visits were completed without a bill, and the history shows each reason. Saloqo never closes a visit or counts a no-show by itself.',
+          },
+          {
+            q: 'My salon has to cancel. Does the customer get the advance payment back?',
+            a: 'Yes, always in full. Tap the … button on the visit, tap [[queue.actions.cancel]] and choose [[queue.whoCancels.salon]]. Then give the money back the way it was paid. If the customer cancels, your own free cancel hours in Branch Settings decide. We suggest 24 hours.',
           },
         ],
         searchWords: [

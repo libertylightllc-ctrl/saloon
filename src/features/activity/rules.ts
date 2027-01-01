@@ -244,6 +244,7 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'visitPutBack', en: 'Put back {name:guest}, started {at:dayTime}' },
   { key: 'startedVisitCancelled', en: 'Cancelled the started visit of {name:guest} ({at:dayTime}): {reason}' },
   { key: 'appointmentCancelled', en: 'Cancelled {name:guest}: {reason}' },
+  { key: 'salonCancelled', en: 'The salon cancelled {name:guest}: {reason}' },
 
   // Cash and the drawer
   { key: 'drawerFromBank', en: 'Added {amount} cash to the drawer from the bank' },
@@ -310,6 +311,7 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'wpsSent', en: 'Marked a WPS transfer as sent' },
   { key: 'wpsNotSent', en: 'Marked a WPS transfer as not sent' },
   { key: 'oldAllergyRemoved', en: 'Removed the old allergy note of {name}' },
+  { key: 'nothingToAvoid', en: 'Nothing to avoid for {name}' },
 
   // Attendance
   {

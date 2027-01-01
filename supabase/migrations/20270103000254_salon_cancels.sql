@@ -1,0 +1,154 @@
+-- Small update (owner, 1 January 2027): one file, before the new app. Today's app keeps working with it.
+--   1. "Who cancels?" When the salon cancels, the advance payment always goes back in full, at any time.
+--   2. New salons start with 24 hours for a free cancellation (our suggestion). Salons that are here keep their own number.
+--   3. "Nothing To Avoid": takes the old alert "Allergy" off a customer, only when there is no old allergy text.
+-- Nothing that is saved is changed or deleted.
+
+create or replace function pg_temp.patch(p_fn text, variadic p_edits text[]) returns void language plpgsql as $patch$
+declare
+  v_def text := pg_get_functiondef(p_fn::regprocedure);
+  v_times int;
+begin
+  for i in 1 .. array_length(p_edits, 1) by 2 loop
+    v_times := (length(v_def) - length(replace(v_def, p_edits[i], ''))) / length(p_edits[i]);
+    if v_times <> 1 then
+      raise exception 'patch: % has the text % times: %', p_fn, v_times, left(p_edits[i], 80);
+    end if;
+    v_def := replace(v_def, p_edits[i], p_edits[i + 1]);
+  end loop;
+  execute v_def;
+end;
+$patch$;
+
+-- ── 1. Who cancels ──────────────────────────────────────────────────────────────────────────────────────────────────
+-- Empty for visits cancelled before today, and by an app that is still open from before.
+alter table public.appointments add column cancelled_by text
+  constraint appointments_cancelled_by_check check (cancelled_by in ('customer', 'salon'));
+
+-- As before, with p_by. The rule of the salon counts only when the customer cancels.
+drop function public.cancel_appointment(uuid, text, boolean, uuid);
+create function public.cancel_appointment(p_id uuid, p_reason text, p_refund_deposit boolean default false,
+                                          p_approval uuid default null, p_by text default null) returns text
+language plpgsql security definer set search_path = public as $$
+declare
+  a appointments := public.appointment_for_update(p_id);
+  m members := public.require_can(a.branch_id, 'noShowOrCancel');
+  v_cutoff int := coalesce((public.branch_setting(a.branch_id, 'cancel_cutoff_hours', '12') #>> '{}')::int, 12);
+  v_outcome text := 'none';
+begin
+  if a.status not in ('booked', 'waiting') then
+    raise exception 'invalid_status' using errcode = '22023';
+  end if;
+  if p_by is not null and p_by not in ('customer', 'salon') then
+    raise exception 'invalid_input' using errcode = '22023';
+  end if;
+  if length(btrim(coalesce(p_reason, ''))) < 3 then
+    raise exception 'reason_required' using errcode = '22023';
+  end if;
+  a := public.keep_group_deposit(a);
+  update appointments set status = 'cancelled', cancel_reason = btrim(p_reason), cancelled_by = p_by, updated_at = now() where id = p_id;
+  if a.deposit_status = 'held' then
+    v_outcome := case when p_by = 'salon' or now() < a.scheduled_at - make_interval(hours => v_cutoff) or public.salon_changed_hours(a) then 'refund' else 'forfeit' end;
+    if v_outcome = 'forfeit' and coalesce(p_refund_deposit, false) then
+      perform public.give_deposit_back(a, m, p_reason, p_approval);
+      v_outcome := 'refund';
+    end if;
+    perform public.settle_deposit(a, m.id, v_outcome);
+  end if;
+  perform public.write_audit(a.business_id, a.branch_id, m.id, 'update', 'appointment', p_id,
+    case when p_by = 'salon' then 'The salon cancelled ' else 'Cancelled ' end || coalesce(a.customer_name, 'guest') || ': ' || btrim(p_reason));
+  return v_outcome;
+end;
+$$;
+
+-- A group of pets or people: the same answer for all of them.
+drop function public.cancel_group(uuid, text, boolean, uuid);
+create function public.cancel_group(p_group uuid, p_reason text, p_refund_deposit boolean default false, p_approval uuid default null,
+                                    p_by text default null) returns text
+language plpgsql security definer set search_path = public as $$
+declare
+  v_id uuid;
+  v_one text;
+  v_out text := 'none';
+  n int := 0;
+begin
+  for v_id in select id from appointments where group_id = p_group and status in ('booked', 'waiting') order by scheduled_at, id loop
+    v_one := public.cancel_appointment(v_id, p_reason, p_refund_deposit, p_approval, p_by);
+    v_out := case when v_one <> 'none' then v_one else v_out end;
+    n := n + 1;
+  end loop;
+  if n = 0 then
+    raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  return v_out;
+end;
+$$;
+
+-- This one and all after it.
+drop function public.cancel_series(uuid, text);
+create function public.cancel_series(p_id uuid, p_reason text, p_by text default null) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  a appointments := public.appointment_for_update(p_id);
+  v_id uuid;
+  v_one text;
+  v_out text := 'none';
+  n int := 0;
+begin
+  perform public.require_can(a.branch_id, 'noShowOrCancel');
+  if a.series_id is null then
+    raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  for v_id in select id from appointments where series_id = a.series_id and scheduled_at >= a.scheduled_at and status in ('booked', 'waiting')
+              order by scheduled_at, id loop
+    v_one := public.cancel_appointment(v_id, p_reason, p_by => p_by);
+    v_out := case when v_one <> 'none' then v_one else v_out end;
+    n := n + 1;
+    -- The team is told once, about the first one.
+    perform set_config('saloqo.quiet_alerts', 'on', true);
+  end loop;
+  perform set_config('saloqo.quiet_alerts', 'off', true);
+  if n = 0 then
+    raise exception 'invalid_status' using errcode = '22023';
+  end if;
+  return jsonb_build_object('cancelled', n, 'deposit', v_out);
+end;
+$$;
+
+-- The customer's own button on the private booking page (only in time, so the money goes back as before).
+select pg_temp.patch('public.public_booking_cancel(text)',
+  $o$cancel_reason = 'Cancelled online by the customer', updated_at = now()$o$,
+  $n$cancel_reason = 'Cancelled online by the customer', cancelled_by = 'customer', updated_at = now()$n$);
+
+-- ── 2. 24 hours for a new salon ─────────────────────────────────────────────────────────────────────────────────────
+select pg_temp.patch('public.create_business(jsonb)', $o$'cancel_cutoff_hours', 12$o$, $n$'cancel_cutoff_hours', 24$n$);
+
+-- ── 3. Nothing To Avoid ─────────────────────────────────────────────────────────────────────────────────────────────
+create function public.nothing_to_avoid(p_branch uuid, p_customer uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  m members := public.require_can(p_branch, 'manageCustomers');
+  c customers;
+  v_keep text := coalesce(current_setting('saloqo.keep_customer', true), '');
+begin
+  select * into c from customers where id = p_customer and business_id = m.business_id and merged_into is null and deleted_at is null for update;
+  if c.id is null then
+    raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  if nullif(btrim(c.allergies), '') is not null then
+    raise exception 'avoid_first' using errcode = '22023';   -- an old text stays until a product is written
+  end if;
+  if not ('allergy' = any (c.risk_flags)) then
+    return;   -- already off (two people tapped it)
+  end if;
+  perform set_config('saloqo.keep_customer', '1', true);
+  update customers set risk_flags = array_remove(risk_flags, 'allergy') where id = c.id;
+  perform set_config('saloqo.keep_customer', v_keep, true);
+  perform public.write_audit(m.business_id, p_branch, m.id, 'edit', 'customer', c.id, 'Nothing to avoid for ' || c.name);
+end;
+$$;
+
+revoke execute on function public.cancel_appointment(uuid, text, boolean, uuid, text), public.cancel_group(uuid, text, boolean, uuid, text),
+  public.cancel_series(uuid, text, text), public.nothing_to_avoid(uuid, uuid) from public, anon;
+grant execute on function public.cancel_appointment(uuid, text, boolean, uuid, text), public.cancel_group(uuid, text, boolean, uuid, text),
+  public.cancel_series(uuid, text, text), public.nothing_to_avoid(uuid, uuid) to authenticated;

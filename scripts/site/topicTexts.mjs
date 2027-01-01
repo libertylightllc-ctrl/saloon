@@ -30,7 +30,7 @@ export const TOPICS = [
       {
         h: 'The Right Price For The Size',
         p: 'Give each service its own price and minutes for small, medium, large and giant dogs, and an extra for a coat that takes more work. Your team, your booking page and your checkout all use the same price.',
-        ticks: ['Several pets of one family in one booking', 'Side by side, or one after the other', 'One deposit and one bill'],
+        ticks: ['Several pets of one family in one booking', 'Side by side, or one after the other', 'One advance payment and one bill'],
         shot: ['pets-booking', 'The free booking page of a pet grooming salon, with a service picked.'],
       },
       {
@@ -94,7 +94,7 @@ export const TOPICS = [
       ['clock', 'Attendance And Salaries', 'Clock-in, late arrivals, advances and monthly pay.', true],
       ['repeat', 'Stamp Card', 'Buy a number of cuts and the next one is free, on a private link.', true],
       ['userCheck', 'A Price For Each Barber', 'Your senior barber can cost more or take longer.', true],
-      ['shield', 'No-Show Flags', 'Ask a customer who misses bookings for a deposit.'],
+      ['shield', 'No-Show Flags', 'Ask a customer who misses bookings for an advance payment.'],
     ],
     faq: [
       ['Is It Good For A Shop With Only Walk-ins?', 'Yes. The queue works without any bookings. You can turn on the booking page later.'],

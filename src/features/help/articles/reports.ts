@@ -92,6 +92,10 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
             q: 'I deleted a record by mistake.',
             a: 'Nothing is lost. Find it under [[compliance.removed]] at the end of the register and tap [[compliance.restore]].',
           },
+          {
+            q: 'Can I upload a copy of my licence?',
+            a: 'No. Saloqo keeps no copies and no numbers, only the dates. Open [[more.rows.compliance]], tap the licence under [[compliance.tabs.register]], tap [[compliance.addDetails]], pick [[compliance.fields.expires]] and tap [[common.save]]. Keep the paper itself in your shop.',
+          },
         ],
         searchWords: [
           'licence',

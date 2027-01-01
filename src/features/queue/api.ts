@@ -11,6 +11,7 @@ import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
 import { useShowAtOnce } from './shownAtOnce';
+import type { CancelledBy } from './WhoCancels';
 
 export type Appointment = Omit<Tables<'appointments'>, 'pet_size' | 'pet_coat'> & {
   appointment_services: Pick<Tables<'appointment_services'>, 'id' | 'service_id' | 'name_snapshot' | 'price_minor' | 'duration_min'>[];
@@ -237,18 +238,21 @@ export function useAnswerBooking(branchId: string) {
 export type QueueAction = 'checkIn' | 'start' | 'noShow' | 'undoNoShow' | 'cancel' | 'putBack' | 'cancelStarted' | 'noBill';
 
 /** Check In and Start show at once and are put back when saving fails; the others show when they are saved. */
+/** by: who cancels. When it is the salon, the advance payment always goes back in full. */
+export type QueueInput = { action: QueueAction; id: string; reason?: string; group?: string; by?: CancelledBy };
+
 export function useQueueAction(branchId: string) {
   const invalidate = useInvalidateQueue(branchId);
   const show = useShowAtOnce(branchId);
   return useMutation({
-    onMutate: ({ action, id }: { action: QueueAction; id: string; reason?: string; group?: string }) =>
+    onMutate: ({ action, id }: QueueInput) =>
       action === 'checkIn' || action === 'start' ? show(id, action) : undefined,
-    mutationFn: async ({ action, id, reason, group }: { action: QueueAction; id: string; reason?: string; group?: string }) => {
+    mutationFn: async ({ action, id, reason, group, by }: QueueInput) => {
       const result =
         group && action === 'noShow'
           ? await supabase.rpc('group_no_show', { p_group: group })
           : group && action === 'cancel'
-            ? await supabase.rpc('cancel_group', { p_group: group, p_reason: reason ?? '' })
+            ? await supabase.rpc('cancel_group', { p_group: group, p_reason: reason ?? '', p_by: by })
             : action === 'checkIn'
           ? await supabase.rpc('check_in', { p_id: id })
           : action === 'start'
@@ -263,7 +267,7 @@ export function useQueueAction(branchId: string) {
                     ? await supabase.rpc('cancel_started_visit', { p_id: id, p_reason: reason ?? '' })
                     : action === 'noBill'
                       ? await supabase.rpc('complete_without_bill', { p_id: id, p_reason: reason ?? '' })
-                : await supabase.rpc('cancel_appointment', { p_id: id, p_reason: reason ?? '' });
+                : await supabase.rpc('cancel_appointment', { p_id: id, p_reason: reason ?? '', p_by: by });
       if (result.error) throw result.error;
       return result.data;
     },

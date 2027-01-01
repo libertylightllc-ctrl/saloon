@@ -79,6 +79,10 @@ export const HI_REPORTS: HelpTexts = {
         q: 'मैंने गलती से एक रिकॉर्ड हटा दिया।',
         a: 'कुछ नहीं खोया। रजिस्टर के आख़िर में [[compliance.removed]] में उसे ढूँढें और [[compliance.restore]] पर टैप करें।',
       },
+      {
+        q: 'क्या मैं अपने लाइसेंस की कॉपी अपलोड कर सकता हूँ?',
+        a: 'नहीं। Saloqo कॉपी या नंबर नहीं रखता, सिर्फ़ तारीखें। [[more.rows.compliance]] खोलें, [[compliance.tabs.register]] में लाइसेंस पर टैप करें, [[compliance.addDetails]] पर टैप करें, [[compliance.fields.expires]] चुनें और [[common.save]] पर टैप करें। काग़ज़ अपनी दुकान में रखें।',
+      },
     ],
     searchWords: [
       'लाइसेंस',

@@ -124,4 +124,7 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'کلر لگنے تک دوسرا گاہک لینا', id: 'free-time' },
   { q: 'پرانی بکنگز ابھی نظر آ رہی ہیں کیسے بند کروں', id: 'queue' },
   { q: 'کیلنڈر میں دوسرا اسٹائلسٹ دیکھنا', id: 'queue' },
+  { q: 'لائسنس کی کاپی اپ لوڈ کرنا', id: 'compliance' },
+  { q: 'گاہک کی الرجی لکھنا', id: 'customer-details' },
+  { q: 'سیلون منسوخ کرے تو پیشگی رقم واپس ملتی ہے', id: 'queue' },
 ];

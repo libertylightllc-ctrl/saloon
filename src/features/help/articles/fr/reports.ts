@@ -76,6 +76,10 @@ export const FR_REPORTS: HelpTexts = {
         q: 'J’ai supprimé un document par erreur.',
         a: 'Rien n’est perdu. Trouvez-le sous [[compliance.removed]] à la fin du registre et touchez [[compliance.restore]].',
       },
+      {
+        q: 'Puis-je envoyer une copie de ma licence ?',
+        a: 'Non. Saloqo ne garde ni copies ni numéros, seulement les dates. Ouvrez [[more.rows.compliance]], touchez la licence sous [[compliance.tabs.register]], touchez [[compliance.addDetails]], choisissez [[compliance.fields.expires]] et touchez [[common.save]]. Gardez le papier chez vous.',
+      },
     ],
     searchWords: [
       'licence',

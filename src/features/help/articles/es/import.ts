@@ -188,6 +188,14 @@ export const ES_IMPORT: HelpTexts = {
         q: '¿El cliente recibe un correo o una felicitación?',
         a: 'No. Saloqo solo guarda estos datos para ti.',
       },
+      {
+        q: '¿Puedo anotar las alergias de un cliente?',
+        a: 'Escribe solo el producto que hay que evitar, por ejemplo “tinte sin amoníaco”, no el motivo. Abre el cliente, toca [[common.edit]] y usa [[customers.fields.avoid]]. Tu equipo lo ve en la próxima visita. Las alergias de las mascotas siguen en la página de la mascota.',
+      },
+      {
+        q: '¿Por qué no veo la casilla de productos que evitar?',
+        a: 'En Catar esta casilla está desactivada. En los demás países la ven el dueño, los gerentes y la recepción al editar un cliente.',
+      },
     ],
     searchWords: ['cumpleaños', 'fecha de nacimiento', 'productos que evitar', 'alergia', 'etiqueta', 'cliente vip', 'correo del cliente'],
   },

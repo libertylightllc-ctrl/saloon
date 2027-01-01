@@ -439,7 +439,22 @@
     "lateTime": "{{time}} tarde",
     "noServices": "Sin servicio elegido",
     "depositHeld": "Anticipo {{amount}}",
-    "depositRule": "Anticipo {{amount}}: se devuelve si se cancela con {{hours}} h o más de antelación; se retiene si se cancela más tarde o si no se presenta.",
+    "depositRule": "Anticipo {{amount}}: se devuelve completo si cancela el salón, o si el cliente cancela con {{hours}} h o más de antelación. Se retiene si el cliente cancela más tarde o no se presenta.",
+    "whoCancels": {
+      "title": "¿Quién cancela?",
+      "customer": "El cliente",
+      "salon": "El salón",
+      "money": {
+        "salon": "El cliente recibe de vuelta los {{amount}} completos.",
+        "inTime": "A tiempo: el cliente recibe {{amount}} de vuelta.",
+        "late": "Menos de {{hours}} h antes de la visita: {{amount}} se quedan en el salón."
+      },
+      "how": "Devuélvelo como se pagó: {{method}}.",
+      "group": {
+        "salon": "Si tu salón cancela todo el grupo, el anticipo se devuelve completo.",
+        "customer": "Si todo el grupo se cancela con {{hours}} h o más de antelación, el anticipo se devuelve. Más tarde, se queda en el salón."
+      }
+    },
     "cancelReason": "Motivo de la cancelación",
     "confirmCancel": "Cancelar cita",
     "sureCancelVisit": "¿Seguro? No se puede deshacer. La visita queda en la lista como cancelada y no se crea ningún recibo.",
@@ -726,6 +741,10 @@
       "yes": "Sí, quitar la nota antigua",
       "sure": "La nota antigua no se puede recuperar.",
       "removed": "Nota antigua quitada",
+      "alert": "¿Hay algún producto que tu equipo no debe usar con este cliente? Escríbelo aquí. Si no lo hay, desactiva esta alerta.",
+      "alertOff": "Esta alerta es de antes y ya no se usa. Desactívala aquí.",
+      "nothing": "Nada que evitar",
+      "off": "Alerta desactivada",
       "list": "Notas de alergia antiguas: {{n}}"
     },
     "offers": {
@@ -1495,7 +1514,7 @@
     "visit_has_bill": "Ya se cobró esta visita. Haz un reembolso del recibo.",
     "visit_is_ready": "Esta mascota está marcada como lista o recogida. Deshaz eso primero.",
     "visit_is_done": "Esta visita a domicilio está terminada. Ahora solo se puede cobrar.",
-    "visit_has_deposit": "Esta visita tiene un anticipo. Primero deshaz el inicio y luego cancélala como siempre. Tu regla de anticipos decide qué pasa con el dinero.",
+    "visit_has_deposit": "Esta visita tiene un anticipo. Primero deshaz el inicio y luego cancélala como siempre. Entonces eliges quién cancela, y eso decide qué pasa con el dinero.",
     "reason_required": "Escribe un motivo con palabras (al menos 3 letras).",
     "lines_required": "Agrega al menos un servicio.",
     "invalid_line": "Una de las líneas no es válida.",
@@ -1959,7 +1978,9 @@
       "vatHint": "Al cobrar se aplica y los recibos muestran tu {{taxId}}.",
       "waitTarget": "Meta de espera (min)",
       "cutoff": "Cancelación gratis (horas antes)",
+      "cutoffHint": "Sugerimos 24 horas.",
       "deposit": "Anticipo predeterminado",
+      "depositHint": "Sugerimos como máximo el 30% del precio.",
       "staffCanSell": "El personal puede cobrar",
       "blockStock": "Bloquear ventas sin stock",
       "blockStockHint": "Si está desactivado, la venta se registra y muestra un aviso de poco stock.",
@@ -6533,6 +6554,12 @@
     },
     "oldAllergyRemoved": {
       "text": "Nota de alergia antigua de {{name}} quitada"
+    },
+    "salonCancelled": {
+      "text": "El salón canceló la cita de {{name}}: {{reason}}"
+    },
+    "nothingToAvoid": {
+      "text": "Nada que evitar con {{name}}: alerta antigua desactivada"
     }
   },
   "ownerEmail": {
@@ -8030,7 +8057,7 @@
         "break": "Durante un descanso",
         "staff": "No trabaja a esa hora"
       },
-      "cancelAsk": "¿Cancelar la reserva de {{name}}? El depósito queda como devuelto."
+      "cancelAsk": "¿Cancelar la reserva de {{name}}? Un anticipo se devuelve completo."
     },
     "share": {
       "short": "Compartir",
@@ -8184,7 +8211,7 @@
       "together": "A la vez",
       "guest": "Mascota sin ficha",
       "chooseFirst": "Elige las mascotas y sus servicios para ver las horas libres.",
-      "oneDeposit": "Un depósito para todas las mascotas.",
+      "oneDeposit": "Un anticipo para todas las mascotas.",
       "reason": "Motivo para dejar entrar a la mascota"
     },
     "prices": {
@@ -9279,7 +9306,7 @@
     "reasonExample": "Ejemplo: Corrección gratis del último corte",
     "reasonExample_pets": "Ejemplo: Corrección gratis de la última peluquería",
     "reason": "Motivo",
-    "undoHint": "La ausencia se quita del número del cliente. La visita vuelve a estar abierta en “Sin cerrar”. Un depósito que se quedó el salón vuelve a estar retenido, con fecha de hoy.",
+    "undoHint": "La ausencia se quita del número del cliente. La visita vuelve a estar abierta en “Sin cerrar”. Un anticipo que se quedó el salón vuelve a estar retenido, con fecha de hoy.",
     "undone": "{{name}}: ausencia deshecha"
   },
   "consoleLogin": {

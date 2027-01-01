@@ -64,8 +64,8 @@ export function useSaveRepeat(branchId: string) {
 export function useCancelSeries(branchId: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, reason }: { id: string; reason: string }) => {
-      const { data, error } = await supabase.rpc('cancel_series', { p_id: id, p_reason: reason });
+    mutationFn: async ({ id, reason, by }: { id: string; reason: string; by?: 'customer' | 'salon' }) => {
+      const { data, error } = await supabase.rpc('cancel_series', { p_id: id, p_reason: reason, p_by: by });
       if (error) throw error;
       return data as unknown as { cancelled: number; deposit: 'refund' | 'forfeit' | 'none' };
     },

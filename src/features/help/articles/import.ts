@@ -252,6 +252,14 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
             q: 'Does the customer get an email or a birthday message?',
             a: 'No. Saloqo only keeps these details for you.',
           },
+          {
+            q: 'Can I write down a customer\'s allergies?',
+            a: 'Write only the product to avoid, for example “no ammonia colour”, not the reason. Open the customer, tap [[common.edit]] and use [[customers.fields.avoid]]. Your team sees it at the next visit. For pets, allergies stay in the pet\'s own page.',
+          },
+          {
+            q: 'Why don\'t I see the box for products to avoid?',
+            a: 'In Qatar this box is off. Everywhere else the owner, managers and front desk see it when they edit a customer.',
+          },
         ],
         searchWords: ['birthday', 'date of birth', 'products to avoid', 'allergy', 'tag', 'label customers', 'vip', 'customer email'],
       },
