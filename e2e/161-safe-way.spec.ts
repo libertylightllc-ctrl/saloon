@@ -102,6 +102,8 @@ test('the alert is switched on by hand for somebody new, and taken off again', a
   await field(page, 'name').fill('Mira Demo');
   await id(page, 'risk-ask_products').click();
   await id(page, 'customer-save').click();
+  // The form has the same words: it must be closed first.
+  await expect(id(page, 'customer-save')).toHaveCount(0);
   await expect(text(page, 'Ask Which Products To Avoid')).toBeVisible();
   const { data } = await admin.from('customers').select('id, risk_flags').eq('business_id', owner.businessId).single().throwOnError();
   expect(data!.risk_flags).toEqual(['ask_products']);

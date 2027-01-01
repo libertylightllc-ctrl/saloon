@@ -143,7 +143,13 @@ test('only an old number: write it down; WPS shows last month and no percent whe
 
   // Last month's payroll, with nobody on WPS, then with one salary ticked.
   await admin.from('payroll_runs').update({ period: lastMonth() }).eq('business_id', owner.businessId).throwOnError();
-  await admin.from('payroll_lines').update({ wps_status: 'na' }).eq('business_id', owner.businessId).throwOnError();
+  const run = ok(await admin.from('payroll_runs').select('id').eq('business_id', owner.businessId).single())!;
+  const adam = ok(await admin.from('employees').select('id').eq('business_id', owner.businessId).eq('full_name', 'Adam').single())!;
+  await admin.from('payroll_lines').delete().eq('run_id', run.id).throwOnError();
+  await admin
+    .from('payroll_lines')
+    .insert({ run_id: run.id, business_id: owner.businessId, branch_id: owner.branchId, employee_id: adam.id, base_minor: 300_000, net_minor: 300_000, wps_status: 'na' })
+    .throwOnError();
   await page.goto('/compliance');
   await id(page, 'compliance-tab-wps').click();
   await expect(id(page, 'wps-none')).toHaveText('No salaries through WPS in this month');
