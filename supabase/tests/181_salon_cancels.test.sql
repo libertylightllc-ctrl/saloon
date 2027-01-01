@@ -105,6 +105,7 @@ select pg_temp.as_user('a0');
 select is(cancel_series(pg_temp.s('r1'), 'Moving shop', p_by => 'salon') ->> 'deposit', 'refund', 'all of them: the money goes back');
 select is((select count(*)::int from appointments where series_id = (select series_id from appointments where id = pg_temp.s('r1')) and cancelled_by = 'salon'), 3, 'and who cancelled is saved with each');
 
+select pg_temp.as_admin();
 -- Two paid in advance in the same row, both too late: one alert for each payment. Then the owner does it: no alert to themselves.
 create function pg_temp.again(p_key text, p_hour text) returns void language sql as $$
   select pg_temp.put(p_key, save_repeat(jsonb_build_object('branch_id', pg_temp.s('br'), 'customer_id', pg_temp.s('c'), 'service_ids', jsonb_build_array(pg_temp.s('svc')), 'employee_id', pg_temp.s('e'),

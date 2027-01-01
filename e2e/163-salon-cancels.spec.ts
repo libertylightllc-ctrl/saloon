@@ -96,12 +96,14 @@ test('the front desk cancels for the salon too late for a free cancellation: the
   for (const lang of shots ? LANGS : (['en'] as const)) {
     await speak(page, lang);
     await page.goto('/notifications');
+    await id(page, 'notifications-tab-other').click();
     await expect(row).toContainText('Lina Demo');
     await expect(row).toContainText('Dina Desk');
     await seen(page, `bell-${mode}-${lang}`);
   }
   await speak(page, 'en');
   await page.goto('/notifications');
+  await id(page, 'notifications-tab-other').click();
   await expect(row).toContainText('Advance payment given back: AED 20.00');
   await expect(row).toContainText('cancelled for the salon by Dina Desk');
   await page.goto('/accounts?tab=history');
