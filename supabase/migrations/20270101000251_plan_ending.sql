@@ -1,8 +1,16 @@
--- A reminder before a paid plan ends (owner, 1 Jan 2027). No table, column or saved record changes: one function.
+-- A reminder before a paid plan ends (owner, 1 Jan 2027). No table, column or saved record changes: one
+-- function, and who may read one kind of alert.
 -- Until now only the free time and the pilot had an alert before the end. A paid plan does not renew by itself, so its
 -- owner now gets one 14 days before its last day, 3 days before and on the day, from 9 in the morning of the salon.
 -- A plan that is already inside the 14 (or 3) days gets that alert at the next full run. Time paid ahead is already in
 -- paid_until, so a salon that paid for its next period gets none. The part for free time and pilots is as it was.
+-- The bell keeps alerts that are over for 30 days. Not this one: once the next period is paid, "your plan ends on" would be
+-- wrong, so it leaves the list. Nothing is deleted.
+alter policy "people read their own current notifications" on public.notifications using (
+  member_id in (select m.id from members m where m.user_id = (select auth.uid()) and m.active)
+  and (expires_at is null or expires_at > now()
+       or (type not in ('push_test', 'plan_ending') and created_at > now() - interval '30 days')));
+
 create or replace function public.notify_trials_ending(p_now timestamptz default now()) returns int
 language plpgsql security definer set search_path = public as $$
 declare
@@ -29,7 +37,7 @@ begin
   end loop;
 
   -- The owner paid again: the alert about the old last day is over.
-  update notifications x set expires_at = p_now
+  update notifications x set expires_at = least(p_now, now())
   from subscriptions s
   where x.type = 'plan_ending' and s.business_id = x.business_id and x.data ->> 'until' is distinct from s.paid_until::text
     and (x.expires_at is null or x.expires_at > p_now);
