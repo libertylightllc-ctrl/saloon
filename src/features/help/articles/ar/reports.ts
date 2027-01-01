@@ -79,6 +79,10 @@ export const AR_REPORTS: HelpTexts = {
         q: 'هل يمكنني رفع نسخة من رخصتي؟',
         a: 'لا. لا يحتفظ Saloqo بالنسخ ولا بالأرقام، بل بالتواريخ فقط. افتح [[more.rows.compliance]]، واضغط الرخصة تحت [[compliance.tabs.register]]، ثم [[compliance.addDetails]]، واختر [[compliance.fields.expires]] واضغط [[common.save]]. احتفظ بالورقة نفسها في محلك.',
       },
+      {
+        q: 'لماذا يظهر أنه لا توجد رواتب في نظام حماية الأجور؟',
+        a: 'تعرض [[compliance.tabs.wps]] الشهر الماضي، ثم هذا الشهر بعد اعتماد رواتبه. [[compliance.wps.none]] تعني أن رواتب ذلك الشهر لم تُعتمد بعد. يحسب Saloqo فقط من تُدفع رواتبهم عبر نظام حماية الأجور.',
+      },
     ],
     searchWords: [
       'رخصة',

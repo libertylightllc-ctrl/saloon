@@ -3063,7 +3063,8 @@
       "title": "WPS",
       "proven": "{{proven}} de {{required}} sueldos marcados como enviados",
       "target": "Meta: {{pct}}% antes del día 5",
-      "none": "Aún no hay ningún mes de nómina pagado."
+      "none": "Aún no hay sueldos",
+      "noneWps": "Ningún sueldo por WPS este mes"
     },
     "montaji": {
       "title": "Registro de productos en Montaji",
@@ -3091,10 +3092,23 @@
     "onlyDates": "Guarda los originales en tu local. Saloqo solo te avisa.",
     "old": {
       "title": "Ya no guardamos copias de papeles",
-      "body": "Copias y números antiguos aquí: {{n}}. Descárgalos antes del {{date}}, por favor. Tus fechas y avisos se quedan.",
-      "bodyNow": "Copias y números antiguos aquí: {{n}}. Descárgalos ahora, por favor. Tus fechas y avisos se quedan.",
+      "titleNumbers": "Ya no guardamos números de papeles",
+      "both": {
+        "by": "Copias y números antiguos aquí: {{n}}. Descarga las copias y anota los números antes del {{date}}, por favor. Tus fechas y avisos se quedan.",
+        "now": "Copias y números antiguos aquí: {{n}}. Descarga las copias y anota los números ahora, por favor. Tus fechas y avisos se quedan."
+      },
+      "copies": {
+        "by": "Copias antiguas aquí: {{n}}. Descárgalas antes del {{date}}, por favor. Tus fechas y avisos se quedan.",
+        "now": "Copias antiguas aquí: {{n}}. Descárgalas ahora, por favor. Tus fechas y avisos se quedan."
+      },
+      "numbers": {
+        "by": "Números antiguos aquí: {{n}}. Anótalos antes del {{date}}, por favor. Tus fechas y avisos se quedan.",
+        "now": "Números antiguos aquí: {{n}}. Anótalos ahora, por favor. Tus fechas y avisos se quedan."
+      },
       "see": "Ver mis copias antiguas",
+      "seeNumbers": "Ver mis números antiguos",
       "screen": "Copias antiguas",
+      "screenNumbers": "Números antiguos",
       "download": "Descargar",
       "none": "No hay copias antiguas aquí.",
       "number": "Número {{number}}",

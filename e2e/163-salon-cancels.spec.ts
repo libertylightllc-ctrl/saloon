@@ -4,7 +4,7 @@
  */
 import type { Page } from '@playwright/test';
 
-import { admin, createOwner, dubaiDate } from './support/api';
+import { admin, createOwner, createStaff, dubaiDate } from './support/api';
 import { inDatabase, oldAllergy } from './support/database';
 import { expect, test } from './support/fixtures';
 import { expectFits, ok } from './support/petSalon';
@@ -32,10 +32,11 @@ async function seen(page: Page, name: string, focus?: string) {
 }
 /** A booking paid in advance, moved to an hour from now: too late for the customer to cancel without losing the money. */
 async function late(s: Salon7, name: string, hour: string) {
+  const who = ok(await admin.from('customers').insert({ business_id: s.owner.businessId, name }).select('id').single())!;
   const visit = ok(
     await s.owner.client.rpc('create_appointment', {
       p: {
-        branch_id: s.owner.branchId, kind: 'booking', customer_name: name, service_ids: [s.serviceId], employee_id: s.adamId,
+        branch_id: s.owner.branchId, kind: 'booking', customer_id: who.id, service_ids: [s.serviceId], employee_id: s.adamId,
         scheduled_at: `${dubaiDate(1)}T${hour}:00+04:00`, deposit_minor: 2000, deposit_method: 'cash',
       },
     }),
@@ -113,6 +114,46 @@ test('Nothing To Avoid switches the old alert off; an old note still asks for a 
   await expect(id(page, 'old-alert-write')).toHaveCount(0);
 });
 
+/** The month before today in Dubai, as the payroll writes it. */
+const lastMonth = () => {
+  const [y, m] = dubaiDate(0).split('-').map(Number);
+  return m === 1 ? `${y! - 1}-12` : `${y}-${String(m! - 1).padStart(2, '0')}`;
+};
+const oldNumber = (o: { businessId: string; branchId: string }) =>
+  admin.from('compliance_documents').insert({ business_id: o.businessId, branch_id: o.branchId, doc_type: 'trade_licence', holder_type: 'company', number: 'CN-77', expires_on: dubaiDate(65) }).throwOnError();
+
+test('only an old number: write it down; WPS shows last month and no percent when nobody was paid', async ({ page, mode }) => {
+  const owner = await createOwner(mode);
+  await createStaff(owner, 'staff', { name: 'Adam' });
+  await oldNumber(owner);
+  // An old approved payroll is not "now".
+  ok(await owner.client.rpc('generate_payroll', { p_business: owner.businessId, p_period: dubaiDate(0).slice(0, 7) }));
+  await admin.from('payroll_runs').update({ status: 'approved', period: '2026-09' }).eq('business_id', owner.businessId).throwOnError();
+  await ownerOn(page, mode, owner.email, owner.password);
+  await page.goto('/compliance');
+  await expect(id(page, 'old-papers')).toContainText('Please write them down by');
+  await expect(id(page, 'old-papers')).not.toContainText('download');
+  await seen(page, `numbers-${mode}`);
+  await id(page, 'compliance-tab-wps').click();
+  await expect(id(page, 'wps-none')).toHaveText('No salaries yet');
+  await expect(id(page, 'wps-pct')).toHaveCount(0);
+  const [y, m] = lastMonth().split('-').map(Number);
+  await expect(id(page, 'wps-card')).toContainText(`${new Date(Date.UTC(y!, m! - 1, 1)).toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })} ${y}`);
+  await seen(page, `wps-${mode}`);
+
+  // Last month's payroll, with nobody on WPS, then with one salary ticked.
+  await admin.from('payroll_runs').update({ period: lastMonth() }).eq('business_id', owner.businessId).throwOnError();
+  await admin.from('payroll_lines').update({ wps_status: 'na' }).eq('business_id', owner.businessId).throwOnError();
+  await page.goto('/compliance');
+  await id(page, 'compliance-tab-wps').click();
+  await expect(id(page, 'wps-none')).toHaveText('No salaries through WPS in this month');
+  await admin.from('payroll_lines').update({ wps_status: 'proven' }).eq('business_id', owner.businessId).throwOnError();
+  await page.goto('/compliance');
+  await id(page, 'compliance-tab-wps').click();
+  await expect(id(page, 'wps-pct')).toContainText('100%');
+  await seen(page, `wps-sent-${mode}`);
+});
+
 for (const lang of LANGS) {
   test(`who cancels and Nothing To Avoid fit a phone: ${lang}`, async ({ page, mode }) => {
     test.setTimeout(180_000);
@@ -131,5 +172,12 @@ for (const lang of LANGS) {
     await page.goto('/settings/branch');
     await expect(field(page, 'cancel_cutoff_hours')).toHaveValue('24');
     await seen(page, `rules-${mode}-${lang}`, 'field-cancel_cutoff_hours');
+    await oldNumber(s.owner);
+    await page.goto('/compliance');
+    await expect(id(page, 'old-papers')).toBeVisible({ timeout: 30_000 });
+    await seen(page, `numbers-${mode}-${lang}`);
+    await id(page, 'compliance-tab-wps').click();
+    await expect(id(page, 'wps-none')).toBeVisible();
+    await seen(page, `wps-${mode}-${lang}`);
   });
 }

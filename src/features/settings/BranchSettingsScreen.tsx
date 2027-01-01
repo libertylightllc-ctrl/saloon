@@ -237,14 +237,8 @@ export function BranchSettingsScreen() {
 
         <View style={styles.section}>
           <SectionHeader title={t('branch.queue')} />
-          <View style={styles.pair}>
-            <View style={styles.flex}>
-              <FormTextField control={form.control} name="waiting_target_min" label={t('branch.fields.waitTarget')} keyboardType="number-pad" />
-            </View>
-            <View style={styles.flex}>
-              <FormTextField control={form.control} name="cancel_cutoff_hours" label={t('branch.fields.cutoff')} hint={t('branch.fields.cutoffHint')} keyboardType="number-pad" />
-            </View>
-          </View>
+          <FormTextField control={form.control} name="waiting_target_min" label={t('branch.fields.waitTarget')} keyboardType="number-pad" />
+          <FormTextField control={form.control} name="cancel_cutoff_hours" label={t('branch.fields.cutoff')} hint={t('branch.fields.cutoffHint')} keyboardType="number-pad" />
           <FormMoneyField control={form.control} name="default_deposit_minor" label={t('branch.fields.deposit')} hint={t('branch.fields.depositHint')} />
           <FormTextField
             control={form.control}
@@ -287,6 +281,4 @@ const styles = StyleSheet.create({
   body: { gap: spacing['2xl'] },
   section: { gap: spacing.md },
   // Inputs line up even when one label takes two lines.
-  pair: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md },
-  flex: { flex: 1 },
 });

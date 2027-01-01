@@ -2,6 +2,7 @@
 --   1. "Who cancels?" When the salon cancels, the advance payment always goes back in full, at any time.
 --   2. New salons start with 24 hours for a free cancellation (our suggestion). Salons that are here keep their own number.
 --   3. "Nothing To Avoid": takes the old alert "Allergy" off a customer, only when there is no old allergy text.
+--   4. WPS in Compliance shows last month (or this one), not the newest old payroll.
 -- Nothing that is saved is changed or deleted.
 
 create or replace function pg_temp.patch(p_fn text, variadic p_edits text[]) returns void language plpgsql as $patch$
@@ -152,3 +153,30 @@ revoke execute on function public.cancel_appointment(uuid, text, boolean, uuid, 
   public.cancel_series(uuid, text, text), public.nothing_to_avoid(uuid, uuid) from public, anon;
 grant execute on function public.cancel_appointment(uuid, text, boolean, uuid, text), public.cancel_group(uuid, text, boolean, uuid, text),
   public.cancel_series(uuid, text, text), public.nothing_to_avoid(uuid, uuid) to authenticated;
+
+-- ── 4. WPS: the right month ─────────────────────────────────────────────────────────────────────────────────────────
+-- It showed the newest approved payroll, however old. Salaries are paid after the month, so the page is about last month; once
+-- this month's payroll is approved, about this one. Without a payroll for it there is nothing to count.
+create or replace function public.wps_status(p_business uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  v_today date;
+  v_period text;
+  v_run uuid;
+begin
+  if not public.has_role(p_business, array['owner', 'accountant']::member_role[]) then
+    raise exception 'not_allowed' using errcode = '42501';
+  end if;
+  select (now() at time zone timezone)::date into v_today from businesses where id = p_business;
+  select period, id into v_period, v_run from payroll_runs
+  where business_id = p_business and status <> 'generated'
+    and period in (to_char(v_today, 'YYYY-MM'), to_char(v_today - interval '1 month', 'YYYY-MM'))
+  order by period desc limit 1;
+  return jsonb_build_object(
+    'period', coalesce(v_period, to_char(v_today - interval '1 month', 'YYYY-MM')),
+    'salaries', (select count(*) from payroll_lines where run_id = v_run),
+    'required', (select count(*) from payroll_lines where run_id = v_run and wps_status <> 'na'),
+    'proven', (select count(*) from payroll_lines where run_id = v_run and wps_status = 'proven'),
+    'target_pct', 85);
+end;
+$$;

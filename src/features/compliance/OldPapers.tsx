@@ -14,6 +14,7 @@ import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Button, Card, FormError, HeaderBand, ListRow, QueryState, Screen, Text } from '@/ui';
 
+import { oldKind } from './kinds';
 import { useDocName } from './labels';
 
 export interface OldPaper {
@@ -49,13 +50,14 @@ export function OldPapersCard({ style }: { style?: StyleProp<ViewStyle> }) {
   // No day is set: nothing was announced (before the last file is live, or after a way back).
   if (!old?.papers.length || !old.until) return null;
   const n = old.papers.length;
+  const kind = oldKind(old.papers);
   const open = old.until >= new Date().toISOString().slice(0, 10);
   return (
     <Card variant="tinted" style={[styles.card, style]} testID="old-papers">
-      <Text variant="h4">{t('compliance.old.title')}</Text>
-      <Text>{open ? t('compliance.old.body', { n, date: dates.day(old.until, 'd MMMM yyyy') }) : t('compliance.old.bodyNow', { n })}</Text>
+      <Text variant="h4">{t(kind === 'numbers' ? 'compliance.old.titleNumbers' : 'compliance.old.title')}</Text>
+      <Text>{open ? t(`compliance.old.${kind}.by`, { n, date: dates.day(old.until, 'd MMMM yyyy') }) : t(`compliance.old.${kind}.now`, { n })}</Text>
       <View style={styles.row}>
-        <Button label={t('compliance.old.see')} icon="download" size="md" onPress={() => router.push('/old-papers')} testID="old-papers-open" />
+        <Button label={t(kind === 'numbers' ? 'compliance.old.seeNumbers' : 'compliance.old.see')} icon={kind === 'numbers' ? undefined : 'download'} size="md" onPress={() => router.push('/old-papers')} testID="old-papers-open" />
       </View>
     </Card>
   );
@@ -74,7 +76,7 @@ export function OldPapersScreen() {
     },
   });
   return (
-    <Screen header={<HeaderBand title={t('compliance.old.screen')} onBack />}>
+    <Screen header={<HeaderBand title={t(old.data?.papers.length && oldKind(old.data.papers) === 'numbers' ? 'compliance.old.screenNumbers' : 'compliance.old.screen')} onBack />}>
       <QueryState query={old} isEmpty={(o) => o.papers.length === 0} empty={<Text color="textSecondary">{t('compliance.old.none')}</Text>}>
         {(o) => (
           <View style={styles.list}>

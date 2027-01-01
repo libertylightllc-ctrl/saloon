@@ -155,7 +155,12 @@ test('papers: only dates; the owner sees and downloads the old copies, nobody el
   const opened = page.waitForEvent('popup').catch(() => null);
   const asked = page.waitForResponse((r) => r.url().includes('/storage/v1/object/sign/documents/'));
   await id(page, 'old-paper-download').click();
-  expect((await asked).ok()).toBe(true);
+  const answer = await asked;
+  expect(answer.ok()).toBe(true);
+  // The link really gives the saved file, as a download.
+  const signed = ((await answer.json()) as { signedURL: string }).signedURL;
+  const file = await page.request.get(new URL(`/storage/v1${signed}`, answer.url()).toString());
+  expect([file.status(), (await file.body()).toString('base64')]).toEqual([200, '/9j/4AAQSkZJRg==']);
   await Promise.race([opened, page.waitForTimeout(2_000)]);
   await page.goto('/compliance');
   await page.locator('[data-testid^="doc-trade_licence-"]').filter({ visible: true }).first().click();

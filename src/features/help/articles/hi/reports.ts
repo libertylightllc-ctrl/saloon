@@ -83,6 +83,10 @@ export const HI_REPORTS: HelpTexts = {
         q: 'क्या मैं अपने लाइसेंस की कॉपी अपलोड कर सकता हूँ?',
         a: 'नहीं। Saloqo कॉपी या नंबर नहीं रखता, सिर्फ़ तारीखें। [[more.rows.compliance]] खोलें, [[compliance.tabs.register]] में लाइसेंस पर टैप करें, [[compliance.addDetails]] पर टैप करें, [[compliance.fields.expires]] चुनें और [[common.save]] पर टैप करें। काग़ज़ अपनी दुकान में रखें।',
       },
+      {
+        q: 'WPS में वेतन क्यों नहीं दिखता?',
+        a: '[[compliance.tabs.wps]] पिछला महीना दिखाता है, और इस महीने का पेरोल मंज़ूर करने के बाद यह महीना। [[compliance.wps.none]] का मतलब है कि वह पेरोल अभी मंज़ूर नहीं हुआ। Saloqo सिर्फ़ उन्हें गिनता है जिनका वेतन WPS से जाता है।',
+      },
     ],
     searchWords: [
       'लाइसेंस',

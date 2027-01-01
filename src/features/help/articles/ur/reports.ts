@@ -83,6 +83,10 @@ export const UR_REPORTS: HelpTexts = {
         q: 'کیا میں اپنے لائسنس کی کاپی اپ لوڈ کر سکتا ہوں؟',
         a: 'نہیں۔ Saloqo کاپی یا نمبر نہیں رکھتا، صرف تاریخیں۔ [[more.rows.compliance]] کھولیں، [[compliance.tabs.register]] میں لائسنس پر ٹیپ کریں، [[compliance.addDetails]] پر ٹیپ کریں، [[compliance.fields.expires]] چنیں اور [[common.save]] پر ٹیپ کریں۔ کاغذ اپنی دکان میں رکھیں۔',
       },
+      {
+        q: 'WPS میں تنخواہ کیوں نظر نہیں آتی؟',
+        a: '[[compliance.tabs.wps]] پچھلا مہینہ دکھاتا ہے، اور اس مہینے کا پے رول منظور کرنے کے بعد یہ مہینہ۔ [[compliance.wps.none]] کا مطلب ہے کہ وہ پے رول ابھی منظور نہیں ہوا۔ Saloqo صرف انہیں گنتا ہے جن کی تنخواہ WPS سے جاتی ہے۔',
+      },
     ],
     searchWords: [
       'لائسنس',

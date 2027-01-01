@@ -9,8 +9,9 @@ import { spacing } from '@/theme';
 import { Card, KpiCard, KpiGrid, ListRow, QueryState, SectionHeader, StatusPill, Text } from '@/ui';
 
 import { useWpsStatus } from './api';
+import { wpsNone } from './kinds';
 
-/** WPS: share of salaries proven for the latest paid month. Montaji: registration numbers of products used. */
+/** WPS: share of salaries proven for last month (or this one, once its payroll is approved). Montaji: registration numbers of products used. */
 export function WpsMontajiTab() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -23,18 +24,22 @@ export function WpsMontajiTab() {
       <SectionHeader title={t('compliance.wps.title')} />
       <QueryState query={wps}>
         {(w) => {
-          const pct = w.required ? Math.round((100 * w.proven) / w.required) : 100;
+          const pct = w.required ? Math.round((100 * w.proven) / w.required) : null;
+          const month = w.period ? dates.day(`${w.period}-01`, 'MMMM yyyy') : '';
           return (
-            <Card variant="outlined" style={styles.card}>
-              {w.period ? (
+            <Card variant="outlined" style={styles.card} testID="wps-card">
+              {pct === null ? (
+                <>
+                  {month ? <Text variant="bodyStrong">{month}</Text> : null}
+                  <Text color="textSecondary" testID="wps-none">{t(wpsNone(w))}</Text>
+                </>
+              ) : (
                 <>
                   <KpiGrid>
-                    <KpiCard icon="shield" label={dates.day(`${w.period}-01`, 'MMMM yyyy')} value={`${pct}%`} sub={t('compliance.wps.proven', { proven: w.proven, required: w.required })} testID="wps-pct" />
+                    <KpiCard icon="shield" label={month} value={`${pct}%`} sub={t('compliance.wps.proven', { proven: w.proven, required: w.required })} testID="wps-pct" />
                   </KpiGrid>
                   <StatusPill status={pct >= w.target_pct ? 'valid' : 'due_soon'} label={t('compliance.wps.target', { pct: w.target_pct })} />
                 </>
-              ) : (
-                <Text color="textSecondary">{t('compliance.wps.none')}</Text>
               )}
             </Card>
           );

@@ -3063,7 +3063,8 @@
       "title": "WPS",
       "proven": "{{proven}} salaires cochés comme envoyés sur {{required}}",
       "target": "Objectif {{pct}} % d’ici le 5",
-      "none": "Aucun mois de paie payé pour l’instant."
+      "none": "Pas encore de salaires",
+      "noneWps": "Aucun salaire par WPS ce mois-ci"
     },
     "montaji": {
       "title": "Enregistrement des produits Montaji",
@@ -3091,10 +3092,23 @@
     "onlyDates": "Gardez les originaux chez vous. Saloqo vous les rappelle seulement.",
     "old": {
       "title": "Nous ne gardons plus de copies de papiers",
-      "body": "Anciennes copies et anciens numéros ici : {{n}}. Téléchargez-les avant le {{date}}, s’il vous plaît. Vos dates et vos rappels restent.",
-      "bodyNow": "Anciennes copies et anciens numéros ici : {{n}}. Téléchargez-les maintenant, s’il vous plaît. Vos dates et vos rappels restent.",
+      "titleNumbers": "Nous ne gardons plus les numéros des papiers",
+      "both": {
+        "by": "Anciennes copies et anciens numéros ici : {{n}}. Téléchargez les copies et notez les numéros avant le {{date}}, s’il vous plaît. Vos dates et vos rappels restent.",
+        "now": "Anciennes copies et anciens numéros ici : {{n}}. Téléchargez les copies et notez les numéros maintenant, s’il vous plaît. Vos dates et vos rappels restent."
+      },
+      "copies": {
+        "by": "Anciennes copies ici : {{n}}. Téléchargez-les avant le {{date}}, s’il vous plaît. Vos dates et vos rappels restent.",
+        "now": "Anciennes copies ici : {{n}}. Téléchargez-les maintenant, s’il vous plaît. Vos dates et vos rappels restent."
+      },
+      "numbers": {
+        "by": "Anciens numéros ici : {{n}}. Notez-les avant le {{date}}, s’il vous plaît. Vos dates et vos rappels restent.",
+        "now": "Anciens numéros ici : {{n}}. Notez-les maintenant, s’il vous plaît. Vos dates et vos rappels restent."
+      },
       "see": "Voir mes anciennes copies",
+      "seeNumbers": "Voir mes anciens numéros",
       "screen": "Anciennes copies",
+      "screenNumbers": "Anciens numéros",
       "download": "Télécharger",
       "none": "Aucune ancienne copie ici.",
       "number": "Numéro {{number}}",

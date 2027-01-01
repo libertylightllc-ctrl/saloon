@@ -3063,7 +3063,8 @@
       "title": "WPS",
       "proven": "{{proven}} de {{required}} salários marcados como enviados",
       "target": "Meta de {{pct}}% até o dia 5",
-      "none": "Nenhum mês de folha pago ainda."
+      "none": "Ainda não há salários",
+      "noneWps": "Nenhum salário pelo WPS neste mês"
     },
     "montaji": {
       "title": "Registro de produtos Montaji",
@@ -3091,10 +3092,23 @@
     "onlyDates": "Guarde os originais na sua loja. O Saloqo só avisa você.",
     "old": {
       "title": "Não guardamos mais cópias de papéis",
-      "body": "Cópias e números antigos aqui: {{n}}. Baixe-os até {{date}}, por favor. Suas datas e lembretes ficam.",
-      "bodyNow": "Cópias e números antigos aqui: {{n}}. Baixe-os agora, por favor. Suas datas e lembretes ficam.",
+      "titleNumbers": "Não guardamos mais números de papéis",
+      "both": {
+        "by": "Cópias e números antigos aqui: {{n}}. Baixe as cópias e anote os números até {{date}}, por favor. Suas datas e lembretes ficam.",
+        "now": "Cópias e números antigos aqui: {{n}}. Baixe as cópias e anote os números agora, por favor. Suas datas e lembretes ficam."
+      },
+      "copies": {
+        "by": "Cópias antigas aqui: {{n}}. Baixe-as até {{date}}, por favor. Suas datas e lembretes ficam.",
+        "now": "Cópias antigas aqui: {{n}}. Baixe-as agora, por favor. Suas datas e lembretes ficam."
+      },
+      "numbers": {
+        "by": "Números antigos aqui: {{n}}. Anote-os até {{date}}, por favor. Suas datas e lembretes ficam.",
+        "now": "Números antigos aqui: {{n}}. Anote-os agora, por favor. Suas datas e lembretes ficam."
+      },
       "see": "Ver minhas cópias antigas",
+      "seeNumbers": "Ver meus números antigos",
       "screen": "Cópias antigas",
+      "screenNumbers": "Números antigos",
       "download": "Baixar",
       "none": "Não há cópias antigas aqui.",
       "number": "Número {{number}}",

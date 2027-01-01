@@ -12,6 +12,7 @@ import { spacing, useTheme } from '@/theme';
 import { Button, Card, FormError, QueryState, StatusPill, Text } from '@/ui';
 
 import { hygieneDone, useCompliance, useHygieneLogs, useWpsStatus } from './api';
+import { wpsNone } from './kinds';
 import { DOC_STATUS, useDocName } from './labels';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -51,7 +52,7 @@ export function BinderTab() {
         <h2>${esc(t('compliance.hygiene.history'))}</h2>
         <table>${(hygiene.data ?? []).slice(0, 7).map((l) => `<tr>${cell(dates.day(l.business_date, 'EEE d MMM'))}${cell(l.members?.display_name ?? '')}${cell(`${hygieneDone(l).n}/${hygieneDone(l).total}`)}</tr>`).join('') || `<tr>${cell(t('compliance.hygiene.none'))}</tr>`}</table>
         ${uae ? `<h2>${esc(t('compliance.wps.title'))}</h2>
-        <div>${wps.data?.period ? esc(t('compliance.wps.proven', { proven: wps.data.proven, required: wps.data.required })) : esc(t('compliance.wps.none'))}</div>
+        <div>${wps.data ? `${wps.data.period ? `${esc(dates.day(`${wps.data.period}-01`, 'MMMM yyyy'))} · ` : ''}${esc(wps.data.required ? t('compliance.wps.proven', { proven: wps.data.proven, required: wps.data.required }) : t(wpsNone(wps.data)))}` : ''}</div>
         <h2>${esc(t('compliance.montaji.title'))}</h2>
         <table>${(items.data ?? []).filter((i) => i.active && i.kind !== 'tool').map((i) => `<tr>${cell(i.name)}${cell(i.montaji_reg_no ?? t('compliance.montaji.missing'))}</tr>`).join('')}</table>` : ''}
       </body></html>`;

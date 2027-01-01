@@ -80,6 +80,10 @@ export const FR_REPORTS: HelpTexts = {
         q: 'Puis-je envoyer une copie de ma licence ?',
         a: 'Non. Saloqo ne garde ni copies ni numéros, seulement les dates. Ouvrez [[more.rows.compliance]], touchez la licence sous [[compliance.tabs.register]], touchez [[compliance.addDetails]], choisissez [[compliance.fields.expires]] et touchez [[common.save]]. Gardez le papier chez vous.',
       },
+      {
+        q: 'Pourquoi WPS n’affiche-t-il aucun salaire ?',
+        a: '[[compliance.tabs.wps]] montre le mois dernier, puis ce mois-ci dès que vous approuvez sa paie. [[compliance.wps.none]] veut dire que cette paie n’est pas encore approuvée. Saloqo ne compte que les personnes payées par WPS.',
+      },
     ],
     searchWords: [
       'licence',

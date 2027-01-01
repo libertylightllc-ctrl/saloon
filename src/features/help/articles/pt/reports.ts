@@ -80,6 +80,10 @@ export const PT_REPORTS: HelpTexts = {
         q: 'Posso enviar uma cópia do meu alvará?',
         a: 'Não. O Saloqo não guarda cópias nem números, só as datas. Abra [[more.rows.compliance]], toque no alvará em [[compliance.tabs.register]], toque em [[compliance.addDetails]], escolha [[compliance.fields.expires]] e toque em [[common.save]]. Guarde o papel na sua loja.',
       },
+      {
+        q: 'Por que o WPS diz que não há salários?',
+        a: '[[compliance.tabs.wps]] mostra o mês passado, e este mês depois que você aprova a folha. [[compliance.wps.none]] quer dizer que essa folha ainda não foi aprovada. O Saloqo conta só quem recebe pelo WPS.',
+      },
     ],
     searchWords: [
       'alvara',

@@ -120,5 +120,37 @@ select is((select allergies || ' ' || risk_flags::text from customers where id =
 select is((select count(*)::int from audit_log a join members m on m.id = a.actor_member_id where a.business_id = pg_temp.s('b') and a.summary = 'Nothing to avoid for Only Alert' and m.display_name = 'Dina'), 1, 'who did it is saved, once');
 select ok(not has_function_privilege('anon', 'public.nothing_to_avoid(uuid,uuid)', 'execute') and not has_function_privilege('anon', 'public.cancel_appointment(uuid,text,boolean,uuid,text)', 'execute')
   and not has_function_privilege('anon', 'public.cancel_group(uuid,text,boolean,uuid,text)', 'execute') and not has_function_privilege('anon', 'public.cancel_series(uuid,text,text)', 'execute'), 'nothing for visitors');
+
+-- ── WPS: the right month ────────────────────────────────────────────────────────────────────────────────────────────
+create function pg_temp.month(n int) returns text language sql as $$ select to_char(branch_today(pg_temp.s('br')) - make_interval(months => n), 'YYYY-MM') $$;
+create function pg_temp.wps() returns text language sql as $$
+  select concat_ws(' ', w ->> 'period', w ->> 'salaries', w ->> 'required', w ->> 'proven') from wps_status(pg_temp.s('b')) w $$;
+create function pg_temp.pay(p_key text, p_months int, p_status text, p_wps text) returns void language plpgsql as $$
+declare v uuid;
+begin
+  insert into payroll_runs (business_id, period, status) values (pg_temp.s('b'), pg_temp.month(p_months), p_status) returning id into v;
+  insert into payroll_lines (run_id, business_id, branch_id, employee_id, base_minor, net_minor, wps_status) values (v, pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('e'), 300000, 300000, p_wps);
+  perform pg_temp.put(p_key, v::text);
+end $$;
+select pg_temp.as_user('a0');
+select is(pg_temp.wps(), pg_temp.month(1) || ' 0 0 0', 'no payroll at all: last month, nothing to count');
+select pg_temp.as_admin(); select pg_temp.pay('old', 4, 'approved', 'proven');
+select pg_temp.as_user('a0');
+select is(pg_temp.wps(), pg_temp.month(1) || ' 0 0 0', 'an old payroll is not shown as now');
+select pg_temp.as_admin(); select pg_temp.pay('last', 1, 'generated', 'na');
+select pg_temp.as_user('a0');
+select is(pg_temp.wps(), pg_temp.month(1) || ' 0 0 0', 'a payroll that is not approved does not count');
+select pg_temp.as_admin(); update payroll_runs set status = 'approved' where id = pg_temp.s('last');
+select pg_temp.as_user('a0');
+select is(pg_temp.wps(), pg_temp.month(1) || ' 1 0 0', 'last month approved, nobody on WPS');
+select pg_temp.as_admin(); update payroll_lines set wps_status = 'proven' where run_id = pg_temp.s('last'); select pg_temp.pay('now', 0, 'generated', 'required');
+select pg_temp.as_user('a0');
+select is(pg_temp.wps(), pg_temp.month(1) || ' 1 1 1', 'one salary ticked; this month not approved yet');
+select pg_temp.as_admin(); update payroll_runs set status = 'paid' where id = pg_temp.s('now');
+select pg_temp.as_user('a0');
+select is(pg_temp.wps(), pg_temp.month(0) || ' 1 1 0', 'this month, once it is approved');
+select pg_temp.as_user('b2');
+select throws_ok(format($$ select wps_status('%s') $$, pg_temp.s('b')), '42501', 'not_allowed', 'not for the front desk');
+select pg_temp.as_admin();
 select * from finish();
 rollback;

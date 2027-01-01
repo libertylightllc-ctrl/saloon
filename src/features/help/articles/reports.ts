@@ -96,6 +96,10 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
             q: 'Can I upload a copy of my licence?',
             a: 'No. Saloqo keeps no copies and no numbers, only the dates. Open [[more.rows.compliance]], tap the licence under [[compliance.tabs.register]], tap [[compliance.addDetails]], pick [[compliance.fields.expires]] and tap [[common.save]]. Keep the paper itself in your shop.',
           },
+          {
+            q: 'Why does WPS say there are no salaries?',
+            a: '[[compliance.tabs.wps]] shows last month, and this month once you approve its payroll. [[compliance.wps.none]] means that payroll is not approved yet. Saloqo counts only people who are paid through WPS.',
+          },
         ],
         searchWords: [
           'licence',

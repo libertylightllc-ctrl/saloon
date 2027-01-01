@@ -81,6 +81,10 @@ export const ES_REPORTS: HelpTexts = {
         q: '¿Puedo subir una copia de mi licencia?',
         a: 'No. Saloqo no guarda copias ni números, solo las fechas. Abre [[more.rows.compliance]], toca la licencia en [[compliance.tabs.register]], toca [[compliance.addDetails]], elige [[compliance.fields.expires]] y toca [[common.save]]. Guarda el papel en tu local.',
       },
+      {
+        q: '¿Por qué WPS dice que no hay sueldos?',
+        a: '[[compliance.tabs.wps]] muestra el mes pasado, y este mes cuando apruebas su nómina. [[compliance.wps.none]] significa que esa nómina aún no está aprobada. Saloqo cuenta solo a quienes cobran por WPS.',
+      },
     ],
     searchWords: [
       'licencia',

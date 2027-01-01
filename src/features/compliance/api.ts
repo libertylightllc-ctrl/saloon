@@ -109,6 +109,15 @@ export function useHygieneLogs(branchId: string) {
   });
 }
 
+export interface WpsStatus {
+  period: string | null;
+  /** Salaries in that month's payroll; `required` of them go through WPS. Missing before migration 254. */
+  salaries?: number;
+  required: number;
+  proven: number;
+  target_pct: number;
+}
+
 export function useWpsStatus(businessId: string, enabled: boolean) {
   return useQuery({
     enabled,
@@ -116,7 +125,7 @@ export function useWpsStatus(businessId: string, enabled: boolean) {
     queryFn: async () => {
       const { data, error } = await supabase.rpc('wps_status', { p_business: businessId });
       if (error) throw error;
-      return data as unknown as { period: string | null; required: number; proven: number; target_pct: number };
+      return data as unknown as WpsStatus;
     },
   });
 }

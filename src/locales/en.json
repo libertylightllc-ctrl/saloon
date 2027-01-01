@@ -3062,7 +3062,8 @@
       "title": "WPS",
       "proven": "{{proven}} of {{required}} salaries ticked as sent",
       "target": "Target {{pct}}% By Day 5",
-      "none": "No paid payroll month yet."
+      "none": "No salaries yet",
+      "noneWps": "No salaries through WPS in this month"
     },
     "montaji": {
       "title": "Montaji Product Registration",
@@ -3090,10 +3091,23 @@
     "onlyDates": "Keep the originals in your shop. Saloqo only reminds you.",
     "old": {
       "title": "We No Longer Keep Copies Of Papers",
-      "body": "Old copies and numbers here: {{n}}. Please download them by {{date}}. Your dates and reminders stay.",
-      "bodyNow": "Old copies and numbers here: {{n}}. Please download them now. Your dates and reminders stay.",
+      "titleNumbers": "We No Longer Keep Numbers Of Papers",
+      "both": {
+        "by": "Old copies and numbers here: {{n}}. Please download the copies and write down the numbers by {{date}}. Your dates and reminders stay.",
+        "now": "Old copies and numbers here: {{n}}. Please download the copies and write down the numbers now. Your dates and reminders stay."
+      },
+      "copies": {
+        "by": "Old copies here: {{n}}. Please download them by {{date}}. Your dates and reminders stay.",
+        "now": "Old copies here: {{n}}. Please download them now. Your dates and reminders stay."
+      },
+      "numbers": {
+        "by": "Old numbers here: {{n}}. Please write them down by {{date}}. Your dates and reminders stay.",
+        "now": "Old numbers here: {{n}}. Please write them down now. Your dates and reminders stay."
+      },
       "see": "See My Old Copies",
+      "seeNumbers": "See My Old Numbers",
       "screen": "Old Copies",
+      "screenNumbers": "Old Numbers",
       "download": "Download",
       "none": "No old copies here.",
       "number": "Number {{number}}",
