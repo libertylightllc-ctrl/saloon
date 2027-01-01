@@ -7,12 +7,13 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { keys } from '@/features/live/useLiveSync';
+import { labelled } from '@/lib/punctuation';
 import { supabase } from '@/lib/supabase';
 import { spacing } from '@/theme';
 import { Button, Card, FormError, Text, useToast } from '@/ui';
 
 export function OldAllergy({ customer }: { customer: { id: string; allergies: string | null; avoid_products: string | null } }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const toast = useToast();
   const client = useQueryClient();
@@ -31,7 +32,16 @@ export function OldAllergy({ customer }: { customer: { id: string; allergies: st
   if (!customer.allergies) return null;
   return (
     <Card variant="tinted" style={styles.card} testID="old-allergy">
-      <Text>{t(asking ? 'customers.oldAllergy.sure' : 'customers.oldAllergy.body')}</Text>
+      {asking && customer.avoid_products ? (
+        <>
+          <Text weight="semibold" testID="old-allergy-old">{labelled(t('customers.oldAllergy.title'), customer.allergies, i18n.language)}</Text>
+          <Text weight="semibold" testID="old-allergy-new">{labelled(t('customers.fields.avoid'), customer.avoid_products, i18n.language)}</Text>
+          <Text variant="h4">{t('customers.oldAllergy.covers')}</Text>
+          <Text>{t('customers.oldAllergy.sure')}</Text>
+        </>
+      ) : (
+        <Text>{t('customers.oldAllergy.body')}</Text>
+      )}
       <FormError error={remove.error} />
       <View style={styles.row}>
         {!customer.avoid_products ? (
@@ -43,7 +53,7 @@ export function OldAllergy({ customer }: { customer: { id: string; allergies: st
           />
         ) : asking ? (
           <>
-            <Button label={t('customers.oldAllergy.remove')} size="md" loading={remove.isPending} onPress={() => remove.mutate()} testID="old-allergy-sure" />
+            <Button label={t('customers.oldAllergy.yes')} size="md" loading={remove.isPending} onPress={() => remove.mutate()} testID="old-allergy-sure" />
             <Button label={t('common.cancel')} size="md" variant="ghost" onPress={() => setAsking(false)} />
           </>
         ) : (

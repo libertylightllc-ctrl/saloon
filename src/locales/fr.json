@@ -722,7 +722,9 @@
       "body": "Votre équipe la voit encore. Écrivez le produit à éviter, puis supprimez l’ancienne note.",
       "write": "Écrire le produit à éviter",
       "remove": "Supprimer l’ancienne note",
-      "sure": "Supprimer l’ancienne note ? Elle ne pourra pas être récupérée.",
+      "covers": "Cela couvre-t-il l’ancienne note ?",
+      "yes": "Oui, supprimer l’ancienne note",
+      "sure": "L’ancienne note ne pourra pas être récupérée.",
       "removed": "Ancienne note supprimée",
       "list": "Anciennes notes d’allergie : {{n}}"
     },

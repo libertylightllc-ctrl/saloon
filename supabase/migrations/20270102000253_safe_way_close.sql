@@ -25,7 +25,7 @@ begin
 end;
 $patch$;
 
--- ── 1. No new health text about a person ────────────────────────────────────────────────────────────────────────────
+-- ── 1. No new health text about a person, and no old warning lost ────────────────────────────────────────────────────────────────
 create function public.customer_no_health() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
@@ -35,6 +35,14 @@ begin
   if (nullif(btrim(new.allergies), '') is not null and (tg_op = 'INSERT' or new.allergies is distinct from old.allergies))
      or ('allergy' = any (new.risk_flags) and (tg_op = 'INSERT' or not 'allergy' = any (old.risk_flags))) then
     raise exception 'allergies_closed' using errcode = '22023';
+  end if;
+  -- An old note, or its alert alone, goes only when a product to avoid is written: also from an app that was still open, or a
+  -- direct change. A customer deleted on request takes everything along. Qatar writes no products, so nothing waits there.
+  if tg_op = 'UPDATE' and nullif(btrim(new.avoid_products), '') is null and new.deleted_at is null
+     and ((old.allergies is not null and nullif(btrim(new.allergies), '') is null)
+          or ('allergy' = any (old.risk_flags) and not coalesce('allergy' = any (new.risk_flags), false)))
+     and (select country_code from businesses where id = new.business_id) is distinct from 'QA' then
+    raise exception 'avoid_first' using errcode = '22023';
   end if;
   return new;
 end;
@@ -47,6 +55,13 @@ revoke execute on function public.customer_no_health() from public, anon, authen
 select pg_temp.patch('public.import_customer(public.imports,uuid,integer,jsonb)',
   $o$  v_allergies text := case when v_country <> 'QA' then nullif(btrim(coalesce(r ->> 'allergies', '')), '') end;$o$,
   $n$  v_allergies text;   -- never from a file any more$n$);
+
+-- Undo of an import leaves an old allergy note, and its alert, where they are.
+select pg_temp.patch('public.import_undo(uuid)',
+  $o$      risk_flags = case when md5(allergies) = f.filled ->> 'allergies' and f.filled @> '{"flag": true}'
+                        then array_remove(risk_flags, 'allergy') else risk_flags end,
+      allergies = case when md5(allergies) = f.filled ->> 'allergies' then null else allergies end,
+$o$, '');
 
 -- ── 2. Marks on customers: a reason from the list ───────────────────────────────────────────────────────────────────
 -- "not valid": a text written before today stays; every new one is checked.

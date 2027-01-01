@@ -30,7 +30,7 @@ import { phoneVerdict, usePhoneOwners, type PhoneOwner } from './phoneCheck';
 import { PhoneTaken } from './PhoneTaken';
 
 /** The number is checked for the salon's country (F1). */
-const schemaFor = (country: string) =>
+const schemaFor = (country: string, avoidMax = 300) =>
   z.object({
     name: z.string().trim().min(1, 'validation.required').max(80),
     phone: z
@@ -41,7 +41,7 @@ const schemaFor = (country: string) =>
     notes: z.string().trim().max(500),
     email: z.string().trim().max(254).refine((v) => !v || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), 'validation.email'),
     birthday: z.object({ day: z.string(), month: z.string() }).refine((v) => birthdayDate(v) !== undefined, 'validation.birthday'),
-    avoid: z.string().trim().max(300),
+    avoid: z.string().trim().max(avoidMax),
     tags: z.string().refine((v) => tagsOk(tagsOf(v)), 'validation.tags'),
     risk_flags: z.array(z.string()),
     marketing_opt_in: z.boolean(),
@@ -62,7 +62,8 @@ export function CustomerFormScreen() {
   const existing = useCustomer(business.id, id);
   const save = useSaveCustomer(business.id);
   const form = useForm<Values>({
-    resolver: zodResolver(schemaFor(business.country_code)),
+    // 300 letters for typing; a text that two joined customers brought together may stay longer.
+    resolver: zodResolver(schemaFor(business.country_code, Math.max(300, existing.data?.customer?.avoid_products?.length ?? 0))),
     defaultValues: {
       name: '',
       phone: '',
@@ -182,7 +183,7 @@ export function CustomerFormScreen() {
       />
       <FormTextField control={form.control} name="email" label={t('customers.fields.email')} keyboardType="email-address" autoCapitalize="none" autoComplete="off" />
       <BirthdayField control={form.control} />
-      {avoids ? <FormTextField control={form.control} name="avoid" label={t('customers.fields.avoid')} hint={t('customers.fields.avoidHint')} /> : null}
+      {avoids ? <FormTextField control={form.control} name="avoid" multiline={(loaded?.avoid_products?.length ?? 0) > 40} label={t('customers.fields.avoid')} hint={t('customers.fields.avoidHint')} /> : null}
       <FormTextField control={form.control} name="tags" label={t('customers.fields.tags')} hint={t('customers.fields.tagsHint', { context: mode })} />
       <FormTextField
         control={form.control}

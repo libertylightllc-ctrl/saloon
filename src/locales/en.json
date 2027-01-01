@@ -722,7 +722,9 @@
       "body": "Your team still sees this. Write the product to avoid, then remove the old note.",
       "write": "Write Product To Avoid",
       "remove": "Remove Old Note",
-      "sure": "Remove the old note? It can’t be brought back.",
+      "covers": "Does this cover the old note?",
+      "yes": "Yes, Remove Old Note",
+      "sure": "The old note can’t be brought back.",
       "removed": "Old note removed",
       "list": "Old Allergy Notes: {{n}}"
     },

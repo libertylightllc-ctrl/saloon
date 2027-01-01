@@ -80,6 +80,11 @@ select throws_ok($$ update customers set risk_flags = '{allergy}' where id = pg_
 select throws_ok($$ update customers set allergies = 'Nuts and more' where id = pg_temp.s('old') $$, '22023', 'allergies_closed', 'an old text cannot grow');
 select lives_ok($$ update customers set notes = 'Window seat', risk_flags = '{allergy,patch_test}' where id = pg_temp.s('old') $$, 'the rest of that customer can still be saved');
 select is(pg_temp.c('old'), '- | Nuts | {allergy,patch_test}', 'and the old warning stays');
+select throws_ok($$ update customers set allergies = null where id = pg_temp.s('old') $$, '22023', 'avoid_first', 'nobody empties it, also not from an old open app');
+select throws_ok($$ update customers set allergies = '  ' where id = pg_temp.s('old') $$, '22023', 'avoid_first', 'nor with spaces');
+select throws_ok($$ update customers set risk_flags = '{patch_test}' where id = pg_temp.s('old') $$, '22023', 'avoid_first', 'nor switches its alert off');
+select throws_ok($$ update customers set risk_flags = '{}' where id = pg_temp.s('alert') $$, '22023', 'avoid_first', 'nor an alert without a text');
+select is(pg_temp.c('old') || ' / ' || pg_temp.c('alert'), '- | Nuts | {allergy,patch_test} / - | - | {allergy}', 'both still warn');
 select throws_ok($$ select remove_old_allergy(pg_temp.s('br'), pg_temp.s('old')) $$, '22023', 'avoid_first', 'it goes only after a product is written');
 select lives_ok($$ update customers set avoid_products = '  No ammonia colour ' where id = pg_temp.s('old') $$, 'the front desk writes the product');
 select is(pg_temp.c('old'), 'No ammonia colour | Nuts | {allergy,patch_test}', 'tidied; the old note still warns');
@@ -89,7 +94,7 @@ select lives_ok($$ update customers set risk_flags = '{ask_products}' where id =
 select lives_ok($$ update customers set avoid_products = 'No bleach' where id in (pg_temp.s('plain'), pg_temp.s('alert')) $$, 'the product is written');
 select is(pg_temp.c('plain'), 'No bleach | - | {}', 'nobody has to ask any more');
 select is(pg_temp.c('alert'), 'No bleach | - | {}', 'also where only the old alert was on');
-select throws_ok($$ update customers set avoid_products = repeat('x', 301) where id = pg_temp.s('plain') $$, '23514', null, 'a short one');
+select throws_ok($$ update customers set avoid_products = repeat('x', 301) where id = pg_temp.s('plain') $$, '22023', 'too_long', 'typed: 300 letters at most');
 select is(client_card(pg_temp.s('br'), pg_temp.s('plain')) -> 'customer' ->> 'avoid_products', 'No bleach', 'on the customer''s card');
 select pg_temp.as_user('b3');
 select throws_ok($$ select remove_old_allergy(pg_temp.s('br'), pg_temp.s('old')) $$, '42501', null, 'a stylist removes no note');
@@ -102,6 +107,26 @@ update businesses set country_code = 'QA' where id = pg_temp.s('b2');
 select pg_temp.as_user('c0');
 insert into customers (business_id, name) values (pg_temp.s('b2'), 'Doha');
 select throws_ok($$ update customers set avoid_products = 'No bleach' where name = 'Doha' $$, '22023', 'allergies_not_kept', 'not kept in Qatar');
+
+-- Two long texts into one: nothing is cut, and the long text can be kept, shortened, but not typed longer.
+select set_config('saloqo.keep_customer', '1', false);
+insert into customers (business_id, name, allergies, risk_flags, avoid_products)
+values (pg_temp.s('b'), 'Long One', 'A' || repeat('a', 298) || 'Z', '{allergy}', 'B' || repeat('b', 298) || 'Y'),
+       (pg_temp.s('b'), 'Long Two', 'C' || repeat('c', 298) || 'X', '{allergy}', 'D' || repeat('d', 298) || 'W'),
+       (pg_temp.s('b'), 'Gone Note', 'Latex', '{allergy}', null);
+select set_config('saloqo.keep_customer', '', false);
+select pg_temp.put('l1', (select id::text from customers where name = 'Long One')), pg_temp.put('l2', (select id::text from customers where name = 'Long Two')),
+       pg_temp.put('gone', (select id::text from customers where name = 'Gone Note'));
+select pg_temp.as_user('a0');
+select lives_ok($$ select merge_customers(pg_temp.s('br'), pg_temp.s('l1'), pg_temp.s('l2')) $$, 'two customers with long texts become one');
+select is((select length(avoid_products) || ' ' || right(avoid_products, 1) || ' ' || length(allergies) || ' ' || right(allergies, 1) from customers where id = pg_temp.s('l1')),
+  '602 W 602 X', 'every letter of both warnings is there');
+select lives_ok($$ update customers set notes = 'Tea', avoid_products = avoid_products where id = pg_temp.s('l1') $$, 'that customer can still be saved');
+select throws_ok($$ update customers set avoid_products = avoid_products || '!' where id = pg_temp.s('l1') $$, '22023', 'too_long', 'but nobody types it longer');
+select lives_ok($$ update customers set avoid_products = 'No ammonia' where id = pg_temp.s('l1') $$, 'shorter is fine');
+select lives_ok($$ select delete_customer(pg_temp.s('br'), pg_temp.s('gone'), 'Asked for it') $$, 'a customer with an old note can be deleted on request');
+select is(pg_temp.c('gone'), '- | - | {}', 'and the old note goes along');
+select pg_temp.as_admin();
 
 -- ── 2. A birthday is a day and a month ──────────────────────────────────────────────────────────────────────────────
 select pg_temp.as_user('b2');
@@ -172,6 +197,23 @@ select is((select string_agg((x ->> 'kind') || ' ' || coalesce(x ->> 'number', '
   'hygiene - day.jpg, paper CN-1 lic.jpg, wps - pay.pdf', 'the owner sees every old copy, once, and only their own');
 select is((select count(*)::int from storage.objects where bucket_id = 'documents'), 3, 'and can open them');
 select throws_ok($$ insert into storage.objects (bucket_id, name, owner) values ('documents', pg_temp.g('b') || '/compliance/new.jpg', auth.uid()) $$, '42501', null, 'no new copy goes in');
+update storage.objects set metadata = '{"size":1}'::jsonb where name = pg_temp.g('b') || '/compliance/lic.jpg';
+update storage.objects set name = pg_temp.g('b') || '/compliance/other.jpg' where name = pg_temp.g('b') || '/compliance/lic.jpg';
+select is((select count(*)::int from storage.objects where name = pg_temp.g('b') || '/compliance/lic.jpg' and metadata is null), 1, 'an old copy is not replaced or renamed');
+-- Everything else a salon uploads still goes in.
+select lives_ok(format($$ insert into storage.objects (bucket_id, name, owner) values ('%s', '%s/%s', auth.uid()) $$, x.bucket, pg_temp.g('b'), x.path), x.what || ' still go in')
+from (values ('receipts', 'expenses/a.jpg', 'expense photos'), ('receipts', 'bills/a.jpg', 'supplier bills'), ('receipts', 'deliveries/a.jpg', 'delivery photos'),
+             ('logos', 'logo.jpg', 'a logo'), ('logos', 'cover-a.jpg', 'a cover')) x(bucket, path, what);
+-- A customer's own copy of their data, and the salon's own file.
+select pg_temp.as_admin();
+insert into platform_admins (user_id) values ('00000000-0000-0000-0000-0000002510c0');
+update customers set avoid_products = 'No bleach', marketing_opt_in = true where id = pg_temp.s('l1');
+select pg_temp.as_user('a0');
+select is((select to_jsonb(c) ->> 'avoid_products' || ' ' || (to_jsonb(c) ->> 'offers_yes_on') from (select * from customers where id = pg_temp.s('l1')) c), 'No bleach ' || pg_temp.today(), 'the salon''s export has the product and the day of the yes');
+select pg_temp.as_user('c0');
+select is((select x -> 'customer' -> 0 ->> 'avoid_products' || ' ' || (x -> 'customer' -> 0 ->> 'offers_yes_on') from admin_person_export(pg_temp.s('b'), 'customer', pg_temp.s('l1'), 'Asked for a copy') x),
+  'No bleach ' || pg_temp.today(), 'and so has the copy a customer asks for');
+select lives_ok($$ select admin_person_erase(pg_temp.s('b'), 'customer', pg_temp.s('l1'), 'Asked for it', 'DELETE') $$, 'and the Console can delete that customer');
 select pg_temp.as_admin();
 select is((select papers_until from platform_settings where id), (now() at time zone 'Asia/Dubai')::date + 30, '30 days from the day it went live');
 select * from finish();

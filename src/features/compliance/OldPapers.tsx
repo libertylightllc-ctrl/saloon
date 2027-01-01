@@ -46,13 +46,14 @@ export function OldPapersCard({ style }: { style?: StyleProp<ViewStyle> }) {
   const dates = useDates();
   const router = useRouter();
   const old = useOldPapers().data;
-  if (!old?.papers.length) return null;
+  // No day is set: nothing was announced (before the last file is live, or after a way back).
+  if (!old?.papers.length || !old.until) return null;
   const n = old.papers.length;
-  const open = old.until !== null && old.until >= new Date().toISOString().slice(0, 10);
+  const open = old.until >= new Date().toISOString().slice(0, 10);
   return (
     <Card variant="tinted" style={[styles.card, style]} testID="old-papers">
       <Text variant="h4">{t('compliance.old.title')}</Text>
-      <Text>{open ? t('compliance.old.body', { n, date: dates.day(old.until!, 'd MMMM yyyy') }) : t('compliance.old.bodyNow', { n })}</Text>
+      <Text>{open ? t('compliance.old.body', { n, date: dates.day(old.until, 'd MMMM yyyy') }) : t('compliance.old.bodyNow', { n })}</Text>
       <View style={styles.row}>
         <Button label={t('compliance.old.see')} icon="download" size="md" onPress={() => router.push('/old-papers')} testID="old-papers-open" />
       </View>

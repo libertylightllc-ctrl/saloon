@@ -69,6 +69,10 @@ test('an old allergy note warns until the salon writes the product and removes i
   await expect(id(page, 'customer-avoid')).toContainText('No ammonia colour');
   await expect(id(page, 'customer-allergies')).toContainText('Nuts');
   await id(page, 'old-allergy-remove').click();
+  await expect(id(page, 'old-allergy-old')).toContainText('Nuts');
+  await expect(id(page, 'old-allergy-new')).toContainText('No ammonia colour');
+  await expect(text(page, 'Does this cover the old note?')).toBeVisible();
+  await expect(id(page, 'old-allergy-sure')).toContainText('Yes, Remove Old Note');
   await seen(page, `old-note-sure-${mode}`, 'old-allergy');
   await id(page, 'old-allergy-sure').click();
   await expect(id(page, 'old-allergy')).toHaveCount(0);
@@ -168,6 +172,34 @@ test('papers: only dates; the owner sees and downloads the old copies, nobody el
   await expect(id(other, 'old-papers')).toHaveCount(0);
 });
 
+test('photos still go in, and an old paper can be neither replaced nor renamed', async ({ mode }) => {
+  const owner = await createOwner(mode);
+  const photo = Buffer.from('/9j/4AAQSkZJRg==', 'base64');
+  const other = Buffer.from('/9j/4AAQSkZJRgABAQ==', 'base64');
+  const jpeg = { contentType: 'image/jpeg' };
+  for (const [bucket, path] of [
+    ['receipts', 'expenses/receipt.jpg'],
+    ['receipts', 'bills/bill.jpg'],
+    ['receipts', 'deliveries/note.jpg'],
+    ['logos', 'logo.jpg'],
+    ['logos', 'cover-1.jpg'],
+  ] as const) {
+    expect((await owner.client.storage.from(bucket).upload(`${owner.businessId}/${path}`, photo, jpeg)).error, path).toBeNull();
+  }
+  const papers = owner.client.storage.from('documents');
+  for (const kind of ['compliance', 'hygiene', 'wps']) {
+    const old = `${owner.businessId}/${kind}/old.jpg`;
+    expect((await admin.storage.from('documents').upload(old, photo, jpeg)).error).toBeNull();
+    expect((await papers.upload(`${owner.businessId}/${kind}/new.jpg`, photo, jpeg)).error, `new ${kind}`).not.toBeNull();
+    expect((await papers.upload(old, other, { ...jpeg, upsert: true })).error, `over ${kind}`).not.toBeNull();
+    expect((await papers.update(old, other, jpeg)).error, `update ${kind}`).not.toBeNull();
+    expect((await papers.move(old, `${owner.businessId}/${kind}/moved.jpg`)).error, `move ${kind}`).not.toBeNull();
+    await papers.remove([old]);
+    const still = await admin.storage.from('documents').download(old);
+    expect(still.data?.size, `${kind} is the old file`).toBe(photo.length);
+  }
+});
+
 test('a mark on a customer: three reasons, no free text', async ({ page, mode }) => {
   const owner = await createOwner(mode);
   const { huda } = await people(owner.businessId);
@@ -191,6 +223,11 @@ test('every new line fits a phone in seven languages', async ({ page, mode }) =>
     await page.goto(`/customers/${rania}`);
     await expect(id(page, 'old-allergy')).toBeVisible({ timeout: 30_000 });
     await seen(page, `7-note-${mode}-${lang}`, 'old-allergy');
+    await admin.from('customers').update({ avoid_products: 'No ammonia colour' }).eq('id', rania).throwOnError();
+    await page.goto(`/customers/${rania}`);
+    await id(page, 'old-allergy-remove').click();
+    await seen(page, `7-sure-${mode}-${lang}`, 'old-allergy');
+    await admin.from('customers').update({ avoid_products: null }).eq('id', rania).throwOnError();
     await page.goto(`/customers/form?id=${huda}`);
     await expect(id(page, 'risk-ask_products')).toBeVisible({ timeout: 30_000 });
     await seen(page, `7-form-${mode}-${lang}`, 'field-avoid');

@@ -34,10 +34,12 @@ alter table public.platform_settings
 grant select (offers_day_on) on public.platform_settings to authenticated;
 
 alter table public.customers
-  add column avoid_products text check (length(btrim(avoid_products)) between 1 and 300),
+  add column avoid_products text check (length(btrim(avoid_products)) > 0),   -- typed: up to 300 letters (the trigger); two joined: longer
   add column offers_yes_on date,        -- when they said yes to offers; none: not known
   add column offers_yes_by uuid references public.members (id) on delete set null,   -- who saved it
   add column offers_stopped_on date;    -- when they said no again
+-- Two old texts joined into one may be longer than one typed text: nothing of a warning is cut.
+alter table public.customers drop constraint customers_allergies_check, add constraint customers_allergies_check check (length(btrim(allergies)) > 0);
 -- The day and who saved it are written by the database only.
 grant insert (avoid_products), update (avoid_products) on public.customers to authenticated;
 
@@ -52,6 +54,10 @@ begin
     select country_code into v_country from businesses where id = new.business_id;
     if v_country = 'QA' then
       raise exception 'allergies_not_kept' using errcode = '22023';
+    end if;
+    -- 300 letters for typing. A text that two customers brought together may stay as long as it is.
+    if not v_keep and length(new.avoid_products) > greatest(300, case when tg_op = 'UPDATE' then length(old.avoid_products) end) then
+      raise exception 'too_long' using errcode = '22023';
     end if;
     -- The product is written, so nobody has to ask any more. An old allergy text keeps its warning until it is removed.
     if tg_op = 'INSERT' or old.avoid_products is null then
@@ -131,9 +137,10 @@ select pg_temp.patch('public.merge_customers(uuid,uuid,uuid)',
 $o$, $n$  update gift_cards set customer_id = k.id where customer_id = d.id;
   perform set_config('saloqo.keep_customer', '1', true);
 $n$,
+  $o$else left(k.allergies || '; ' || d.allergies, 300) end,$o$, $n$else k.allergies || '; ' || d.allergies end,$n$,
   $o$    phone = coalesce(k.phone, d.phone),
 $o$, $n$    avoid_products = case when k.avoid_products is null or d.avoid_products is null or lower(k.avoid_products) = lower(d.avoid_products)
-                          then coalesce(k.avoid_products, d.avoid_products) else left(k.avoid_products || '; ' || d.avoid_products, 300) end,
+                          then coalesce(k.avoid_products, d.avoid_products) else k.avoid_products || '; ' || d.avoid_products end,
     offers_yes_on = coalesce(k.offers_yes_on, d.offers_yes_on),
     offers_yes_by = case when k.offers_yes_on is null then d.offers_yes_by else k.offers_yes_by end,
     offers_stopped_on = greatest(k.offers_stopped_on, d.offers_stopped_on),

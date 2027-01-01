@@ -722,7 +722,9 @@
       "body": "Sua equipe ainda a vê. Escreva o produto a evitar e depois remova a nota antiga.",
       "write": "Escrever o produto a evitar",
       "remove": "Remover a nota antiga",
-      "sure": "Remover a nota antiga? Não é possível recuperá-la.",
+      "covers": "Isto cobre a nota antiga?",
+      "yes": "Sim, remover a nota antiga",
+      "sure": "A nota antiga não pode ser recuperada.",
       "removed": "Nota antiga removida",
       "list": "Notas antigas de alergia: {{n}}"
     },
