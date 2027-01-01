@@ -30,7 +30,11 @@ create temp table _j as select jobid, jobname, schedule, command, active from cr
 set local statement_timeout = '20s';
 do $busy$ begin
   if (select max(version) from supabase_migrations.schema_migrations) <> '20270102000253' then raise exception 'not the start expected'; end if;
+  if exists (select 1 from pg_locks l join pg_class c on c.oid=l.relation where c.relnamespace='public'::regnamespace and l.pid <> pg_backend_pid()) then raise exception 'SOMEONE IS USING A TABLE: nothing started'; end if;
+  if (select count(*) from test_salons where test) = 0 then raise exception 'no test salon'; end if;
 end $busy$;
+set local transaction_timeout = '8s';
+create temp table _t0 as select clock_timestamp() as t0;
 create temp table _clock as select clock_timestamp() as t0;
 -- Small update (owner, 1 January 2027): one file, before the new app. Today's app keeps working with it.
 --   1. "Who cancels?" When the salon cancels, the advance payment always goes back in full, at any time. Could the salon have
@@ -269,8 +273,8 @@ begin
   select m.business_id, m.user_id, o.user_id, (select id from branches where business_id=m.business_id order by created_at limit 1) into b, desk, own, br
     from members m join businesses y on y.id=m.business_id join subscriptions s on s.business_id=y.id join members o on o.business_id=y.id and o.role='owner' and o.active and o.user_id is not null
     where m.role in ('manager','cashier') and m.active and m.user_id is not null and y.closed_at is null and coalesce(greatest(s.free_until, s.paid_until) >= current_date, s.access_type='comp')
-      and exists (select 1 from member_branches mb where mb.member_id=m.id and mb.branch_id=(select id from branches where business_id=m.business_id order by created_at limit 1)) order by y.created_at limit 1;
-  if b is null then raise exception 'no salon to try it on'; end if;
+      and exists (select 1 from member_branches mb where mb.member_id=m.id and mb.branch_id=(select id from branches where business_id=m.business_id order by created_at limit 1)) and exists (select 1 from test_salons ts where ts.test and ts.business_id=y.id) and not exists (select 1 from members q where q.business_id=y.id and q.active and q.user_id in (select user_id from members p where p.active and p.user_id is not null and not exists (select 1 from test_salons ts where ts.test and ts.business_id=p.business_id))) order by y.created_at limit 1;
+  if b is null then raise exception 'no TEST salon to try it on'; end if;
   select (settings ->> 'cancel_cutoff_hours')::int into cut from branches where id=br;
   insert into customers (business_id, name) values (b, 'Dry Run One') returning id into c;
   for z in select * from (values ('salon', 'held', 'refund', 1, 'refunded'), ('customer', 'held', 'forfeit', 0, 'forfeited'), (null, 'held', 'forfeit', 0, 'forfeited'), ('salon', 'none', 'none', 0, 'none'), ('salon', 'refunded', 'none', 0, 'refunded')) t(who, st, want, bell, after) loop
@@ -290,12 +294,12 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', own, 'role', 'authenticated')::text, true); perform set_config('role','authenticated',true);
   perform public.nothing_to_avoid(br, c); perform set_config('role','postgres',true);
   if (select risk_flags from customers where id=c) <> '{}' then raise exception 'nothing to avoid'; end if; n_ok := n_ok + 1;
-  raise exception 'UNDO THE TRIES %', jsonb_build_object('tries right', n_ok);
+  raise exception 'UNDO THE TRIES %', jsonb_build_object('tries right', n_ok, 'salon is a test', exists (select 1 from test_salons ts where ts.test and ts.business_id=b));
 exception when raise_exception then
   if sqlerrm not like 'UNDO THE TRIES %' then raise; end if; insert into _tr values (substr(sqlerrm, 16)::jsonb);
 end $tries$;
 do $wps$ declare z record; n int := 0; j jsonb; begin
-  for z in select distinct on (m.business_id) m.business_id bb, m.user_id uu from members m where m.role='owner' and m.active and m.user_id is not null order by m.business_id, m.created_at loop
+  for z in select distinct on (m.business_id) m.business_id bb, m.user_id uu from members m where m.role='owner' and m.active and m.user_id is not null and exists (select 1 from test_salons ts where ts.test and ts.business_id=m.business_id) order by m.business_id, m.created_at loop
     perform set_config('request.jwt.claims', json_build_object('sub', z.uu, 'role', 'authenticated')::text, true); perform set_config('role','authenticated',true);
     j := public.wps_status(z.bb); perform set_config('role','postgres',true);
     if (j ->> 'required')::int > (j ->> 'salaries')::int or (j ->> 'period') not in (to_char(now() at time zone 'Asia/Dubai','YYYY-MM'), to_char((now() at time zone 'Asia/Dubai') - interval '1 month','YYYY-MM')) then raise exception 'wps %', j; end if; n := n + 1;
@@ -694,6 +698,6 @@ begin
   
 end $back254$;
 do $end$ begin
-  raise exception 'DRY RUN OK, ROLLING BACK [file 254 in % s; tables % with % rows the same; functions %; %; the way back tried: all functions as before]', (select s from _held), (select count(*) from _a), (select sum(split_part(h,':',1)::bigint) from _a), (select count(*) from _f), (select j from _tr);
+  raise exception 'DRY RUN OK, ROLLING BACK [bookings held % s in all; file 254 in % s; tables % with % rows the same; functions %; %; the way back tried: all functions as before]', (select round(extract(epoch from clock_timestamp()-t0)::numeric,2) from _t0), (select s from _held), (select count(*) from _a), (select sum(split_part(h,':',1)::bigint) from _a), (select count(*) from _f), (select j from _tr);
 end $end$;
 rollback;
