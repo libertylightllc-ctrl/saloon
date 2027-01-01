@@ -16,9 +16,11 @@ jest.mock('@/config/site', () => ({ site: { operatorName: 'Example Operator' } }
 // Console → Settings → Company (still-open brief of 29 Nov 2026, Part 1.2): none set unless a test sets one.
 let mockCompany: Record<string, string> | undefined;
 jest.mock('@/features/company/api', () => ({ useSiteCompany: () => ({ data: mockCompany }) }));
-// The terms date from the server (Part 3.4): not read in these tests, so the wording's own date shows.
-jest.mock('@/features/legal/consents', () => ({ useTermsVersion: () => ({ data: undefined }) }));
+// The dates from the server: not read unless a test sets them, so the built-in ones show.
+let mockDates: { terms: string; privacy: string } | undefined;
+jest.mock('@/features/legal/consents', () => ({ useLegalDates: () => ({ data: mockDates }) }));
 beforeEach(() => {
+  mockDates = undefined;
   mockCompany = undefined;
 });
 // The bottom sheet's animation library does not load in tests; this page has no sheet.
@@ -86,4 +88,12 @@ it('"Who We Are": the company from Console → Settings → Company, its address
   );
   expect(screen.getByTestId('legal-who')).toHaveTextContent(/^Cedar Labs FZ-LLC is responsible for Saloqo/);
   expect(screen.getByText(/Questions or requests, including about your data: help@cedarlabs\.example\./)).toBeTruthy();
+});
+
+it('each page has its own "Last updated" (owner, 30 Dec 2026)', async () => {
+  mockDates = { terms: '2026-12-29', privacy: '2027-01-15' };
+  await renderInApp(<LegalScreen kind="terms" />);
+  expect(screen.getByText('Last updated 29 December 2026')).toBeTruthy();
+  await renderInApp(<LegalScreen kind="privacy" />);
+  expect(screen.getByText('Last updated 15 January 2027')).toBeTruthy();
 });

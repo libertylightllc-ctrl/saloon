@@ -51,6 +51,16 @@ export function privacySentence(r: AuditRow, t: Translate, long: (d: string) => 
       return typeof a.waiting_again === 'number' && a.waiting_again > 0 ? `${line} · ${t('console.audit.retentionAgain', { count: a.waiting_again })}` : line;
     }
     case 'settings:terms':
+      // "Privacy Policy: last updated 29 Dec 2026 → 15 Jan 2027, nobody asked · A clearer sentence" (owner, 30 Dec 2026).
+      if (a.page === 'terms' || a.page === 'privacy') {
+        if (!isDate(a.updated) || !isDate(b.updated)) return null;
+        return t(a.important === true ? 'console.audit.pageImportant' : 'console.audit.pageSmall', {
+          page: t(`legal.${a.page}.title`),
+          from: long(b.updated),
+          to: long(a.updated),
+          reason,
+        });
+      }
       // "Terms: 29 Nov 2026 → 1 Dec 2026, every owner asked to accept again · New refunds section" (Part 3.4).
       if (!isDate(a.terms_version) || !isDate(b.terms_version)) return null;
       return t('console.audit.terms', { from: long(b.terms_version), to: long(a.terms_version), reason });

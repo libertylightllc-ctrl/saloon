@@ -299,12 +299,13 @@ insert into reviewed values
     ('admin_set_retention'),
     ('admin_salon_consents'),
     ('admin_terms'),
-    ('admin_set_terms_version'),
+    ('admin_change_legal_page'),
     -- Someone's own consent records, the terms accepted at sign-in, their WhatsApp and marketing choices (Part 3.4).
     ('my_consents'),
     ('accept_terms'),
     ('set_my_consent'),
     ('terms_version'),
+    ('legal_dates'),
     -- Writes only the caller's own active membership's "last opened", at most once an hour.
     ('touch_seen'),
     -- A crashed screen: at most 20 an hour per person, the salon kept only if it is theirs, read by platform owners.
@@ -468,15 +469,15 @@ select is(
   -- Free times and Change Time for the holder of a booking's secret link (15 Dec 2026). A customer's card for the holder
   -- of its secret link (Release 3.1). The travel fee for a pin, from the booking page (Release 4).
   -- The waitlist: joining when a day is full, and leaving with the entry's own link (Release 7).
-  array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_book_guests', 'public_book_pets', 'public_booking',
+  array['apply_for_pilot', 'legal_dates', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_book_guests', 'public_book_pets', 'public_booking',
         'public_booking_cancel', 'public_booking_link', 'public_booking_move', 'public_booking_move_slots',
         'public_booking_page', 'public_booking_slots',
         'public_booking_status', 'public_booking_times', 'public_card', 'public_gift_card', 'public_group', 'public_group_cancel', 'public_group_move',
         'public_group_times', 'public_guest_move', 'public_guest_move_times', 'public_guest_times', 'public_home_quote', 'public_pet_slots', 'public_pets', 'public_prices', 'public_receipt', 'public_remind_me', 'public_remind_off', 'public_report_card', 'public_waitlist_join', 'public_waitlist_leave', 'site_company', 'site_contact', 'support_guest_send',
         'support_guest_thread', 'terms_version']::text[],
   'signed-out visitors can call only the visitor support chat, the receipt link, the booking page (and changing a booking''s
-  time), the customer card link, the gift card page, the pilot form, the WhatsApp number, the company details, the price for their country, the sign-up number check
-  and the terms date');
+  time), the customer card link, the gift card page, the pilot form, the WhatsApp number, the company details, the price for their country, the sign-up number check,
+  the terms date and the dates of the two pages');
 
 select is(
   array(select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace

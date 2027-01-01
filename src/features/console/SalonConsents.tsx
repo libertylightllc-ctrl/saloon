@@ -66,7 +66,9 @@ function Owner({ o }: { o: OwnerConsents }) {
                 date: at(h.created_at),
                 what:
                   h.kind === 'terms'
-                    ? t('console.consents.what.terms', { version: h.version ? day(h.version) : '—' })
+                    ? h.terms_page && h.privacy_page
+                      ? t('console.consents.what.termsPages', { terms: day(h.terms_page), privacy: day(h.privacy_page) })
+                      : t('console.consents.what.terms', { version: h.version ? day(h.version) : '—' })
                     : t(`console.consents.what.${h.kind}${h.granted ? 'Yes' : 'No'}`),
                 how: t(`console.consents.how.${h.source}`),
               })}
