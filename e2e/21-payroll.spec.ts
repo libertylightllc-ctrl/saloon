@@ -1,12 +1,10 @@
 /** Payroll: an advance and a bonus → work out the month → approve → the barber sees the whole payslip (C2) and its
- * PDF → pay by bank on the day it went out → WPS proof; the books balance; a cashier never reaches payroll. */
-import path from 'path';
-
+ * PDF → pay by bank on the day it went out → tick the WPS transfer; the books balance; a cashier never reaches payroll. */
 import { createOwner, createStaff, dubaiDate, employeeOf, sellCustom } from './support/api';
 import { expect, test } from './support/fixtures';
 import { approvePayroll, back, expectMoney, id, ownerOn, printedText, staffOn, tab, text } from './support/ui';
 
-test('owner runs the month: advance, bonus, generate, approve, pay, WPS proof; the barber sees the payslip', async ({ page, mode, device }) => {
+test('owner runs the month: advance, bonus, generate, approve, pay, WPS transfer sent; the barber sees the payslip', async ({ page, mode, device }) => {
   const owner = await createOwner(mode, { openingCash: 100_000 });
   const barber = await createStaff(owner, 'staff'); // 10% commission
   const cashier = await createStaff(owner, 'cashier');
@@ -76,7 +74,7 @@ test('owner runs the month: advance, bonus, generate, approve, pay, WPS proof; t
   expect(pdf).toContain(barber.name);
   expect(pdf).toContain('3,210.00');
 
-  // Pay by bank on the day it went out (yesterday, when that is still this month), then the WPS proof.
+  // Pay by bank on the day it went out (yesterday, when that is still this month), then the tick for the WPS transfer.
   await id(page, `slip-${barber.name}`).click();
   await expectMoney(page, 'slip-net', 321_000);
   await expect(id(page, 'slip-status')).toHaveText('To Pay');
@@ -88,11 +86,12 @@ test('owner runs the month: advance, bonus, generate, approve, pay, WPS proof; t
   await expect(id(page, 'slip-status')).toHaveText(
     new RegExp(`^Paid on ${Number(paidOn.slice(8))} \\S+ ${paidOn.slice(0, 4)} · Bank Transfer$`),
   );
-  const chooser = page.waitForEvent('filechooser');
-  await id(page, 'receipt-choose').click();
-  await (await chooser).setFiles(path.join(__dirname, 'fixtures', 'receipt.jpg'));
-  await expect(text(page, 'WPS proof added')).toBeVisible();
-  await expect(text(page, 'WPS Proven').first()).toBeVisible();
+  await expect(text(page, 'Bank Transfer Not Ticked').first()).toBeVisible();
+  await id(page, 'slip-wps-sent').click();
+  await expect(text(page, 'Bank Transfer Sent').first()).toBeVisible();
+  await id(page, 'slip-wps-undo').click();
+  await id(page, 'slip-wps-sent').click();
+  await expect(text(page, 'Bank Transfer Sent').first()).toBeVisible();
   await phone.reload();
   await expect(phone.locator('[data-testid^="mypay-slip-"]').filter({ visible: true }).first()).toContainText('Paid');
 

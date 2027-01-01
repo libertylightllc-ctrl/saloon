@@ -219,8 +219,8 @@ export const TOPICS = [
       },
       {
         h: 'Licences And Cards, Before They Expire',
-        p: 'Keep the trade licence, Ejari, pest control and civil defence certificates, and each person’s health card and visa, with a scan and the end date. Saloqo warns you in good time. Part of Advanced and Team.',
-        ticks: ['A reminder as many days before as you choose', 'Old versions stay in the history', 'One file to show an inspector'],
+        p: 'Save the end dates of the trade licence, Ejari, pest control and civil defence certificates, and of each person’s health card and visa. The papers stay in your shop: Saloqo keeps no copies and no numbers, and reminds you in good time. Part of Advanced and Team.',
+        ticks: ['A reminder as many days before as you choose', 'Old versions stay in the history', 'One list with every date to show an inspector'],
         shot: ['uae-licences', 'The register of a Dubai salon: trade licence, Ejari, health cards and visas with their end dates.'],
       },
       {
@@ -232,14 +232,14 @@ export const TOPICS = [
     ],
     more: [
       ['languages', 'Four Languages In One Shop', 'Arabic and Urdu read right to left. Hindi and English are there too, and three more.'],
-      ['banknote', 'Salaries', 'Commission, advances and monthly pay, with a place for the WPS transfer proof.', true],
+      ['banknote', 'Salaries', 'Commission, advances and monthly pay, with a tick for each WPS salary the bank has sent.', true],
       ['users', 'Walk-ins And Bookings', 'One queue that every phone in the salon sees.'],
       ['calendar', 'Free Booking Page', 'For Instagram, Google and WhatsApp. No commission.'],
       ['shield', 'Your Data Is Yours', 'Export all of it any time.'],
       ['chart', 'Books For Your Accountant', 'Profit, balance and month-end, exported to PDF or CSV.', true],
     ],
     faq: [
-      ['Does Saloqo Pay Salaries Through WPS?', 'No. You pay through your bank or exchange house as usual. Saloqo works out the amounts and keeps the transfer proof with the payroll.'],
+      ['Does Saloqo Pay Salaries Through WPS?', 'No. You pay through your bank or exchange house as usual. Saloqo works out the amounts, and you tick each salary when the bank has sent it.'],
       ['Does It File My VAT Return?', 'No. It adds up the VAT on your sales and shows it on receipts and reports. You or your accountant file the return.'],
       ['Is The Price In Dirhams?', 'Saloqo’s own price is in US dollars. Your salon’s prices, receipts and reports are in dirhams.'],
       ['Does It Work In Every Emirate?', 'Yes. It works in the browser, anywhere in the UAE.'],

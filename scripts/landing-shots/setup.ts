@@ -181,10 +181,10 @@ export async function makeMonth(owner: Owner, set: CurrencySet, today: string): 
   if (missing.length) {
     const year = new Date(Date.now() + 400 * 86_400_000).toISOString().slice(0, 10);
     await must(admin.from('compliance_documents').insert(
-      missing.map((x, i) => ({
+      missing.map((x) => ({
         business_id: owner.businessId, branch_id: x.branch_id, employee_id: x.employee_id, holder_type: x.holder_type, doc_type: x.doc_type,
-        number: `D-${1000 + i}`, issued_on: `${month}01`, expires_on: year, reminder_days: 30,
-        evidence_path: `${owner.businessId}/compliance/demo-${i}.jpg`, active: true, version: 1,
+        issued_on: `${month}01`, expires_on: year, reminder_days: 30,
+        active: true, version: 1,
       })),
     ));
   }

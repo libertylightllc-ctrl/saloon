@@ -205,8 +205,8 @@ test('a salon in Dubai', async ({ browser }) => {
   await ok(
     admin.from('compliance_documents').insert(
       slots.map((x, i) => ({
-        business_id: owner.businessId, branch_id: x.branch_id, employee_id: x.employee_id, holder_type: x.holder_type, doc_type: x.doc_type, number: `D-${1000 + i}`,
-        issued_on: dateIn(zone, -90), expires_on: dateIn(zone, ends[i % ends.length]!), reminder_days: 30, evidence_path: `${owner.businessId}/compliance/demo-${i}.jpg`, active: true, version: 1,
+        business_id: owner.businessId, branch_id: x.branch_id, employee_id: x.employee_id, holder_type: x.holder_type, doc_type: x.doc_type,
+        issued_on: dateIn(zone, -90), expires_on: dateIn(zone, ends[i % ends.length]!), reminder_days: 30, active: true, version: 1,
       })),
     ).select('id'),
   );

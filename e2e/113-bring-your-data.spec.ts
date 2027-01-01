@@ -59,7 +59,7 @@ test('customers from a real Excel file: columns, questions, offers, what stays o
 
   const now = await customers(owner.businessId);
   expect(now.map((c) => c.name).sort()).toEqual(['Huda Sample', 'Lina Karim', 'Omar Sample', 'Rania Karim', 'نورة مثال'].sort());
-  expect(now.find((c) => c.name === 'نورة مثال')).toMatchObject({ phone_digits: '971500000002', email: 'noura@example.com', birthday: '1990-04-23', tags: ['VIP', 'Bride'], marketing_opt_in: true });
+  expect(now.find((c) => c.name === 'نورة مثال')).toMatchObject({ phone_digits: '971500000002', email: 'noura@example.com', birthday: '1904-04-23', tags: ['VIP', 'Bride'], marketing_opt_in: true });
   expect(now.find((c) => c.name === 'Rania Karim')!.id).toBe(old!.id);
   expect(now.find((c) => c.name === 'Omar Sample')).toMatchObject({ phone: null, marketing_opt_in: false });
   const { data: kept } = await admin.from('import_rows').select('*').eq('business_id', owner.businessId);
@@ -306,7 +306,7 @@ test('a file taken back is deleted at once; one given back tells the owner what 
   await expect(text(page, 'Please add the phone numbers and send it again.').first()).toBeVisible();
 });
 
-test('only the owner brings data; the new boxes on a customer, and none for allergies in Qatar', async ({ page, mode, device }) => {
+test('only the owner brings data; the new boxes on a customer, and no products to avoid in Qatar', async ({ page, mode, device }) => {
   const owner = await createOwner(mode);
   const manager = await createStaff(owner, 'cashier', { name: 'Mona' });
   const promoted = await owner.client.rpc('set_login_type', { p_member: manager.memberId, p_role: 'manager' });
@@ -325,7 +325,7 @@ test('only the owner brings data; the new boxes on a customer, and none for alle
   await field(other, 'email').fill('not an email');
   await id(other, 'field-birthday-day').fill('31');
   await id(other, 'field-birthday-month').fill('4');
-  await field(other, 'allergies').fill('Latex');
+  await field(other, 'avoid').fill('No ammonia colour');
   await field(other, 'tags').fill('VIP, Bride');
   await id(other, 'customer-save').click();
   await expect(text(other, 'Enter a valid email')).toBeVisible();
@@ -333,7 +333,7 @@ test('only the owner brings data; the new boxes on a customer, and none for alle
   await id(other, 'field-birthday-day').fill('23');
   await id(other, 'customer-save').click();
   await expect(id(other, 'customer-birthday')).toContainText('23 April');
-  await expect(id(other, 'customer-allergies')).toContainText('Latex');
+  await expect(id(other, 'customer-avoid')).toContainText('No ammonia colour');
   await expect(id(other, 'customer-tags')).toContainText('Bride');
   expect((await customers(owner.businessId))[0]).toMatchObject({ birthday: '1904-04-23', email: 'salma@example.com', tags: ['VIP', 'Bride'] });
 
@@ -341,7 +341,8 @@ test('only the owner brings data; the new boxes on a customer, and none for alle
   await ownerOn(page, mode, qatar.email, qatar.password);
   await page.goto('/customers/form');
   await expect(field(page, 'email')).toBeVisible();
-  await expect(field(page, 'allergies')).toHaveCount(0);
+  await expect(field(page, 'avoid')).toHaveCount(0);
+  await expect(id(page, 'risk-ask_products')).toHaveCount(0);
 });
 
 for (const lang of ['en', 'ar', 'ur', 'es', 'pt'])
@@ -370,7 +371,7 @@ for (const lang of ['en', 'ar', 'ur', 'es', 'pt'])
       await expect(id(page, 'import-ask-person')).toBeVisible();
       await expectFits(page, `check ${lang} ${width}`);
       await page.goto('/customers/form');
-      await expect(id(page, 'field-birthday-year')).toBeVisible();
+      await expect(id(page, 'field-birthday-month')).toBeVisible();
       await expectFits(page, `customer ${lang} ${width}`);
     }
   });

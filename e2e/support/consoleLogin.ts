@@ -1,10 +1,10 @@
 /** The Console's own address in tests: http://console.localhost, a login without a salon, and an authenticator app of our own. */
-import { execFileSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
 
 import type { Page } from '@playwright/test';
 
 import { admin } from './api';
+import { inDatabase } from './database';
 import { uid } from './env';
 import { expect } from './fixtures';
 import { id } from './ui';
@@ -63,10 +63,6 @@ export async function keepCodes(page: Page): Promise<string[]> {
   await id(page, 'console-codes-kept').click();
   await id(page, 'console-codes-done').click();
   return codes;
-}
-
-function inDatabase(sql: string): string[] {
-  return execFileSync('docker', ['exec', 'supabase_db_salon-app', 'psql', '-U', 'postgres', '-At', '-v', 'ON_ERROR_STOP=1', '-c', sql]).toString().split('\n').filter(Boolean);
 }
 
 /**

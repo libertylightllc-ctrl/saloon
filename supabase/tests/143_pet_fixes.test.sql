@@ -172,10 +172,10 @@ select ok((select bool_and(n.data ->> 'receipt_no' = s.receipt_no and n.body lik
 select pg_temp.as_user('a0');
 select is((select status from compliance_status(pg_temp.s('b')) where doc_type = 'pet_permit'), 'missing', 'a pet salon is asked for its approval');
 select save_document(jsonb_build_object('business_id', pg_temp.s('b'), 'branch_id', pg_temp.s('br'), 'doc_type', 'pet_permit', 'holder_type', 'premises',
-  'local_name', 'Veterinary Section Permit', 'number', 'P-1', 'expires_on', pg_temp.day(200)));
+  'local_name', 'Veterinary Section Permit', 'expires_on', pg_temp.day(200)));
 select is((select local_name from compliance_documents where business_id = pg_temp.s('b')), 'Veterinary Section Permit', 'under the name its city uses');
-select update_document(jsonb_build_object('id', (select id from compliance_documents where business_id = pg_temp.s('b')), 'number', 'P-2', 'expires_on', pg_temp.day(300)));
-select is((select local_name || ' ' || number from compliance_documents where business_id = pg_temp.s('b')), 'Veterinary Section Permit P-2', 'kept when only the number changes');
+select update_document(jsonb_build_object('id', (select id from compliance_documents where business_id = pg_temp.s('b')), 'expires_on', pg_temp.day(300)));
+select is((select local_name || ' ' || (expires_on = pg_temp.day(300)) from compliance_documents where business_id = pg_temp.s('b')), 'Veterinary Section Permit true', 'kept when only the date changes');
 select sign_hygiene_log(jsonb_build_object('branch_id', pg_temp.s('br'), 'checklist', '{"tubs_cleaned":true,"floors_mopped":true}'::jsonb));
 select is((select (checklist ->> 'tubs_cleaned') || ' ' || (checklist ->> 'dryers_cleaned') || ' ' || (select count(*) from jsonb_object_keys(checklist))
            from hygiene_logs where branch_id = pg_temp.s('br')), 'true false 8', 'tubs, dryers and crates are in the list');

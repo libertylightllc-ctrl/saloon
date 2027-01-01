@@ -282,7 +282,8 @@ select is(jsonb_array_length(admin_person_export(pg_temp.s('b'), 'customer', pg_
 select admin_person_erase(pg_temp.s('b'), 'customer', pg_temp.s('co'), 'Asked in writing', 'DELETE');
 select pg_temp.as_admin();
 select is(pg_temp.cnt('customer_flags'), 0, 'erased: the flags go');
-select is(pg_temp.cnt('audit_log where entity_type = ''customer_flag'' and (summary || coalesce(before::text, '''') || coalesce(after::text, '''')) ~ ''missed.visits|late.cancellation|[(]other[)]'''), 0, 'and the reasons leave the history');
+select is((select string_agg(concat_ws(' ', case entity_id when pg_temp.s('co') then 'co' when pg_temp.s('ct') then 'ct' else 'else' end, action, summary, before, after), ' // ') from audit_log
+           where entity_type = 'customer_flag' and concat_ws(' ', summary, before, after) ~ 'missed.visits|late.cancellation|"other"|[(]other[)]'), null, 'and the reasons leave the history');
 select ok(pg_temp.cnt('audit_log where entity_type = ''customer_flag''') >= 5, 'the steps themselves stay');
 select pg_temp.flag('a0', 'cs', 'blocked', 'other');
 select pg_temp.as_user('a0');

@@ -90,12 +90,12 @@ for (const lang of LANGS) {
     await expect(id(page, 'flag-suggest')).toBeVisible({ timeout: 30_000 });
     await seen(page, 'flags-suggest', 'customer-flags');
     await id(page, 'flag-set-blocked').click();
-    await id(page, 'flag-reason').fill('3 missed visits');
-    await seen(page, 'flag-reason');
+    await id(page, 'flag-reason-missed_visits').click();
+    await seen(page, 'flag-reason', 'flag-reason-other');
     await id(page, 'flag-save').click();
     await expect(id(page, 'flag-card-blocked')).toBeVisible();
     await id(page, 'flag-set-deposit').click();
-    await id(page, 'flag-reason').fill('2 late cancellations');
+    await id(page, 'flag-reason-late_cancellation').click();
     await id(page, 'flag-save').click();
     await expect(id(page, 'flag-card-deposit')).toBeVisible();
     await page.waitForTimeout(3_500); // the "saved" message leaves
@@ -107,7 +107,7 @@ for (const lang of LANGS) {
     await customerRules(page);
     await id(page, 'flag-set-blocked').click();
     await expect(id(page, 'flag-no-number')).toBeVisible();
-    await id(page, 'flag-reason').fill('3 missed visits');
+    await id(page, 'flag-reason-missed_visits').click();
     await seen(page, 'flag-no-number');
     await id(page, 'flag-save').click();
     await expect(id(page, 'flag-idle')).toBeVisible();

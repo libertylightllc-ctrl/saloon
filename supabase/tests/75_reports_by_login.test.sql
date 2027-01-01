@@ -31,7 +31,7 @@ create function pg_temp.upload(p_folder text) returns text language sql as $$
 $$;
 create function pg_temp.doc(p_branch text) returns uuid language sql as $$
   select save_document(jsonb_build_object('business_id', current_setting('t.b'), 'branch_id', current_setting(p_branch),
-    'doc_type', 'trade_licence', 'holder_type', 'company', 'number', 'CN-75', 'issued_on', current_setting('t.today')::date - 300,
+    'doc_type', 'trade_licence', 'holder_type', 'company', 'issued_on', current_setting('t.today')::date - 300,
     'expires_on', current_setting('t.today')::date + 65))
 $$;
 

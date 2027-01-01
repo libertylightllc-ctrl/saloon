@@ -26,6 +26,7 @@ import { useMyClients, type ListCustomer } from './api';
 import { customerLine } from './number';
 import { MemberBadge } from './MemberBadge';
 import { FlagBadges } from './FlagBadges';
+import { OldAllergyList } from './OldAllergyList';
 import { useCustomerFlags } from './flags';
 import { useCustomerPages } from './pages';
 import { useCustomerNumbers, useMemberStatus } from './tags';
@@ -161,6 +162,7 @@ export function CustomersScreen() {
           keyExtractor={(c) => c.id}
           renderItem={renderItem}
           ItemSeparatorComponent={Gap}
+          ListHeaderComponent={canAdd && !own && !search ? <OldAllergyList /> : null}
           contentContainerStyle={styles.list}
           refreshing={query.isRefetching && !fetchingMore}
           onRefresh={() => void query.refetch()}

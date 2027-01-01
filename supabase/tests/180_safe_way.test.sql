@@ -58,10 +58,12 @@ select pg_temp.member('b1', 'manager', 'Mona'), pg_temp.member('b2', 'cashier', 
 
 -- What was saved before The Safe Way: written with the switch two merging customers use, as nobody can write it now.
 select set_config('saloqo.keep_customer', '1', false);
+alter table customers disable trigger customers_safe_way;
 insert into customers (business_id, name, phone, allergies, risk_flags, marketing_opt_in, birthday)
 values (pg_temp.s('b'), 'Old Note', '+971 50 111 0001', 'Nuts', '{allergy}', true, '1990-02-28'),
        (pg_temp.s('b'), 'Only Alert', '+971 50 111 0002', null, '{allergy}', false, null),
        (pg_temp.s('b'), 'Plain', '+971 50 111 0003', null, '{}', false, null);
+alter table customers enable trigger customers_safe_way;
 select set_config('saloqo.keep_customer', '', false);
 select pg_temp.put('old', (select id::text from customers where name = 'Old Note')), pg_temp.put('alert', (select id::text from customers where name = 'Only Alert')),
        pg_temp.put('plain', (select id::text from customers where name = 'Plain'));

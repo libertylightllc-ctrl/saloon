@@ -57,14 +57,19 @@ select create_business('{"business_name":"Other Salon","owner_name":"Other","mod
 
 select pg_temp.as_user('00000000-0000-0000-0000-00000000270a');
 select set_config('t.lic', save_document(jsonb_build_object('business_id', current_setting('t.b'), 'branch_id', current_setting('t.br'),
-  'doc_type', 'trade_licence', 'holder_type', 'company', 'number', 'CN-1234', 'expires_on', branch_today(current_setting('t.br')::uuid) + 200))::text, false);
+  'doc_type', 'trade_licence', 'holder_type', 'company', 'expires_on', branch_today(current_setting('t.br')::uuid) + 200))::text, false);
 select set_config('t.own', save_document(jsonb_build_object('business_id', current_setting('t.b'), 'branch_id', current_setting('t.br'),
-  'doc_type', 'Signbord permit', 'holder_type', 'premises', 'number', 'SP-1'))::text, false);
+  'doc_type', 'Signbord permit', 'holder_type', 'premises'))::text, false);
+-- A number from before The Safe Way (migration 252): no login can write one any more.
+select set_config('role', 'postgres', true);
+update compliance_documents set number = 'CN-1234' where id = current_setting('t.lic')::uuid;
+update compliance_documents set number = 'SP-1' where id = current_setting('t.own')::uuid;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000270a');
 
 -- ── Edit in place ────────────────────────────────────────────────────────────────────────
-select lives_ok(format($$ select update_document('{"id":"%s","number":"CN-12345","expires_on":"%s","reminder_days":45}') $$,
+select lives_ok(format($$ select update_document('{"id":"%s","expires_on":"%s","reminder_days":45}') $$,
   current_setting('t.lic'), branch_today(current_setting('t.br')::uuid) + 300), 'the owner corrects the licence');
-select is(pg_temp.slot('trade_licence') ->> 'number', 'CN-12345', 'the number is corrected');
+select is(pg_temp.slot('trade_licence') ->> 'number', 'CN-1234', 'the old number stays as it was');
 select is((pg_temp.slot('trade_licence') ->> 'days_left')::int, 300, 'and the expiry date');
 select is((pg_temp.slot('trade_licence') ->> 'version')::int, 1, 'still version 1: an edit is not a renewal');
 select is((select count(*)::int from compliance_documents where doc_type = 'trade_licence'), 1, 'no new version was made');

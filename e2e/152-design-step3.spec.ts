@@ -141,13 +141,13 @@ test('the sale: search, tiles, a percentage off, a split payment, cash and what 
   await expect(id(page, 'sale-done-total')).toContainText((due / 100).toFixed(2));
 });
 
-test('a customer: Book, Sale, WhatsApp and Call, the allergy line, the fold; without a phone only Book and Sale', async ({ page, mode }) => {
+test('a customer: Book, Sale, WhatsApp and Call, products to avoid, the fold; without a phone only Book and Sale', async ({ page, mode }) => {
   const owner = await createOwner(mode);
   const added = await admin
     .from('customers')
     .insert([
-      { business_id: owner.businessId, name: 'Rania Demo', phone: '+971 50 111 2233', allergies: 'Ammonia', risk_flags: ['allergy'], notes: 'Likes the window seat' },
-      { business_id: owner.businessId, name: 'Sara Demo', phone: null, allergies: null, risk_flags: [], notes: null },
+      { business_id: owner.businessId, name: 'Rania Demo', phone: '+971 50 111 2233', avoid_products: 'No ammonia colour', risk_flags: [], notes: 'Likes the window seat' },
+      { business_id: owner.businessId, name: 'Sara Demo', phone: null, avoid_products: null, risk_flags: [], notes: null },
     ])
     .select('id, name');
   if (added.error) throw added.error;
@@ -157,7 +157,7 @@ test('a customer: Book, Sale, WhatsApp and Call, the allergy line, the fold; wit
   for (const lang of ['en', 'ar', 'fr']) {
     await open(page, `/customers/${who('Rania Demo')}`, lang);
     for (const tile of ['book', 'sale', 'whatsapp', 'call']) await expect(id(page, `customer-${tile}`)).toBeVisible();
-    await expect(id(page, 'customer-allergies')).toContainText('Ammonia');
+    await expect(id(page, 'customer-avoid')).toContainText('No ammonia colour');
     expect(await tooWide(page)).toBeLessThanOrEqual(0);
     if (shots) await shoot(page, `customer-${mode}-phone-${lang}`);
   }

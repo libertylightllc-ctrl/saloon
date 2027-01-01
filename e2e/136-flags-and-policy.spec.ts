@@ -122,12 +122,12 @@ test('Booking Flags: a blocked customer is asked to call, the front desk sees th
   await expect(id(page, 'flag-suggest')).toContainText('3 bookings missed');
   await id(page, 'flag-set-blocked').click();
   await expect(id(page, 'flag-save')).toBeDisabled();
-  await id(page, 'flag-reason').fill('Three missed visits in May');
+  await id(page, 'flag-reason-missed_visits').click();
   await id(page, 'flag-save').click();
-  await expect(id(page, 'flag-card-blocked')).toContainText('Three missed visits in May');
+  await expect(id(page, 'flag-card-blocked')).toContainText(en.flags.reasons.missed_visits);
   await expect(id(page, 'flag-suggest')).toHaveCount(0);
   await id(page, 'flag-set-deposit').click();
-  await id(page, 'flag-reason').fill('Late twice');
+  await id(page, 'flag-reason-late_cancellation').click();
   await id(page, 'flag-save').click();
   await expect(id(page, 'flag-card-deposit')).toBeVisible();
 
@@ -176,14 +176,14 @@ test('A block without a phone number says that it cannot work yet, and works as 
   await page.goto(`/customers/${customer}`);
   await customerRules(page);
   await id(page, 'flag-set-deposit').click();
-  await expect(id(page, 'flag-reason')).toBeVisible();
+  await expect(id(page, 'flag-reason-other')).toBeVisible();
   await expect(id(page, 'flag-no-number')).toHaveCount(0);
-  await id(page, 'flag-reason').fill('Late twice');
+  await id(page, 'flag-reason-late_cancellation').click();
   await id(page, 'flag-save').click();
   await expect(id(page, 'flag-card-deposit')).toBeVisible();
   await id(page, 'flag-set-blocked').click();
   await expect(id(page, 'flag-no-number')).toHaveText(en.flags.noNumber);
-  await id(page, 'flag-reason').fill('Three missed visits');
+  await id(page, 'flag-reason-missed_visits').click();
   await id(page, 'flag-save').click();
   await expect(id(page, 'flag-idle')).toHaveText(en.flags.noNumber);
 

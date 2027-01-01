@@ -54,7 +54,7 @@ export function OldPapersCard() {
       <Text variant="h4">{t('compliance.old.title')}</Text>
       <Text>{open ? t('compliance.old.body', { n, date: dates.day(old.until!, 'd MMMM yyyy') }) : t('compliance.old.bodyNow', { n })}</Text>
       <View style={styles.row}>
-        <Button label={t('compliance.old.see')} icon="download" size="md" onPress={() => router.push('/compliance/old')} testID="old-papers-open" />
+        <Button label={t('compliance.old.see')} icon="download" size="md" onPress={() => router.push('/old-papers')} testID="old-papers-open" />
       </View>
     </Card>
   );

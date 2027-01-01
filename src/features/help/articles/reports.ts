@@ -60,7 +60,7 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
     group: 'reports',
     roles: ['owner', 'manager', 'accountant'],
     route: '/compliance',
-    screens: ['/compliance/doc', '/compliance/old'],
+    screens: ['/compliance/doc', '/old-papers'],
     related: ['hygiene-log', 'notifications', 'payroll'],
     text: {
       en: {
