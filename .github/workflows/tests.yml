@@ -1,0 +1,40 @@
+# The whole proof on GitHub's machines: the app's own tests, the database tests and every browser test in both looks,
+# once on the development server and once on the real web build (speed project: the build drops unused code).
+# Only on branches named ci-…; made-up data, a fresh local database on each machine, no secrets and nothing live.
+name: tests
+on:
+  push:
+    branches: ['ci-**']
+permissions:
+  contents: read
+concurrency:
+  group: tests-a-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  database:
+    name: database tests ${{ matrix.part }}/4
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      # No test uses the demo salons, and their file no longer loads on a new database (its own task).
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml && grep -A3 '^\[db.seed\]' supabase/config.toml
+      - run: rm supabase/migrations/20270101000249_* supabase/migrations/20270101000250_* && ls supabase/migrations | tail -2
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
+      - name: the dry run on made-up data
+        run: |
+          P="docker exec -i supabase_db_salon-app psql -U postgres -At -X -q -v ON_ERROR_STOP=1"
+          echo "update public.platform_settings set new_plans_on = true where id; select count(*) from pg_proc where pronamespace = 'public'::regnamespace" | $P
+          echo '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' | base64 -d | gunzip > /tmp/dry.sql
+          $P < /tmp/dry.sql > /tmp/out.txt 2>&1 || true
+          tail -c 1500 /tmp/out.txt
+          echo "select count(*) from pg_proc where pronamespace = 'public'::regnamespace" | $P
+          grep -q 'DRY RUN OK, ROLLING BACK' /tmp/out.txt
