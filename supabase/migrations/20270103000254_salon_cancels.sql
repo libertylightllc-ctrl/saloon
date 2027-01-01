@@ -141,7 +141,7 @@ select pg_temp.patch('public.public_booking_cancel(text)',
 -- ── 2. 24 hours for a new salon ─────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.patch('public.create_business(jsonb)', $o$'cancel_cutoff_hours', 12$o$, $n$'cancel_cutoff_hours', 24$n$);
 
--- A new branch takes the settings of the first branch, but not its hours: it starts with 24 too.
+-- A new branch takes the settings of the first branch, but not its hours for a free cancellation: 24.
 select pg_temp.patch('public.create_branch(jsonb)', $o$- 'opening_cash_set' - 'opening_stock_set'$o$,
   $n$- 'opening_cash_set' - 'opening_stock_set' || '{"cancel_cutoff_hours": 24}'::jsonb$n$);
 
