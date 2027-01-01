@@ -3205,6 +3205,10 @@
         "body": "{{customer}} · अब {{at}}",
         "bodyReassigned": "{{customer}} · अब किसी और के साथ"
       },
+      "advance_returned": {
+        "title": "एडवांस लौटाया गया: {{amount}}",
+        "body": "{{customer}} · सैलून की ओर से {{by}} ने रद्द किया। मुफ़्त रद्द करने का समय निकल चुका था, इसलिए सैलून इसे रख सकता था।"
+      },
       "booking_cancelled": {
         "title": "बुकिंग रद्द",
         "body": "{{customer}} · {{at}}"
@@ -6567,6 +6571,9 @@
     },
     "oldAllergyRemoved": {
       "text": "{{name}} का एलर्जी वाला पुराना नोट हटाया"
+    },
+    "salonCancelledLate": {
+      "text": "सैलून ने {{name}} को रद्द किया और {{amount}} लौटाए, जो वह रख सकता था: {{reason}}"
     },
     "salonCancelled": {
       "text": "सैलून ने {{name}} को रद्द किया: {{reason}}"

@@ -263,7 +263,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'My salon has to cancel. Does the customer get the advance payment back?',
-            a: 'Yes, always in full. Tap the … button on the visit, tap [[queue.actions.cancel]] and choose [[queue.whoCancels.salon]]. Then give the money back the way it was paid. If the customer cancels, your own free cancel hours in Branch Settings decide. We suggest 24 hours.',
+            a: 'Yes, always in full. Tap the … button on the visit, tap [[queue.actions.cancel]] and choose [[queue.whoCancels.salon]]. Then give the money back the way it was paid. If it was too late for a free cancellation, the owner gets an alert. If the customer cancels, your own free cancel hours in Branch Settings decide. We suggest 24 hours.',
           },
         ],
         searchWords: [

@@ -244,6 +244,7 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'visitPutBack', en: 'Put back {name:guest}, started {at:dayTime}' },
   { key: 'startedVisitCancelled', en: 'Cancelled the started visit of {name:guest} ({at:dayTime}): {reason}' },
   { key: 'appointmentCancelled', en: 'Cancelled {name:guest}: {reason}' },
+  { key: 'salonCancelledLate', en: 'The salon cancelled {name:guest} and gave back {amount:money} it could have kept: {reason}' },
   { key: 'salonCancelled', en: 'The salon cancelled {name:guest}: {reason}' },
 
   // Cash and the drawer

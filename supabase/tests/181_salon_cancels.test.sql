@@ -81,7 +81,16 @@ select throws_ok(format($$ select cancel_appointment('%s', 'Not me', p_by => 'sa
 select pg_temp.as_admin();
 select is((select count(*)::int from journal_entries e where e.source_id = pg_temp.s('v1') and e.source_type = 'deposit_refund'), 1, 'one entry in the books for the money that goes back');
 select is((select sum(l.debit_minor - l.credit_minor)::bigint from journal_entries e join journal_lines l on l.entry_id = e.id where e.source_id = pg_temp.s('v1')), 0::bigint, 'and the books balance');
-select is((select count(*)::int from audit_log where business_id = pg_temp.s('b') and summary = 'The salon cancelled Sara: Broken chair'), 1, 'the history says that the salon cancelled');
+select is((select count(*)::int from audit_log where business_id = pg_temp.s('b') and summary = 'The salon cancelled Sara and gave back AED 20.00 it could have kept: Broken chair'), 1, 'the history says what the salon gave back');
+select is((select count(*)::int from audit_log where business_id = pg_temp.s('b') and summary = 'The salon cancelled Sara: Closed that day'), 1, 'in time: only that the salon cancelled');
+
+-- The owner's bell: who cancelled, which customer, how much. Only when the salon could have kept the money, and nobody has to agree.
+create function pg_temp.told(p text) returns text language sql security definer as $$
+  select string_agg(n.title || ' / ' || n.body || ' / ' || (n.data - 'service')::text, ' ## ' order by n.created_at) from public.notifications n join public.members m on m.id = n.member_id
+  where n.type = 'advance_returned' and n.entity_id = nullif(current_setting('t.' || p, true), '')::uuid and m.role = 'owner' $$;
+select is(pg_temp.told('v1'), 'Advance payment given back: AED 20.00 / Sara · cancelled for the salon by Dina / {"by": "Dina", "customer": "Sara", "amount_minor": 2000}', 'the owner is told who, which customer and how much');
+select is((select count(*)::int from notifications where business_id = pg_temp.s('b') and type = 'advance_returned'), 1, 'only the owner, only this one: not when the customer cancels, and not in time');
+select is((select count(*)::int from approvals where business_id = pg_temp.s('b')), 0, 'no approval was needed');
 select is((select count(*)::int from audit_log where business_id = pg_temp.s('b') and summary = 'Cancelled Sara: Is ill'), 1, 'and as before for the customer');
 select throws_ok(format($$ update appointments set cancelled_by = 'x' where id = '%s' $$, pg_temp.s('v6')), '23514', null, 'nothing else can be written there');
 
@@ -95,6 +104,55 @@ update appointments set deposit_minor = 2000, deposit_method = 'cash', deposit_s
 select pg_temp.as_user('a0');
 select is(cancel_series(pg_temp.s('r1'), 'Moving shop', p_by => 'salon') ->> 'deposit', 'refund', 'all of them: the money goes back');
 select is((select count(*)::int from appointments where series_id = (select series_id from appointments where id = pg_temp.s('r1')) and cancelled_by = 'salon'), 3, 'and who cancelled is saved with each');
+
+-- Two paid in advance in the same row, both too late: one alert for each payment. Then the owner does it: no alert to themselves.
+create function pg_temp.again(p_key text, p_hour text) returns void language sql as $$
+  select pg_temp.put(p_key, save_repeat(jsonb_build_object('branch_id', pg_temp.s('br'), 'customer_id', pg_temp.s('c'), 'service_ids', jsonb_build_array(pg_temp.s('svc')), 'employee_id', pg_temp.s('e'),
+    'every_weeks', 1, 'dates', to_jsonb(array[(branch_today(pg_temp.s('br')) + 41 + p_hour::time) at time zone 'Asia/Dubai', (branch_today(pg_temp.s('br')) + 48 + p_hour::time) at time zone 'Asia/Dubai']))) -> 'ids' ->> 0) $$;
+create function pg_temp.make_late(p_ids uuid[]) returns void language sql security definer as $$
+  update public.appointments a set deposit_minor = 1500, deposit_method = 'cash', deposit_status = 'held', scheduled_at = now() + make_interval(hours => 2 + x.n::int)
+  from (select id, row_number() over (order by scheduled_at, id) n from public.appointments where id = any (p_ids)) x where a.id = x.id $$;
+select pg_temp.as_user('a0'); select pg_temp.again('r2', '16:00'); select pg_temp.again('r3', '18:00');
+select pg_temp.as_admin();
+select pg_temp.make_late(array(select id from appointments where series_id = (select series_id from appointments where id = pg_temp.s('r2'))));
+select pg_temp.make_late(array(select id from appointments where series_id = (select series_id from appointments where id = pg_temp.s('r3'))));
+select pg_temp.as_user('b2');
+select is(cancel_series(pg_temp.s('r2'), 'Barber is ill', p_by => 'salon') ->> 'deposit', 'refund', 'a late series: all the money goes back');
+select pg_temp.as_user('a0');
+select is(cancel_series(pg_temp.s('r3'), 'Barber is ill', p_by => 'salon') ->> 'deposit', 'refund', 'the owner does the same');
+select pg_temp.as_admin();
+select is((select count(*)::int || ' ' || sum((n.data ->> 'amount_minor')::int) from notifications n where n.type = 'advance_returned'
+  and n.entity_id in (select id from appointments where series_id = (select series_id from appointments where id = pg_temp.s('r2')))), '2 3000', 'one alert for each payment');
+select is((select count(*)::int from notifications n where n.type = 'advance_returned'
+  and n.entity_id in (select id from appointments where series_id = (select series_id from appointments where id = pg_temp.s('r3')))), 0, 'the owner is not told about their own');
+select is((select count(*)::int from audit_log where business_id = pg_temp.s('b') and summary like 'The salon cancelled Sara and gave back AED 15.00 it could have kept:%'), 4, 'but all four stand in the history');
+
+-- A group: one payment, one alert, in the name of the person who booked.
+select pg_temp.as_user('a0');
+select pg_temp.put('g', save_guest_group(jsonb_build_object('branch_id', pg_temp.s('br'), 'customer_id', pg_temp.s('c'), 'how', 'after', 'scheduled_at', (branch_today(pg_temp.s('br')) + 12 + time '11:00') at time zone 'Asia/Dubai',
+  'deposit_minor', 4000, 'deposit_method', 'cash', 'guests', jsonb_build_array(
+    jsonb_build_object('name', 'Sara', 'employee_id', pg_temp.s('e'), 'service_ids', jsonb_build_array(pg_temp.s('svc'))),
+    jsonb_build_object('name', 'Noor', 'employee_id', pg_temp.s('e'), 'service_ids', jsonb_build_array(pg_temp.s('svc')))))) ->> 'group_id');
+select pg_temp.as_admin();
+update appointments a set scheduled_at = now() + make_interval(hours => 5 + x.n::int) from (select id, row_number() over (order by scheduled_at, id) n from appointments where group_id = pg_temp.s('g')) x where a.id = x.id;
+select pg_temp.as_user('b2');
+select is(cancel_group(pg_temp.s('g'), 'No water today', p_by => 'salon'), 'refund', 'a late group: all the money goes back');
+select pg_temp.as_admin();
+select is((select string_agg(n.data ->> 'customer' || ' ' || (n.data ->> 'amount_minor'), ',') from notifications n join appointments a on a.id = n.entity_id where n.type = 'advance_returned' and a.group_id = pg_temp.s('g')),
+  'Sara +1 4000', 'one alert for the group');
+
+-- When the salon cancels, nothing is held against the customer: one visit, a series and a group were all cancelled late above.
+select is((select concat_ws(' ', no_show_count, risk_flags::text) from customers where id = pg_temp.s('c')), '0 {}', 'no missed visit counted and no mark');
+select is((select count(*)::int from customer_flags where business_id = pg_temp.s('b')), 0, 'and no "late cancellation" or any other mark');
+select is((select count(*)::int from appointments where customer_id = pg_temp.s('c') and status = 'no_show'), 0, 'none of them is a missed visit');
+
+-- A new branch: 24 hours, whatever the first branch has; the first branch keeps its own.
+update branches set settings = settings || '{"cancel_cutoff_hours": 12, "waiting_target_min": 17}' where id = pg_temp.s('br');
+select pg_temp.as_user('a0');
+select pg_temp.put('nb', create_branch(jsonb_build_object('business_id', pg_temp.s('b'), 'name', 'Second Branch'))::text);
+select pg_temp.as_admin();
+select is((select (settings ->> 'cancel_cutoff_hours') || ' ' || (settings ->> 'waiting_target_min') from branches where id = pg_temp.s('nb')), '24 17', 'a new branch starts with 24 hours, the rest as in the first branch');
+select is((select settings ->> 'cancel_cutoff_hours' from branches where id = pg_temp.s('br')), '12', 'the first branch keeps its 12');
 
 -- ── Nothing To Avoid ────────────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.as_admin();

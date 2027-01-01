@@ -4,7 +4,7 @@
  */
 import type { Page } from '@playwright/test';
 
-import { admin, createOwner, createStaff, dubaiDate } from './support/api';
+import { admin, createOwner, createStaff, dubaiDate, staffEmail, userClient } from './support/api';
 import { inDatabase, oldAllergy } from './support/database';
 import { expect, test } from './support/fixtures';
 import { expectFits, ok } from './support/petSalon';
@@ -81,6 +81,32 @@ test('late: the salon cancels and the money goes back, the customer cancels and 
   await id(page, 'confirm-cancel').click();
   await expect(text(page, 'Cancelled Omar Demo. The advance payment is kept.')).toBeVisible();
   expect(await row(theirs)).toEqual({ status: 'cancelled', deposit_status: 'forfeited', cancelled_by: 'customer' });
+});
+
+test('the front desk cancels for the salon too late for a free cancellation: the owner reads who, which customer and how much', async ({ page, mode }) => {
+  const s = await salon7(mode);
+  const desk = await createStaff(s.owner, 'cashier', { name: 'Dina Desk' });
+  const visit = await late(s, 'Lina Demo', '12:00');
+  const branch = ok(await admin.from('branches').select('settings').eq('id', s.owner.branchId).single())!;
+  await admin.from('branches').update({ settings: { ...(branch.settings as object), cancel_cutoff_hours: 48 } }).eq('id', s.owner.branchId).throwOnError();
+  const dina = await userClient(staffEmail(s.owner.code, desk.username), desk.password);
+  ok(await dina.rpc('cancel_appointment', { p_id: visit, p_reason: 'Chair is broken', p_by: 'salon' }));
+  await ownerOn(page, mode, s.owner.email, s.owner.password);
+  const row = id(page, 'notification-advance_returned');
+  for (const lang of shots ? LANGS : (['en'] as const)) {
+    await speak(page, lang);
+    await page.goto('/notifications');
+    await expect(row).toContainText('Lina Demo');
+    await expect(row).toContainText('Dina Desk');
+    await seen(page, `bell-${mode}-${lang}`);
+  }
+  await speak(page, 'en');
+  await page.goto('/notifications');
+  await expect(row).toContainText('Advance payment given back: AED 20.00');
+  await expect(row).toContainText('cancelled for the salon by Dina Desk');
+  await page.goto('/accounts?tab=history');
+  await expect(text(page, 'The salon cancelled Lina Demo and gave back AED 20.00 it could have kept: Chair is broken')).toBeVisible();
+  await seen(page, `history-${mode}`);
 });
 
 test('Nothing To Avoid switches the old alert off; an old note still asks for a product first', async ({ page, mode }) => {

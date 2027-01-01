@@ -231,7 +231,7 @@ export const PT_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Meu salão precisa cancelar. O cliente recebe o pagamento antecipado de volta?',
-        a: 'Sim, sempre por inteiro. Toque no botão … da visita, toque em [[queue.actions.cancel]] e escolha [[queue.whoCancels.salon]]. Depois devolva o dinheiro da forma como foi pago. Se o cliente cancelar, valem as suas horas de cancelamento grátis nas configurações da filial. Sugerimos 24 horas.',
+        a: 'Sim, sempre por inteiro. Toque no botão … da visita, toque em [[queue.actions.cancel]] e escolha [[queue.whoCancels.salon]]. Depois devolva o dinheiro da forma como foi pago. Se já tinha passado o prazo para cancelar de graça, o proprietário recebe um alerta. Se o cliente cancelar, valem as suas horas de cancelamento grátis nas configurações da filial. Sugerimos 24 horas.',
       },
     ],
     searchWords: [

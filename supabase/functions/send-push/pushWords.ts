@@ -62,6 +62,9 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.booking_moved.title': 'Booking moved',
     'notifications.types.booking_moved.body': '{{customer}} · now {{at}}',
     'notifications.types.booking_moved.bodyReassigned': '{{customer}} · now with someone else',
+    'notifications.types.advance_returned.title': 'Advance payment given back: {{amount}}',
+    'notifications.types.advance_returned.body':
+      '{{customer}} · cancelled for the salon by {{by}}. It was too late for a free cancellation, so the salon could have kept it.',
     'notifications.types.booking_cancelled.title': 'Booking cancelled',
     'notifications.types.booking_cancelled.body': '{{customer}} · {{at}}',
     'notifications.types.client_arrived.title': 'Client arrived',
@@ -227,6 +230,9 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.booking_moved.title': 'تم نقل الحجز',
     'notifications.types.booking_moved.body': '{{customer}} · الآن {{at}}',
     'notifications.types.booking_moved.bodyReassigned': '{{customer}} · الآن مع شخص آخر',
+    'notifications.types.advance_returned.title': 'أُعيدت دفعة مقدمة: {{amount}}',
+    'notifications.types.advance_returned.body':
+      '{{customer}} · ألغى {{by}} الموعد باسم الصالون. كان وقت الإلغاء المجاني قد انتهى، وكان يمكن للصالون الاحتفاظ بها.',
     'notifications.types.booking_cancelled.title': 'أُلغي الحجز',
     'notifications.types.booking_cancelled.body': '{{customer}} · {{at}}',
     'notifications.types.client_arrived.title': 'وصل العميل',
@@ -389,6 +395,9 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.booking_moved.title': 'बुकिंग बदली गई',
     'notifications.types.booking_moved.body': '{{customer}} · अब {{at}}',
     'notifications.types.booking_moved.bodyReassigned': '{{customer}} · अब किसी और के साथ',
+    'notifications.types.advance_returned.title': 'एडवांस लौटाया गया: {{amount}}',
+    'notifications.types.advance_returned.body':
+      '{{customer}} · सैलून की ओर से {{by}} ने रद्द किया। मुफ़्त रद्द करने का समय निकल चुका था, इसलिए सैलून इसे रख सकता था।',
     'notifications.types.booking_cancelled.title': 'बुकिंग रद्द',
     'notifications.types.booking_cancelled.body': '{{customer}} · {{at}}',
     'notifications.types.client_arrived.title': 'क्लाइंट आ गए',
@@ -549,6 +558,9 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.booking_moved.title': 'بکنگ بدل گئی',
     'notifications.types.booking_moved.body': '{{customer}} · اب {{at}}',
     'notifications.types.booking_moved.bodyReassigned': '{{customer}} · اب کسی اور کے ساتھ',
+    'notifications.types.advance_returned.title': 'پیشگی رقم واپس کی گئی: {{amount}}',
+    'notifications.types.advance_returned.body':
+      '{{customer}} · سیلون کی طرف سے {{by}} نے منسوخ کیا۔ مفت منسوخی کا وقت گزر چکا تھا، اس لیے سیلون یہ رقم رکھ سکتا تھا۔',
     'notifications.types.booking_cancelled.title': 'بکنگ منسوخ',
     'notifications.types.booking_cancelled.body': '{{customer}} · {{at}}',
     'notifications.types.client_arrived.title': 'کلائنٹ آ گئے',
@@ -710,6 +722,9 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.booking_moved.title': 'Cita cambiada',
     'notifications.types.booking_moved.body': '{{customer}} · ahora {{at}}',
     'notifications.types.booking_moved.bodyReassigned': '{{customer}} · ahora con otra persona',
+    'notifications.types.advance_returned.title': 'Anticipo devuelto: {{amount}}',
+    'notifications.types.advance_returned.body':
+      '{{customer}} · {{by}} canceló en nombre del salón. Ya no era a tiempo para cancelar gratis, así que el salón podía quedárselo.',
     'notifications.types.booking_cancelled.title': 'Cita cancelada',
     'notifications.types.booking_cancelled.body': '{{customer}} · {{at}}',
     'notifications.types.client_arrived.title': 'Ha llegado el cliente',
@@ -875,6 +890,9 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.booking_moved.body': '{{customer}} · maintenant {{at}}',
     'notifications.types.booking_moved.bodyReassigned':
       '{{customer}} · maintenant avec quelqu’un d’autre',
+    'notifications.types.advance_returned.title': 'Acompte rendu : {{amount}}',
+    'notifications.types.advance_returned.body':
+      '{{customer}} · annulé au nom du salon par {{by}}. Il était trop tard pour une annulation gratuite : le salon pouvait le garder.',
     'notifications.types.booking_cancelled.title': 'Rendez-vous annulé',
     'notifications.types.booking_cancelled.body': '{{customer}} · {{at}}',
     'notifications.types.client_arrived.title': 'Client arrivé',
@@ -1039,6 +1057,9 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.booking_moved.title': 'Horário alterado',
     'notifications.types.booking_moved.body': '{{customer}} · agora {{at}}',
     'notifications.types.booking_moved.bodyReassigned': '{{customer}} · agora com outra pessoa',
+    'notifications.types.advance_returned.title': 'Pagamento antecipado devolvido: {{amount}}',
+    'notifications.types.advance_returned.body':
+      '{{customer}} · cancelado em nome do salão por {{by}}. Já tinha passado o prazo para cancelar de graça, então o salão podia ficar com ele.',
     'notifications.types.booking_cancelled.title': 'Horário cancelado',
     'notifications.types.booking_cancelled.body': '{{customer}} · {{at}}',
     'notifications.types.client_arrived.title': 'Cliente chegou',

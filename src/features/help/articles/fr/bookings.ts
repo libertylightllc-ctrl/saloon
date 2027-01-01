@@ -229,7 +229,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Mon salon doit annuler. Le client récupère-t-il son acompte ?',
-        a: 'Oui, toujours en entier. Touchez le bouton … de la visite, touchez [[queue.actions.cancel]] et choisissez [[queue.whoCancels.salon]]. Rendez ensuite l’argent comme il a été payé. Si le client annule, vos heures d’annulation gratuite dans les réglages de l’établissement décident. Nous suggérons 24 heures.',
+        a: 'Oui, toujours en entier. Touchez le bouton … de la visite, touchez [[queue.actions.cancel]] et choisissez [[queue.whoCancels.salon]]. Rendez ensuite l’argent comme il a été payé. S’il était trop tard pour une annulation gratuite, le propriétaire reçoit une alerte. Si le client annule, vos heures d’annulation gratuite dans les réglages de l’établissement décident. Nous suggérons 24 heures.',
       },
     ],
     searchWords: [

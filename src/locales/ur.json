@@ -3205,6 +3205,10 @@
         "body": "{{customer}} · اب {{at}}",
         "bodyReassigned": "{{customer}} · اب کسی اور کے ساتھ"
       },
+      "advance_returned": {
+        "title": "پیشگی رقم واپس کی گئی: {{amount}}",
+        "body": "{{customer}} · سیلون کی طرف سے {{by}} نے منسوخ کیا۔ مفت منسوخی کا وقت گزر چکا تھا، اس لیے سیلون یہ رقم رکھ سکتا تھا۔"
+      },
       "booking_cancelled": {
         "title": "بکنگ منسوخ",
         "body": "{{customer}} · {{at}}"
@@ -6567,6 +6571,9 @@
     },
     "oldAllergyRemoved": {
       "text": "{{name}} کا الرجی والا پرانا نوٹ ہٹایا"
+    },
+    "salonCancelledLate": {
+      "text": "سیلون نے {{name}} کو منسوخ کیا اور {{amount}} واپس کیے، جو وہ رکھ سکتا تھا: {{reason}}"
     },
     "salonCancelled": {
       "text": "سیلون نے {{name}} کو منسوخ کیا: {{reason}}"

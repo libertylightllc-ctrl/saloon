@@ -36,6 +36,8 @@ export const NOTIFICATION_TYPES = [
   // Release 1: a customer changed the time from their booking's link.
   'online_moved',
   'booking_cancelled',
+  // The salon cancelled too late for a free cancellation and gave the advance payment back (1 Jan 2027): the owner.
+  'advance_returned',
   'client_arrived',
   'no_show',
   'long_wait',

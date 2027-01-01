@@ -3206,6 +3206,10 @@
         "body": "{{customer}} · agora {{at}}",
         "bodyReassigned": "{{customer}} · agora com outra pessoa"
       },
+      "advance_returned": {
+        "title": "Pagamento antecipado devolvido: {{amount}}",
+        "body": "{{customer}} · cancelado em nome do salão por {{by}}. Já tinha passado o prazo para cancelar de graça, então o salão podia ficar com ele."
+      },
       "booking_cancelled": {
         "title": "Horário cancelado",
         "body": "{{customer}} · {{at}}"
@@ -6568,6 +6572,9 @@
     },
     "oldAllergyRemoved": {
       "text": "Nota antiga de alergia de {{name}} removida"
+    },
+    "salonCancelledLate": {
+      "text": "O salão cancelou o agendamento de {{name}} e devolveu {{amount}} que podia manter: {{reason}}"
     },
     "salonCancelled": {
       "text": "O salão cancelou o agendamento de {{name}}: {{reason}}"

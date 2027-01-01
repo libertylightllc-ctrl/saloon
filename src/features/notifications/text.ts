@@ -28,6 +28,7 @@ export const NOTIFICATION_ICON = {
   booking_moved: 'calendarClock',
   online_moved: 'calendarClock',
   booking_cancelled: 'calendarX',
+  advance_returned: 'rotate',
   client_arrived: 'userCheck',
   no_show: 'calendarX',
   long_wait: 'hourglass',

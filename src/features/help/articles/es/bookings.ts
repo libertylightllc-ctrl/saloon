@@ -234,7 +234,7 @@ export const ES_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Mi salón tiene que cancelar. ¿Se le devuelve el anticipo al cliente?',
-        a: 'Sí, siempre completo. Toca el botón … de la visita, toca [[queue.actions.cancel]] y elige [[queue.whoCancels.salon]]. Luego devuelve el dinero como se pagó. Si cancela el cliente, deciden tus horas de cancelación gratis en los ajustes de la sucursal. Sugerimos 24 horas.',
+        a: 'Sí, siempre completo. Toca el botón … de la visita, toca [[queue.actions.cancel]] y elige [[queue.whoCancels.salon]]. Luego devuelve el dinero como se pagó. Si ya era tarde para cancelar gratis, el dueño recibe un aviso. Si cancela el cliente, deciden tus horas de cancelación gratis en los ajustes de la sucursal. Sugerimos 24 horas.',
       },
     ],
     searchWords: [

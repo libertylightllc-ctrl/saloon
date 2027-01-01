@@ -1,6 +1,8 @@
 -- Small update (owner, 1 January 2027): one file, before the new app. Today's app keeps working with it.
---   1. "Who cancels?" When the salon cancels, the advance payment always goes back in full, at any time.
---   2. New salons start with 24 hours for a free cancellation (our suggestion). Salons that are here keep their own number.
+--   1. "Who cancels?" When the salon cancels, the advance payment always goes back in full, at any time. Could the salon have
+--      kept it, the owner gets a bell alert and the history says so.
+--   2. New salons and new branches start with 24 hours for a free cancellation (our suggestion). Branches that are here keep
+--      their own number.
 --   3. "Nothing To Avoid": takes the old alert "Allergy" off a customer, only when there is no old allergy text.
 --   4. WPS in Compliance shows last month (or this one), not the newest old payroll.
 -- Nothing that is saved is changed or deleted.
@@ -36,6 +38,9 @@ declare
   m members := public.require_can(a.branch_id, 'noShowOrCancel');
   v_cutoff int := coalesce((public.branch_setting(a.branch_id, 'cancel_cutoff_hours', '12') #>> '{}')::int, 12);
   v_outcome text := 'none';
+  v_late boolean := false;   -- too late for a free cancellation: the salon could keep the money
+  v_who text;
+  v_money text;
 begin
   if a.status not in ('booked', 'waiting') then
     raise exception 'invalid_status' using errcode = '22023';
@@ -49,15 +54,27 @@ begin
   a := public.keep_group_deposit(a);
   update appointments set status = 'cancelled', cancel_reason = btrim(p_reason), cancelled_by = p_by, updated_at = now() where id = p_id;
   if a.deposit_status = 'held' then
-    v_outcome := case when p_by = 'salon' or now() < a.scheduled_at - make_interval(hours => v_cutoff) or public.salon_changed_hours(a) then 'refund' else 'forfeit' end;
+    v_late := now() >= a.scheduled_at - make_interval(hours => v_cutoff) and not public.salon_changed_hours(a);
+    v_outcome := case when p_by = 'salon' or not v_late then 'refund' else 'forfeit' end;
     if v_outcome = 'forfeit' and coalesce(p_refund_deposit, false) then
       perform public.give_deposit_back(a, m, p_reason, p_approval);
       v_outcome := 'refund';
     end if;
     perform public.settle_deposit(a, m.id, v_outcome);
   end if;
-  perform public.write_audit(a.business_id, a.branch_id, m.id, 'update', 'appointment', p_id,
-    case when p_by = 'salon' then 'The salon cancelled ' else 'Cancelled ' end || coalesce(a.customer_name, 'guest') || ': ' || btrim(p_reason));
+  if p_by = 'salon' and v_late and a.deposit_minor > 0 then
+    -- No approval is asked. The owner is told who cancelled, which customer and how much (not when they did it themselves).
+    v_who := coalesce(public.group_label(a.group_id), a.customer_name);
+    v_money := public.fmt_money(a.deposit_minor, (select currency from businesses where id = a.business_id));
+    perform public.notify(a.business_id, a.branch_id, array['owner']::member_role[], 'advance_returned', 'Advance payment given back: ' || v_money,
+      coalesce(v_who, 'Guest') || ' · cancelled for the salon by ' || m.display_name, 'appointment', a.id,
+      jsonb_strip_nulls(jsonb_build_object('customer', v_who, 'by', m.display_name, 'amount_minor', a.deposit_minor)), 'advance_returned:' || a.id);
+    perform public.write_audit(a.business_id, a.branch_id, m.id, 'update', 'appointment', p_id,
+      'The salon cancelled ' || coalesce(v_who, 'guest') || ' and gave back ' || v_money || ' it could have kept: ' || btrim(p_reason));
+  else
+    perform public.write_audit(a.business_id, a.branch_id, m.id, 'update', 'appointment', p_id,
+      case when p_by = 'salon' then 'The salon cancelled ' else 'Cancelled ' end || coalesce(a.customer_name, 'guest') || ': ' || btrim(p_reason));
+  end if;
   return v_outcome;
 end;
 $$;
@@ -123,6 +140,10 @@ select pg_temp.patch('public.public_booking_cancel(text)',
 
 -- ── 2. 24 hours for a new salon ─────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.patch('public.create_business(jsonb)', $o$'cancel_cutoff_hours', 12$o$, $n$'cancel_cutoff_hours', 24$n$);
+
+-- A new branch takes the settings of the first branch, but not its hours: it starts with 24 too.
+select pg_temp.patch('public.create_branch(jsonb)', $o$- 'opening_cash_set' - 'opening_stock_set'$o$,
+  $n$- 'opening_cash_set' - 'opening_stock_set' || '{"cancel_cutoff_hours": 24}'::jsonb$n$);
 
 -- ── 3. Nothing To Avoid ─────────────────────────────────────────────────────────────────────────────────────────────
 create function public.nothing_to_avoid(p_branch uuid, p_customer uuid) returns void

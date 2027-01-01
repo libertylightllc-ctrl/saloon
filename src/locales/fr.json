@@ -3094,15 +3094,15 @@
       "title": "Nous ne gardons plus de copies de papiers",
       "titleNumbers": "Nous ne gardons plus les numéros des papiers",
       "both": {
-        "by": "Anciennes copies et anciens numéros ici : {{n}}. Téléchargez les copies et notez les numéros avant le {{date}}, s’il vous plaît. Vos dates et vos rappels restent.",
+        "by": "Anciennes copies et anciens numéros ici : {{n}}. Téléchargez les copies et notez les numéros au plus tard le {{date}}, s’il vous plaît. Vos dates et vos rappels restent.",
         "now": "Anciennes copies et anciens numéros ici : {{n}}. Téléchargez les copies et notez les numéros maintenant, s’il vous plaît. Vos dates et vos rappels restent."
       },
       "copies": {
-        "by": "Anciennes copies ici : {{n}}. Téléchargez-les avant le {{date}}, s’il vous plaît. Vos dates et vos rappels restent.",
+        "by": "Anciennes copies ici : {{n}}. Téléchargez-les au plus tard le {{date}}, s’il vous plaît. Vos dates et vos rappels restent.",
         "now": "Anciennes copies ici : {{n}}. Téléchargez-les maintenant, s’il vous plaît. Vos dates et vos rappels restent."
       },
       "numbers": {
-        "by": "Anciens numéros ici : {{n}}. Notez-les avant le {{date}}, s’il vous plaît. Vos dates et vos rappels restent.",
+        "by": "Anciens numéros ici : {{n}}. Notez-les au plus tard le {{date}}, s’il vous plaît. Vos dates et vos rappels restent.",
         "now": "Anciens numéros ici : {{n}}. Notez-les maintenant, s’il vous plaît. Vos dates et vos rappels restent."
       },
       "see": "Voir mes anciennes copies",
@@ -3205,6 +3205,10 @@
         "title": "Rendez-vous déplacé",
         "body": "{{customer}} · maintenant {{at}}",
         "bodyReassigned": "{{customer}} · maintenant avec quelqu’un d’autre"
+      },
+      "advance_returned": {
+        "title": "Acompte rendu : {{amount}}",
+        "body": "{{customer}} · annulé au nom du salon par {{by}}. Il était trop tard pour une annulation gratuite : le salon pouvait le garder."
       },
       "booking_cancelled": {
         "title": "Rendez-vous annulé",
@@ -6568,6 +6572,9 @@
     },
     "oldAllergyRemoved": {
       "text": "Ancienne note d’allergie de {{name}} supprimée"
+    },
+    "salonCancelledLate": {
+      "text": "Le salon a annulé la visite de {{name}} et rendu {{amount}} qu’il pouvait garder : {{reason}}"
     },
     "salonCancelled": {
       "text": "Le salon a annulé la visite de {{name}} : {{reason}}"

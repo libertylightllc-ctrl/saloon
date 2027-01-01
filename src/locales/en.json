@@ -3205,6 +3205,10 @@
         "body": "{{customer}} · now {{at}}",
         "bodyReassigned": "{{customer}} · now with someone else"
       },
+      "advance_returned": {
+        "title": "Advance payment given back: {{amount}}",
+        "body": "{{customer}} · cancelled for the salon by {{by}}. It was too late for a free cancellation, so the salon could have kept it."
+      },
       "booking_cancelled": {
         "title": "Booking cancelled",
         "body": "{{customer}} · {{at}}"
@@ -6566,6 +6570,9 @@
     },
     "oldAllergyRemoved": {
       "text": "Removed the old allergy note of {{name}}"
+    },
+    "salonCancelledLate": {
+      "text": "The salon cancelled {{name}} and gave back {{amount}} it could have kept: {{reason}}"
     },
     "salonCancelled": {
       "text": "The salon cancelled {{name}}: {{reason}}"
