@@ -41,7 +41,7 @@ export function llmsText({ brand, site, row, contact, company, socialOrder }) {
   const lines = [
     `# ${brand.appName}`,
     '',
-    `> ${brand.appName} is a salon and barbershop management app for barbershops, gents and ladies salons, beauty parlours, nail bars, spas and pet grooming salons. It runs the whole day from one app: walk-in queue and online booking page (no booking commission), quick sale and receipts (cash, card, wallet), daily cash closing with a blind count, staff pay, commission and payroll, stock and supplier bills, licence and compliance reminders, and reports. Works on any phone, laptop or desktop, in ${languages.length} languages: ${list}. For salons, barbershops, spas and pet groomers around the world.`,
+    `> ${brand.appName} is a salon and barbershop management app for barbershops, gents, ladies and unisex salons, beauty parlours, nail bars, spas and pet grooming salons. It runs the whole day from one app: walk-in queue and online booking page (no booking commission), quick sale and receipts (cash, card, wallet), daily cash closing with a blind count, staff pay, commission and payroll, stock and supplier bills, licence and compliance reminders, and reports. Works on any phone, laptop or desktop, in ${languages.length} languages: ${list}. For salons, barbershops, spas and pet groomers around the world.`,
     '',
     '## Key facts',
     `- Website: ${home}`,
@@ -69,6 +69,7 @@ export function llmsText({ brand, site, row, contact, company, socialOrder }) {
     '## Good fit for',
     '- Barbershops and gents salons with walk-in queues and staff on commission',
     '- Ladies salons, beauty parlours, nail bars and spas that take bookings',
+    '- Unisex and family salons, with services for men and women in one list',
     '- Pet grooming salons, with a file for each pet and prices by size',
     "- Owners who need a daily cash count and simple staff pay, in their staff's language",
     ...(social.length ? ['', '## Social', ...social.map(([k, url]) => `- ${SOCIAL_NAMES[k]}: ${url}`)] : []),

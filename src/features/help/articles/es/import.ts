@@ -185,6 +185,10 @@ export const ES_IMPORT: HelpTexts = {
         a: 'Tu equipo todavía la ve. Toca [[customers.oldAllergy.write]], guarda el producto y después toca [[customers.oldAllergy.remove]]. Los salones en Catar no tienen por ahora el campo [[customers.fields.avoid]].',
       },
       {
+        q: '¿Qué hace [[customers.oldAllergy.nothing]]?',
+        a: 'Desactiva la alerta de alergia antigua de este cliente. Tócalo si no hay ningún producto que tu equipo deba evitar. Si lo hay, toca [[customers.oldAllergy.write]]. Los dos botones aparecen en la página del cliente solo mientras hay una alerta antigua activa. En Catar solo puedes desactivarla.',
+      },
+      {
         q: '¿El cliente recibe un correo o una felicitación?',
         a: 'No. Saloqo solo guarda estos datos para ti.',
       },

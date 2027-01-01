@@ -72,6 +72,7 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'لایا ہوا بیلنس منسوخ کرنا', id: 'cancel-balance' },
   { q: 'ابتدائی بیلنس حساب میں کیسے جاتا ہے', id: 'opening-balances' },
   { q: 'گاہک کی سالگرہ کہاں لکھیں', id: 'customer-details' },
+  { q: 'کچھ نہیں بچنا کا مطلب', id: 'customer-details' },
   // Pet Grooming (Release 6A).
   { q: 'گاہک کا نیا کتا شامل کرنا', id: 'pet-records' },
   { q: 'پیٹ کا ویکسین کارڈ محفوظ کرنا', id: 'pet-records' },

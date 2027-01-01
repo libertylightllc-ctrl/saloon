@@ -290,7 +290,7 @@ html:not([data-prices=later]) .price-later{display:none}
 .own{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;background:var(--own);color:var(--white)}
 .kind b{font-size:17px;line-height:1.35;font-weight:600}
 .kind[aria-current]{box-shadow:0 0 0 3px var(--mint)}
-.k-gents{--own:var(--teal-700);--tint:var(--gents-tint)}.k-ladies{--own:var(--ladies-accent);--tint:var(--ladies-tint)}.k-wellness{--own:var(--wellness-accent);--tint:var(--wellness-tint)}.k-pets{--own:var(--pets-accent);--tint:var(--pets-tint)}.k-uae{--own:var(--unisex-accent);--tint:var(--unisex-tint)}
+.k-gents{--own:var(--teal-700);--tint:var(--gents-tint)}.k-ladies{--own:var(--ladies-accent);--tint:var(--ladies-tint)}.k-wellness{--own:var(--wellness-accent);--tint:var(--wellness-tint)}.k-pets{--own:var(--pets-accent);--tint:var(--pets-tint)}.k-unisex{--own:var(--unisex-accent);--tint:var(--unisex-tint)}.k-uae{--own:var(--navy-950);--tint:var(--hairline)}
 /* An odd last card fills its row on a phone. */
 @media (max-width:899px){.kinds>:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}.kinds>:last-child:nth-child(odd) .kind-top{display:contents}.kinds>:last-child:nth-child(odd) .kind-top>.i{order:3;margin-inline-start:auto;color:var(--own)}}
 @media (hover:hover){.talk:hover{border-color:var(--mint)}.kind:hover{transform:translateY(-2px)}}
@@ -308,7 +308,7 @@ html:not([data-prices=later]) .price-later{display:none}
 .footer{padding-top:56px}.foot{gap:40px}
 .talks{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}
 .talk{flex-direction:row;align-items:center;padding:18px}
-.kinds{grid-template-columns:repeat(5,1fr)}.kind{padding:18px}
+.kinds{grid-template-columns:repeat(3,1fr)}.kind{padding:18px}
 .areas{max-width:none}.foot-end{grid-template-columns:1fr 1fr 2fr}.langs{grid-column:auto}
 }
 /* "See everything included", "Compare all", "More questions", "More features", "Work out your price": on a phone with the page script, the `more-extra` parts

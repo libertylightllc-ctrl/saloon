@@ -74,6 +74,7 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'cancelar um saldo importado', id: 'cancel-balance' },
   { q: 'como é registrado o saldo inicial', id: 'opening-balances' },
   { q: 'onde coloco o aniversário do cliente', id: 'customer-details' },
+  { q: 'o que significa nada a evitar', id: 'customer-details' },
   // Pet Grooming (Release 6A).
   { q: 'como adiciono o cachorro de um cliente', id: 'pet-records' },
   { q: 'salvar a carteira de vacinação do gato', id: 'pet-records' },

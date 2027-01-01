@@ -88,6 +88,7 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'refund an imported gift card', id: 'cancel-balance' },
   { q: 'how is the opening balance booked for my accountant', id: 'opening-balances' },
   { q: 'where do i write a customer birthday', id: 'customer-details' },
+  { q: 'what does nothing to avoid mean', id: 'customer-details' },
   // Pet Grooming (Release 6A).
   { q: 'how do i add a dog to a customer', id: 'pet-records' },
   { q: 'save rabies vaccination date', id: 'pet-records' },

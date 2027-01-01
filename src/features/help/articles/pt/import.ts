@@ -185,6 +185,10 @@ export const PT_IMPORT: HelpTexts = {
         a: 'Sua equipe ainda a vê. Toque em [[customers.oldAllergy.write]], salve o produto e depois toque em [[customers.oldAllergy.remove]]. Salões no Catar não têm o campo [[customers.fields.avoid]] por enquanto.',
       },
       {
+        q: 'O que faz [[customers.oldAllergy.nothing]]?',
+        a: 'Desliga o alerta antigo de alergia deste cliente. Toque nele quando não houver produto que sua equipe deva evitar. Se houver, toque em [[customers.oldAllergy.write]]. Os dois botões aparecem na página do cliente só enquanto um alerta antigo estiver ligado. No Catar, você só pode desligá-lo.',
+      },
+      {
         q: 'O cliente recebe um e-mail ou mensagem de aniversário?',
         a: 'Não. O Saloqo só guarda esses dados para você.',
       },

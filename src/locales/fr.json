@@ -408,7 +408,7 @@
       "complete": "Terminer",
       "rebook": "Reprendre RDV",
       "noShow": "Marquer absent",
-      "cancel": "Annuler",
+      "cancel": "Annuler la réservation",
       "undoNoShow": "Annuler le statut absent",
       "putBack": "Annuler le début",
       "cancelVisit": "Annuler la visite",
@@ -1157,6 +1157,10 @@
           "ladies": {
             "name": "Salons pour femmes",
             "line": "Logiciel pour salons de beauté avec calendrier"
+          },
+          "unisex": {
+            "name": "Salons mixtes",
+            "line": "Logiciel pour salons mixtes, services hommes et femmes"
           },
           "wellness": {
             "name": "Ongles et spa",
@@ -4839,6 +4843,43 @@
     "service": {
       "title": "Assistance et système"
     },
+    "ownerEmails": {
+      "title": "E-mails aux propriétaires",
+      "note": "Les 30 derniers jours. Les problèmes en premier.",
+      "none": "Aucun e-mail à un propriétaire pour l’instant.",
+      "days": "{{n}} jours avant la fin",
+      "tries": "Essais\u00a0: {{n}}",
+      "noSalon": "Sans salon",
+      "sentAt": "Envoyé {{when}}",
+      "showAll": "Tout afficher ({{n}})",
+      "kinds": {
+        "free_ending": "Fin de la période gratuite",
+        "plan_ending": "Fin de la formule",
+        "plan_activated": "Formule activée",
+        "plan_offer": "Temps gratuit offert",
+        "plan_declined": "Demande de formule refusée",
+        "setup_reminder": "Rappel de créer le salon",
+        "account_delete_warning": "Compte bientôt supprimé",
+        "payment_failed": "Problème de paiement par carte",
+        "billing_notice": "Début de la facturation",
+        "salon_delete": "Données du salon bientôt supprimées",
+        "salon_retention": "Salon fermé\u00a0: durée de conservation"
+      },
+      "status": {
+        "sent": "Envoyé",
+        "waiting": "En attente",
+        "trying": "Nouvel essai",
+        "not_sent": "Non envoyé",
+        "not_needed": "Inutile"
+      },
+      "reason": {
+        "too_late": "Il n’a pas pu être envoyé à temps.",
+        "unclear": "On ne sait pas s’il est arrivé, il n’a donc pas été renvoyé.",
+        "no_address": "Ce compte n’a pas d’adresse e-mail.",
+        "changed": "Entre-temps, le salon a payé, fermé ou changé de date.",
+        "switched_off": "Les e-mails étaient désactivés."
+      }
+    },
     "health": {
       "title": "État du système",
       "ok": "Fonctionne",
@@ -6619,9 +6660,19 @@
       "again": "Pour continuer après ce jour, choisissez une formule dans {{path}}. Si vous choisissez aujourd’hui, vous gardez tous vos jours gratuits.",
       "keep": "Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé."
     },
+    "daysLeft": {
+      "one": "Plus que 1 jour",
+      "two": "Plus que 2 jours",
+      "three": "Plus que 3 jours"
+    },
+    "inDays": {
+      "one": "dans 1 jour",
+      "two": "dans 2 jours",
+      "three": "dans 3 jours"
+    },
     "freeEnding3": {
-      "subject": "Plus que {{days}} jours\u00a0: votre période gratuite se termine le {{until}}",
-      "body": "La période gratuite de {{salon}} sur {{app}} se termine le {{until}}, dans {{days}} jours.",
+      "subject": "{{left}}\u00a0: votre période gratuite se termine le {{until}}",
+      "body": "La période gratuite de {{salon}} sur {{app}} se termine le {{until}}, {{inDays}}.",
       "again": "Après ce jour, vous pourrez toujours tout consulter, mais les nouveaux rendez-vous, ventes et autres saisies ne pourront pas être enregistrés tant qu’une formule n’est pas active. Choisissez-en une dans {{path}}.",
       "keep": "Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé."
     },
@@ -6632,8 +6683,8 @@
       "keep": "Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé."
     },
     "planEnding3": {
-      "subject": "Plus que {{days}} jours\u00a0: votre formule se termine le {{until}}",
-      "body": "La formule de {{salon}} sur {{app}} se termine le {{until}}, dans {{days}} jours. Elle ne se renouvelle pas automatiquement.",
+      "subject": "{{left}}\u00a0: votre formule se termine le {{until}}",
+      "body": "La formule de {{salon}} sur {{app}} se termine le {{until}}, {{inDays}}. Elle ne se renouvelle pas automatiquement.",
       "again": "Après ce jour, vous pourrez toujours tout consulter, mais les nouveaux rendez-vous, ventes et autres saisies ne pourront pas être enregistrés tant qu’une formule n’est pas active. Choisissez-en une dans {{path}}. Si vous payez en avance, vous ne perdez rien.",
       "keep": "Tout ce que vous avez enregistré est conservé."
     },

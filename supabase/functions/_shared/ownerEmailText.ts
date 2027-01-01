@@ -14,9 +14,11 @@ export const OWNER_EMAIL_TEXT = {
         'To go on after that day, choose a plan in {{path}}. If you choose today, you keep every free day.',
       keep: 'Nothing is charged by itself. Everything you have saved stays.',
     },
+    daysLeft: { one: '1 day left', two: '2 days left', three: '3 days left' },
+    inDays: { one: 'in 1 day', two: 'in 2 days', three: 'in 3 days' },
     freeEnding3: {
-      subject: '{{days}} days left: your free time ends on {{until}}',
-      body: 'The free time of {{salon}} on {{app}} ends on {{until}}, in {{days}} days.',
+      subject: '{{left}}: your free time ends on {{until}}',
+      body: 'The free time of {{salon}} on {{app}} ends on {{until}}, {{inDays}}.',
       again:
         'After that day you can still see everything, but new bookings, sales and other work can’t be saved until a plan is on. Choose one in {{path}}.',
       keep: 'Nothing is charged by itself. Everything you have saved stays.',
@@ -28,8 +30,8 @@ export const OWNER_EMAIL_TEXT = {
       keep: 'Nothing is charged by itself. Everything you have saved stays.',
     },
     planEnding3: {
-      subject: '{{days}} days left: your plan ends on {{until}}',
-      body: 'The plan of {{salon}} on {{app}} ends on {{until}}, in {{days}} days. It does not renew by itself.',
+      subject: '{{left}}: your plan ends on {{until}}',
+      body: 'The plan of {{salon}} on {{app}} ends on {{until}}, {{inDays}}. It does not renew by itself.',
       again:
         'After that day you can still see everything, but new bookings, sales and other work can’t be saved until a plan is on. Choose one in {{path}}. If you pay early, you lose nothing.',
       keep: 'Everything you have saved stays.',
@@ -95,9 +97,11 @@ export const OWNER_EMAIL_TEXT = {
         'للمتابعة بعد ذلك اليوم، اختر خطة من {{path}}. إذا اخترت اليوم، فلن تخسر أي يوم مجاني.',
       keep: 'لا يُخصم أي مبلغ تلقائيًا. ويبقى كل ما حفظته محفوظًا.',
     },
+    daysLeft: { one: 'بقي يوم واحد', two: 'بقي يومان', three: 'بقي 3 أيام' },
+    inDays: { one: 'أي بعد يوم واحد', two: 'أي بعد يومين', three: 'أي بعد 3 أيام' },
     freeEnding3: {
-      subject: 'بقي {{days}} أيام: ينتهي وقتك المجاني في {{until}}',
-      body: 'ينتهي الوقت المجاني لـ{{salon}} على {{app}} في {{until}}، أي بعد {{days}} أيام.',
+      subject: '{{left}}: ينتهي وقتك المجاني في {{until}}',
+      body: 'ينتهي الوقت المجاني لـ{{salon}} على {{app}} في {{until}}، {{inDays}}.',
       again:
         'بعد ذلك اليوم يمكنك رؤية كل شيء، لكن لا يمكن حفظ حجوزات أو مبيعات أو أعمال جديدة حتى تُفعَّل خطة. اختر خطة من {{path}}.',
       keep: 'لا يُخصم أي مبلغ تلقائيًا. ويبقى كل ما حفظته محفوظًا.',
@@ -109,8 +113,8 @@ export const OWNER_EMAIL_TEXT = {
       keep: 'لا يُخصم أي مبلغ تلقائيًا. ويبقى كل ما حفظته محفوظًا.',
     },
     planEnding3: {
-      subject: 'بقي {{days}} أيام: تنتهي خطتك في {{until}}',
-      body: 'تنتهي خطة {{salon}} على {{app}} في {{until}}، أي بعد {{days}} أيام. ولا تتجدد تلقائيًا.',
+      subject: '{{left}}: تنتهي خطتك في {{until}}',
+      body: 'تنتهي خطة {{salon}} على {{app}} في {{until}}، {{inDays}}. ولا تتجدد تلقائيًا.',
       again:
         'بعد ذلك اليوم يمكنك رؤية كل شيء، لكن لا يمكن حفظ حجوزات أو مبيعات أو أعمال جديدة حتى تُفعَّل خطة. اختر خطة من {{path}}. إذا دفعت مبكرًا، فلن تخسر شيئًا.',
       keep: 'يبقى كل ما حفظته محفوظًا.',
@@ -176,9 +180,11 @@ export const OWNER_EMAIL_TEXT = {
         'Para continuar después de ese día, elija un plan en {{path}}. Si elige hoy, conserva todos los días gratis.',
       keep: 'No se cobra nada automáticamente. Todo lo que ha guardado se conserva.',
     },
+    daysLeft: { one: 'Queda 1 día', two: 'Quedan 2 días', three: 'Quedan 3 días' },
+    inDays: { one: 'en 1 día', two: 'en 2 días', three: 'en 3 días' },
     freeEnding3: {
-      subject: 'Quedan {{days}} días: su periodo gratis termina el {{until}}',
-      body: 'El periodo gratis de {{salon}} en {{app}} termina el {{until}}, en {{days}} días.',
+      subject: '{{left}}: su periodo gratis termina el {{until}}',
+      body: 'El periodo gratis de {{salon}} en {{app}} termina el {{until}}, {{inDays}}.',
       again:
         'Después de ese día podrá seguir viendo todo, pero no se podrán guardar reservas, ventas ni otros trabajos nuevos hasta que haya un plan activo. Elija uno en {{path}}.',
       keep: 'No se cobra nada automáticamente. Todo lo que ha guardado se conserva.',
@@ -190,8 +196,8 @@ export const OWNER_EMAIL_TEXT = {
       keep: 'No se cobra nada automáticamente. Todo lo que ha guardado se conserva.',
     },
     planEnding3: {
-      subject: 'Quedan {{days}} días: su plan termina el {{until}}',
-      body: 'El plan de {{salon}} en {{app}} termina el {{until}}, en {{days}} días. No se renueva automáticamente.',
+      subject: '{{left}}: su plan termina el {{until}}',
+      body: 'El plan de {{salon}} en {{app}} termina el {{until}}, {{inDays}}. No se renueva automáticamente.',
       again:
         'Después de ese día podrá seguir viendo todo, pero no se podrán guardar reservas, ventas ni otros trabajos nuevos hasta que haya un plan activo. Elija uno en {{path}}. Si paga antes, no pierde nada.',
       keep: 'Todo lo que ha guardado se conserva.',
@@ -257,9 +263,11 @@ export const OWNER_EMAIL_TEXT = {
         'Pour continuer après ce jour, choisissez une formule dans {{path}}. Si vous choisissez aujourd’hui, vous gardez tous vos jours gratuits.',
       keep: 'Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé.',
     },
+    daysLeft: { one: 'Plus que 1 jour', two: 'Plus que 2 jours', three: 'Plus que 3 jours' },
+    inDays: { one: 'dans 1 jour', two: 'dans 2 jours', three: 'dans 3 jours' },
     freeEnding3: {
-      subject: 'Plus que {{days}} jours : votre période gratuite se termine le {{until}}',
-      body: 'La période gratuite de {{salon}} sur {{app}} se termine le {{until}}, dans {{days}} jours.',
+      subject: '{{left}} : votre période gratuite se termine le {{until}}',
+      body: 'La période gratuite de {{salon}} sur {{app}} se termine le {{until}}, {{inDays}}.',
       again:
         'Après ce jour, vous pourrez toujours tout consulter, mais les nouveaux rendez-vous, ventes et autres saisies ne pourront pas être enregistrés tant qu’une formule n’est pas active. Choisissez-en une dans {{path}}.',
       keep: 'Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé.',
@@ -272,8 +280,8 @@ export const OWNER_EMAIL_TEXT = {
       keep: 'Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé.',
     },
     planEnding3: {
-      subject: 'Plus que {{days}} jours : votre formule se termine le {{until}}',
-      body: 'La formule de {{salon}} sur {{app}} se termine le {{until}}, dans {{days}} jours. Elle ne se renouvelle pas automatiquement.',
+      subject: '{{left}} : votre formule se termine le {{until}}',
+      body: 'La formule de {{salon}} sur {{app}} se termine le {{until}}, {{inDays}}. Elle ne se renouvelle pas automatiquement.',
       again:
         'Après ce jour, vous pourrez toujours tout consulter, mais les nouveaux rendez-vous, ventes et autres saisies ne pourront pas être enregistrés tant qu’une formule n’est pas active. Choisissez-en une dans {{path}}. Si vous payez en avance, vous ne perdez rien.',
       keep: 'Tout ce que vous avez enregistré est conservé.',
@@ -339,9 +347,11 @@ export const OWNER_EMAIL_TEXT = {
         'उस दिन के बाद भी जारी रखने के लिए {{path}} में प्लान चुनें। आज चुनने पर आपका कोई मुफ़्त दिन कम नहीं होगा।',
       keep: 'अपने-आप कोई पैसा नहीं कटता। आपने जो कुछ सेव किया है, सब बना रहेगा।',
     },
+    daysLeft: { one: '1 दिन बाकी', two: '2 दिन बाकी', three: '3 दिन बाकी' },
+    inDays: { one: '1 दिन में', two: '2 दिन में', three: '3 दिन में' },
     freeEnding3: {
-      subject: '{{days}} दिन बाकी: आपकी मुफ़्त अवधि {{until}} को ख़त्म हो रही है',
-      body: '{{app}} पर {{salon}} की मुफ़्त अवधि {{until}} को, {{days}} दिन में, ख़त्म हो रही है।',
+      subject: '{{left}}: आपकी मुफ़्त अवधि {{until}} को ख़त्म हो रही है',
+      body: '{{app}} पर {{salon}} की मुफ़्त अवधि {{until}} को, {{inDays}}, ख़त्म हो रही है।',
       again:
         'उस दिन के बाद भी आप सब कुछ देख सकेंगे, लेकिन प्लान चालू होने तक नई बुकिंग, बिक्री और दूसरा काम सेव नहीं होगा। {{path}} में प्लान चुनें।',
       keep: 'अपने-आप कोई पैसा नहीं कटता। आपने जो कुछ सेव किया है, सब बना रहेगा।',
@@ -354,8 +364,8 @@ export const OWNER_EMAIL_TEXT = {
       keep: 'अपने-आप कोई पैसा नहीं कटता। आपने जो कुछ सेव किया है, सब बना रहेगा।',
     },
     planEnding3: {
-      subject: '{{days}} दिन बाकी: आपका प्लान {{until}} को ख़त्म हो रहा है',
-      body: '{{app}} पर {{salon}} का प्लान {{until}} को, {{days}} दिन में, ख़त्म हो रहा है। यह अपने-आप रिन्यू नहीं होता।',
+      subject: '{{left}}: आपका प्लान {{until}} को ख़त्म हो रहा है',
+      body: '{{app}} पर {{salon}} का प्लान {{until}} को, {{inDays}}, ख़त्म हो रहा है। यह अपने-आप रिन्यू नहीं होता।',
       again:
         'उस दिन के बाद भी आप सब कुछ देख सकेंगे, लेकिन प्लान चालू होने तक नई बुकिंग, बिक्री और दूसरा काम सेव नहीं होगा। {{path}} में प्लान चुनें। पहले भुगतान करने पर आपका कुछ भी नुकसान नहीं होता।',
       keep: 'आपने जो कुछ सेव किया है, सब बना रहेगा।',
@@ -421,9 +431,11 @@ export const OWNER_EMAIL_TEXT = {
         'Para continuar depois desse dia, escolha um plano em {{path}}. Se escolher hoje, você mantém todos os dias grátis.',
       keep: 'Nada é cobrado automaticamente. Tudo o que você salvou continua guardado.',
     },
+    daysLeft: { one: 'Falta 1 dia', two: 'Faltam 2 dias', three: 'Faltam 3 dias' },
+    inDays: { one: 'daqui a 1 dia', two: 'daqui a 2 dias', three: 'daqui a 3 dias' },
     freeEnding3: {
-      subject: 'Faltam {{days}} dias: seu período grátis termina em {{until}}',
-      body: 'O período grátis de {{salon}} no {{app}} termina em {{until}}, daqui a {{days}} dias.',
+      subject: '{{left}}: seu período grátis termina em {{until}}',
+      body: 'O período grátis de {{salon}} no {{app}} termina em {{until}}, {{inDays}}.',
       again:
         'Depois desse dia, você ainda poderá ver tudo, mas novos agendamentos, vendas e outros registros não poderão ser salvos até que um plano esteja ativo. Escolha um em {{path}}.',
       keep: 'Nada é cobrado automaticamente. Tudo o que você salvou continua guardado.',
@@ -436,8 +448,8 @@ export const OWNER_EMAIL_TEXT = {
       keep: 'Nada é cobrado automaticamente. Tudo o que você salvou continua guardado.',
     },
     planEnding3: {
-      subject: 'Faltam {{days}} dias: seu plano termina em {{until}}',
-      body: 'O plano de {{salon}} no {{app}} termina em {{until}}, daqui a {{days}} dias. Ele não se renova automaticamente.',
+      subject: '{{left}}: seu plano termina em {{until}}',
+      body: 'O plano de {{salon}} no {{app}} termina em {{until}}, {{inDays}}. Ele não se renova automaticamente.',
       again:
         'Depois desse dia, você ainda poderá ver tudo, mas novos agendamentos, vendas e outros registros não poderão ser salvos até que um plano esteja ativo. Escolha um em {{path}}. Se pagar antes, você não perde nada.',
       keep: 'Tudo o que você salvou continua guardado.',
@@ -503,9 +515,11 @@ export const OWNER_EMAIL_TEXT = {
         'اس دن کے بعد بھی جاری رکھنے کے لیے {{path}} میں پلان چنیں۔ آج چننے پر آپ کا کوئی مفت دن کم نہیں ہوگا۔',
       keep: 'خود بخود کوئی رقم نہیں کٹتی۔ آپ نے جو کچھ محفوظ کیا ہے، سب موجود رہے گا۔',
     },
+    daysLeft: { one: '1 دن باقی', two: '2 دن باقی', three: '3 دن باقی' },
+    inDays: { one: '1 دن میں', two: '2 دن میں', three: '3 دن میں' },
     freeEnding3: {
-      subject: '{{days}} دن باقی: آپ کی مفت مدت {{until}} کو ختم ہو رہی ہے',
-      body: '{{app}} پر {{salon}} کی مفت مدت {{until}} کو، {{days}} دن میں، ختم ہو رہی ہے۔',
+      subject: '{{left}}: آپ کی مفت مدت {{until}} کو ختم ہو رہی ہے',
+      body: '{{app}} پر {{salon}} کی مفت مدت {{until}} کو، {{inDays}}، ختم ہو رہی ہے۔',
       again:
         'اس دن کے بعد بھی آپ سب کچھ دیکھ سکیں گے، لیکن پلان چالو ہونے تک نئی بکنگ، فروخت اور دوسرا کام محفوظ نہیں ہوگا۔ {{path}} میں پلان چنیں۔',
       keep: 'خود بخود کوئی رقم نہیں کٹتی۔ آپ نے جو کچھ محفوظ کیا ہے، سب موجود رہے گا۔',
@@ -518,8 +532,8 @@ export const OWNER_EMAIL_TEXT = {
       keep: 'خود بخود کوئی رقم نہیں کٹتی۔ آپ نے جو کچھ محفوظ کیا ہے، سب موجود رہے گا۔',
     },
     planEnding3: {
-      subject: '{{days}} دن باقی: آپ کا پلان {{until}} کو ختم ہو رہا ہے',
-      body: '{{app}} پر {{salon}} کا پلان {{until}} کو، {{days}} دن میں، ختم ہو رہا ہے۔ اس کی خود بخود تجدید نہیں ہوتی۔',
+      subject: '{{left}}: آپ کا پلان {{until}} کو ختم ہو رہا ہے',
+      body: '{{app}} پر {{salon}} کا پلان {{until}} کو، {{inDays}}، ختم ہو رہا ہے۔ اس کی خود بخود تجدید نہیں ہوتی۔',
       again:
         'اس دن کے بعد بھی آپ سب کچھ دیکھ سکیں گے، لیکن پلان چالو ہونے تک نئی بکنگ، فروخت اور دوسرا کام محفوظ نہیں ہوگا۔ {{path}} میں پلان چنیں۔ پہلے ادائیگی کرنے سے آپ کا کچھ نقصان نہیں ہوتا۔',
       keep: 'آپ نے جو کچھ محفوظ کیا ہے، سب موجود رہے گا۔',

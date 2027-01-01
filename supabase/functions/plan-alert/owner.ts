@@ -25,8 +25,8 @@ export interface OwnerEmail {
     | 'free_ending'
     | 'plan_ending';
   /** joined: the day they signed up; delete_on: the day the account (C7) or the closed salon's data (Part 3.2) goes;
-   *  months: how long a closed salon's data is kept (3.3); days: 14 or 3, how long until the plan ends. */
-  data: { until?: string; days?: number; months?: number; pilot?: boolean; message?: string; joined?: string; delete_on?: string };
+   *  months: how long a closed salon's data is kept (3.3); step: 14 or 3, and days: how many are left now. */
+  data: { until?: string; days?: number; step?: number; months?: number; pilot?: boolean; message?: string; joined?: string; delete_on?: string };
   language: string;
   /** None for someone with no salon (C7). */
   salon: string | null;
@@ -61,10 +61,11 @@ export const fromTeam = (kind: OwnerEmail['kind']) => kind === 'free_ending' || 
 export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = 'Saloqo', link = 'https://www.saloqo.com'): { subject: string; text: string } {
   const which: { subject: string; body: string; again?: string; keep?: string } =
     e.kind === 'plan_offer' ? (e.data.pilot ? texts.planPilot : texts.planFree)
-    : e.kind === 'free_ending' ? (e.data.days === 3 ? texts.freeEnding3 : texts.freeEnding14)
-    : e.kind === 'plan_ending' ? (e.data.days === 3 ? texts.planEnding3 : texts.planEnding14)
+    : e.kind === 'free_ending' ? (e.data.step === 3 ? texts.freeEnding3 : texts.freeEnding14)
+    : e.kind === 'plan_ending' ? (e.data.step === 3 ? texts.planEnding3 : texts.planEnding14)
     : texts[WHICH[e.kind]];
   const date = (day?: string) => (day ? longDate(day, e.language) : '');
+  const left = ({ 1: 'one', 2: 'two' } as const)[e.data.days as 1 | 2] ?? 'three';
   const vars = {
     app,
     link,
@@ -73,6 +74,8 @@ export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = '
     name: plainName(e.owner_name),
     path: texts.path,
     days: String(e.data.days ?? ''),
+    left: texts.daysLeft[left],
+    inDays: texts.inDays[left],
     until: date(e.data.until),
     joined: date(e.data.joined),
     date: date(e.data.delete_on),
@@ -93,3 +96,7 @@ export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = '
     ].join('\n\n'),
   };
 }
+
+/** The connection was never made, so the email service cannot have taken the email: it may be sent again later. */
+export const neverArrived = (e: unknown) =>
+  /dns|resolve|refused|unreachable|tcp connect/i.test(`${e instanceof Error ? `${e.message} ${String(e.cause ?? '')}` : e}`);

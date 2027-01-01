@@ -185,6 +185,10 @@ export const FR_IMPORT: HelpTexts = {
         a: 'Votre équipe la voit encore. Touchez [[customers.oldAllergy.write]], enregistrez le produit, puis touchez [[customers.oldAllergy.remove]]. Les salons au Qatar n’ont pas la case [[customers.fields.avoid]] pour l’instant.',
       },
       {
+        q: 'Que fait [[customers.oldAllergy.nothing]] ?',
+        a: 'Ce bouton désactive l’ancienne alerte d’allergie de ce client. Touchez-le s’il n’y a aucun produit que votre équipe doit éviter. S’il y en a un, touchez plutôt [[customers.oldAllergy.write]]. Les deux boutons ne s’affichent sur la page du client que si une ancienne alerte est active. Au Qatar, vous pouvez seulement la désactiver.',
+      },
+      {
         q: "Le client reçoit-il un e-mail ou un message d'anniversaire ?",
         a: 'Non. Saloqo garde simplement ces informations pour vous.',
       },

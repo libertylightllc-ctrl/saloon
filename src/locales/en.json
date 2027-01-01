@@ -408,7 +408,7 @@
       "complete": "Complete",
       "rebook": "Rebook",
       "noShow": "Mark No-show",
-      "cancel": "Cancel",
+      "cancel": "Cancel Booking",
       "undoNoShow": "Undo No-show",
       "putBack": "Put Back",
       "cancelVisit": "Cancel Visit",
@@ -1157,6 +1157,10 @@
           "ladies": {
             "name": "Ladies Salons",
             "line": "Beauty salon software with a calendar"
+          },
+          "unisex": {
+            "name": "Unisex Salons",
+            "line": "Unisex salon software for men’s and women’s services"
           },
           "wellness": {
             "name": "Nails And Spa",
@@ -4837,6 +4841,43 @@
     "service": {
       "title": "Support And System"
     },
+    "ownerEmails": {
+      "title": "Emails To Owners",
+      "note": "The last 30 days. Problems come first.",
+      "none": "No email to an owner yet.",
+      "days": "{{n}} days before the end",
+      "tries": "Tries: {{n}}",
+      "noSalon": "No salon",
+      "sentAt": "Sent {{when}}",
+      "showAll": "Show All ({{n}})",
+      "kinds": {
+        "free_ending": "Free time ends",
+        "plan_ending": "Plan ends",
+        "plan_activated": "Plan switched on",
+        "plan_offer": "Free time given",
+        "plan_declined": "Plan request declined",
+        "setup_reminder": "Reminder to set up a salon",
+        "account_delete_warning": "Account will be deleted",
+        "payment_failed": "Card payment problem",
+        "billing_notice": "Billing starts",
+        "salon_delete": "Salon data will be deleted",
+        "salon_retention": "Closed salon: how long data is kept"
+      },
+      "status": {
+        "sent": "Sent",
+        "waiting": "Waiting",
+        "trying": "Trying Again",
+        "not_sent": "Not Sent",
+        "not_needed": "Not Needed"
+      },
+      "reason": {
+        "too_late": "It could not be sent in time.",
+        "unclear": "It is not clear if it arrived, so it was not sent again.",
+        "no_address": "This account has no email address.",
+        "changed": "The salon has paid, closed or got another date meanwhile.",
+        "switched_off": "The emails were switched off."
+      }
+    },
     "health": {
       "title": "System Health",
       "ok": "Working",
@@ -6617,9 +6658,19 @@
       "again": "To go on after that day, choose a plan in {{path}}. If you choose today, you keep every free day.",
       "keep": "Nothing is charged by itself. Everything you have saved stays."
     },
+    "daysLeft": {
+      "one": "1 day left",
+      "two": "2 days left",
+      "three": "3 days left"
+    },
+    "inDays": {
+      "one": "in 1 day",
+      "two": "in 2 days",
+      "three": "in 3 days"
+    },
     "freeEnding3": {
-      "subject": "{{days}} days left: your free time ends on {{until}}",
-      "body": "The free time of {{salon}} on {{app}} ends on {{until}}, in {{days}} days.",
+      "subject": "{{left}}: your free time ends on {{until}}",
+      "body": "The free time of {{salon}} on {{app}} ends on {{until}}, {{inDays}}.",
       "again": "After that day you can still see everything, but new bookings, sales and other work can’t be saved until a plan is on. Choose one in {{path}}.",
       "keep": "Nothing is charged by itself. Everything you have saved stays."
     },
@@ -6630,8 +6681,8 @@
       "keep": "Nothing is charged by itself. Everything you have saved stays."
     },
     "planEnding3": {
-      "subject": "{{days}} days left: your plan ends on {{until}}",
-      "body": "The plan of {{salon}} on {{app}} ends on {{until}}, in {{days}} days. It does not renew by itself.",
+      "subject": "{{left}}: your plan ends on {{until}}",
+      "body": "The plan of {{salon}} on {{app}} ends on {{until}}, {{inDays}}. It does not renew by itself.",
       "again": "After that day you can still see everything, but new bookings, sales and other work can’t be saved until a plan is on. Choose one in {{path}}. If you pay early, you lose nothing.",
       "keep": "Everything you have saved stays."
     },

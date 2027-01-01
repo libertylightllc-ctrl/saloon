@@ -408,7 +408,7 @@
       "complete": "Concluir",
       "rebook": "Reagendar",
       "noShow": "Marcar como não compareceu",
-      "cancel": "Cancelar",
+      "cancel": "Cancelar reserva",
       "undoNoShow": "Desfazer “Não compareceu”",
       "putBack": "Desfazer o início",
       "cancelVisit": "Cancelar a visita",
@@ -1157,6 +1157,10 @@
           "ladies": {
             "name": "Salões femininos",
             "line": "Software para salões de beleza com calendário"
+          },
+          "unisex": {
+            "name": "Salões unissex",
+            "line": "Software para salões unissex, com serviços para homens e mulheres"
           },
           "wellness": {
             "name": "Unhas e spa",
@@ -4839,6 +4843,43 @@
     "service": {
       "title": "Suporte e sistema"
     },
+    "ownerEmails": {
+      "title": "E-mails aos proprietários",
+      "note": "Os últimos 30 dias. Os problemas vêm primeiro.",
+      "none": "Ainda não há e-mail para proprietários.",
+      "days": "{{n}} dias antes do fim",
+      "tries": "Tentativas: {{n}}",
+      "noSalon": "Sem salão",
+      "sentAt": "Enviado {{when}}",
+      "showAll": "Mostrar tudo ({{n}})",
+      "kinds": {
+        "free_ending": "Fim do período grátis",
+        "plan_ending": "Fim do plano",
+        "plan_activated": "Plano ativado",
+        "plan_offer": "Tempo grátis concedido",
+        "plan_declined": "Pedido de plano recusado",
+        "setup_reminder": "Lembrete para criar o salão",
+        "account_delete_warning": "A conta será excluída",
+        "payment_failed": "Problema no pagamento com cartão",
+        "billing_notice": "Início da cobrança",
+        "salon_delete": "Os dados do salão serão excluídos",
+        "salon_retention": "Salão fechado: por quanto tempo os dados ficam"
+      },
+      "status": {
+        "sent": "Enviado",
+        "waiting": "Aguardando",
+        "trying": "Tentando de novo",
+        "not_sent": "Não enviado",
+        "not_needed": "Não é necessário"
+      },
+      "reason": {
+        "too_late": "Não foi possível enviar a tempo.",
+        "unclear": "Não está claro se chegou, por isso não foi enviado de novo.",
+        "no_address": "Esta conta não tem endereço de e-mail.",
+        "changed": "Nesse meio-tempo, o salão pagou, fechou ou mudou de data.",
+        "switched_off": "Os e-mails estavam desligados."
+      }
+    },
     "health": {
       "title": "Status do sistema",
       "ok": "Funcionando",
@@ -6619,9 +6660,19 @@
       "again": "Para continuar depois desse dia, escolha um plano em {{path}}. Se escolher hoje, você mantém todos os dias grátis.",
       "keep": "Nada é cobrado automaticamente. Tudo o que você salvou continua guardado."
     },
+    "daysLeft": {
+      "one": "Falta 1 dia",
+      "two": "Faltam 2 dias",
+      "three": "Faltam 3 dias"
+    },
+    "inDays": {
+      "one": "daqui a 1 dia",
+      "two": "daqui a 2 dias",
+      "three": "daqui a 3 dias"
+    },
     "freeEnding3": {
-      "subject": "Faltam {{days}} dias: seu período grátis termina em {{until}}",
-      "body": "O período grátis de {{salon}} no {{app}} termina em {{until}}, daqui a {{days}} dias.",
+      "subject": "{{left}}: seu período grátis termina em {{until}}",
+      "body": "O período grátis de {{salon}} no {{app}} termina em {{until}}, {{inDays}}.",
       "again": "Depois desse dia, você ainda poderá ver tudo, mas novos agendamentos, vendas e outros registros não poderão ser salvos até que um plano esteja ativo. Escolha um em {{path}}.",
       "keep": "Nada é cobrado automaticamente. Tudo o que você salvou continua guardado."
     },
@@ -6632,8 +6683,8 @@
       "keep": "Nada é cobrado automaticamente. Tudo o que você salvou continua guardado."
     },
     "planEnding3": {
-      "subject": "Faltam {{days}} dias: seu plano termina em {{until}}",
-      "body": "O plano de {{salon}} no {{app}} termina em {{until}}, daqui a {{days}} dias. Ele não se renova automaticamente.",
+      "subject": "{{left}}: seu plano termina em {{until}}",
+      "body": "O plano de {{salon}} no {{app}} termina em {{until}}, {{inDays}}. Ele não se renova automaticamente.",
       "again": "Depois desse dia, você ainda poderá ver tudo, mas novos agendamentos, vendas e outros registros não poderão ser salvos até que um plano esteja ativo. Escolha um em {{path}}. Se pagar antes, você não perde nada.",
       "keep": "Tudo o que você salvou continua guardado."
     },

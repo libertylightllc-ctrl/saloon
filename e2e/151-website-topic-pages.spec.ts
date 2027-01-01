@@ -17,6 +17,7 @@ const PAGES = [
   ['/pet-grooming-software', 'Every Pet, Every Groom, In One App.', 'pets'],
   ['/barbershop-software', 'Less Shouting Names, More Cutting Hair.', 'gents'],
   ['/beauty-salon-software', 'A Full Day Of Clients, Calmly Run.', 'ladies'],
+  ['/unisex-salon-software', 'Men, Women, One Busy Salon.', 'unisex'],
   ['/spa-and-nail-salon-software', 'Rooms, Therapists And Time, In Balance.', 'wellness'],
   ['/salon-software-uae', 'Salon Software For The UAE', null],
 ] as const;

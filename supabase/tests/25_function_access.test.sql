@@ -253,7 +253,7 @@ insert into reviewed values
     -- anything is read or written.
     ('admin_coming_up'),
     ('admin_fx_rates'),
-    ('admin_health'),
+    ('admin_health'), ('admin_owner_emails'),
     ('admin_log_contact'),
     ('admin_revenue'),
     ('admin_salon_activity'),

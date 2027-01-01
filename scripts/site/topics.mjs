@@ -98,6 +98,7 @@ export function topicData(c, topic, url) {
 const CARDS = [
   ['gents', 'barbershop-software'],
   ['ladies', 'beauty-salon-software'],
+  ['unisex', 'unisex-salon-software'],
   ['wellness', 'spa-and-nail-salon-software'],
   ['pets', 'pet-grooming-software'],
   ['uae', 'salon-software-uae'],

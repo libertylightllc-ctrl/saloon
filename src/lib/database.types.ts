@@ -5491,6 +5491,11 @@ export type Database = {
       };
       owner_emails: {
         Row: {
+          sent_at: string | null;
+          stopped: string | null;
+          tries: number | null;
+          unclear_on: string | null;
+          why: string | null;
           business_id: string | null;
           claimed_at: string | null;
           created_at: string;
@@ -5502,6 +5507,11 @@ export type Database = {
           user_id: string;
         };
         Insert: {
+          sent_at?: string | null;
+          stopped?: string | null;
+          tries?: number | null;
+          unclear_on?: string | null;
+          why?: string | null;
           business_id?: string | null;
           claimed_at?: string | null;
           created_at?: string;
@@ -5513,6 +5523,11 @@ export type Database = {
           user_id: string;
         };
         Update: {
+          sent_at?: string | null;
+          stopped?: string | null;
+          tries?: number | null;
+          unclear_on?: string | null;
+          why?: string | null;
           business_id?: string | null;
           claimed_at?: string | null;
           created_at?: string;
@@ -10269,6 +10284,7 @@ export type Database = {
       };
       admin_export_start: { Args: { p_business: string; p_reason: string }; Returns: Json };
       admin_fx_rates: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_owner_emails: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_health: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_help_stats: { Args: { p_days?: number }; Returns: Json };
       admin_import_requests: { Args: Record<PropertyKey, never>; Returns: Json };

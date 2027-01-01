@@ -120,12 +120,12 @@ test('search engines read the words, the price and the questions without JavaScr
   expect(sitemap).toContain('<loc>https://www.saloqo.com/ur</loc>');
   expect(sitemap).not.toContain('/sign-in');
   // Every page with the day its content last changed (C; website fixes of 12 Dec 2026, F1), kept for the next build.
-  // (With the five pages about one kind of salon, 29 Dec 2026; 151-website-topic-pages.spec.ts.)
-  expect(sitemap.match(/<url>/g)).toHaveLength(15);
-  expect(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(15);
+  // (With the six pages about one kind of salon, 29 Dec 2026; 151-website-topic-pages.spec.ts.)
+  expect(sitemap.match(/<url>/g)).toHaveLength(16);
+  expect(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(16);
   expect(sitemap).not.toContain('/b/');
   const dates = await (await request.get(`${site}/site/lastmod.json`)).json();
-  expect(Object.keys(dates).sort()).toEqual(['/', '/ar', '/barbershop-software', '/beauty-salon-software', '/contact', '/es', '/fr', '/hi', '/pet-grooming-software', '/privacy', '/pt', '/salon-software-uae', '/spa-and-nail-salon-software', '/terms', '/ur']);
+  expect(Object.keys(dates).sort()).toEqual(['/', '/ar', '/barbershop-software', '/beauty-salon-software', '/contact', '/es', '/fr', '/hi', '/pet-grooming-software', '/privacy', '/pt', '/salon-software-uae', '/spa-and-nail-salon-software', '/terms', '/unisex-salon-software', '/ur']);
   expect(sitemap).toContain(`<loc>https://www.saloqo.com/privacy</loc><lastmod>${dates['/privacy'].lastmod}</lastmod>`);
   // Google's ownership check on every language's home page, in the HTML the server sends (A1).
   const tag = '<meta name="google-site-verification" content="s8rw9a3C-j2HVY_4St1H1zBDo3-JIAu1hx49hdBqSus" />';

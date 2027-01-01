@@ -10,7 +10,7 @@ import { admin, sellCustom } from '../../e2e/support/api';
 import { expect, test } from '../../e2e/support/fixtures';
 import { id, queueView, signInOwner } from '../../e2e/support/ui';
 import { afternoonZone, dateIn, SETS, type CurrencySet, type Lang, type Salon } from './demo';
-import { localize, makeSalon, type Made } from './setup';
+import { localize, makeDay, makeSalon, type Made } from './setup';
 
 const OUT = 'e2e-results/site-shots/usd/en';
 const PHONE = { width: 390, height: 797 };
@@ -165,6 +165,46 @@ test('barbershop', async ({ browser }) => {
   await expect(id(page, 'home-greeting').or(id(page, 'new-home')).first()).toBeVisible({ timeout: 30_000 });
   if (await id(page, 'new-home-usual').count()) await id(page, 'new-home-usual').click();
   await take(page, '/', 'gents-home', (p) => id(p, 'home-greeting'));
+});
+
+test('unisex salon', async ({ browser }) => {
+  test.setTimeout(10 * 60_000);
+  const set: CurrencySet = { ...usd, day: { ...usd.day, sales: [["Men's Haircut", 'cash'], ['Hair Color', 'card']] } };
+  const made = await makeSalon(set, {
+    ...usd.salons.unisex, branch: 'Harbor Lane', staff: ['Lucas', 'Nadia', 'Omar'],
+    visits: [
+      { name: 'Ben Carter', services: ["Men's Haircut", 'Beard Trim'], wait: 6 },
+      { name: 'Ella Novak', services: ['Blow-dry'], staff: 'Nadia', wait: 2 },
+      { name: 'Grace Lee', services: ['Hair Color'], staff: 'Nadia', started: 20 },
+      { name: 'Marco Silva', services: ["Men's Haircut"], staff: 'Lucas', in: 30 },
+      { name: 'Hana Ito', services: ["Women's Haircut"], staff: 'Omar', in: 45 },
+    ],
+  }, zone, set.day.opening);
+  const { owner } = made;
+  await makeDay(made, set, dateIn(zone, -1), dateIn(zone, -2));
+  const page = await signedIn(browser, made);
+  await page.goto('/queue');
+  await queueView(page, 'list');
+  await expect(queueRow(page)).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${OUT}/unisex-visits.png` });
+  await queueView(page, 'calendar');
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${OUT}/unisex-calendar.png` });
+  await take(page, '/cash-closing', 'unisex-closing', (p) => p.getByText(/\d/).first());
+  await bookingPage(browser, made, 'unisex-booking', 'en', "Women's Haircut");
+  // More of today's work for each stylist, for the month's commission.
+  const jobs = [["Men's Haircut", 3_500, 9], ['Hair Color', 9_500, 4], ["Women's Haircut", 6_500, 5]] as const;
+  for (const [i, person] of (await employees(made)).slice(0, 3).entries()) {
+    const [name, price, times] = jobs[i]!;
+    const service = await serviceId(made, name);
+    for (let n = 0; n < times; n += 1) {
+      await ok(owner.client.rpc('create_sale', {
+        p: { branch_id: owner.branchId, client_ref: crypto.randomUUID(), employee_id: person.id, lines: [{ kind: 'service', service_id: service, qty: 1 }], payments: [{ method: 'card', amount_minor: price }] },
+      }));
+    }
+  }
+  await take(page, '/commission', 'unisex-commission', (p) => id(p, 'commission-total'));
 });
 
 test('wellness studio', async ({ browser }) => {

@@ -32,7 +32,7 @@ test.afterAll(() => {
 
 const from = visitorFrom;
 const LANGS = ['', 'ar', 'hi', 'ur', 'es', 'fr', 'pt'];
-const TOPICS = ['pet-grooming-software', 'barbershop-software', 'beauty-salon-software', 'spa-and-nail-salon-software', 'salon-software-uae'];
+const TOPICS = ['pet-grooming-software', 'barbershop-software', 'beauty-salon-software', 'unisex-salon-software', 'spa-and-nail-salon-software', 'salon-software-uae'];
 /** Words that would say that prices differ, in the page's languages. */
 const LOWER_WORDS = /lower prices?|lower-prices|cheaper|costs? less|20 countries|16 more|standard prices?|أسعار أقل|سعر أقل|कम कीमत|کم قیمت|precios? más bajos?|prix réduits?|preços? menor/i;
 

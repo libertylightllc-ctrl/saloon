@@ -15,6 +15,9 @@ import { OverviewTab } from './OverviewTab';
 import type { Health } from './overviewApi';
 import { endsOn } from './salonSort';
 
+// Its own list and its own test (OwnerEmails.test.tsx).
+jest.mock('./OwnerEmails', () => ({ OwnerEmails: () => null }));
+
 // The live numbers on 8 Nov 2026: 8 open salons, 3 of them ended, and 2 closed.
 const mockOverview: Overview = {
   salons: 8,

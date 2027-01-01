@@ -14,7 +14,7 @@ import { expect, test } from './support/fixtures';
 import { plansApi } from './support/plansApi';
 
 const HOMES = ['/site/en.html', '/ar', '/hi', '/ur', '/es', '/fr', '/pt'];
-const TOPICS = ['/barbershop-software', '/beauty-salon-software', '/spa-and-nail-salon-software', '/pet-grooming-software', '/salon-software-uae'];
+const TOPICS = ['/barbershop-software', '/beauty-salon-software', '/unisex-salon-software', '/spa-and-nail-salon-software', '/pet-grooming-software', '/salon-software-uae'];
 const COMPANY = { company_name: 'NEBRIIX L.L.C-FZ', company_name_ar: '', company_authority: '', support_email: '' };
 
 let dist = '';
@@ -41,7 +41,7 @@ test.afterAll(() => {
   rmSync(dist, { recursive: true, force: true });
 });
 
-test('the same footer on every page: the four buttons, the five cards and the lists lead to the right places', async ({ page }) => {
+test('the same footer on every page: the four buttons, the six cards and the lists lead to the right places', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const path of [...HOMES, ...TOPICS]) {
     await page.goto(`${site}${path}`);

@@ -73,6 +73,7 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'إلغاء رصيد بطاقة مستوردة', id: 'cancel-balance' },
   { q: 'كيف يُسجّل الرصيد الافتتاحي', id: 'opening-balances' },
   { q: 'أين أكتب عيد ميلاد العميل', id: 'customer-details' },
+  { q: 'ماذا يعني لا شيء لتجنبه', id: 'customer-details' },
   // Pet Grooming (Release 6A).
   { q: 'كيف أضيف كلب العميل', id: 'pet-records' },
   { q: 'حفظ شهادة التطعيم للقطة', id: 'pet-records' },

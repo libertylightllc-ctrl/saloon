@@ -74,6 +74,7 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'लाया हुआ बैलेंस रद्द करना', id: 'cancel-balance' },
   { q: 'शुरुआती बैलेंस हिसाब में कैसे जाता है', id: 'opening-balances' },
   { q: 'ग्राहक का जन्मदिन कहाँ लिखें', id: 'customer-details' },
+  { q: 'कुछ नहीं बचना है का मतलब', id: 'customer-details' },
   // Pet Grooming (Release 6A).
   { q: 'ग्राहक का नया कुत्ता जोड़ना', id: 'pet-records' },
   { q: 'पेट का टीका कार्ड सेव करना', id: 'pet-records' },

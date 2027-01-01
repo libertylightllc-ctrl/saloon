@@ -249,6 +249,10 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
             a: 'Your team still sees it. Tap [[customers.oldAllergy.write]], save the product, then tap [[customers.oldAllergy.remove]]. Salons in Qatar have no [[customers.fields.avoid]] box for now.',
           },
           {
+            q: 'What does [[customers.oldAllergy.nothing]] do?',
+            a: 'It switches the old allergy alert off for this customer. Tap it when there is no product your team must avoid. If there is one, tap [[customers.oldAllergy.write]] instead. You see the two buttons on the customer’s page only while an old alert is on. In Qatar you can only switch it off.',
+          },
+          {
             q: 'Does the customer get an email or a birthday message?',
             a: 'No. Saloqo only keeps these details for you.',
           },
