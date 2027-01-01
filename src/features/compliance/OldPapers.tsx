@@ -5,7 +5,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Linking, StyleSheet, View } from 'react-native';
+import { Linking, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { keys } from '@/features/live/useLiveSync';
@@ -41,7 +41,7 @@ export function useOldPapers() {
 }
 
 /** The kind message, only for an owner whose salon has old copies. */
-export function OldPapersCard() {
+export function OldPapersCard({ style }: { style?: StyleProp<ViewStyle> }) {
   const { t } = useTranslation();
   const dates = useDates();
   const router = useRouter();
@@ -50,7 +50,7 @@ export function OldPapersCard() {
   const n = old.papers.length;
   const open = old.until !== null && old.until >= new Date().toISOString().slice(0, 10);
   return (
-    <Card variant="tinted" style={styles.card} testID="old-papers">
+    <Card variant="tinted" style={[styles.card, style]} testID="old-papers">
       <Text variant="h4">{t('compliance.old.title')}</Text>
       <Text>{open ? t('compliance.old.body', { n, date: dates.day(old.until!, 'd MMMM yyyy') }) : t('compliance.old.bodyNow', { n })}</Text>
       <View style={styles.row}>
@@ -87,7 +87,7 @@ export function OldPapersScreen() {
                   [p.holder, dates.day(p.added_on, 'd MMM yyyy')].filter(Boolean).join(' · '),
                   ...(p.number ? [t('compliance.old.number', { number: p.number })] : []),
                 ]}
-                action={
+                trailing={
                   p.path ? (
                     <Button
                       label={t('compliance.old.download')}

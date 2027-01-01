@@ -79,7 +79,7 @@ test('an old allergy note warns until the salon writes the product and removes i
   await page.goto(`/customers/${huda}`);
   await expect(text(page, 'Ask Which Products To Avoid')).toBeVisible();
   await seen(page, `alert-${mode}`);
-  await page.goto(`/customers/form?id=${huda}`);
+  await id(page, 'customer-edit').click();
   await expect(id(page, 'risk-ask_products')).toBeVisible();
   await seen(page, `alert-form-${mode}`, 'risk-ask_products');
   await field(page, 'avoid').fill('No bleach');
@@ -101,7 +101,7 @@ test('the alert is switched on by hand for somebody new, and taken off again', a
   await expect(text(page, 'Ask Which Products To Avoid')).toBeVisible();
   const { data } = await admin.from('customers').select('id, risk_flags').eq('business_id', owner.businessId).single().throwOnError();
   expect(data!.risk_flags).toEqual(['ask_products']);
-  await page.goto(`/customers/form?id=${data!.id}`);
+  await id(page, 'customer-edit').click();
   await expect(field(page, 'name')).toHaveValue('Mira Demo');
   await id(page, 'risk-ask_products').click();
   await id(page, 'customer-save').click();

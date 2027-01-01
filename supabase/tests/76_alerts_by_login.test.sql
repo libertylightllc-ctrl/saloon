@@ -318,7 +318,7 @@ select is(pg_temp.n('a0', 'refund_made'), 1, 'and is not told about their own re
 -- 13. A licence expiring: the owner and the managers of that branch.
 select pg_temp.as_user('a0');
 select set_config('t.doc', save_document(jsonb_build_object('business_id', current_setting('t.b'),
-  'branch_id', current_setting('t.br'), 'doc_type', 'trade_licence', 'holder_type', 'company', 'number', 'CN-76',
+  'branch_id', current_setting('t.br'), 'doc_type', 'trade_licence', 'holder_type', 'company',
   'issued_on', current_setting('t.today')::date - 300, 'expires_on', current_setting('t.today')::date + 30))::text, false);
 select pg_temp.as_admin();
 select notify_documents_due(current_setting('t.today')::date);

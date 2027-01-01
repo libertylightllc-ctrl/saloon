@@ -52,7 +52,7 @@ export function ComplianceScreen() {
         </HeaderBand>
       }
     >
-      {tab === 'register' || tab === 'binder' ? <OldPapersCard /> : null}
+      {tab === 'register' || tab === 'binder' ? <OldPapersCard style={styles.old} /> : null}
       {tab === 'register' ? <Register /> : null}
       {tab === 'binder' ? <BinderTab /> : null}
       {tab === 'hygiene' ? <HygieneTab /> : null}
@@ -138,4 +138,5 @@ function Register() {
 
 const styles = StyleSheet.create({
   body: { gap: spacing.sm },
+  old: { marginBottom: spacing.lg },
 });

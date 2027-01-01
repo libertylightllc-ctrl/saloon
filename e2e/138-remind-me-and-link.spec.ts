@@ -162,7 +162,7 @@ test('Send Booking Link: the services and the person are chosen, with no name or
   expect(made.employee_id).toBe(s.saraId);
 
   // Blocked from online booking: the team is told the page will ask them to call.
-  ok(await s.owner.client.rpc('set_customer_flag', { p_branch: s.owner.branchId, p_customer: customer, p_kind: 'blocked', p_reason: 'Three missed visits' }));
+  ok(await s.owner.client.rpc('set_customer_flag', { p_branch: s.owner.branchId, p_customer: customer, p_kind: 'blocked', p_reason: 'missed_visits' }));
   await page.reload();
   await id(page, 'customer-booking-link').click();
   await expect(id(page, 'booking-link-blocked')).toHaveText(en.bookLink.blocked);
