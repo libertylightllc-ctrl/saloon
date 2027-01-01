@@ -459,7 +459,7 @@ begin
 end $after253$;
 create temp table _tr (j jsonb);
 do $tries$
-declare b uuid; br uuid; usr uuid; mem uuid; c uuid; c2 uuid; x customers; got text; p jsonb; z record; n int := 0; copies int := 0; numbers int := 0; n_ok int := 0;
+declare b uuid; br uuid; usr uuid; mem uuid; c uuid; c2 uuid; x customers; got text; p jsonb; z record; n int := 0; copies int := 0; closed int := 0; numbers int := 0; n_ok int := 0;
 begin
   select m.business_id, m.user_id, m.id into b, usr, mem from members m join businesses y on y.id=m.business_id join subscriptions s on s.business_id=y.id
     where m.role='owner' and m.active and m.user_id is not null and y.closed_at is null and y.country_code='AE' and coalesce(greatest(s.free_until, s.paid_until) >= current_date, s.access_type='comp') order by y.created_at limit 1;
@@ -491,8 +491,10 @@ begin
     copies := copies + (select count(*) from jsonb_array_elements(p -> 'papers') e where e ->> 'path' is not null); numbers := numbers + (select count(*) from jsonb_array_elements(p -> 'papers') e where e ->> 'number' is not null);
   end loop;
   perform set_config('request.jwt.claims', '', true);
-  if copies <> (select count(*) from storage.objects where bucket_id='documents') then raise exception 'copies in the lists %, stored %', copies, (select count(*) from storage.objects where bucket_id='documents'); end if;
-  insert into _tr values (jsonb_build_object('tries right', n_ok, 'owners', n, 'old copies to download', copies, 'numbers', numbers));
+  -- a salon without an active owner (a closed one) has nobody who can open the list: its copies are counted apart
+  select count(*) into closed from storage.objects o where o.bucket_id='documents' and not exists (select 1 from members m where m.business_id::text = split_part(o.name, '/', 1) and m.role='owner' and m.active and m.user_id is not null);
+  if copies + closed <> (select count(*) from storage.objects where bucket_id='documents') then raise exception 'copies in the lists %, of salons without an owner %, stored %', copies, closed, (select count(*) from storage.objects where bucket_id='documents'); end if;
+  insert into _tr values (jsonb_build_object('tries right', n_ok, 'owners', n, 'old copies to download', copies, 'copies of salons without an owner', closed, 'numbers', numbers));
   raise exception 'UNDO THE TRIES %', (select j from _tr);
 exception when raise_exception then
   if sqlerrm not like 'UNDO THE TRIES %' then raise; end if; insert into _tr values (substr(sqlerrm, 16)::jsonb);

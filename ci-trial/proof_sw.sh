@@ -10,12 +10,15 @@ P -v ON_ERROR_STOP=1 -1 < seed.sql || bad seed
 P -v ON_ERROR_STOP=1 <<'S' || bad seed2
 insert into storage.objects (bucket_id, name) select 'documents', id||'/compliance/a.pdf' from businesses order by created_at limit 2;
 insert into storage.objects (bucket_id, name) select 'documents', id||'/wps/b.pdf' from businesses order by created_at limit 1;
+insert into storage.objects (bucket_id, name) select 'documents', id||'/compliance/c'||g||'.pdf' from businesses, generate_series(1,3) g where name = 'Made Up 4';
+update businesses set closed_at = now() where name = 'Made Up 4';
+update members set active = false where business_id = (select id from businesses where name = 'Made Up 4');
 update customers set allergies = 'Old note', risk_flags = array['allergy'] where name = 'Person 1';
 update customers set risk_flags = array['allergy'], marketing_opt_in = true where name = 'Person 2';
 S
 snap() { (echo "select json_build_object('rows', json_build_array(to_jsonb(q))) from ("; cat sw/snap.sql; echo ") q") | P > "$1"; [ -s "$1" ] || bad "picture $1"; }
 F=0; snap b0.json
-Q sw/dry1.sql > dry1.txt; head -c 2600 dry1.txt; echo; grep -q 'DRY RUN OK, ROLLING BACK' dry1.txt || F=1
+Q sw/dry1.sql > dry1.txt; head -c 2600 dry1.txt; echo; grep -q 'DRY RUN OK, ROLLING BACK' dry1.txt || F=1; grep -q 'copies of salons without an owner[^0-9]*3' dry1.txt && grep -q 'old copies to download[^0-9]*3' dry1.txt || { echo 'copies counted wrong'; F=1; }
 snap b1.json; python3 diff.py b0.json b1.json | grep -v '^same'; cp b1.json now.json
 for j in sa sb; do echo "===== $j"
   Q $j/apply.sql > ap.txt; tail -c 900 ap.txt; echo; grep -q APPLIED ap.txt || bad "save $j"
