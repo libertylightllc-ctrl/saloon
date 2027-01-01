@@ -17,6 +17,6 @@ const LOCALES = { en, ar, es, fr, hi, pt, ur };
 it.each(Object.entries(LOCALES))('the owner emails in %s are the app’s own words', (language, locale) => {
   expect(OWNER_EMAIL_TEXT[language as keyof typeof OWNER_EMAIL_TEXT]).toEqual({
     ...locale.ownerEmail,
-    path: `${locale.more.title} → ${locale.more.rows.plan}`,
+    path: [locale.more.title, locale.more.rows.settings, locale.more.rows.plan].join(language === 'ar' || language === 'ur' ? ' ← ' : ' → '),
   });
 });

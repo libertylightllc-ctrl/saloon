@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { keys } from '@/features/live/useLiveSync';
 import type { NewAppointment } from '@/features/queue/api';
 import type { DepositMethod } from '@/features/queue/DepositFields';
+import { cancelError } from '@/lib/errors';
 import { asJson, supabase } from '@/lib/supabase';
 
 import type { PlannedDate } from './dates';
@@ -66,7 +67,7 @@ export function useCancelSeries(branchId: string) {
   return useMutation({
     mutationFn: async ({ id, reason, by }: { id: string; reason: string; by?: 'customer' | 'salon' }) => {
       const { data, error } = await supabase.rpc('cancel_series', { p_id: id, p_reason: reason, p_by: by });
-      if (error) throw error;
+      if (error) throw cancelError(error);
       return data as unknown as { cancelled: number; deposit: 'refund' | 'forfeit' | 'none' };
     },
     onSettled: () => {

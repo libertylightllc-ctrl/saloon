@@ -8,6 +8,7 @@ import type { Coat, Kind, Size, Vaccination } from '@/features/pets/petRules';
 import { branchToday } from '@/lib/branchDay';
 import type { Tables } from '@/lib/database.types';
 import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
+import { cancelError } from '@/lib/errors';
 import { asJson, supabase } from '@/lib/supabase';
 
 import { useShowAtOnce } from './shownAtOnce';
@@ -268,7 +269,7 @@ export function useQueueAction(branchId: string) {
                     : action === 'noBill'
                       ? await supabase.rpc('complete_without_bill', { p_id: id, p_reason: reason ?? '' })
                 : await supabase.rpc('cancel_appointment', { p_id: id, p_reason: reason ?? '', p_by: by });
-      if (result.error) throw result.error;
+      if (result.error) throw action === 'cancel' ? cancelError(result.error) : result.error;
       return result.data;
     },
     onError: (_error, _input, putBack) => putBack?.(),

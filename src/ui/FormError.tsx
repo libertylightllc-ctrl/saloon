@@ -33,7 +33,7 @@ export function FormError({
   const extra =
     code === 'insufficient_stock' && detail
       ? detail
-      : code === 'not_enough_cash' && detail && /^\d+$/.test(detail)
+      : (code === 'not_enough_cash' || code === 'not_enough_cash_to_cancel') && detail && /^\d+$/.test(detail)
         ? t('errors.cashInDrawer', { amount: formatMoney(Number(detail)) })
         : // A wrong manager-approval PIN: the tries left before it locks.
           code === 'wrong_pin' && detail && /^\d+$/.test(detail)

@@ -23,7 +23,7 @@ it('a declined request: why, and where to ask again', () => {
       'Hello Layla,',
       'We can’t switch on the plan you asked for Palm Salon right now.',
       'We cannot take 6 months by card yet.',
-      'You can ask again any time in More → Plan & Billing.',
+      'You can ask again any time in More → Settings → Plan & Billing.',
       'If you have any questions, just reply to this email.',
       'The Saloqo team',
     ].join('\n\n'),
@@ -80,7 +80,7 @@ it('a disputed card payment (console Part 2.4): the salon works until the date, 
     [
       'Hello Layla,',
       'Your card payment for Palm Salon was disputed with your bank, so we cannot count it. Palm Salon keeps working until 6 December 2026.',
-      'To keep using Saloqo after that, pay again in More → Plan & Billing.',
+      'To keep using Saloqo after that, pay again in More → Settings → Plan & Billing.',
       'If you have any questions, just reply to this email.',
       'The Saloqo team',
     ].join('\n\n'),
@@ -93,7 +93,7 @@ it('billing switched on with notice (console Part 2.5): free until the date, and
   const m = ownerEmailMessage({ ...base, kind: 'billing_notice', data: { until: '2026-12-13' } }, OWNER_EMAIL_TEXT.en);
   expect(m.subject).toBe('Saloqo plans start: free until 13 December 2026');
   expect(m.text).toContain('Saloqo is starting paid plans. Palm Salon keeps working free of charge until 13 December 2026.');
-  expect(m.text).toContain('To keep using Saloqo after that, choose a plan in More → Plan & Billing.');
+  expect(m.text).toContain('To keep using Saloqo after that, choose a plan in More → Settings → Plan & Billing.');
   expect(m.text).not.toContain('We cannot take 6 months by card yet.');
 });
 
@@ -106,4 +106,38 @@ it('a closed salon’s data to be deleted (still-open brief, Part 3.2 / 3.3): th
   expect(kept.text).toContain('We keep a closed salon’s data for 12 months, so all of its data');
   const urdu = ownerEmailMessage({ ...base, language: 'ur', kind: 'salon_delete', data: { delete_on: '2026-12-30' } }, OWNER_EMAIL_TEXT.ur);
   expect(urdu.subject).toMatch(/^Palm Salon: اس کا ڈیٹا .*2026 کو حذف کر دیا جائے گا$/);
+});
+
+const ending = (kind: 'free_ending' | 'plan_ending', days: number, language: keyof typeof OWNER_EMAIL_TEXT = 'en') =>
+  ownerEmailMessage({ ...base, kind, language, data: { until: '2027-01-15', days } }, OWNER_EMAIL_TEXT[language]);
+
+it('before free time or a paid plan ends: 14 days and 3 days, from Team Saloqo (owner, 1 Jan 2027)', () => {
+  expect(ending('free_ending', 14)).toEqual({
+    subject: 'Your free time ends on 15 January 2027',
+    text: [
+      'Hello Layla,',
+      'The free time of Palm Salon on Saloqo ends on 15 January 2027, in 14 days.',
+      'To go on after that day, choose a plan in More → Settings → Plan & Billing. If you choose today, you keep every free day.',
+      'Nothing is charged by itself. Everything you have saved stays.',
+      'If you have any questions, just reply to this email.',
+      'Team Saloqo',
+    ].join('\n\n'),
+  });
+  expect(ending('free_ending', 3).subject).toBe('3 days left: your free time ends on 15 January 2027');
+  const paid = ending('plan_ending', 14);
+  expect(paid.subject).toBe('Your plan ends on 15 January 2027');
+  expect(paid.text).toContain('After that day you can still see everything, but new work can’t be saved until a plan is on.');
+  expect(ending('plan_ending', 3).text).toContain('Choose one in More → Settings → Plan & Billing. If you pay early, you lose nothing.');
+  expect(ending('plan_ending', 3, 'ar').text).toContain('المزيد ← الإعدادات ← الخطة والفوترة');
+});
+
+it('no word is left open in any language', () => {
+  for (const language of Object.keys(OWNER_EMAIL_TEXT) as (keyof typeof OWNER_EMAIL_TEXT)[])
+    for (const kind of ['free_ending', 'plan_ending'] as const)
+      for (const days of [14, 3]) {
+        const m = ending(kind, days, language);
+        expect(`${m.subject} ${m.text}`).not.toMatch(/\{\{|undefined/);
+        expect(m.text).toContain(String(days));
+        expect(m.text).toContain('Palm Salon');
+      }
 });

@@ -1617,6 +1617,7 @@
     "code_taken": "Esse código já existe. Escolha outro.",
     "invalid_setting": "Esse valor não é permitido. Confira e tente de novo.",
     "not_enough_cash": "Não há dinheiro suficiente na gaveta para isto. Pague de outra forma ou, primeiro, adicione o dinheiro que você colocou, em Fechamento de caixa.",
+    "not_enough_cash_to_cancel": "Não há dinheiro suficiente na gaveta. Adicione dinheiro em Fechamento de caixa e cancele de novo.",
     "cashInDrawer": "Dinheiro na gaveta: {{amount}}.",
     "email_unconfirmed": "Primeiro confirme seu e-mail: abra o link que enviamos.",
     "tip_not_refunded": "É mais do que os serviços e produtos. Ligue \"Reembolsar também a gorjeta\" para reembolsar a gorjeta.",
@@ -5459,7 +5460,7 @@
   },
   "meta": {
     "welcome": {
-      "title": "Saloqo: app para salões e barbearias com agendamentos, fechamento de caixa e salários",
+      "title": "Saloqo: app para salões e barbearias com agenda e caixa",
       "description": "Software para barbearias, salões, spas e salões de banho e tosa do mundo todo: clientes sem agendamento, agendamentos, vendas, fechamento de caixa e salários, em 7 idiomas. Teste grátis, sem cartão."
     },
     "signUp": {
@@ -6605,6 +6606,31 @@
     "helloNoName": "Olá,",
     "reply": "Se tiver alguma dúvida, basta responder a este e-mail.",
     "signOff": "A equipe do {{app}}",
+    "team": "Equipe {{app}}",
+    "freeEnding14": {
+      "subject": "Seu período grátis termina em {{until}}",
+      "body": "O período grátis de {{salon}} no {{app}} termina em {{until}}, daqui a {{days}} dias.",
+      "again": "Para continuar depois desse dia, escolha um plano em {{path}}. Se escolher hoje, você mantém todos os dias grátis.",
+      "keep": "Nada é cobrado automaticamente. Tudo o que você salvou continua guardado."
+    },
+    "freeEnding3": {
+      "subject": "Faltam {{days}} dias: seu período grátis termina em {{until}}",
+      "body": "O período grátis de {{salon}} no {{app}} termina em {{until}}, daqui a {{days}} dias.",
+      "again": "Depois desse dia, você ainda poderá ver tudo, mas novos agendamentos, vendas e outros registros não poderão ser salvos até que um plano esteja ativo. Escolha um em {{path}}.",
+      "keep": "Nada é cobrado automaticamente. Tudo o que você salvou continua guardado."
+    },
+    "planEnding14": {
+      "subject": "Seu plano termina em {{until}}",
+      "body": "O plano de {{salon}} no {{app}} termina em {{until}}, daqui a {{days}} dias. Ele não se renova automaticamente.\n\nDepois desse dia, você ainda poderá ver tudo, mas nada novo poderá ser salvo até que um plano esteja ativo.",
+      "again": "Para continuar, escolha um plano novamente em {{path}}. Se pagar antes, você não perde nada.",
+      "keep": "Nada é cobrado automaticamente. Tudo o que você salvou continua guardado."
+    },
+    "planEnding3": {
+      "subject": "Faltam {{days}} dias: seu plano termina em {{until}}",
+      "body": "O plano de {{salon}} no {{app}} termina em {{until}}, daqui a {{days}} dias. Ele não se renova automaticamente.",
+      "again": "Depois desse dia, você ainda poderá ver tudo, mas novos agendamentos, vendas e outros registros não poderão ser salvos até que um plano esteja ativo. Escolha um em {{path}}. Se pagar antes, você não perde nada.",
+      "keep": "Tudo o que você salvou continua guardado."
+    },
     "planActivated": {
       "subject": "Seu plano do {{app}} está ativo",
       "body": "Registramos seu pagamento para {{salon}}: seu plano está ativo até {{until}}. Obrigado por escolher o {{app}}."

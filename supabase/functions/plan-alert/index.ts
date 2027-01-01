@@ -36,7 +36,7 @@ import { consoleSite, setOwnAddress } from './consoleSite.ts';
 import { byInbox, loginMessage, type LoginEvent } from './login.ts';
 import { backupMessage, type BackupAlert } from './backup.ts';
 import { licenceMessage, type LicenceReminder } from './licence.ts';
-import { ownerEmailMessage, type OwnerEmail } from './owner.ts';
+import { fromTeam, ownerEmailMessage, type OwnerEmail } from './owner.ts';
 import { pilotMessage, type PilotAlert } from './pilot.ts';
 import { deleteDueSalons, removeQueuedFiles, type DueSalon, type QueuedFile } from './privacy.ts';
 
@@ -196,6 +196,7 @@ Deno.serve(async (req) => {
     replyTo?: string,
     language = 'en',
     once?: string,
+    from = 'Saloqo <no-reply@saloqo.com>',
   ): Promise<boolean> => {
     const { subject } = mail;
     const text = withCompany(mail.text, company, language);
@@ -216,7 +217,7 @@ Deno.serve(async (req) => {
         ...(once ? { 'Idempotency-Key': once } : {}),
       },
       body: JSON.stringify({
-        from: 'Saloqo <no-reply@saloqo.com>',
+        from,
         to,
         subject,
         text,
@@ -304,6 +305,8 @@ Deno.serve(async (req) => {
         mail,
         replyAddress(company, HELLO),
         e.language,
+        fromTeam(e.kind) ? `owner-${e.id}` : undefined,
+        fromTeam(e.kind) ? `Team Saloqo <${HELLO}>` : undefined,
       )
     )
       sent++;

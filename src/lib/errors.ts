@@ -7,7 +7,7 @@ export const ERROR_CODES = [
   'opening_cash_already_set', 'opening_stock_already_set', 'category_required', 'not_found', 'service_unavailable', 'services_required',
   'time_required', 'slot_taken', 'guest_same_person', 'free_time_too_long', 'room_required', 'deposit_method_required', 'invalid_status', 'reason_required',
   'lines_required', 'invalid_line', 'invalid_qty', 'invalid_discount', 'invalid_tip', 'invalid_payment',
-  'payment_mismatch', 'insufficient_stock', 'not_enough_cash', 'period_closed', 'username_taken', 'weak_password', 'invalid_username',
+  'payment_mismatch', 'insufficient_stock', 'not_enough_cash', 'not_enough_cash_to_cancel', 'period_closed', 'username_taken', 'weak_password', 'invalid_username',
   'name_required', 'invalid_commission', 'wrong_password', 'disabled', 'email_taken', 'no_internet',
   'rate_limited', 'wrong_app_code', 'wrong_backup_code', 'too_many_codes', 'app_key_not_readable', 'sign_in_again', 'code_needed', 'login_has_salon', 'invalid_code', 'unknown_salon', 'confirm_email', 'category_exists', 'unknown_setting',
   'invalid_role', 'day_closed', 'invalid_date', 'count_required', 'confirm_required', 'previous_close_pending',
@@ -133,3 +133,7 @@ export async function functionError(error: unknown): Promise<AppError> {
   }
   return new AppError(errorCode(error));
 }
+
+/** A cancelled visit gives the advance payment back the way it was paid: only cash in the drawer helps, not "another way". */
+export const cancelError = (e: { message: string }) =>
+  e.message.startsWith('not_enough_cash') ? { ...e, message: e.message.replace('not_enough_cash', 'not_enough_cash_to_cancel') } : e;

@@ -1617,6 +1617,7 @@
     "code_taken": "Ce code existe déjà. Choisissez-en un autre.",
     "invalid_setting": "Cette valeur n’est pas autorisée. Vérifiez-la et réessayez.",
     "not_enough_cash": "Il n’y a pas assez d’espèces dans le tiroir pour cela. Payez autrement, ou ajoutez d’abord les espèces que vous y avez mises, dans Clôture de caisse.",
+    "not_enough_cash_to_cancel": "Il n’y a pas assez d’espèces dans le tiroir. Ajoutez des espèces dans Clôture de caisse, puis annulez à nouveau.",
     "cashInDrawer": "Espèces dans le tiroir\u00a0: {{amount}}.",
     "email_unconfirmed": "Confirmez d'abord votre e-mail\u00a0: ouvrez le lien que nous vous avons envoyé.",
     "tip_not_refunded": "C'est plus que les prestations et produits. Activez « Rembourser aussi le pourboire » pour rembourser le pourboire.",
@@ -5459,7 +5460,7 @@
   },
   "meta": {
     "welcome": {
-      "title": "Saloqo\u00a0: appli pour salons et barbiers avec réservations, clôture de caisse et paie",
+      "title": "Saloqo\u00a0: appli pour salons et barbiers, réservations, caisse",
       "description": "Logiciel pour barbiers, salons, spas et salons de toilettage du monde entier\u00a0: clients sans RDV, réservations, ventes, clôture de caisse et paie, en 7 langues. Essai gratuit, sans carte."
     },
     "signUp": {
@@ -6605,6 +6606,31 @@
     "helloNoName": "Bonjour,",
     "reply": "Pour toute question, répondez simplement à cet e-mail.",
     "signOff": "L’équipe {{app}}",
+    "team": "L’équipe {{app}}",
+    "freeEnding14": {
+      "subject": "Votre période gratuite se termine le {{until}}",
+      "body": "La période gratuite de {{salon}} sur {{app}} se termine le {{until}}, dans {{days}} jours.",
+      "again": "Pour continuer après ce jour, choisissez une formule dans {{path}}. Si vous choisissez aujourd’hui, vous gardez tous vos jours gratuits.",
+      "keep": "Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé."
+    },
+    "freeEnding3": {
+      "subject": "Plus que {{days}} jours\u00a0: votre période gratuite se termine le {{until}}",
+      "body": "La période gratuite de {{salon}} sur {{app}} se termine le {{until}}, dans {{days}} jours.",
+      "again": "Après ce jour, vous pourrez toujours tout consulter, mais les nouveaux rendez-vous, ventes et autres saisies ne pourront pas être enregistrés tant qu’une formule n’est pas active. Choisissez-en une dans {{path}}.",
+      "keep": "Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé."
+    },
+    "planEnding14": {
+      "subject": "Votre formule se termine le {{until}}",
+      "body": "La formule de {{salon}} sur {{app}} se termine le {{until}}, dans {{days}} jours. Elle ne se renouvelle pas automatiquement.\n\nAprès ce jour, vous pourrez toujours tout consulter, mais rien de nouveau ne pourra être enregistré tant qu’une formule n’est pas active.",
+      "again": "Pour continuer, choisissez à nouveau une formule dans {{path}}. Si vous payez en avance, vous ne perdez rien.",
+      "keep": "Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé."
+    },
+    "planEnding3": {
+      "subject": "Plus que {{days}} jours\u00a0: votre formule se termine le {{until}}",
+      "body": "La formule de {{salon}} sur {{app}} se termine le {{until}}, dans {{days}} jours. Elle ne se renouvelle pas automatiquement.",
+      "again": "Après ce jour, vous pourrez toujours tout consulter, mais les nouveaux rendez-vous, ventes et autres saisies ne pourront pas être enregistrés tant qu’une formule n’est pas active. Choisissez-en une dans {{path}}. Si vous payez en avance, vous ne perdez rien.",
+      "keep": "Tout ce que vous avez enregistré est conservé."
+    },
     "planActivated": {
       "subject": "Votre forfait {{app}} est activé",
       "body": "Nous avons enregistré votre paiement pour {{salon}}\u00a0: votre forfait est activé jusqu’au {{until}}. Merci d’avoir choisi {{app}}."

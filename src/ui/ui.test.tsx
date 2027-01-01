@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { AccessibilityInfo, Animated, StyleSheet, Text as RNText } from 'react-native';
 
 import { useTerms } from '@/features/mode/useTerms';
+import { cancelError } from '@/lib/errors';
 import { setActiveCurrency } from '@/lib/money';
 import { themes, type Mode } from '@/theme';
 
@@ -278,6 +279,14 @@ describe('FormError', () => {
     expect(screen.getByTestId('form-error')).toHaveTextContent(
       'There isn’t enough cash in the drawer for this. Pay another way, or first add the cash you put in, on Cash closing. Cash in the drawer: AED\u00a060.00.',
     );
+  });
+
+  it('a cancelled visit with too little in the drawer: add cash, then cancel again (owner, 2 Jan 2027)', async () => {
+    await renderInApp(<FormError error={cancelError({ message: 'not_enough_cash: 500' })} />);
+    expect(screen.getByTestId('form-error')).toHaveTextContent(
+      'There isn’t enough cash in the drawer. Add cash on Cash Closing, then cancel again. Cash in the drawer: AED\u00a05.00.',
+    );
+    expect(cancelError({ message: 'invalid_status' }).message).toBe('invalid_status');
   });
 
   it('still names the short items when stock runs out', async () => {

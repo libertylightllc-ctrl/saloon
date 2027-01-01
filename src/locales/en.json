@@ -1610,6 +1610,7 @@
     "code_taken": "That code already exists. Choose another.",
     "invalid_setting": "That value is not allowed. Check it and try again.",
     "not_enough_cash": "There isn’t enough cash in the drawer for this. Pay another way, or first add the cash you put in, on Cash closing.",
+    "not_enough_cash_to_cancel": "There isn’t enough cash in the drawer. Add cash on Cash Closing, then cancel again.",
     "cashInDrawer": "Cash in the drawer: {{amount}}.",
     "email_unconfirmed": "Confirm your email first: open the link we sent you.",
     "tip_not_refunded": "That is more than the services and products. Switch on \"Also Refund The Tip\" to refund the tip too.",
@@ -5457,7 +5458,7 @@
   },
   "meta": {
     "welcome": {
-      "title": "Saloqo: salon and barbershop app for bookings, cash closing and staff pay",
+      "title": "Saloqo: Salon & Barbershop App for Bookings and Cash Closing",
       "description": "Salon software for barbershops, salons, spas and pet groomers worldwide: walk-ins, bookings, sales, daily cash closing and staff pay, in 7 languages. Try it free, no card needed."
     },
     "signUp": {
@@ -6603,6 +6604,31 @@
     "helloNoName": "Hello,",
     "reply": "If you have any questions, just reply to this email.",
     "signOff": "The {{app}} team",
+    "team": "Team {{app}}",
+    "freeEnding14": {
+      "subject": "Your free time ends on {{until}}",
+      "body": "The free time of {{salon}} on {{app}} ends on {{until}}, in {{days}} days.",
+      "again": "To go on after that day, choose a plan in {{path}}. If you choose today, you keep every free day.",
+      "keep": "Nothing is charged by itself. Everything you have saved stays."
+    },
+    "freeEnding3": {
+      "subject": "{{days}} days left: your free time ends on {{until}}",
+      "body": "The free time of {{salon}} on {{app}} ends on {{until}}, in {{days}} days.",
+      "again": "After that day you can still see everything, but new bookings, sales and other work can’t be saved until a plan is on. Choose one in {{path}}.",
+      "keep": "Nothing is charged by itself. Everything you have saved stays."
+    },
+    "planEnding14": {
+      "subject": "Your plan ends on {{until}}",
+      "body": "The plan of {{salon}} on {{app}} ends on {{until}}, in {{days}} days. It does not renew by itself.\n\nAfter that day you can still see everything, but new work can’t be saved until a plan is on.",
+      "again": "To go on, choose a plan again in {{path}}. If you pay early, you lose nothing.",
+      "keep": "Nothing is charged by itself. Everything you have saved stays."
+    },
+    "planEnding3": {
+      "subject": "{{days}} days left: your plan ends on {{until}}",
+      "body": "The plan of {{salon}} on {{app}} ends on {{until}}, in {{days}} days. It does not renew by itself.",
+      "again": "After that day you can still see everything, but new bookings, sales and other work can’t be saved until a plan is on. Choose one in {{path}}. If you pay early, you lose nothing.",
+      "keep": "Everything you have saved stays."
+    },
     "planActivated": {
       "subject": "Your {{app}} plan is on",
       "body": "We recorded your payment for {{salon}}: your plan is on until {{until}}. Thank you for choosing {{app}}."

@@ -21,10 +21,12 @@ export interface OwnerEmail {
     | 'payment_failed'
     | 'billing_notice'
     | 'salon_delete'
-    | 'salon_retention';
+    | 'salon_retention'
+    | 'free_ending'
+    | 'plan_ending';
   /** joined: the day they signed up; delete_on: the day the account (C7) or the closed salon's data (Part 3.2) goes;
-   *  months: how long a closed salon's data is kept (3.3). */
-  data: { until?: string; months?: number; pilot?: boolean; message?: string; joined?: string; delete_on?: string };
+   *  months: how long a closed salon's data is kept (3.3); days: 14 or 3, how long until the plan ends. */
+  data: { until?: string; days?: number; months?: number; pilot?: boolean; message?: string; joined?: string; delete_on?: string };
   language: string;
   /** None for someone with no salon (C7). */
   salon: string | null;
@@ -53,9 +55,15 @@ const WHICH = {
   salon_retention: 'salonRetention',
 } as const;
 
+/** Before a plan ends (owner, 1 Jan 2027): it comes from the team, so the answer goes to a person. */
+export const fromTeam = (kind: OwnerEmail['kind']) => kind === 'free_ending' || kind === 'plan_ending';
+
 export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = 'Saloqo', link = 'https://www.saloqo.com'): { subject: string; text: string } {
   const which: { subject: string; body: string; again?: string; keep?: string } =
-    e.kind === 'plan_offer' ? (e.data.pilot ? texts.planPilot : texts.planFree) : texts[WHICH[e.kind]];
+    e.kind === 'plan_offer' ? (e.data.pilot ? texts.planPilot : texts.planFree)
+    : e.kind === 'free_ending' ? (e.data.days === 3 ? texts.freeEnding3 : texts.freeEnding14)
+    : e.kind === 'plan_ending' ? (e.data.days === 3 ? texts.planEnding3 : texts.planEnding14)
+    : texts[WHICH[e.kind]];
   const date = (day?: string) => (day ? longDate(day, e.language) : '');
   const vars = {
     app,
@@ -64,6 +72,7 @@ export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = '
     salon: plainName(e.salon),
     name: plainName(e.owner_name),
     path: texts.path,
+    days: String(e.data.days ?? ''),
     until: date(e.data.until),
     joined: date(e.data.joined),
     date: date(e.data.delete_on),
@@ -80,7 +89,7 @@ export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = '
       ...(which.again ? [fill(which.again, vars)] : []),
       ...(which.keep ? [fill(which.keep, vars)] : []),
       texts.reply,
-      fill(texts.signOff, vars),
+      fill(fromTeam(e.kind) ? texts.team : texts.signOff, vars),
     ].join('\n\n'),
   };
 }
