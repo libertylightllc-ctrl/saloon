@@ -80,7 +80,7 @@ export const STOCK_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'I already saved opening stock. How do I fix a number?',
-            a: 'Each item is counted once per branch. A counted item shows [[inventory.opening.done]], and saving it again is refused. To correct a number, use [[inventory.count]].',
+            a: 'Each item is counted once per branch. A counted item cannot be saved here again. To correct a number, use [[inventory.count]].',
           },
           {
             q: "Why can't I see Opening Stock?",

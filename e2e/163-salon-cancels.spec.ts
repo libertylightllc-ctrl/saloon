@@ -34,7 +34,7 @@ async function seen(page: Page, name: string, focus?: string) {
 async function late(s: Salon7, name: string, hour: string) {
   const visit = ok(
     await s.owner.client.rpc('create_appointment', {
-      p_payload: {
+      p: {
         branch_id: s.owner.branchId, kind: 'booking', customer_name: name, service_ids: [s.serviceId], employee_id: s.adamId,
         scheduled_at: `${dubaiDate(1)}T${hour}:00+04:00`, deposit_minor: 2000, deposit_method: 'cash',
       },

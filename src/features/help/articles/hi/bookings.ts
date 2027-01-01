@@ -256,6 +256,9 @@ export const HI_BOOKINGS: HelpTexts = {
       'customer nahi aaya',
       'booking cancel',
       'check in',
+      'सैलून रद्द करे',
+      'एडवांस वापस',
+      'डिपॉज़िट वापस',
     ],
   },
   'online-booking-alerts': {

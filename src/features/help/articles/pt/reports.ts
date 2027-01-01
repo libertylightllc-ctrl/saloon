@@ -92,6 +92,8 @@ export const PT_REPORTS: HelpTexts = {
       'renovar licença',
       'lembrete de vencimento',
       'visto',
+      'enviar cópia do alvará',
+      'cópia do alvará',
     ],
   },
   'hygiene-log': {

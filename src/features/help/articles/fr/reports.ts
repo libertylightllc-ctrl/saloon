@@ -92,6 +92,8 @@ export const FR_REPORTS: HelpTexts = {
       'inspection',
       'rappel',
       'papiers',
+      'envoyer une copie de la licence',
+      'copie de ma licence',
     ],
   },
   'hygiene-log': {

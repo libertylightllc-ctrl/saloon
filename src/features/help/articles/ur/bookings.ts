@@ -255,6 +255,9 @@ export const UR_BOOKINGS: HelpTexts = {
       'cancel booking',
       'check in',
       'nahi aaya',
+      'سیلون منسوخ کرے',
+      'پیشگی رقم',
+      'منسوخی پر ڈپازٹ',
     ],
   },
   'online-booking-alerts': {

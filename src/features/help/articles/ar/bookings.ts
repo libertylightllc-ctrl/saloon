@@ -252,6 +252,9 @@ export const AR_BOOKINGS: HelpTexts = {
       'الغاء الحجز',
       'كنسل',
       'no show',
+      'الصالون يلغي',
+      'يعود العربون للعميل',
+      'إعادة الدفعة المقدمة',
     ],
   },
   'online-booking-alerts': {

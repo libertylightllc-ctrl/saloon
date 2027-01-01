@@ -94,6 +94,8 @@ export const ES_REPORTS: HelpTexts = {
       'carnet de salud',
       'inspeccion',
       'renovacion',
+      'subir copia de la licencia',
+      'copia de mi licencia',
     ],
   },
   'hygiene-log': {

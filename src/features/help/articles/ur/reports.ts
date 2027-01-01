@@ -98,6 +98,8 @@ export const UR_REPORTS: HelpTexts = {
       'visa',
       'expiry',
       'kaghzat',
+      'لائسنس کی کاپی اپ لوڈ',
+      'لائسنس کی کاپی',
     ],
   },
   'hygiene-log': {

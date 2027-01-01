@@ -66,7 +66,7 @@ export const FR_STOCK: HelpTexts = {
       },
       {
         q: 'J’ai déjà enregistré le stock initial. Comment corriger un chiffre ?',
-        a: 'Chaque article est compté une seule fois par établissement. Un article déjà compté affiche [[inventory.opening.done]], et un nouvel enregistrement est refusé. Pour corriger un chiffre, utilisez [[inventory.count]].',
+        a: 'Chaque article est compté une seule fois par établissement. Un article déjà compté ne peut pas être enregistré ici une deuxième fois. Pour corriger un chiffre, utilisez [[inventory.count]].',
       },
       {
         q: 'Pourquoi je ne vois pas Stock initial ?',

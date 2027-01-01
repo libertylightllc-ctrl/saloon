@@ -90,6 +90,9 @@ select pg_temp.as_user('a0');
 select pg_temp.put('r1', save_repeat(jsonb_build_object('branch_id', pg_temp.s('br'), 'customer_id', pg_temp.s('c'), 'service_ids', jsonb_build_array(pg_temp.s('svc')), 'employee_id', pg_temp.s('e'),
   'every_weeks', 1, 'dates', to_jsonb(array[(branch_today(pg_temp.s('br')) + 20 + time '15:00') at time zone 'Asia/Dubai', (branch_today(pg_temp.s('br')) + 27 + time '15:00') at time zone 'Asia/Dubai',
   (branch_today(pg_temp.s('br')) + 34 + time '15:00') at time zone 'Asia/Dubai']))) -> 'ids' ->> 0);
+select pg_temp.as_admin();
+update appointments set deposit_minor = 2000, deposit_method = 'cash', deposit_status = 'held' where id = pg_temp.s('r1');
+select pg_temp.as_user('a0');
 select is(cancel_series(pg_temp.s('r1'), 'Moving shop', p_by => 'salon') ->> 'deposit', 'refund', 'all of them: the money goes back');
 select is((select count(*)::int from appointments where series_id = (select series_id from appointments where id = pg_temp.s('r1')) and cancelled_by = 'salon'), 3, 'and who cancelled is saved with each');
 

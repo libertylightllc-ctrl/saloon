@@ -99,6 +99,8 @@ export const HI_REPORTS: HelpTexts = {
       'license expiry',
       'visa',
       'renewal',
+      'लाइसेंस की कॉपी अपलोड',
+      'लाइसेंस की कॉपी',
     ],
   },
   'hygiene-log': {

@@ -106,6 +106,8 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
           'health card',
           'inspection',
           'renewal',
+          'upload a copy of my licence',
+          'licence copy',
         ],
       },
     },

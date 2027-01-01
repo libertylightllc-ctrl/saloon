@@ -250,6 +250,9 @@ export const PT_BOOKINGS: HelpTexts = {
       'chegada',
       'atendimento',
       'concluir serviço',
+      'o salão cancela',
+      'devolver o pagamento antecipado',
+      'devolver o sinal',
     ],
   },
   'online-booking-alerts': {

@@ -248,6 +248,8 @@ export const FR_BOOKINGS: HelpTexts = {
       'annuler un rdv',
       'file',
       'accueil',
+      'le salon annule',
+      'rendre l’acompte',
     ],
   },
   'online-booking-alerts': {

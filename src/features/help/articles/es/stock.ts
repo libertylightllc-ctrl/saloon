@@ -67,7 +67,7 @@ export const ES_STOCK: HelpTexts = {
       },
       {
         q: 'Ya guardé el inventario inicial. ¿Cómo corrijo un número?',
-        a: 'Cada artículo se cuenta una vez por sucursal. Un artículo ya contado muestra [[inventory.opening.done]], y si lo guardas otra vez se rechaza. Para corregir un número, usa [[inventory.count]].',
+        a: 'Cada artículo se cuenta una vez por sucursal. Un artículo ya contado no se puede guardar aquí otra vez. Para corregir un número, usa [[inventory.count]].',
       },
       {
         q: '¿Por qué no veo Inventario inicial?',

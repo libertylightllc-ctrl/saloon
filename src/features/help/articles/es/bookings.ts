@@ -254,6 +254,8 @@ export const ES_BOOKINGS: HelpTexts = {
       'cancelar cita',
       'cancelar reserva',
       'anular turno',
+      'el salón cancela',
+      'devolver el anticipo',
     ],
   },
   'online-booking-alerts': {

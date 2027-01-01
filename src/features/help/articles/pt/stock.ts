@@ -66,7 +66,7 @@ export const PT_STOCK: HelpTexts = {
       },
       {
         q: 'Já salvei o estoque inicial. Como corrijo um número?',
-        a: 'Cada item é contado uma vez por filial. Um item já contado mostra [[inventory.opening.done]], e salvar de novo é recusado. Para corrigir um número, use [[inventory.count]].',
+        a: 'Cada item é contado uma vez por filial. Um item já contado não pode ser salvo aqui de novo. Para corrigir um número, use [[inventory.count]].',
       },
       {
         q: 'Por que não vejo Estoque inicial?',
