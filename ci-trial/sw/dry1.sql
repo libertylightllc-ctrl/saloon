@@ -461,8 +461,8 @@ create temp table _tr (j jsonb);
 do $tries$
 declare b uuid; br uuid; usr uuid; mem uuid; c uuid; c2 uuid; x customers; got text; p jsonb; z record; n int := 0; copies int := 0; numbers int := 0; n_ok int := 0;
 begin
-  select m.business_id, m.user_id, m.id into b, usr, mem from members m join businesses z on z.id=m.business_id join subscriptions s on s.business_id=z.id
-    where m.role='owner' and m.active and m.user_id is not null and z.closed_at is null and z.country_code='AE' and coalesce(greatest(s.free_until, s.paid_until) >= current_date, s.access_type='comp') order by z.created_at limit 1;
+  select m.business_id, m.user_id, m.id into b, usr, mem from members m join businesses y on y.id=m.business_id join subscriptions s on s.business_id=y.id
+    where m.role='owner' and m.active and m.user_id is not null and y.closed_at is null and y.country_code='AE' and coalesce(greatest(s.free_until, s.paid_until) >= current_date, s.access_type='comp') order by y.created_at limit 1;
   if b is null then raise exception 'no salon to try it on'; end if;
   select id into br from branches where business_id=b order by created_at limit 1;
   perform set_config('request.jwt.claims', json_build_object('sub', usr, 'role', 'authenticated')::text, true);
