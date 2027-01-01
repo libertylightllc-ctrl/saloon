@@ -1534,7 +1534,7 @@
     "pin_locked": "Trop de PIN incorrects. Réessayez dans 15 minutes ou connectez-vous avec le mot de passe.",
     "wrong_pin": "Ce PIN est incorrect.",
     "switch_expired": "Cette personne doit se reconnecter avec son mot de passe.",
-    "plan_required": "La période gratuite de votre salon est terminée\u00a0: ceci ne peut pas encore être enregistré. Le propriétaire peut choisir une formule dans Plus → Paramètres → Formule et facturation.",
+    "plan_required": "La formule de votre salon n’est pas active\u00a0: ceci ne peut pas encore être enregistré. Vos données sont en sécurité. Le propriétaire peut choisir une formule dans Plus → Paramètres → Formule et facturation.",
     "employee_has_login": "Cette personne a déjà un accès.",
     "account_deleted": "Votre compte a été supprimé.",
     "on_break": "Déjà en pause.",
@@ -3109,6 +3109,11 @@
         "title": "L’assistance Saloqo a répondu",
         "body": "{{preview}}"
       },
+      "plan_ending": {
+        "title": "Votre formule se termine le {{until}}",
+        "titleToday": "Votre formule se termine aujourd’hui",
+        "body": "Elle ne se renouvelle pas toute seule. Tout ce qui est enregistré reste."
+      },
       "trial_ending": {
         "title": "Votre période gratuite se termine dans {{count}} jours",
         "body": "Gratuit jusqu’au {{until}}. Choisissez une formule dans Plus → Paramètres → Formule et facturation pour continuer à enregistrer\u00a0; rien n’est facturé sinon, et tout ce qui est enregistré reste.",
@@ -3572,6 +3577,14 @@
       "free": "Gratuit jusqu’au {{date}}",
       "comp": "Gratuit · sans date de fin",
       "now": "Gratuit pour l’instant"
+    },
+    "ending": {
+      "title": "Votre formule se termine le {{date}}.",
+      "today": "Votre formule se termine aujourd’hui, {{date}}.",
+      "body": "Elle ne se renouvelle pas toute seule.",
+      "ended": "Votre formule est terminée",
+      "endedBody": "Vos données sont en sécurité. Choisissez Starter, Advanced ou Team pour continuer à enregistrer.",
+      "endedLine": "Votre formule s’est terminée le {{date}}. Vos données sont en sécurité. Choisissez une formule pour continuer à enregistrer."
     },
     "free": {
       "pill": "Gratuit",

@@ -16,6 +16,10 @@ export const FR_PLAN: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Ma formule se renouvelle-t-elle toute seule ?',
+        a: 'Non. Le propriétaire reçoit un rappel 14 jours avant la fin, 3 jours avant et le dernier jour, sur l’accueil et avec une alerte. Pour continuer, choisissez de nouveau une formule dans [[more.rows.plan]]. Si vous payez plus tôt, vous ne perdez aucun jour.',
+      },
+      {
         q: 'Puis-je choisir une formule pendant ma période gratuite ?',
         a: 'Oui, à tout moment. Vous gardez tous vos jours gratuits : la période payée commence le lendemain de la fin de la période gratuite.',
       },

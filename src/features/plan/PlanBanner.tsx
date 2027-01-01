@@ -9,14 +9,15 @@ import { useDates } from '@/lib/useDates';
 import { semantic, spacing, useTheme } from '@/theme';
 import { Button, Card, Icon, PromoBanner, Text } from '@/ui';
 
-import { freeDaysLeft, usePlanStatus } from './api';
+import { freeDaysLeft, paidDaysLeft, paidLast, usePlanStatus } from './api';
 import { canOfferPlans } from './storePolicy';
 
 /**
  * On Home, only while billing is on (full update, Phase 6): in the last 14 days of the free period or the pilot the
  * owner sees how long is left (stronger from 3 days); once it has ended, the owner is shown the way to a plan on the
  * website, and everyone else (and the owner in the phone apps, see storePolicy) is told why nothing new can be saved —
- * never a price. A disputed card payment (Part 2.4) shows the owner "Payment failed · access until <date>". While
+ * never a price. A paid plan does not renew by itself: its owner sees in the last 14 days when it ends, and its words never
+ * speak of free time (1 Jan 2027). A disputed card payment (Part 2.4) shows the owner "Payment failed · access until <date>". While
  * billing is off nothing is shown.
  */
 export function PlanBanner() {
@@ -46,6 +47,24 @@ export function PlanBanner() {
       </Card>
     );
   }
+  const paidLeft = paidDaysLeft(p);
+  if (p.active && paidLeft !== null) {
+    if (paidLeft > 14 || !can(role, 'requestPlan')) return null;
+    return (
+      <Card variant="outlined" style={styles.card} testID="plan-ending">
+        <Icon name="wallet" size={20} color={paidLeft <= 3 ? semantic.warning.main : theme.colors.primary500} />
+        <View style={styles.flex}>
+          <Text variant="h4">{t(paidLeft === 0 ? 'plan.ending.today' : 'plan.ending.title', { date: dates.day(p.paid_until!, 'd MMMM yyyy') })}</Text>
+          <Text variant="small" color="textSecondary">
+            {t('plan.ending.body')}
+          </Text>
+        </View>
+        {canOfferPlans ? (
+          <Button label={t('plan.banner.action')} size="sm" variant="outline" onPress={() => router.push('/plan')} testID="plan-ending-open" />
+        ) : null}
+      </Card>
+    );
+  }
   if (p.active) {
     if (!p.free || p.paid || p.access_type === 'comp' || !p.free_until || !can(role, 'requestPlan')) return null;
     const left = freeDaysLeft(p);
@@ -66,16 +85,27 @@ export function PlanBanner() {
     );
   }
   const price = formatMoney(p.monthly_minor, p.currency);
+  const planEnded = paidLast(p) && !p.paid;
 
   if (can(role, 'requestPlan') && canOfferPlans) {
     return (
       <View testID="plan-banner">
         <PromoBanner
-          title={t(p.requested_at ? 'plan.banner.requestedTitle' : p.free_until ? 'plan.banner.trialEndedTitle' : 'plan.banner.title')}
+          title={t(
+            p.requested_at
+              ? 'plan.banner.requestedTitle'
+              : planEnded
+                ? 'plan.ending.ended'
+                : p.free_until
+                  ? 'plan.banner.trialEndedTitle'
+                  : 'plan.banner.title',
+          )}
           body={
-            p.new_plans
-              ? t(p.requested_at ? 'plan.banner.requestedPlans' : 'plan.banner.bodyPlans')
-              : t(p.requested_at ? 'plan.banner.requestedBody' : 'plan.banner.body', { price })
+            planEnded && !p.requested_at
+              ? t('plan.ending.endedBody')
+              : p.new_plans
+                ? t(p.requested_at ? 'plan.banner.requestedPlans' : 'plan.banner.bodyPlans')
+                : t(p.requested_at ? 'plan.banner.requestedBody' : 'plan.banner.body', { price })
           }
           actionLabel={t('plan.banner.action')}
           illustration="promo-setup"

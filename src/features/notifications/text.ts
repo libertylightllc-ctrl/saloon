@@ -48,6 +48,7 @@ export const NOTIFICATION_ICON = {
   support_waiting: 'messageCircle',
   support_solved: 'thumbsUp',
   trial_ending: 'sparkles',
+  plan_ending: 'wallet',
   plan_activated: 'wallet',
   plan_offer: 'sparkles',
   plan_declined: 'messageCircle',

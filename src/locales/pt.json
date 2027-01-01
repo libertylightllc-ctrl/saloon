@@ -1534,7 +1534,7 @@
     "pin_locked": "PINs errados demais. Tente de novo em 15 minutos ou entre com a senha.",
     "wrong_pin": "Esse PIN não está correto.",
     "switch_expired": "Essa pessoa precisa entrar de novo com a senha.",
-    "plan_required": "O tempo grátis do seu salão terminou, então isso ainda não pode ser salvo. O proprietário pode escolher um plano em Mais → Configurações → Plano e cobrança.",
+    "plan_required": "O plano do seu salão não está ativo, então isso ainda não pode ser salvo. Seus dados estão seguros. O proprietário pode escolher um plano em Mais → Configurações → Plano e cobrança.",
     "employee_has_login": "Esta pessoa já tem um login.",
     "account_deleted": "Sua conta foi excluída.",
     "on_break": "Já está em intervalo.",
@@ -3109,6 +3109,11 @@
         "title": "O suporte Saloqo respondeu",
         "body": "{{preview}}"
       },
+      "plan_ending": {
+        "title": "Seu plano termina em {{until}}",
+        "titleToday": "Seu plano termina hoje",
+        "body": "Ele não se renova sozinho. Tudo o que foi salvo fica."
+      },
       "trial_ending": {
         "title": "Seu tempo grátis termina em {{count}} dias",
         "body": "Grátis até {{until}}. Escolha um plano em Mais → Configurações → Plano e cobrança para continuar salvando trabalho novo; nada é cobrado se você não escolher, e tudo o que foi salvo fica.",
@@ -3572,6 +3577,14 @@
       "free": "Grátis até {{date}}",
       "comp": "Grátis · sem data de fim",
       "now": "Grátis por enquanto"
+    },
+    "ending": {
+      "title": "Seu plano termina em {{date}}.",
+      "today": "Seu plano termina hoje, {{date}}.",
+      "body": "Ele não se renova sozinho.",
+      "ended": "Seu plano terminou",
+      "endedBody": "Seus dados estão seguros. Escolha Starter, Advanced ou Team para continuar salvando novos registros.",
+      "endedLine": "Seu plano terminou em {{date}}. Seus dados estão seguros. Escolha um plano para continuar salvando trabalho novo."
     },
     "free": {
       "pill": "Grátis",

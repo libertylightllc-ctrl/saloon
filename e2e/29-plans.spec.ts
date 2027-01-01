@@ -18,7 +18,7 @@ test('owner asks for the plan; the platform owner records the payment; the salon
   await id(page, 'queue-new').click();
   await id(page, `pick-service-${SERVICE[mode].name}`).click();
   await id(page, 'appointment-submit').click();
-  await expect(text(page, /free time has ended/)).toBeVisible();
+  await expect(text(page, /this can’t be saved yet/)).toBeVisible();
 
   // The cashier sees why.
   const till = await device();
@@ -65,7 +65,7 @@ test('owner asks for the plan; the platform owner records the payment; the salon
   await id(page, 'queue-new').click();
   await id(page, `pick-service-${SERVICE[mode].name}`).click();
   await id(page, 'appointment-submit').click();
-  await expect(text(page, /free time has ended/)).toHaveCount(0);
+  await expect(text(page, /this can’t be saved yet/)).toHaveCount(0);
 
   // Only the platform owner has the admin screen.
   await tab(page, 'more');

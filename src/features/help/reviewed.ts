@@ -55,5 +55,7 @@
  * changes, so every article still holds.
  * 249 and 250 (the price for the visitor's own country, 1 Jan 2027): price-country says what the price depends on; the other
  * articles only share the plan page's folder, and a salon's own price is worked out as before.
+ * 251 (the reminder before a paid plan ends, 1 Jan 2027): plan-billing says that a plan does not renew by itself and when the
+ * owner is reminded; the other articles share only the plan page or the alerts, and still hold.
  */
-export const HELP_REVIEWED_AT = 250;
+export const HELP_REVIEWED_AT = 251;

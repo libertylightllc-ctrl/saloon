@@ -16,6 +16,10 @@ export const ES_PLAN: HelpTexts = {
     ],
     problems: [
       {
+        q: '¿Mi plan se renueva solo?',
+        a: 'No. El dueño recibe un recordatorio 14 días antes del final, 3 días antes y el último día, en Inicio y con un aviso. Para seguir, elige de nuevo un plan en [[more.rows.plan]]. Si pagas antes, no pierdes ningún día.',
+      },
+      {
         q: '¿Puedo elegir un plan durante mi tiempo gratis?',
         a: 'Sí, cuando quieras. No pierdes ningún día gratis: el tiempo pagado empieza el día después de que termine el tiempo gratis.',
       },

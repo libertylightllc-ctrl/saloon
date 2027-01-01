@@ -1527,7 +1527,7 @@
     "pin_locked": "Demasiados PIN incorrectos. Vuelve a intentarlo en 15 minutos o inicia sesión con la contraseña.",
     "wrong_pin": "Ese PIN no es correcto.",
     "switch_expired": "Esa persona debe volver a iniciar sesión con su contraseña.",
-    "plan_required": "El tiempo gratis de tu salón ha terminado, así que esto aún no se puede guardar. El dueño puede elegir un plan en Más → Ajustes → Plan y facturación.",
+    "plan_required": "El plan de tu salón no está activo, así que esto aún no se puede guardar. Tus datos están a salvo. El dueño puede elegir un plan en Más → Ajustes → Plan y facturación.",
     "employee_has_login": "Esta persona ya tiene un acceso.",
     "account_deleted": "Tu cuenta se eliminó.",
     "on_break": "Ya estás en un descanso.",
@@ -3109,6 +3109,11 @@
         "title": "El soporte de Saloqo respondió",
         "body": "{{preview}}"
       },
+      "plan_ending": {
+        "title": "Tu plan termina el {{until}}",
+        "titleToday": "Tu plan termina hoy",
+        "body": "No se renueva solo. Todo lo guardado se conserva."
+      },
       "trial_ending": {
         "title": "Tu tiempo gratis termina en {{count}} días",
         "body": "Gratis hasta el {{until}}. Elige un plan en Más → Ajustes → Plan y facturación para seguir guardando trabajo nuevo; no se cobra nada si no lo haces y todo lo guardado se conserva.",
@@ -3572,6 +3577,14 @@
       "free": "Gratis hasta el {{date}}",
       "comp": "Gratis · sin fecha de fin",
       "now": "Gratis por ahora"
+    },
+    "ending": {
+      "title": "Tu plan termina el {{date}}.",
+      "today": "Tu plan termina hoy, {{date}}.",
+      "body": "No se renueva solo.",
+      "ended": "Tu plan ha terminado",
+      "endedBody": "Tus datos están a salvo. Elige Starter, Advanced o Team para seguir guardando trabajo nuevo.",
+      "endedLine": "Tu plan terminó el {{date}}. Tus datos están a salvo. Elige un plan para seguir guardando trabajo nuevo."
     },
     "free": {
       "pill": "Gratis",
