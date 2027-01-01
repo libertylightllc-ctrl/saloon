@@ -158,6 +158,7 @@ select pg_temp.alert('refund', 'refund_requested', 'sale', pg_temp.s('sl'), 'Sal
 select pg_temp.alert('discount', 'discount_over_limit', 'sale', pg_temp.s('sl'), 'Dina · for Huda (VIP) O''Neil', '{"by": "Dina", "amount": 3000, "reason": "for Huda (VIP) O''Neil"}');
 select pg_temp.alert('deposit', 'refund_made', 'appointment', pg_temp.s('g1'), 'Dina · mother of Huda ill', '{"by": "Dina", "amount": 3000, "reason": "mother of Huda ill"}');
 select pg_temp.alert('visit', 'online_booking', 'appointment', pg_temp.s('g1'), 'Huda (VIP) O''Neil · Thu', '{"customer": "Huda (VIP) O''Neil"}');
+select pg_temp.alert('given', 'advance_returned', 'appointment', pg_temp.s('g1'), 'Huda (VIP) O''Neil +1 · cancelled for the salon by Dina', '{"customer": "Huda (VIP) O''Neil +1", "by": "Dina", "amount_minor": 2000}');
 select pg_temp.alert('guest', 'online_booking', 'appointment', pg_temp.s('g2'), 'Lulu · Thu', '{"customer": "Lulu"}');
 select pg_temp.alert('cash', 'cash_difference', 'cash_closing', null, 'Counted by Dina · huda (vip) o''neil paid later, Bellina too', '{"counted_by": "Dina", "variance_minor": -500, "reason": "huda (vip) o''neil paid later, Bellina too"}');
 select pg_temp.alert('support', 'support_reply', 'support', pg_temp.s('th'), 'We found +971501749999 twice', '{"preview": "We found +971501749999 twice, and huda174@test.local"}');
@@ -190,7 +191,7 @@ select is((select count(*)::int from notifications n join before174 b using (ded
 -- Which alerts can hold a name at all: every other kind has no typed text and no customer. A new kind makes this fail.
 select is((select string_agg(p.proname, ', ' order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prokind = 'f' and p.proname <> 'forget_alerts'
            and pg_get_functiondef(p.oid) ~ '(into (public\.)?notifications|public\.notify)' and pg_get_functiondef(p.oid) ~ '''(reason|note|preview|message|answer|customer)'''),
-          'add_leave, admin_close_import, admin_support_reply, answer_booking, change_groomer, decide_leave, notify_long_waits, on_appointment_changed, on_approval_used, on_bather_changed, on_booking_created, on_close_submitted, on_plan_answer, on_refund_requested, on_support_waiting_team, request_leave, support_assistant_reply, tell_owner',
+          'add_leave, admin_close_import, admin_support_reply, answer_booking, cancel_appointment, change_groomer, decide_leave, notify_long_waits, on_appointment_changed, on_approval_used, on_bather_changed, on_booking_created, on_close_submitted, on_plan_answer, on_refund_requested, on_support_waiting_team, request_leave, support_assistant_reply, tell_owner',
           'the makers of alerts that know a customer or a typed text: each kind is covered above, or its text stays out of the alert (leave asked for or added)');
 
 -- ── It must not take out too much ──
