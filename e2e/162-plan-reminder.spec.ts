@@ -90,5 +90,14 @@ test('a paid plan near its end: Home, the bell, the last day, after it, and the 
   await expect(id(page, 'plan-ending')).toHaveCount(0);
   await expect(id(page, 'plan-banner')).toHaveCount(0);
   await page.goto('/notifications');
+  await expect(id(page, 'notifications-tab-bookings')).toHaveAttribute('aria-selected', 'true'); // nothing new under Other
+  // Look only once the list is there: an empty page before that proves nothing.
+  const [list] = await Promise.all([
+    page.waitForResponse((r) => r.url().includes('/rpc/my_alerts') && (r.request().postData() ?? '').includes('"other"')),
+    id(page, 'notifications-tab-other').click(),
+  ]);
+  expect(list.ok()).toBe(true);
+  expect(((await list.json()) as { type: string }[]).filter((n) => n.type === 'plan_ending')).toEqual([]);
+  await expect(id(page, 'notifications-tab-other')).toHaveAttribute('aria-selected', 'true');
   await expect(id(page, 'notification-plan_ending')).toHaveCount(0);
 });

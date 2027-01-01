@@ -5,7 +5,7 @@
 -- their old and new values; pilot applications (honeypot, rate limit, approval with a code); the 14- and 3-day notices.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(66);
+select plan(69);
 grant execute on function public.branch_today(uuid), public.business_today(uuid), public.unique_business_code(text),
   public.branch_setting(uuid, text, jsonb) to authenticated;
 
@@ -229,10 +229,23 @@ select is(notify_trials_ending(pg_temp.at(14, '09:30')), 1, 'paid: on the last d
 select is(notify_trials_ending(pg_temp.at(15, '09:30')), 0, 'paid: nothing after the end');
 select is((select count(*) from notifications n join members m on m.id = n.member_id
            where n.business_id = current_setting('t.b')::uuid and n.type = 'plan_ending' and m.role <> 'owner'), 0::bigint, 'paid: only the owner');
+-- What the owner's own login finds in the bell's list.
+create function pg_temp.in_list(p_type text) returns bigint language plpgsql as $$
+declare v bigint; m uuid := (select id from members where business_id = current_setting('t.b')::uuid and role = 'owner');
+begin
+  perform pg_temp.as_user((select right(user_id::text, 2) from members where id = m));
+  select count(*) into v from my_alerts(m, 'other') where type = p_type;
+  perform pg_temp.as_admin();
+  return v;
+end $$;
+select is(pg_temp.in_list('plan_ending'), 3::bigint, 'paid: the owner sees them in the bell');
 update subscriptions set paid_until = business_today(business_id) + 104 where business_id = current_setting('t.b')::uuid;
 select is(notify_trials_ending(pg_temp.at(0, '09:30')), 0, 'the next period is paid: no reminder');
 select is((select count(*) from notifications where business_id = current_setting('t.b')::uuid and type = 'plan_ending'
            and (expires_at is null or expires_at > pg_temp.at(0, '09:31'))), 0::bigint, 'and the old ones are over');
+select is(pg_temp.in_list('plan_ending'), 0::bigint, 'and they left the bell''s list');
+update notifications set expires_at = now() - interval '1 hour' where business_id = current_setting('t.b')::uuid and type = 'trial_ending';
+select is(pg_temp.in_list('trial_ending'), 2::bigint, 'other alerts that are over stay in the list for 30 days, as before');
 update subscriptions set paid_until = business_today(business_id) + 3, access_type = 'comp' where business_id = current_setting('t.b')::uuid;
 select is(notify_trials_ending(pg_temp.at(0, '09:30')), 0, 'free for good: none');
 update subscriptions set access_type = 'paid', grace_until = business_today(business_id) + 2 where business_id = current_setting('t.b')::uuid;
