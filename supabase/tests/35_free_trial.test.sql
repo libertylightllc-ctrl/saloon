@@ -5,7 +5,7 @@
 -- their old and new values; pilot applications (honeypot, rate limit, approval with a code); the 14- and 3-day notices.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(51);
+select plan(66);
 grant execute on function public.branch_today(uuid), public.business_today(uuid), public.unique_business_code(text),
   public.branch_setting(uuid, text, jsonb) to authenticated;
 
@@ -211,6 +211,35 @@ select is(notify_trials_ending(pg_temp.at(0, '09:30')), 1, '14 days before: the 
 select is(notify_trials_ending(pg_temp.at(0, '10:30')), 0, 'once');
 update platform_settings set billing_enabled = false where true;
 select is(notify_trials_ending(pg_temp.at(11, '09:30')), 0, 'nothing while billing is off');
+update platform_settings set billing_enabled = true where true;
+select is(notify_trials_ending(pg_temp.at(11, '09:30')), 1, '3 days before the free time ends: told again');
+
+-- A paid plan (migration 251): 14 and 3 days before its last day and on it; a plan already inside the days at once.
+update subscriptions set access_type = 'paid', free_until = business_today(business_id) - 60, paid_until = business_today(business_id) + 14
+where business_id = current_setting('t.b')::uuid;
+create function pg_temp.told() returns bigint language sql as $$
+  select count(*) from notifications where business_id = current_setting('t.b')::uuid and type = 'plan_ending'
+$$;
+select is(notify_trials_ending(pg_temp.at(-1, '09:30')), 0, 'paid: nothing 15 days before');
+select is(notify_trials_ending(pg_temp.at(0, '08:59')), 0, 'paid: not before 09:00');
+select is(notify_trials_ending(pg_temp.at(2, '09:30')), 1, 'paid: already inside the 14 days, told at once');
+select is(notify_trials_ending(pg_temp.at(5, '09:30')), 0, 'paid: once for the 14 days');
+select is(notify_trials_ending(pg_temp.at(11, '09:30')), 1, 'paid: 3 days before');
+select is(notify_trials_ending(pg_temp.at(14, '09:30')), 1, 'paid: on the last day');
+select is(notify_trials_ending(pg_temp.at(15, '09:30')), 0, 'paid: nothing after the end');
+select is((select count(*) from notifications n join members m on m.id = n.member_id
+           where n.business_id = current_setting('t.b')::uuid and n.type = 'plan_ending' and m.role <> 'owner'), 0::bigint, 'paid: only the owner');
+update subscriptions set paid_until = business_today(business_id) + 104 where business_id = current_setting('t.b')::uuid;
+select is(notify_trials_ending(pg_temp.at(0, '09:30')), 0, 'the next period is paid: no reminder');
+select is((select count(*) from notifications where business_id = current_setting('t.b')::uuid and type = 'plan_ending'
+           and (expires_at is null or expires_at > pg_temp.at(0, '09:31'))), 0::bigint, 'and the old ones are over');
+update subscriptions set paid_until = business_today(business_id) + 3, access_type = 'comp' where business_id = current_setting('t.b')::uuid;
+select is(notify_trials_ending(pg_temp.at(0, '09:30')), 0, 'free for good: none');
+update subscriptions set access_type = 'paid', grace_until = business_today(business_id) + 2 where business_id = current_setting('t.b')::uuid;
+select is(notify_trials_ending(pg_temp.at(0, '09:30')), 0, 'a disputed payment has its own words');
+update subscriptions set grace_until = null, free_until = business_today(business_id) + 30 where business_id = current_setting('t.b')::uuid;
+select is(notify_trials_ending(pg_temp.at(0, '09:30')), 0, 'free time that runs longer: none');
+select is(pg_temp.told(), 3::bigint, 'three reminders in all');
 
 select * from finish();
 rollback;

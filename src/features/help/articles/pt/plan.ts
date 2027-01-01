@@ -16,6 +16,10 @@ export const PT_PLAN: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Meu plano se renova sozinho?',
+        a: 'Não. O proprietário recebe um lembrete 14 dias antes do fim, 3 dias antes e no último dia, no Início e com um alerta. Para continuar, escolha um plano de novo em [[more.rows.plan]]. Se pagar antes, você não perde nenhum dia.',
+      },
+      {
         q: 'Posso escolher um plano durante o período grátis?',
         a: 'Sim, quando quiser. Você não perde nenhum dia grátis: o tempo pago começa no dia seguinte ao fim do período grátis.',
       },

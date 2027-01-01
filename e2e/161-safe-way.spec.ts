@@ -1,5 +1,5 @@
 /**
- * The Safe Way (migrations 251 and 252): products to avoid in place of allergies, the old note, the day of a yes to offers, papers
+ * The Safe Way (migrations 252 and 253): products to avoid in place of allergies, the old note, the day of a yes to offers, papers
  * with dates only, the owner's old copies, and who Saloqo is on Contact. With E2E_SHOTS=1 it keeps pictures for the owner.
  */
 import type { Page } from '@playwright/test';

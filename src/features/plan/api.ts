@@ -139,6 +139,18 @@ export function freeDaysLeft(p: Pick<PlanStatus, 'free_until' | 'today'>): numbe
   return p.free_until ? Math.max(differenceInCalendarDays(parseISO(p.free_until), parseISO(p.today)), 0) : 0;
 }
 
+/** The last thing this salon had was a plan it paid for, not free time: its words are about the plan (1 Jan 2027). */
+export function paidLast(p: Pick<PlanStatus, 'paid_until' | 'free_until'>): boolean {
+  return !!p.paid_until && (!p.free_until || p.paid_until > p.free_until);
+}
+
+/** Days left of a paid plan after today (0 on its last day); null when it is not the paid plan that ends next. Time paid
+ *  ahead is already in `paid_until`. */
+export function paidDaysLeft(p: Pick<PlanStatus, 'paid' | 'paid_until' | 'free_until' | 'access_type' | 'today'>): number | null {
+  if (!p.paid || !p.paid_until || p.access_type === 'comp' || !paidLast(p)) return null;
+  return differenceInCalendarDays(parseISO(p.paid_until), parseISO(p.today));
+}
+
 /** Prices, plans and payment show only while billing is on and the salon is not free (brief: nothing about paying
  *  while billing is off or during the free period or the pilot). */
 export function showsBilling(p: Pick<PlanStatus, 'billing_enabled' | 'free'>): boolean {

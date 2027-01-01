@@ -53,10 +53,12 @@
  * sound; deleting a customer also takes the name out of saved alerts; the others only share the queue or Home, and still hold.
  * 248 (the Console's own login, 30 Dec 2026): who is a platform owner is asked more strictly. No salon's screen, right or word
  * changes, so every article still holds.
- * 249 and 252 (the price for the visitor's own country, 1 Jan 2027): price-country says what the price depends on; the other
+ * 249 and 250 (the price for the visitor's own country, 1 Jan 2027): price-country says what the price depends on; the other
  * articles only share the plan page's folder, and a salon's own price is worked out as before.
- * 251 and 252 (The Safe Way, 2 Jan 2027): compliance, hygiene-log, payroll, customer-details and customer-flags say what changed
+ * 251 (the reminder before a paid plan ends, 1 Jan 2027): plan-billing says that a plan does not renew by itself and when the
+ * owner is reminded; the other articles share only the plan page or the alerts, and still hold.
+ * 252 and 253 (The Safe Way, 2 Jan 2027): compliance, hygiene-log, payroll, customer-details and customer-flags say what changed
  * (only dates of papers, a tick for a WPS salary, products to avoid, a reason from the list); the others only share the
  * customer's page, Home or the import, and still hold.
  */
-export const HELP_REVIEWED_AT = 252;
+export const HELP_REVIEWED_AT = 253;

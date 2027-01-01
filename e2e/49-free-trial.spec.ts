@@ -96,7 +96,7 @@ test('a new salon is free to start; the last 14 days are counted down; a pilot c
   await id(page, 'queue-new').click();
   await id(page, `pick-service-${SERVICE[mode].name}`).click();
   await id(page, 'appointment-submit').click();
-  await expect(text(page, /free time has ended/)).toBeVisible();
+  await expect(text(page, /this can’t be saved yet/)).toBeVisible();
 
   // A recorded payment opens it again, on every phone, as a paid plan.
   await id(office, `admin-salon-${owner.code}`).click();

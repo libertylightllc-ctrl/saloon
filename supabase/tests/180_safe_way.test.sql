@@ -1,4 +1,4 @@
--- The Safe Way (migrations 251 and 252): products to avoid instead of health, the day of a yes to offers, a birthday without
+-- The Safe Way (migrations 252 and 253): products to avoid instead of health, the day of a yes to offers, a birthday without
 -- the year, papers with dates only, the WPS tick, the owner's list of old copies, and a reason from the list.
 begin;
 create extension if not exists pgtap with schema extensions;

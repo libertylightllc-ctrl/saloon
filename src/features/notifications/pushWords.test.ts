@@ -116,6 +116,7 @@ const VARIANTS: Record<string, Record<string, unknown>>[] = [
   {
     low_stock: { out: true },
     document_due: { days: 0 },
+    plan_ending: { days: 0, until: '2027-01-12' },
     booking_moved: { reassigned: true },
     refund_requested: { receipt_no: 'DT-000004' },
     plan_offer: { pilot: true },
@@ -125,6 +126,7 @@ const VARIANTS: Record<string, Record<string, unknown>>[] = [
   },
   {
     document_due: { days: 1 },
+    plan_ending: { days: 14, until: '2027-01-12' },
     cash_difference: { variance_minor: 1200 },
     discount_over_limit: { limit: null },
     leave_declined: { to: null, note: 'Busy week' },

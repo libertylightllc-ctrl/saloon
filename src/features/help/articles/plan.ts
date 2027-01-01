@@ -26,6 +26,10 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
+            q: 'Does my plan renew by itself?',
+            a: 'No. The owner gets a reminder 14 days before the end, 3 days before and on the last day, on Home and with an alert. To go on, choose a plan again in [[more.rows.plan]]. If you pay early, you lose no day.',
+          },
+          {
             q: 'Can I choose a plan during my free time?',
             a: 'Yes, at any time. You keep every free day: the paid time starts the day after your free time ends.',
           },

@@ -12,7 +12,7 @@ import { useDates } from '@/lib/useDates';
 import { semantic, spacing } from '@/theme';
 import { Button, Card, FormError, HeaderBand, Icon, QueryState, Screen, StatusPill, Text, TextField, useToast, type IconName } from '@/ui';
 
-import { showsBilling, showsPlans, startsAfterFree, useIsPlatformAdmin, usePlanStatus, useRequestPlan, type PlanStatus } from './api';
+import { paidLast, showsBilling, showsPlans, startsAfterFree, useIsPlatformAdmin, usePlanStatus, useRequestPlan, type PlanStatus } from './api';
 import { BranchBill, type PlanMonths } from './BranchBill';
 import { payOptions, useCardPrice } from './cardApi';
 import { HowToPay } from './HowToPay';
@@ -38,6 +38,7 @@ function statusLine(p: PlanStatus, t: TFunction, day: (d: string) => string) {
   }
   if (p.paid && p.paid_until && p.grace_until) return t(p.active ? 'plan.grace.line' : 'plan.grace.ended', { date: day(p.grace_until) });
   if (p.paid && p.paid_until) return t('plan.paidUntil', { date: day(p.paid_until) });
+  if (paidLast(p) && canOfferPlans) return t('plan.ending.endedLine', { date: day(p.paid_until!) });
   if (p.free_until && canOfferPlans) return t('plan.free.ended', { date: day(p.free_until) });
   return t(canOfferPlans ? 'plan.notActiveBody' : 'plan.store.inactiveBody');
 }

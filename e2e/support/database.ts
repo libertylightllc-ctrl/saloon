@@ -5,7 +5,7 @@ export function inDatabase(sql: string): string[] {
   return execFileSync('docker', ['exec', 'supabase_db_salon-app', 'psql', '-U', 'postgres', '-At', '-v', 'ON_ERROR_STOP=1', '-c', sql]).toString().split('\n').filter(Boolean);
 }
 
-/** An allergy text from before The Safe Way (migration 252): written as the merge of two customers would. */
+/** An allergy text from before The Safe Way (migration 253): written as the merge of two customers would. */
 export function oldAllergy(customer: string, text: string | null) {
   if (!/^[0-9a-f-]{36}$/.test(customer)) throw new Error('not a customer');
   const words = text === null ? 'null' : `'${text.replace(/'/g, "''")}'`;

@@ -56,6 +56,8 @@ export const NOTIFICATION_TYPES = [
   'support_waiting',
   'support_solved',
   'trial_ending',
+  // A paid plan: 14 and 3 days before its last day, and on it (1 Jan 2027).
+  'plan_ending',
   'plan_activated',
   'plan_offer',
   'plan_declined',
@@ -174,6 +176,8 @@ export function notificationWords(
         ),
         body: words('body'),
       };
+    case 'plan_ending':
+      return { title: words(d.days === 0 ? 'titleToday' : 'title'), body: words('body') };
     case 'booking_moved':
       return {
         title: words('title'),

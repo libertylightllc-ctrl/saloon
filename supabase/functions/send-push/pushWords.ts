@@ -47,6 +47,10 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.daily_digest.closes': 'Closes to approve: {{n}}',
     'notifications.types.support_reply.title': 'Saloqo support answered',
     'notifications.types.support_reply.body': '{{preview}}',
+    'notifications.types.plan_ending.title': 'Your plan ends on {{until}}',
+    'notifications.types.plan_ending.titleToday': 'Your plan ends today',
+    'notifications.types.plan_ending.body':
+      'It does not renew by itself. Everything you have saved stays.',
     'notifications.types.trial_ending.title': 'Your free time ends in {{count}} days',
     'notifications.types.trial_ending.body':
       'Free until {{until}}. Choose a plan in More → Settings → Plan & Billing to keep saving new work; nothing is charged unless you do, and everything saved stays.',
@@ -206,6 +210,9 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.daily_digest.closes': 'إغلاقات للاعتماد: {{n}}',
     'notifications.types.support_reply.title': 'ردّ دعم Saloqo',
     'notifications.types.support_reply.body': '{{preview}}',
+    'notifications.types.plan_ending.title': 'تنتهي خطتك في {{until}}',
+    'notifications.types.plan_ending.titleToday': 'تنتهي خطتك اليوم',
+    'notifications.types.plan_ending.body': 'لا تتجدد تلقائيًا. كل ما حفظته يبقى.',
     'notifications.types.trial_ending.title': 'تنتهي فترتك المجانية بعد {{count}} يوم',
     'notifications.types.trial_ending.body':
       'مجاني حتى {{until}}. اختر خطة من المزيد ← الإعدادات ← الخطة والفوترة لمواصلة حفظ عمل جديد؛ لا يُخصم شيء ما لم تفعل، ويبقى كل ما حُفظ.',
@@ -367,6 +374,10 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.daily_digest.closes': 'क्लोज़ मंज़ूरी बाकी: {{n}}',
     'notifications.types.support_reply.title': 'Saloqo सपोर्ट ने जवाब दिया',
     'notifications.types.support_reply.body': '{{preview}}',
+    'notifications.types.plan_ending.title': 'आपका प्लान {{until}} को ख़त्म होगा',
+    'notifications.types.plan_ending.titleToday': 'आपका प्लान आज ख़त्म होगा',
+    'notifications.types.plan_ending.body':
+      'यह अपने आप रिन्यू नहीं होता। सेव किया हुआ सब कुछ रहता है।',
     'notifications.types.trial_ending.title': 'आपका मुफ़्त समय {{count}} दिन में ख़त्म होगा',
     'notifications.types.trial_ending.body':
       '{{until}} तक मुफ़्त। नया काम सेव करते रहने के लिए और → सेटिंग्स → प्लान और बिलिंग में प्लान चुनें; जब तक आप न चुनें कुछ नहीं लिया जाता, और सेव किया हुआ सब कुछ रहता है।',
@@ -523,6 +534,10 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.daily_digest.closes': 'کلوز منظوری باقی: {{n}}',
     'notifications.types.support_reply.title': 'Saloqo سپورٹ نے جواب دیا',
     'notifications.types.support_reply.body': '{{preview}}',
+    'notifications.types.plan_ending.title': 'آپ کا پلان {{until}} کو ختم ہوگا',
+    'notifications.types.plan_ending.titleToday': 'آپ کا پلان آج ختم ہوگا',
+    'notifications.types.plan_ending.body':
+      'یہ خود بخود جاری نہیں رہتا۔ محفوظ کیا ہوا سب کچھ رہتا ہے۔',
     'notifications.types.trial_ending.title': 'آپ کا مفت وقت {{count}} دن میں ختم ہوگا',
     'notifications.types.trial_ending.body':
       '{{until}} تک مفت۔ نیا کام محفوظ کرتے رہنے کے لیے مزید ← ترتیبات ← پلان اور بلنگ میں پلان چنیں؛ جب تک آپ نہ چنیں کچھ نہیں کاٹا جاتا، اور محفوظ کیا ہوا سب کچھ رہتا ہے۔',
@@ -681,6 +696,9 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.daily_digest.closes': 'Cierres por aprobar: {{n}}',
     'notifications.types.support_reply.title': 'El soporte de Saloqo respondió',
     'notifications.types.support_reply.body': '{{preview}}',
+    'notifications.types.plan_ending.title': 'Tu plan termina el {{until}}',
+    'notifications.types.plan_ending.titleToday': 'Tu plan termina hoy',
+    'notifications.types.plan_ending.body': 'No se renueva solo. Todo lo guardado se conserva.',
     'notifications.types.trial_ending.title': 'Tu tiempo gratis termina en {{count}} días',
     'notifications.types.trial_ending.body':
       'Gratis hasta el {{until}}. Elige un plan en Más → Ajustes → Plan y facturación para seguir guardando trabajo nuevo; no se cobra nada si no lo haces y todo lo guardado se conserva.',
@@ -839,6 +857,10 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.daily_digest.closes': 'Clôtures à valider : {{n}}',
     'notifications.types.support_reply.title': 'L’assistance Saloqo a répondu',
     'notifications.types.support_reply.body': '{{preview}}',
+    'notifications.types.plan_ending.title': 'Votre formule se termine le {{until}}',
+    'notifications.types.plan_ending.titleToday': 'Votre formule se termine aujourd’hui',
+    'notifications.types.plan_ending.body':
+      'Elle ne se renouvelle pas toute seule. Tout ce qui est enregistré reste.',
     'notifications.types.trial_ending.title':
       'Votre période gratuite se termine dans {{count}} jours',
     'notifications.types.trial_ending.body':
@@ -1003,6 +1025,9 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.daily_digest.closes': 'Fechamentos a aprovar: {{n}}',
     'notifications.types.support_reply.title': 'O suporte Saloqo respondeu',
     'notifications.types.support_reply.body': '{{preview}}',
+    'notifications.types.plan_ending.title': 'Seu plano termina em {{until}}',
+    'notifications.types.plan_ending.titleToday': 'Seu plano termina hoje',
+    'notifications.types.plan_ending.body': 'Ele não se renova sozinho. Tudo o que foi salvo fica.',
     'notifications.types.trial_ending.title': 'Seu tempo grátis termina em {{count}} dias',
     'notifications.types.trial_ending.body':
       'Grátis até {{until}}. Escolha um plano em Mais → Configurações → Plano e cobrança para continuar salvando trabalho novo; nada é cobrado se você não escolher, e tudo o que foi salvo fica.',
