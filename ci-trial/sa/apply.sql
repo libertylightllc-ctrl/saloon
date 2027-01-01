@@ -20,7 +20,7 @@ create function pg_temp.job_live() returns jsonb language plpgsql as $p$ declare
     if has_function_privilege('anon',f,'execute') or not has_function_privilege('authenticated',f,'execute') then raise exception 'NOTHING SAVED, rights of %', f; end if;
   end loop;
   if has_function_privilege('authenticated','public.customer_safe_way()','execute') or has_function_privilege('anon','public.customer_safe_way()','execute') then raise exception 'NOTHING SAVED, rights'; end if;
-  if has_column_privilege('authenticated','public.platform_settings','papers_until','select') or has_column_privilege('authenticated','public.customers','offers_yes_on','update') or has_column_privilege('anon','public.customers','avoid_products','update') or not has_column_privilege('authenticated','public.customers','avoid_products','update') then raise exception 'NOTHING SAVED, rights of the columns'; end if;
+  if has_column_privilege('anon','public.platform_settings','papers_until','select') or has_column_privilege('authenticated','public.platform_settings','papers_until','update') or has_column_privilege('authenticated','public.customers','offers_yes_on','update') or has_column_privilege('anon','public.customers','avoid_products','update') or not has_column_privilege('authenticated','public.customers','avoid_products','update') then raise exception 'NOTHING SAVED, rights of the columns'; end if;
   return jsonb_build_object('ok', true);
 end $p$;
 create temp table _a as select * from pg_temp.pic(); create temp table _f as select * from pg_temp.fns();
