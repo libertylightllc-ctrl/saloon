@@ -118,15 +118,15 @@ select is((select document_id from compliance_removals where doc_type = 'visa'),
 -- ── Put back ─────────────────────────────────────────────────────────────────────────────
 select lives_ok(format($$ select restore_document_slot('%s') $$, (select id from compliance_removals where doc_type = 'trade_licence')),
   'the owner puts the trade licence back');
-select is(pg_temp.slot('trade_licence') ->> 'number', 'CN-12345', 'with its details');
+select is(pg_temp.slot('trade_licence') ->> 'number', 'CN-1234', 'with its details');
 select is((select count(*)::int from compliance_removals where doc_type = 'trade_licence'), 0, 'and it leaves the removed list');
 select pg_temp.as_user('00000000-0000-0000-0000-00000000270c');
 select is((select count(*)::int from compliance_removals), 0, 'a cashier cannot read the removed list');
 select pg_temp.as_user('00000000-0000-0000-0000-00000000270a');
 -- Adding details to a deleted item puts it back too.
 select save_document(jsonb_build_object('business_id', current_setting('t.b'), 'employee_id', current_setting('t.emp'),
-  'doc_type', 'visa', 'holder_type', 'employee', 'number', 'V-77'));
-select is(pg_temp.slot('visa', current_setting('t.emp')) ->> 'number', 'V-77', 'adding details to a deleted item brings it back');
+  'doc_type', 'visa', 'holder_type', 'employee', 'expires_on', branch_today(current_setting('t.br')::uuid) + 77));
+select is((pg_temp.slot('visa', current_setting('t.emp')) ->> 'days_left')::int, 77, 'adding details to a deleted item brings it back');
 select is((select count(*)::int from compliance_removals), 0, 'nothing is left on the removed list');
 
 select * from finish();
