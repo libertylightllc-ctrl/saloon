@@ -5,7 +5,7 @@ export const ES_PLAN: HelpTexts = {
   'plan-billing': {
     title: 'Tu plan y cómo pagarlo',
     short:
-      'El dueño ve el plan, lo paga y descarga las facturas en Más → Ajustes → Plan y facturación. Cada sucursal tiene un precio mensual que incluye un número de personas que inician sesión.',
+      'El dueño ve el plan, lo paga y descarga las facturas en Más → Ajustes → Plan y facturación. Cada sucursal tiene un precio mensual que incluye un número de personas que inician sesión. No se renueva de forma automática: el dueño recibe un aviso 14 días antes del final, 3 días antes y el último día.',
     steps: [
       'En la web (www.saloqo.com), abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.plan]].',
       'Revisa tu plan y hasta cuándo dura, en [[plan.name]].',
@@ -33,6 +33,8 @@ export const ES_PLAN: HelpTexts = {
       },
     ],
     searchWords: [
+      'renuevo plan',
+      'renovar plan',
       'suscripcion',
       'pagar',
       'precio',

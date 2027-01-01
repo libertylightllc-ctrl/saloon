@@ -15,7 +15,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Your plan and paying for it',
         short:
-          'The owner sees the plan, pays for it and downloads invoices in More → Settings → Plan & Billing. Each branch has a monthly price that covers a number of people who sign in.',
+          'The owner sees the plan, pays for it and downloads invoices in More → Settings → Plan & Billing. Each branch has a monthly price that covers a number of people who sign in. It does not renew by itself: the owner gets a reminder 14 days before the end, 3 days before and on the last day.',
         steps: [
           'On the website (www.saloqo.com), open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.plan]].',
           'Check your plan and how long it runs, under [[plan.name]].',
@@ -43,6 +43,8 @@ export const PLAN_ARTICLES: HelpArticle[] = [
           },
         ],
         searchWords: [
+          'renew plan',
+          'renew my subscription',
           'subscription',
           'pay',
           'price',
@@ -401,8 +403,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
     text: {
       en: {
         title: 'What your price depends on',
-        short:
-          'Your price depends on where your salon works, not where you are when you pay.',
+        short: 'Your price depends on where your salon works, not where you are when you pay.',
         steps: [
           'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.plan]] to see the price for your salon.',
           'The final price shows there before you pay.',
@@ -418,11 +419,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
             a: 'Change it to a number from your salon’s country, or write to us in [[support.title]] and we will help.',
           },
         ],
-        searchWords: [
-          'country price',
-          'mobile number',
-          'price in my country',
-        ],
+        searchWords: ['country price', 'mobile number', 'price in my country'],
       },
     },
   },

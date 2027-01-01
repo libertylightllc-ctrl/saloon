@@ -27,6 +27,8 @@ import {
   type Lang,
   languageOf,
   mask,
+  questionReply,
+  questionsForAi,
   type Saved,
   savedReply,
   tipReply,
@@ -172,9 +174,17 @@ Deno.serve(async (req) => {
   }
 
   /** Layer 2, then 3: the free AI with the best articles; a person when it can't or won't answer. */
-  async function withAi(w: Waiting, lang: Lang, top: number[]): Promise<Reply> {
+  async function withAi(w: Waiting, lang: Lang, found: number[]): Promise<Reply> {
     const handover: Reply = { body: HANDOVER[lang], layer: 'handover' };
     if (!ai.length) return handover;
+    const { articles: top, text: common } = questionsForAi(
+      HELP_PACK,
+      lang,
+      found,
+      theirs(w).at(-1) ?? '',
+      scoreDocs,
+      askedWords,
+    );
     const ids = top.map((i) => HELP_PACK.articles[i]!.id);
     const aboutPlan = ids.some((id) => PLAN_ARTICLES.has(id));
     if (aboutPlan) prices ??= await pricesNow(admin);
@@ -186,7 +196,7 @@ Deno.serve(async (req) => {
     const messages = [
       {
         role: 'system',
-        content: `${INSTRUCTIONS}\n\n${words}\n\nHelp articles:\n${sources}${plan ? `\n\n${plan}` : ''}`,
+        content: `${INSTRUCTIONS}\n\n${words}\n\nHelp articles:\n${sources}${common ? `\n\nCommon questions (part of these articles):\n${common}` : ''}${plan ? `\n\n${plan}` : ''}`,
       },
       ...turns(w),
       { role: 'system', content: aboutThem(w, lang) },
@@ -250,6 +260,12 @@ Deno.serve(async (req) => {
         article: HELP_PACK.notYet[found.index]!.replace(/_/g, '-'),
       };
     }
+    if (found.layer === 'question')
+      return {
+        body: questionReply(HELP_PACK, lang, found, w.signed_in ? w.role : null),
+        layer: 'article',
+        article: HELP_PACK.articles[found.index]!.id,
+      };
     if (found.layer === 'article') {
       const id = HELP_PACK.articles[found.index]!.id;
       return {
@@ -283,7 +299,7 @@ Deno.serve(async (req) => {
     const top =
       all.layer === null
         ? all.top
-        : all.layer === 'article'
+        : all.layer === 'article' || all.layer === 'question'
           ? [all.index]
           : found.layer === null
             ? found.top

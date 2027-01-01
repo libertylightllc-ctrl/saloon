@@ -18,6 +18,12 @@ import { HELP_LANGUAGES, plainStep } from './model';
 import { ALL_NOT_YET as NOT_YET } from './notYetTexts/all';
 
 const LOCALES: Record<string, unknown> = { en, ar, hi, ur, es, fr, pt };
+/** Common questions that name a country stay in the app only: the assistant names no other country (owner, 1 Jan 2027). */
+const COUNTRY =
+  /\b(UAE|Emirates|Dubai|Qatar|Saudi|Oman|Kuwait|Bahrain|India|Pakistan|Spain|France|Brazil|Portugal|Mexico|Canada|Australia|UK|US|USA|United States|United Kingdom|Europe)\b/;
+/** The places of an article's questions the assistant gets, the same in every language. */
+const kept = (a: (typeof ALL_HELP_ARTICLES)[number]) =>
+  (a.text.en.problems ?? []).flatMap((p, i) => (COUNTRY.test(`${p.q} ${p.a}`) ? [] : [i]));
 const FILE = join(__dirname, '../../../supabase/functions/support-assistant/helpPack.ts');
 
 function build(): string {
@@ -50,6 +56,10 @@ function build(): string {
               s: plain(t.short) + (a.feature ? ` ${String(get('help.partOf'))}` : ''),
               st: t.steps.map(plain),
               w: t.searchWords ?? [],
+              q: kept(a).map((i): [string, string] => {
+                const p = (t.problems ?? a.text.en.problems!)[i]!;
+                return [plain(p.q), plain(p.a)];
+              }),
             };
           }),
           notYet: NOT_YET.map((n) => {
@@ -67,7 +77,7 @@ function build(): string {
   };
   return `// Written by src/features/help/helpPack.test.ts from the help articles, the "not yet" list and the app's words
 // (Help A to Z, Parts 4 and 5). Do not edit: change the articles, then run UPDATE_HELP_PACK=1 npx --no jest src/features/help/helpPack.test.ts
-export interface PackText { t: string; s: string; st: string[]; w: string[] }
+export interface PackText { t: string; s: string; st: string[]; w: string[]; q: [string, string][] }
 export interface PackNotYet { t: string; a: string; w: string[] }
 export interface PackLanguage { roles: Record<string, string>; tip: [string, string]; notYou: string; inSalon: string; checks: Record<string, string>; articles: PackText[]; notYet: PackNotYet[] }
 export interface HelpPack { articles: { id: string; roles: string[] }[]; notYet: string[]; langs: Record<string, PackLanguage> }

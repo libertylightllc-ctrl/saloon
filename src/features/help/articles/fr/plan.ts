@@ -5,7 +5,7 @@ export const FR_PLAN: HelpTexts = {
   'plan-billing': {
     title: 'Votre formule Saloqo et son paiement',
     short:
-      'Le propriétaire voit la formule, la paie et télécharge les factures dans Plus → Paramètres → Formule et facturation. Chaque établissement a un prix mensuel qui couvre un certain nombre de personnes qui se connectent.',
+      'Le propriétaire voit la formule, la paie et télécharge les factures dans Plus → Paramètres → Formule et facturation. Chaque établissement a un prix mensuel qui couvre un certain nombre de personnes qui se connectent. Elle ne se renouvelle pas toute seule : le propriétaire reçoit un rappel 14 jours avant la fin, 3 jours avant et le dernier jour.',
     steps: [
       'Sur le site web (www.saloqo.com), ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.plan]].',
       'Vérifiez votre formule et sa durée, sous [[plan.name]].',
@@ -33,6 +33,8 @@ export const FR_PLAN: HelpTexts = {
       },
     ],
     searchWords: [
+      'renouveler formule',
+      'renouveler ma formule',
       'abonnement',
       'payer saloqo',
       'prix',

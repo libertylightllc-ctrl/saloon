@@ -7,6 +7,8 @@ import {
   findAnswer,
   languageOf,
   mask,
+  questionReply,
+  questionsForAi,
   type Lang,
   type Saved,
 } from '../../../supabase/functions/support-assistant/layer1';
@@ -150,4 +152,65 @@ test.each(Object.entries(SHORT))('short package and membership questions, %s', (
 test('one word alone, or a phrase two articles share, is not an exact match', () => {
   expect(find('bundle', 'en').layer).toBeNull();
   expect(find('package', 'en').layer).toBeNull();
+});
+
+/** The common questions under the articles (owner, 1 Jan 2027): the same question gets its own answer, without AI. */
+test('a common question gets its own answer, in every language', () => {
+  for (const lang of Object.keys(HELP_PACK.langs) as Lang[]) {
+    const index = HELP_PACK.articles.findIndex((a) => a.id === 'plan-billing');
+    const at = 0;
+    const [q, a] = HELP_PACK.langs[lang]!.articles[index]!.q[at]!;
+    expect([lang, find(q, lang)]).toEqual([lang, { layer: 'question', index, at }]);
+    expect(questionReply(HELP_PACK, lang, { index, at }, 'owner')).toBe(`${q}\n${a}`);
+    expect(questionReply(HELP_PACK, lang, { index, at }, 'staff')).toContain(
+      HELP_PACK.langs[lang]!.notYou.split('{{roles}}')[0]!,
+    );
+  }
+});
+
+test.each([
+  ['en', 'How do I renew my plan?'],
+  ['ar', 'كيف أجدد خطتي؟'],
+  ['hi', 'मैं अपना प्लान रिन्यू कैसे करूँ?'],
+  ['ur', 'پلان کی تجدید کیسے کریں؟'],
+  ['es', '¿Cómo renuevo mi plan?'],
+  ['fr', 'Comment renouveler ma formule ?'],
+  ['pt', 'Como renovo meu plano?'],
+] as [Lang, string][])('how to renew the plan, %s', (lang, q) => {
+  const f = find(q, lang);
+  const top = f.layer === 'article' ? [f.index] : f.layer === null ? f.top : [];
+  expect(top.map((i) => HELP_PACK.articles[i]!.id)).toContain('plan-billing');
+});
+
+test('the AI gets at most 3 articles and 3 common questions, and the article whose question fits best', () => {
+  const q = 'Why did the stock not go up?';
+  const f = find(q, 'en');
+  const got = questionsForAi(
+    HELP_PACK,
+    'en',
+    f.layer === null ? f.top : [],
+    q,
+    scoreDocs,
+    askedWords,
+  );
+  expect(got.articles.length).toBeLessThanOrEqual(3);
+  expect(got.articles.map((i) => HELP_PACK.articles[i]!.id)).toContain('deliveries');
+  expect(got.text.split('\n').length).toBeLessThanOrEqual(3);
+  expect(got.text).toContain("Why didn't the stock go up?");
+});
+
+test('no common question for the assistant names an amount of money or a country', () => {
+  const names = new Intl.DisplayNames(['en'], { type: 'region' });
+  const codes =
+    'AE SA QA OM KW BH EG JO LB IN PK BD LK NP PH US CA MX BR PT ES FR GB IE DE IT NL BE CH AT AU NZ ZA NG KE MA DZ TN TR AR CL CO PE'.split(
+      ' ',
+    );
+  const country = new RegExp(
+    `\\b(${[...codes.map((c) => names.of(c)!), 'UAE', 'Dubai', 'the US', 'UK'].join('|')})\\b`,
+  );
+  for (const a of HELP_PACK.langs.en!.articles)
+    for (const [q, answer] of a.q) {
+      expect(`${q} ${answer}`).not.toMatch(country);
+      expect(`${q} ${answer}`).not.toMatch(/(USD|AED|\$|€|£)\s?\d|\d\s?(USD|AED|dollars)/);
+    }
 });

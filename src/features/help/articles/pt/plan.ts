@@ -5,7 +5,7 @@ export const PT_PLAN: HelpTexts = {
   'plan-billing': {
     title: 'Seu plano e como pagar',
     short:
-      'O proprietário vê o plano, paga e baixa as faturas em Mais → Configurações → Plano e cobrança. Cada filial tem um preço mensal que cobre um número de pessoas que entram no app.',
+      'O proprietário vê o plano, paga e baixa as faturas em Mais → Configurações → Plano e cobrança. Cada filial tem um preço mensal que cobre um número de pessoas que entram no app. Ele não se renova sozinho: o proprietário recebe um lembrete 14 dias antes do fim, 3 dias antes e no último dia.',
     steps: [
       'No site (www.saloqo.com), abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.plan]].',
       'Confira seu plano e até quando ele vale, em [[plan.name]].',
@@ -33,6 +33,8 @@ export const PT_PLAN: HelpTexts = {
       },
     ],
     searchWords: [
+      'renovo plano',
+      'renovar plano',
       'assinatura do app',
       'mensalidade',
       'pagar',

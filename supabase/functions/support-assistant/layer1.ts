@@ -62,6 +62,7 @@ export interface Saved {
 export type Found =
   | { layer: 'saved'; saved: Saved }
   | { layer: 'article'; index: number }
+  | { layer: 'question'; index: number; at: number }
   | { layer: 'not_yet'; index: number }
   | { layer: null; top: number[]; best: number };
 
@@ -125,6 +126,104 @@ function phraseFor(pack: HelpPack, lang: Lang, question: string, asked: Asked): 
 }
 
 /**
+ * The one common question ("Does my plan renew by itself?") that asks exactly what they asked: the same meaningful
+ * words, no more and no fewer. Three words at least ("count my stock" is for the article), and never when two
+ * questions share them.
+ */
+function questionFor(
+  pack: HelpPack,
+  lang: Lang,
+  question: string,
+  asked: Asked,
+): { index: number; at: number } | null {
+  const theirs = asked(question);
+  if (theirs.length < 3) return null;
+  const holds = (a: string[][], b: string[][]) =>
+    a.every((forms) => b.some((other) => forms.some((w) => other.includes(w))));
+  const same = (words: string[][]) =>
+    words.length === theirs.length && holds(words, theirs) && holds(theirs, words);
+  const hits = commonQuestions(pack, lang, asked).filter((c) => c.asked.some(same));
+  return hits.length === 1 ? { index: hits[0]!.index, at: hits[0]!.at } : null;
+}
+
+interface Common {
+  index: number;
+  at: number;
+  /** What it asks, in the reader's language and in English. */
+  asked: string[][][];
+  doc: SearchDoc;
+}
+const COMMON = new WeakMap<HelpPack, Partial<Record<Lang, Common[]>>>();
+
+/** Every common question in a language, made ready once. */
+function commonQuestions(pack: HelpPack, lang: Lang, asked: Asked): Common[] {
+  const kept = COMMON.get(pack) ?? {};
+  COMMON.set(pack, kept);
+  return (kept[lang] ??= pack.langs[lang]!.articles.flatMap((a, index) =>
+    a.q.map(([q, answer], at) => {
+      const en = pack.langs.en!.articles[index]!.q[at]!;
+      return {
+        index,
+        at,
+        asked: [asked(q), asked(en[0])],
+        doc: { strong: `${q} ${en[0]}`, weak: `${answer} ${en[1]}` },
+      };
+    }),
+  ));
+}
+
+/** How many common questions go to the AI with the articles: the free plan allows 8,000 tokens a minute in all. */
+const QUESTIONS_FOR_AI = 3;
+
+/**
+ * For the AI: the articles, led by the one whose common question holds most of theirs (when the search by title missed
+ * it), and the common questions of those articles nearest to what they asked, as text ('' when none is).
+ */
+export function questionsForAi(
+  pack: HelpPack,
+  lang: Lang,
+  articles: readonly number[],
+  question: string,
+  score: Score,
+  asked: Asked,
+): { articles: number[]; text: string } {
+  const all = commonQuestions(pack, lang, asked);
+  const points = score(
+    all.map((x) => x.doc),
+    question,
+  );
+  const order = all.map((x, k) => ({ ...x, v: points[k]! })).sort((x, y) => y.v - x.v);
+  const best = order[0];
+  const leads = best && best.v >= 9 && best.v >= 1.8 * asked(question).length;
+  const top = leads ? [...new Set([...articles, best.index])] : [...articles];
+  if (top.length > 3) top.splice(2, 1);
+  const text = order
+    .filter((x) => x.v >= 3 && top.includes(x.index))
+    .slice(0, QUESTIONS_FOR_AI)
+    .map((x) => {
+      const [q, a] = pack.langs[lang]!.articles[x.index]!.q[x.at]!;
+      return `From article "${pack.articles[x.index]!.id}": ${q} ${a}`;
+    })
+    .join('\n');
+  return { articles: top, text };
+}
+
+/** A common question as a chat answer: the question, its answer, and who can do it when their login can't. */
+export function questionReply(
+  pack: HelpPack,
+  lang: Lang,
+  found: { index: number; at: number },
+  role: string | null,
+): string {
+  const L = pack.langs[lang]!;
+  const roles = pack.articles[found.index]!.roles;
+  const lines = [...L.articles[found.index]!.q[found.at]!];
+  if (role && !roles.includes(role))
+    lines.push('', L.notYou.replace('{{roles}}', roles.map((r) => L.roles[r] ?? r).join(', ')));
+  return lines.join('\n');
+}
+
+/**
  * What answers the question without AI. An article answers on its own when it holds most of the question's words and
  * clearly more than the next one, or when the question is exactly one of its search phrases; otherwise the best articles go to the AI as its only source.
  */
@@ -138,6 +237,8 @@ export function findAnswer(
 ): Found {
   const s = savedFor(saved, question, lang, asked);
   if (s) return { layer: 'saved', saved: s };
+  const common = questionFor(pack, lang, question, asked);
+  if (common) return { layer: 'question', ...common };
   const n = asked(question).length;
   const a = score(docs(pack, lang, 'articles'), question);
   const order = a.map((v, i) => ({ v, i })).sort((x, y) => y.v - x.v || x.i - y.i);

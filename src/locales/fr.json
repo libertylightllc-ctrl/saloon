@@ -331,7 +331,7 @@
       "payrollPendingSub": "Vérifiez-la et validez-la pour payer",
       "wpsMissing": "{{count}} salaires dont le virement n’est pas coché",
       "wpsMissing_one": "{{count}} salaire dont le virement n’est pas coché",
-      "wpsMissingSub": "Objectif\u00a0: 85 % justifiés d’ici le 5",
+      "wpsMissingSub": "Objectif\u00a0: 85 % envoyés d’ici le 5",
       "compliance": "{{count}} documents de conformité à traiter",
       "compliance_one": "{{count}} document de conformité à traiter",
       "complianceSub": "Prêt pour l’inspection à {{pct}} %",

@@ -331,7 +331,7 @@
       "payrollPendingSub": "Confira e aprove para pagar",
       "wpsMissing": "{{count}} salários sem a transferência marcada",
       "wpsMissing_one": "{{count}} salário sem a transferência marcada",
-      "wpsMissingSub": "Meta: 85% comprovados até o dia 5",
+      "wpsMissingSub": "Meta: 85% enviados até o dia 5",
       "compliance": "{{count}} registros de conformidade precisam de atenção",
       "compliance_one": "{{count}} registro de conformidade precisa de atenção",
       "complianceSub": "Preparação para inspeção: {{pct}}%",

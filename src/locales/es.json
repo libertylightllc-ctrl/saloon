@@ -331,7 +331,7 @@
       "payrollPendingSub": "Revísala y apruébala para pagar",
       "wpsMissing": "{{count}} sueldos sin marcar la transferencia",
       "wpsMissing_one": "{{count}} sueldo sin marcar la transferencia",
-      "wpsMissingSub": "Meta: 85% comprobado antes del día 5",
+      "wpsMissingSub": "Meta: 85% enviado antes del día 5",
       "compliance": "{{count}} registros de cumplimiento requieren atención",
       "compliance_one": "{{count}} registro de cumplimiento requiere atención",
       "complianceSub": "Preparación para inspección: {{pct}}%",

@@ -353,7 +353,7 @@
       "wpsMissing_two": "راتبان يحتاجان إثبات حماية الأجور",
       "wpsMissing_few": "{{count}} رواتب تحتاج إثبات حماية الأجور",
       "wpsMissing_many": "{{count}} راتبًا تحتاج إثبات حماية الأجور",
-      "wpsMissingSub": "الهدف: 85% مثبت بحلول اليوم 5",
+      "wpsMissingSub": "الهدف: إرسال 85% بحلول اليوم 5",
       "compliance": "{{count}} سجل امتثال يحتاج متابعة",
       "compliance_one": "{{count}} سجل امتثال يحتاج متابعة",
       "compliance_two": "سجلا امتثال يحتاجان متابعة",
