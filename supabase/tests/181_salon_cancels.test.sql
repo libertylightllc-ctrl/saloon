@@ -111,7 +111,7 @@ create function pg_temp.again(p_key text, p_hour text) returns void language sql
   select pg_temp.put(p_key, save_repeat(jsonb_build_object('branch_id', pg_temp.s('br'), 'customer_id', pg_temp.s('c'), 'service_ids', jsonb_build_array(pg_temp.s('svc')), 'employee_id', pg_temp.s('e'),
     'every_weeks', 1, 'dates', to_jsonb(array[(branch_today(pg_temp.s('br')) + 41 + p_hour::time) at time zone 'Asia/Dubai', (branch_today(pg_temp.s('br')) + 48 + p_hour::time) at time zone 'Asia/Dubai']))) -> 'ids' ->> 0) $$;
 create function pg_temp.make_late(p_ids uuid[]) returns void language sql security definer as $$
-  update public.appointments a set deposit_minor = 1500, deposit_method = 'cash', deposit_status = 'held', scheduled_at = now() + make_interval(hours => 2 + x.n::int)
+  update public.appointments a set deposit_minor = 1500, deposit_method = 'card', deposit_status = 'held', scheduled_at = now() + make_interval(hours => 2 + x.n::int)
   from (select id, row_number() over (order by scheduled_at, id) n from public.appointments where id = any (p_ids)) x where a.id = x.id $$;
 select pg_temp.as_user('a0'); select pg_temp.again('r2', '16:00'); select pg_temp.again('r3', '18:00');
 select pg_temp.as_admin();
@@ -141,6 +141,26 @@ select is(cancel_group(pg_temp.s('g'), 'No water today', p_by => 'salon'), 'refu
 select pg_temp.as_admin();
 select is((select string_agg(n.data ->> 'customer' || ' ' || (n.data ->> 'amount_minor'), ',') from notifications n join appointments a on a.id = n.entity_id where n.type = 'advance_returned' and a.group_id = pg_temp.s('g')),
   'Sara +1 4000', 'one alert for the group');
+
+-- No money was there: asked for but never paid, or given back before. The salon cancels late: no alert, and the history speaks of no money.
+select pg_temp.as_user('a0');
+select pg_temp.put(k, create_appointment(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'customer_id', pg_temp.s('c'), 'employee_id', pg_temp.s('e'),
+  'service_ids', jsonb_build_array(pg_temp.s('svc')), 'scheduled_at', (branch_today(pg_temp.s('br')) + 20 + h) at time zone 'Asia/Dubai'))::text)
+from (values ('asked', time '11:00'), ('back', time '15:00')) x(k, h);
+select pg_temp.as_admin();
+insert into customer_flags (business_id, customer_id, kind, reason, set_by) select pg_temp.s('b'), pg_temp.s('c'), 'deposit', 'other', id from members where business_id = pg_temp.s('b') and role = 'owner';
+update appointments set scheduled_at = now() + interval '3 hours' where id = pg_temp.s('asked');
+update appointments set scheduled_at = now() + interval '6 hours', deposit_minor = 2000, deposit_method = 'cash', deposit_status = 'refunded' where id = pg_temp.s('back');
+select pg_temp.put('books', (select count(*)::text from journal_entries where business_id = pg_temp.s('b')));
+select pg_temp.as_user('b2');
+select is(cancel_appointment(pg_temp.s('asked'), 'Barber is ill', p_by => 'salon'), 'none', 'asked for, never paid: no money goes back');
+select is(cancel_appointment(pg_temp.s('back'), 'Barber is ill', p_by => 'salon'), 'none', 'given back before: it does not go back twice');
+select pg_temp.as_admin();
+select is((select count(*)::int from notifications where type = 'advance_returned' and entity_id in (pg_temp.s('asked'), pg_temp.s('back'))), 0, 'the owner gets no alert about money');
+select is((select string_agg(summary, '|' order by summary) from audit_log where entity_id in (pg_temp.s('asked'), pg_temp.s('back')) and summary like 'The salon cancelled%'),
+  'The salon cancelled Sara: Barber is ill|The salon cancelled Sara: Barber is ill', 'the history says who cancelled, and nothing about money');
+select is((select count(*)::text from journal_entries where business_id = pg_temp.s('b')), current_setting('t.books'), 'and nothing is written in the books');
+delete from customer_flags where business_id = pg_temp.s('b');
 
 -- When the salon cancels, nothing is held against the customer: one visit, a series and a group were all cancelled late above.
 select is((select concat_ws(' ', no_show_count, risk_flags::text) from customers where id = pg_temp.s('c')), '0 {}', 'no missed visit counted and no mark');
