@@ -53,13 +53,13 @@ test('the notice on Home in every language, once; then the page itself', async (
   await changed(page);
   for (const lang of LANGS) {
     await speak(page, lang);
-    await page.goto('/home');
+    await page.goto('/');
     await expect(id(page, 'privacy-notice')).toBeVisible();
     await id(page, 'privacy-notice').evaluate((el) => el.scrollIntoView({ block: 'center' }));
     await seen(page, `notice-${mode}-${lang}`);
   }
   await speak(page, 'en');
-  await page.goto('/home');
+  await page.goto('/');
   await id(page, 'privacy-notice-read').click();
   await expect(id(page, 'legal-privacy')).toBeVisible();
   for (const lang of LANGS) {
@@ -73,7 +73,7 @@ test('the notice on Home in every language, once; then the page itself', async (
     await seen(page, `companies-${mode}-${lang}`);
   }
   await speak(page, 'en');
-  await page.goto('/home');
+  await page.goto('/');
   await page.waitForTimeout(3000);
   await expect(id(page, 'privacy-notice')).toHaveCount(0);
 });
