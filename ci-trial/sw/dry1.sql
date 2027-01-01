@@ -480,7 +480,7 @@ begin
   perform public.set_customer_flag(br, c, 'deposit', 'missed_visits'); n_ok := n_ok + 1;
   begin insert into storage.objects (bucket_id, name, owner) values ('documents', b || '/compliance/dry.pdf', usr); got := 'saved'; exception when others then got := sqlerrm; end;
   if got not like '%row-level security%' then raise exception 'a new copy: %', got; end if; n_ok := n_ok + 1;
-  begin perform public.save_document(jsonb_build_object('branch_id', br, 'number', '123')); got := 'saved'; exception when others then got := sqlerrm; end;
+  begin perform public.save_document(jsonb_build_object('business_id', b, 'branch_id', br, 'number', '123')); got := 'saved'; exception when others then got := sqlerrm; end;
   if got <> 'papers_closed' then raise exception 'a number: %', got; end if; n_ok := n_ok + 1;
   perform set_config('role','postgres',true);
   -- every owner sees only the old copies of the own salon; all together it is everything that is stored
