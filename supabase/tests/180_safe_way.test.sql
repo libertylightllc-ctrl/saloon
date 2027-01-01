@@ -109,6 +109,7 @@ insert into customers (business_id, name) values (pg_temp.s('b2'), 'Doha');
 select throws_ok($$ update customers set avoid_products = 'No bleach' where name = 'Doha' $$, '22023', 'allergies_not_kept', 'not kept in Qatar');
 
 -- Two long texts into one: nothing is cut, and the long text can be kept, shortened, but not typed longer.
+select pg_temp.as_admin();
 select set_config('saloqo.keep_customer', '1', false);
 insert into customers (business_id, name, allergies, risk_flags, avoid_products)
 values (pg_temp.s('b'), 'Long One', 'A' || repeat('a', 298) || 'Z', '{allergy}', 'B' || repeat('b', 298) || 'Y'),
