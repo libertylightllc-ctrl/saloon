@@ -3839,6 +3839,12 @@
   },
   "legal": {
     "updated": "Last updated {{date}}",
+    "notice": {
+      "title": "Our Privacy Page Has Changed",
+      "body": "It now says how we keep safety copies.",
+      "read": "Read It",
+      "ok": "OK"
+    },
     "agree": "By creating an account you agree to the terms and the privacy policy.",
     "contact": {
       "title": "Contact",
@@ -3872,7 +3878,7 @@
       },
       "where": {
         "title": "Where It Is Kept",
-        "body": "Your data is stored with Supabase (database, sign-in and file storage) in South Korea. The website and app are delivered by Vercel from servers close to you. Emails go through our email provider, notifications to phones through Expo and Apple or Google, and Google handles “Continue With Google”. Help & support messages are answered first by an AI assistant run for us by Groq. Its agreement does not allow it to train AI models on them; it may keep some for up to 30 days, to fix faults or look into misuse. Supabase, Groq and our email provider process data for us, on our instructions and under data processing terms that bind their people to confidentiality; Expo processes data for us under its own terms. Vercel, Google and Apple work under their own terms and privacy policies. Card payments for the plan are taken by Creem, our payment provider (merchant of record), which receives the payer’s name, email, card and billing details.\nSafeguards for keeping it in South Korea: South Korea has a comprehensive data protection law (the Personal Information Protection Act); Supabase processes the data only for us, under data processing terms that bind it to keep the data confidential and secure; data is encrypted on its way to and from the service and where it is stored; each salon’s records are kept apart; and access inside a salon follows each person’s role. For people in the UAE, these are the safeguards for this transfer under the Personal Data Protection Law.\nThe European Union and the United Kingdom recognise South Korea as protecting personal data adequately. Where Supabase, Groq or our email provider handles data in a country without such recognition, such as the United States, their terms include the European Commission’s standard contractual clauses and the UK addendum."
+        "body": "Your data is stored with Supabase (database, sign-in and file storage) in South Korea. The website and app are delivered by Vercel from servers close to you. Emails go through our email provider, notifications to phones through Expo and Apple or Google, and Google handles “Continue With Google”. Help & support messages are answered first by an AI assistant run for us by Groq. Its agreement does not allow it to train AI models on them; it may keep some for up to 30 days, to fix faults or look into misuse. Supabase, Groq and our email provider process data for us, on our instructions and under data processing terms that bind their people to confidentiality; Expo processes data for us under its own terms. Vercel, Google and Apple work under their own terms and privacy policies. Card payments for the plan are taken by Creem, our payment provider (merchant of record), which receives the payer’s name, email, card and billing details. GitHub stores our locked safety copies, in the United States and other countries. It works under its own terms and has no key to open them.\nSafeguards for keeping it in South Korea: South Korea has a comprehensive data protection law (the Personal Information Protection Act); Supabase processes the data only for us, under data processing terms that bind it to keep the data confidential and secure; data is encrypted on its way to and from the service and where it is stored; each salon’s records are kept apart; and access inside a salon follows each person’s role. For people in the UAE, these are the safeguards for this transfer under the Personal Data Protection Law.\nThe European Union and the United Kingdom recognise South Korea as protecting personal data adequately. Where Supabase, Groq or our email provider handles data in a country without such recognition, such as the United States, their terms include the European Commission’s standard contractual clauses and the UK addendum."
       },
       "share": {
         "title": "Who We Share It With",
@@ -3880,7 +3886,7 @@
       },
       "keep": {
         "title": "How Long We Keep It",
-        "body": "Your account details stay until you delete your account. A salon’s financial records (sales, tax, expenses, purchases and payroll) are kept for at least five years, or longer where the salon’s country requires it, even after an account is deleted or a salon closes. After that they are deleted.\nPilot applications are kept until the pilot ends; ask us any time to delete yours sooner.\nError reports are deleted after 90 days. A question our help could not answer is also kept for 90 days, without the phone numbers and email addresses in it. Support messages stay until you delete your account or ask us to delete them."
+        "body": "Your account details stay until you delete your account. A salon’s financial records (sales, tax, expenses, purchases and payroll) are kept for at least five years, or longer where the salon’s country requires it, even after an account is deleted or a salon closes. After that they are deleted.\nPilot applications are kept until the pilot ends; ask us any time to delete yours sooner.\nError reports are deleted after 90 days. A question our help could not answer is also kept for 90 days, without the phone numbers and email addresses in it. Support messages stay until you delete your account or ask us to delete them.\nSafety copies: So that nothing is lost, we make a copy of {{app}}’s data before updates and up to once a night. It is locked before it is saved, and only the owner of {{app}} can open it. We keep the locked copies at GitHub and on our own computer for at most 30 days, then we delete them. Something you delete can stay in these copies until then. If we ever have to use a copy, we delete it again."
       },
       "rights": {
         "title": "Your Choices And Rights",

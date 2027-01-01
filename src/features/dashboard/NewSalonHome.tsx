@@ -8,6 +8,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { useServicesChecked } from '@/features/catalog/api';
 import { useBranchHours } from '@/features/hours/api';
 import { useContact } from '@/features/landing/contact';
+import { PrivacyNotice } from '@/features/legal/PrivacyNotice';
 import { PlanBanner } from '@/features/plan/PlanBanner';
 import { useAppointments } from '@/features/queue/api';
 import { AlertsCard } from '@/features/webPush/AlertsCard';
@@ -98,6 +99,7 @@ export function NewSalonHome({ state }: { state: NonNullable<ReturnType<typeof u
       <View style={[styles.sections, wide && styles.narrow]} testID="new-home">
         <ConfirmEmailBanner />
         <PlanBanner />
+        <PrivacyNotice />
         <AlertsCard stopped />
         {wide ? progress : null}
         <ListCard>

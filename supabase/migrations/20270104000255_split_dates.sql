@@ -9,16 +9,17 @@
 alter table public.platform_settings add column terms_updated date, add column privacy_updated date;
 -- Both start at the date in force. On live that is 29 December 2026, and on 30 December both pages changed a little (a sentence
 -- about reminders, and where two menu points are): they get that true date (owner, 31 Dec 2026). "Accept again since" is not
--- touched, so nobody is asked.
+-- touched, so nobody is asked. The privacy page changes again with this update (safety copies; owner, 2 Jan 2027): its date is
+-- the day this runs on live.
 update public.platform_settings set
   terms_updated = case when terms_version = '2026-12-29' then '2026-12-30' else terms_version end,
-  privacy_updated = case when terms_version = '2026-12-29' then '2026-12-30' else terms_version end;
+  privacy_updated = case when terms_version = '2026-12-29' then (now() at time zone 'Asia/Dubai')::date else terms_version end;
 insert into public.platform_audit (action, before, after)
 select 'settings:terms',
   jsonb_build_object('page', x.page, 'updated', s.terms_version),
-  jsonb_build_object('page', x.page, 'updated', s.privacy_updated, 'important', false, 'reason', x.reason)
+  jsonb_build_object('page', x.page, 'updated', case x.page when 'terms' then s.terms_updated else s.privacy_updated end, 'important', false, 'reason', x.reason)
 from public.platform_settings s cross join (values
-  ('privacy', 'The sentence about reminders on a phone, and where two menu points are'),
+  ('privacy', 'Safety copies: what we keep, where and for how long. On 30 December: reminders on a phone, and where two menu points are'),
   ('terms', 'Where the menu point Backup & Recovery is')) x (page, reason)
 where s.privacy_updated > s.terms_version;
 alter table public.platform_settings alter column terms_updated set default '2026-11-29', alter column terms_updated set not null,

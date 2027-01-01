@@ -10,6 +10,7 @@ import { LateBaths } from '@/features/pets/LateBaths';
 import { PetsDueCard } from '@/features/pets/PetsDueCard';
 import { useLocked } from '@/features/plan/locks';
 import { OldPapersCard } from '@/features/compliance/OldPapers';
+import { PrivacyNotice } from '@/features/legal/PrivacyNotice';
 import { PlanBanner } from '@/features/plan/PlanBanner';
 import { isWith } from '@/features/queue/actions';
 import { useAppointments, type Appointment } from '@/features/queue/api';
@@ -124,6 +125,7 @@ function UsualHome({ waiting }: { waiting: boolean }) {
               <>
                 <ConfirmEmailBanner />
                 <PlanBanner />
+                <PrivacyNotice />
                 <OldPapersCard />
                 <AlertsCard stopped />
               </>
