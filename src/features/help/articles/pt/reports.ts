@@ -50,12 +50,12 @@ export const PT_REPORTS: HelpTexts = {
   compliance: {
     title: 'Conformidade: licenças e documentos com data de vencimento',
     short:
-      'Guarde suas licenças e os documentos da equipe com as datas de vencimento e uma cópia digitalizada. O Saloqo avisa você antes de cada um vencer.',
+      'Guarde as datas de vencimento das suas licenças e dos documentos da equipe. Os papéis ficam na sua loja. O Saloqo avisa você antes de cada um vencer.',
     steps: [
       'Abra [[tabs.more]] e toque em [[more.rows.compliance]].',
       'Em [[compliance.tabs.register]], toque em um registro, por exemplo uma licença ou o documento de uma pessoa da equipe.',
-      'Toque em [[compliance.addDetails]] e digite o [[compliance.fields.number]] e as datas de [[compliance.fields.issued]] e [[compliance.fields.expires]].',
-      'Defina [[compliance.fields.reminder]], adicione a [[compliance.fields.evidence]] e toque em [[common.save]].',
+      'Toque em [[compliance.addDetails]] e escolha as datas: [[compliance.fields.issued]] e [[compliance.fields.expires]].',
+      'Defina [[compliance.fields.reminder]] e toque em [[common.save]].',
       'Quando receber o novo documento, abra o registro e toque em [[compliance.renew]]. A versão antiga fica no histórico.',
       'Para um fiscal, abra [[compliance.tabs.binder]] e toque em [[compliance.binder.export]].',
     ],
@@ -69,8 +69,8 @@ export const PT_REPORTS: HelpTexts = {
         a: 'O proprietário e os gerentes cuidam dos registros. O contador só pode olhar.',
       },
       {
-        q: 'Por que um registro mostra Falta a cópia?',
-        a: 'Ele tem datas, mas não tem foto nem cópia digitalizada. Abra e adicione uma: [[compliance.status.evidence_missing]] não conta para a [[compliance.readiness]].',
+        q: 'Onde guardo a cópia de um papel?',
+        a: 'Na sua loja. O Saloqo guarda só as datas, sem cópias nem números. Se você tem cópias antigas aqui, o proprietário vê [[compliance.old.see]] e pode baixá-las.',
       },
       {
         q: 'Apaguei um registro por engano.',
@@ -98,14 +98,13 @@ export const PT_REPORTS: HelpTexts = {
       'Abra [[tabs.more]] e toque em [[more.rows.hygiene]]. O proprietário e os gerentes tocam em [[more.rows.compliance]] e depois em [[compliance.tabs.hygiene]].',
       'Em [[compliance.hygiene.today]], marque cada tarefa feita.',
       'Adicione uma [[compliance.hygiene.note]] se quiser.',
-      'Adicione uma foto, se for exigida.',
       'Toque em [[compliance.hygiene.sign]].',
       'Veja os dias anteriores em [[compliance.hygiene.history]].',
     ],
     problems: [
       {
         q: 'Por que não consigo assinar o registro?',
-        a: 'O registro de hoje já foi assinado, ou é exigida uma foto. O proprietário escolhe isso em [[more.rows.branch]] → [[branch.fields.hygienePhoto]].',
+        a: 'O registro de hoje já foi assinado. Amanhã você pode assinar de novo.',
       },
       {
         q: 'Por que o contador não consegue assinar?',

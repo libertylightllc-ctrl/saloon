@@ -5,7 +5,7 @@ export const ES_PAY: HelpTexts = {
   payroll: {
     title: 'Calcula y paga la nómina',
     short:
-      'Una vez al mes: calcula la nómina, revísala, apruébala y paga a cada persona en efectivo o por banco. En los EAU, el personal que cobra por WPS también necesita el comprobante de la transferencia bancaria.',
+      'Una vez al mes: calcula la nómina, revísala, apruébala y paga a cada persona en efectivo o por banco. En los EAU, para el personal que cobra por WPS también marcas cuando el banco lo ha enviado.',
     steps: [
       'Abre [[tabs.more]] y toca [[more.rows.payroll]]. Elige el mes arriba.',
       'Para añadir antes un bono, una deducción o un adelanto, toca [[payroll.adjustments]] y luego [[common.new]].',
@@ -13,7 +13,7 @@ export const ES_PAY: HelpTexts = {
       'Revisa a cada persona. Si algo cambió desde entonces, toca [[payroll.regenerate]]. Si la nómina está desactualizada, un aviso arriba muestra la comisión de ahora y la de esta nómina.',
       'El dueño toca [[payroll.approve]]. Hasta entonces no hay nada en los libros.',
       'Toca a una persona y luego [[payroll.payBy.cash]] o [[payroll.payBy.bank]]. Para una transferencia bancaria puedes elegir el día en que salió.',
-      'Solo EAU: para alguien marcado [[staff.wpsYes]], añade la captura o el PDF de la transferencia bancaria en su recibo de sueldo, hasta que muestre [[payroll.wps.proven]].',
+      'Solo EAU: para alguien marcado [[staff.wpsYes]], abre su recibo de sueldo y toca [[payroll.wpsMark]] cuando el banco haya enviado el sueldo. Entonces muestra [[payroll.wps.proven]].',
     ],
     problems: [
       {
@@ -30,7 +30,7 @@ export const ES_PAY: HelpTexts = {
       },
       {
         q: '¿Hay un archivo WPS para subir al banco?',
-        a: 'No. Saloqo guarda el comprobante de cada transferencia de sueldo por WPS. WPS solo aparece para salones en los EAU; en otros países pagas y descargas cada recibo de sueldo en PDF.',
+        a: 'No. Solo marcas cada sueldo por WPS cuando el banco lo ha enviado. Guarda el papel del banco en tu local. WPS solo aparece para salones en los EAU; en otros países pagas y descargas cada recibo de sueldo en PDF.',
       },
       {
         q: '¿Por qué la comisión es distinta en otras pantallas?',

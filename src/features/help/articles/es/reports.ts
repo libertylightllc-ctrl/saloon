@@ -51,12 +51,12 @@ export const ES_REPORTS: HelpTexts = {
   compliance: {
     title: 'Cumplimiento: licencias y documentos con fecha de vencimiento',
     short:
-      'Guarda tus licencias y los papeles del personal con su fecha de vencimiento y un escaneo. Saloqo te avisa antes de que venza cada uno.',
+      'Guarda las fechas de vencimiento de tus licencias y de los papeles del personal. Los papeles se quedan en tu local. Saloqo te avisa antes de que venza cada uno.',
     steps: [
       'Abre [[tabs.more]] y toca [[more.rows.compliance]].',
       'En [[compliance.tabs.register]], toca un registro, por ejemplo una licencia o la tarjeta de un empleado.',
-      'Toca [[compliance.addDetails]] y escribe el [[compliance.fields.number]] y las fechas [[compliance.fields.issued]] y [[compliance.fields.expires]].',
-      'Fija [[compliance.fields.reminder]], añade el [[compliance.fields.evidence]] y toca [[common.save]].',
+      'Toca [[compliance.addDetails]] y elige las fechas: [[compliance.fields.issued]] y [[compliance.fields.expires]].',
+      'Fija [[compliance.fields.reminder]] y toca [[common.save]].',
       'Cuando tengas el nuevo, abre el registro y toca [[compliance.renew]]. La versión anterior queda en el historial.',
       'Para un inspector, abre [[compliance.tabs.binder]] y toca [[compliance.binder.export]].',
     ],
@@ -70,8 +70,8 @@ export const ES_REPORTS: HelpTexts = {
         a: 'El dueño y los gerentes llevan los registros. El contador solo puede verlos.',
       },
       {
-        q: '¿Por qué un registro muestra Falta escaneo?',
-        a: 'Tiene fechas, pero no tiene foto ni escaneo. Ábrelo y añade uno: [[compliance.status.evidence_missing]] no cuenta para la [[compliance.readiness]].',
+        q: '¿Dónde guardo una copia de un papel?',
+        a: 'En tu local. Saloqo guarda solo las fechas, sin copias ni números. Si tienes copias antiguas aquí, el dueño ve [[compliance.old.see]] y puede descargarlas.',
       },
       {
         q: 'Borré un registro por error.',
@@ -100,14 +100,13 @@ export const ES_REPORTS: HelpTexts = {
       'Abre [[tabs.more]] y toca [[more.rows.hygiene]]. El dueño y los gerentes tocan [[more.rows.compliance]] y luego [[compliance.tabs.hygiene]].',
       'En [[compliance.hygiene.today]], marca cada tarea hecha.',
       'Añade una [[compliance.hygiene.note]] si quieres.',
-      'Añade una foto si hace falta.',
       'Toca [[compliance.hygiene.sign]].',
       'Ve los días anteriores en [[compliance.hygiene.history]].',
     ],
     problems: [
       {
         q: '¿Por qué no puedo firmar el registro?',
-        a: 'El registro de hoy ya está firmado, o hace falta una foto. El dueño lo elige en [[more.rows.branch]] → [[branch.fields.hygienePhoto]].',
+        a: 'El registro de hoy ya está firmado. Mañana puedes firmar otra vez.',
       },
       {
         q: '¿Por qué el contador no puede firmarlo?',

@@ -58,7 +58,10 @@ from (values ('Haircut IM', 5000), ('Shave IM', 3000)) v(n, p);
 select set_config('t.hc', (select id::text from services where name = 'Haircut IM' and business_id = pg_temp.s('b')), false),
        set_config('t.sh', (select id::text from services where name = 'Shave IM' and business_id = pg_temp.s('b')), false);
 insert into customers (business_id, name, phone, notes) values (pg_temp.s('b'), 'Rania Test', '+971501390001', 'Likes tea');
+-- An allergy text from before The Safe Way: nobody can write a new one.
+select set_config('saloqo.keep_customer', '1', false);
 insert into customers (business_id, name, phone, email, allergies) values (pg_temp.s('b'), 'Omar Test', '+971501390002', 'omar@example.com', 'Nuts');
+select set_config('saloqo.keep_customer', '', false);
 select set_config('t.rania', (select id::text from customers where name = 'Rania Test'), false),
        set_config('t.omar', (select id::text from customers where name = 'Omar Test'), false);
 create function pg_temp.start(p_kind text, p_rows int, p_more jsonb default '{}') returns uuid language plpgsql as $$
@@ -118,11 +121,11 @@ select is(pg_temp.short(import_rows_add(pg_temp.s('i'), current_setting('t.rows'
   '1 added, 2 filled, 3 ask, 4 filled, 5 problem name_required, 6 problem invalid_phone, 7 problem invalid_email, 8 problem invalid_birthday, 9 added, 10 added',
   'the import says the same');
 select is((select concat_ws(' | ', name, phone, email, birthday, notes, allergies, tags, risk_flags, marketing_opt_in) from customers where name = 'Aisha Sample'),
-  'Aisha Sample | +971 50 139 0010 | aisha@example.com | 1990-04-03 | Window seat | Latex | {VIP,Summer} | {allergy} | t', 'a new customer, tidied');
+  'Aisha Sample | +971 50 139 0010 | aisha@example.com | 1904-04-03 | Window seat | {VIP,Summer} | {} | t', 'a new customer, tidied: no year of birth, no allergy');
 select is((select concat_ws(' | ', name, email, notes, marketing_opt_in) from customers where id = pg_temp.s('rania')),
   E'Rania Test | rania@example.com | Likes tea\nShort nails | f', 'already here: the name stays, notes are added, offers are not turned on');
 select is((select concat_ws(' | ', email, allergies, birthday) from customers where id = pg_temp.s('omar')),
-  'omar@example.com | Nuts | 1980-01-01', 'only the empty box is filled');
+  'omar@example.com | Nuts | 1904-01-01', 'only the empty box is filled');
 select is((select phone from customers where name = 'John Abroad'), '+44 770 090 0123', 'a number with its own country keeps it');
 
 -- ── 3. Carrying on, and answers ─────────────────────────────────────────────────────────────────────────────────────
@@ -288,7 +291,8 @@ select pg_temp.as_user('b2');
 select lives_ok($$ update customers set email = ' New@Example.com ', tags = array['a', ' A ', ''] where id = pg_temp.s('rania') $$, 'the front desk fills the boxes');
 select is((select email || ' ' || tags::text from customers where id = pg_temp.s('rania')), 'new@example.com {a}', 'tidied');
 select throws_ok($$ update customers set email = 'x' where id = pg_temp.s('rania') $$, '23514', null, 'an email must be one');
-select throws_ok($$ update customers set birthday = '1800-01-01' where id = pg_temp.s('rania') $$, '23514', null, 'and a birthday possible');
+select lives_ok($$ update customers set birthday = '1988-05-17' where id = pg_temp.s('rania') $$, 'a birthday');
+select is((select birthday from customers where id = pg_temp.s('rania')), '1904-05-17'::date, 'is a day and a month, never a year');
 select pg_temp.as_user('b3');
 select is(client_card(pg_temp.s('br'), pg_temp.s('rania')) -> 'customer' -> 'tags', '["a"]'::jsonb, 'a stylist sees tags of their own client');
 select is(client_card(pg_temp.s('br'), pg_temp.s('rania')) -> 'customer' ->> 'birthday', null, 'not the birthday');

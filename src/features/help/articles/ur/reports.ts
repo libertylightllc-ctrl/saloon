@@ -53,12 +53,12 @@ export const UR_REPORTS: HelpTexts = {
   compliance: {
     title: 'تعمیل: میعاد والے لائسنس اور دستاویزات',
     short:
-      'اپنے لائسنس اور عملے کے کاغذات ان کی میعاد ختم ہونے کی تاریخوں اور اسکین کے ساتھ رکھیں۔ Saloqo ہر ایک کی میعاد ختم ہونے سے پہلے آپ کو خبردار کرتا ہے۔',
+      'اپنے لائسنس اور عملے کے کاغذات کی میعاد ختم ہونے کی تاریخیں لکھیں۔ کاغذات اپنی دکان میں رکھیں۔ Saloqo ہر ایک کی میعاد ختم ہونے سے پہلے آپ کو خبردار کرتا ہے۔',
     steps: [
       '[[tabs.more]] کھولیں اور [[more.rows.compliance]] پر ٹیپ کریں۔',
       '[[compliance.tabs.register]] پر کسی ریکارڈ پر ٹیپ کریں، مثلاً لائسنس یا عملے کے کسی رکن کا کارڈ۔',
-      '[[compliance.addDetails]] پر ٹیپ کریں اور [[compliance.fields.number]]، [[compliance.fields.issued]] اور [[compliance.fields.expires]] کی تاریخیں لکھیں۔',
-      '[[compliance.fields.reminder]] سیٹ کریں، [[compliance.fields.evidence]] شامل کریں اور [[common.save]] پر ٹیپ کریں۔',
+      '[[compliance.addDetails]] پر ٹیپ کریں اور تاریخیں چنیں: [[compliance.fields.issued]] اور [[compliance.fields.expires]]۔',
+      '[[compliance.fields.reminder]] سیٹ کریں اور [[common.save]] پر ٹیپ کریں۔',
       'جب نیا مل جائے تو ریکارڈ کھولیں اور [[compliance.renew]] پر ٹیپ کریں۔ پرانا ورژن تاریخچے میں رہتا ہے۔',
       'معائنہ کار کے لیے [[compliance.tabs.binder]] کھولیں اور [[compliance.binder.export]] پر ٹیپ کریں۔',
     ],
@@ -72,8 +72,8 @@ export const UR_REPORTS: HelpTexts = {
         a: 'ریکارڈ مالک اور مینیجر رکھتے ہیں۔ اکاؤنٹنٹ انہیں صرف دیکھ سکتا ہے۔',
       },
       {
-        q: 'کسی ریکارڈ پر "اسکین نہیں" کیوں لکھا ہے؟',
-        a: 'اس میں تاریخیں ہیں مگر کوئی تصویر یا اسکین نہیں۔ اسے کھولیں اور ایک شامل کریں: [[compliance.status.evidence_missing]] والا ریکارڈ [[compliance.readiness]] میں شمار نہیں ہوتا۔',
+        q: 'کاغذ کی کاپی کہاں رکھوں؟',
+        a: 'اپنی دکان میں۔ Saloqo صرف تاریخیں رکھتا ہے، کاپی اور نمبر نہیں۔ اگر یہاں آپ کی پرانی کاپیاں ہیں تو مالک کو [[compliance.old.see]] دکھتا ہے اور وہ انہیں ڈاؤن لوڈ کر سکتا ہے۔',
       },
       {
         q: 'میں نے غلطی سے ایک ریکارڈ حذف کر دیا۔',
@@ -104,14 +104,13 @@ export const UR_REPORTS: HelpTexts = {
       '[[tabs.more]] کھولیں اور [[more.rows.hygiene]] پر ٹیپ کریں۔ مالک اور مینیجر [[more.rows.compliance]] پر ٹیپ کرتے ہیں، پھر [[compliance.tabs.hygiene]] پر۔',
       '[[compliance.hygiene.today]] کے نیچے ہر ہو چکے کام پر نشان لگائیں۔',
       'چاہیں تو [[compliance.hygiene.note]] لکھیں۔',
-      'اگر تصویر ضروری ہو تو تصویر شامل کریں۔',
       '[[compliance.hygiene.sign]] پر ٹیپ کریں۔',
       'پچھلے دن [[compliance.hygiene.history]] کے نیچے دیکھیں۔',
     ],
     problems: [
       {
         q: 'میں لاگ پر دستخط کیوں نہیں کر پا رہا؟',
-        a: 'آج کا لاگ پہلے ہی دستخط ہو چکا ہے، یا تصویر ضروری ہے۔ مالک یہ [[more.rows.branch]] ← [[branch.fields.hygienePhoto]] میں چنتا ہے۔',
+        a: 'آج کا لاگ پہلے ہی دستخط ہو چکا ہے۔ کل دوبارہ دستخط کر سکتے ہیں۔',
       },
       {
         q: 'اکاؤنٹنٹ اس پر دستخط کیوں نہیں کر سکتا؟',

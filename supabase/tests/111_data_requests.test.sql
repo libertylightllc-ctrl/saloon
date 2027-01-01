@@ -56,7 +56,7 @@ select set_config('t.palm', (create_business(json_build_object('business_name', 
 select set_config('t.br', (select id::text from branches where business_id = pg_temp.b()), false);
 -- A customer with a note, a booking and a sale.
 insert into customers (business_id, name, phone, notes, preferences)
-values (pg_temp.b(), 'Rania Haddad', '+971 50 123 4567', 'Allergic to ammonia', 'Likes a quiet chair');
+values (pg_temp.b(), 'Rania Haddad', '+971 50 123 4567', 'Likes the window seat', 'Likes a quiet chair');
 select set_config('t.cust', (select id::text from customers where business_id = pg_temp.b() and name = 'Rania Haddad'), false);
 select add_service_note(current_setting('t.br')::uuid, current_setting('t.cust')::uuid, 'Prefers mornings');
 select create_sale(jsonb_build_object('branch_id', current_setting('t.br'), 'customer_id', current_setting('t.cust'),

@@ -60,18 +60,18 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
     group: 'reports',
     roles: ['owner', 'manager', 'accountant'],
     route: '/compliance',
-    screens: ['/compliance/doc'],
+    screens: ['/compliance/doc', '/compliance/old'],
     related: ['hygiene-log', 'notifications', 'payroll'],
     text: {
       en: {
         title: 'Compliance: licences and documents with expiry dates',
         short:
-          'Keep your licences and staff papers with their expiry dates and a scan. Saloqo warns you before each one expires.',
+          'Keep your licences and staff papers with their expiry dates. Keep the papers themselves in your shop. Saloqo warns you before each one expires.',
         steps: [
           'Open [[tabs.more]] and tap [[more.rows.compliance]].',
           "On [[compliance.tabs.register]], tap a record, for example a licence or a staff member's card.",
-          'Tap [[compliance.addDetails]] and type the [[compliance.fields.number]], [[compliance.fields.issued]] and [[compliance.fields.expires]] dates.',
-          'Set [[compliance.fields.reminder]], add the [[compliance.fields.evidence]] and tap [[common.save]].',
+          'Tap [[compliance.addDetails]] and pick the dates: [[compliance.fields.issued]] and [[compliance.fields.expires]].',
+          'Set [[compliance.fields.reminder]] and tap [[common.save]].',
           'When you get the new one, open the record and tap [[compliance.renew]]. The old version stays in the history.',
           'For an inspector, open [[compliance.tabs.binder]] and tap [[compliance.binder.export]].',
         ],
@@ -85,8 +85,8 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
             a: 'The owner and managers keep the records. The accountant can only look at them.',
           },
           {
-            q: 'Why does a record show Scan Missing?',
-            a: 'It has dates but no photo or scan. Open it and add one: [[compliance.status.evidence_missing]] does not count towards [[compliance.readiness]].',
+            q: 'Where do I keep a copy of a paper?',
+            a: 'In your shop. Saloqo keeps only the dates, no copies and no numbers. If you have old copies here, the owner sees [[compliance.old.see]] and can download them.',
           },
           {
             q: 'I deleted a record by mistake.',
@@ -122,14 +122,13 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
           'Open [[tabs.more]] and tap [[more.rows.hygiene]]. The owner and managers tap [[more.rows.compliance]], then [[compliance.tabs.hygiene]].',
           'Under [[compliance.hygiene.today]], tick each job that is done.',
           'Add a [[compliance.hygiene.note]] if you want.',
-          'Add a photo if one is needed.',
           'Tap [[compliance.hygiene.sign]].',
           'See the past days under [[compliance.hygiene.history]].',
         ],
         problems: [
           {
             q: "Why can't I sign the log?",
-            a: "Today's log is already signed, or a photo is needed. The owner chooses this in [[more.rows.branch]] → [[branch.fields.hygienePhoto]].",
+            a: "Today's log is already signed. You can sign again tomorrow.",
           },
           {
             q: "Why can't the accountant sign it?",

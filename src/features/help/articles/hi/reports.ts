@@ -53,12 +53,12 @@ export const HI_REPORTS: HelpTexts = {
   compliance: {
     title: 'अनुपालन: समाप्ति तारीख वाले लाइसेंस और दस्तावेज़',
     short:
-      'अपने लाइसेंस और स्टाफ़ के कागज़ उनकी समाप्ति तारीख और स्कैन के साथ रखें। हर एक के खत्म होने से पहले Saloqo आपको चेतावनी देता है।',
+      'अपने लाइसेंस और स्टाफ़ के काग़ज़ों की समाप्ति तारीख लिखें। काग़ज़ अपनी दुकान में रखें। हर एक के खत्म होने से पहले Saloqo आपको चेतावनी देता है।',
     steps: [
       '[[tabs.more]] खोलें और [[more.rows.compliance]] पर टैप करें।',
       '[[compliance.tabs.register]] में किसी रिकॉर्ड पर टैप करें, जैसे लाइसेंस या स्टाफ़ का कार्ड।',
-      '[[compliance.addDetails]] पर टैप करें और [[compliance.fields.number]], [[compliance.fields.issued]] और [[compliance.fields.expires]] की तारीखें लिखें।',
-      '[[compliance.fields.reminder]] सेट करें, [[compliance.fields.evidence]] जोड़ें और [[common.save]] पर टैप करें।',
+      '[[compliance.addDetails]] पर टैप करें और तारीखें चुनें: [[compliance.fields.issued]] और [[compliance.fields.expires]]।',
+      '[[compliance.fields.reminder]] सेट करें और [[common.save]] पर टैप करें।',
       'नया मिलने पर रिकॉर्ड खोलें और [[compliance.renew]] पर टैप करें। पुराना वर्शन इतिहास में रहता है।',
       'निरीक्षक के लिए [[compliance.tabs.binder]] खोलें और [[compliance.binder.export]] पर टैप करें।',
     ],
@@ -72,8 +72,8 @@ export const HI_REPORTS: HelpTexts = {
         a: 'रिकॉर्ड मालिक और मैनेजर रखते हैं। अकाउंटेंट उन्हें सिर्फ़ देख सकता है।',
       },
       {
-        q: 'किसी रिकॉर्ड पर "स्कैन नहीं" क्यों दिखता है?',
-        a: 'इसमें तारीखें हैं पर कोई फ़ोटो या स्कैन नहीं। इसे खोलें और एक जोड़ें: [[compliance.status.evidence_missing]] वाला रिकॉर्ड [[compliance.readiness]] में नहीं गिना जाता।',
+        q: 'काग़ज़ की कॉपी कहाँ रखूँ?',
+        a: 'अपनी दुकान में। Saloqo सिर्फ़ तारीखें रखता है, कॉपी और नंबर नहीं। अगर यहाँ आपकी पुरानी कॉपी हैं, तो मालिक को [[compliance.old.see]] दिखता है और वह उन्हें डाउनलोड कर सकता है।',
       },
       {
         q: 'मैंने गलती से एक रिकॉर्ड हटा दिया।',
@@ -105,14 +105,13 @@ export const HI_REPORTS: HelpTexts = {
       '[[tabs.more]] खोलें और [[more.rows.hygiene]] पर टैप करें। मालिक और मैनेजर [[more.rows.compliance]] पर टैप करते हैं, फिर [[compliance.tabs.hygiene]] पर।',
       '[[compliance.hygiene.today]] में हर पूरे हुए काम पर टिक करें।',
       'चाहें तो [[compliance.hygiene.note]] जोड़ें।',
-      'अगर फ़ोटो ज़रूरी है तो फ़ोटो जोड़ें।',
       '[[compliance.hygiene.sign]] पर टैप करें।',
       'पिछले दिन [[compliance.hygiene.history]] में देखें।',
     ],
     problems: [
       {
         q: 'मैं लॉग पर साइन क्यों नहीं कर पा रहा?',
-        a: 'आज का लॉग पहले ही साइन हो चुका है, या फ़ोटो ज़रूरी है। मालिक इसे [[more.rows.branch]] → [[branch.fields.hygienePhoto]] में चुनता है।',
+        a: 'आज का लॉग पहले ही साइन हो चुका है। कल फिर साइन कर सकते हैं।',
       },
       {
         q: 'अकाउंटेंट इस पर साइन क्यों नहीं कर सकता?',

@@ -110,24 +110,24 @@ select pg_temp.as_admin();
 select is((select policy_id is null and policy_at is null from appointments where booking_token = pg_temp.g('first')), true, 'and the booking keeps nothing');
 
 -- 1. Who may ------------------------------------------------------------------------------------------------------------------
-select throws_ok($$ select pg_temp.flag('b2', 'co', 'blocked', 'Three no-shows') $$, '42501', 'not_allowed', 'the front desk sets no flag');
-select throws_ok($$ select pg_temp.flag('b3', 'co', 'blocked', 'Three no-shows') $$, '42501', 'not_allowed', 'nor a stylist');
-select throws_ok($$ select pg_temp.flag('b5', 'co', 'blocked', 'Three no-shows') $$, '42501', 'not_allowed', 'nor the accountant');
-select throws_ok($$ select pg_temp.flag('c0', 'co', 'blocked', 'Three no-shows') $$, '42501', 'not_allowed', 'nor another salon');
+select throws_ok($$ select pg_temp.flag('b2', 'co', 'blocked', 'missed_visits') $$, '42501', 'not_allowed', 'the front desk sets no flag');
+select throws_ok($$ select pg_temp.flag('b3', 'co', 'blocked', 'missed_visits') $$, '42501', 'not_allowed', 'nor a stylist');
+select throws_ok($$ select pg_temp.flag('b5', 'co', 'blocked', 'missed_visits') $$, '42501', 'not_allowed', 'nor the accountant');
+select throws_ok($$ select pg_temp.flag('c0', 'co', 'blocked', 'missed_visits') $$, '42501', 'not_allowed', 'nor another salon');
 select throws_ok($$ select pg_temp.flag('b1', 'co', 'blocked', '  ') $$, '22023', 'reason_required', 'a reason is needed');
-select throws_ok($$ select pg_temp.flag('b1', 'co', 'blocked', repeat('x', 201)) $$, '22023', 'too_long', 'a short one');
-select throws_ok($$ select pg_temp.flag('b1', 'co', 'banned', 'Three no-shows') $$, '22023', 'invalid_input', 'only the two kinds');
-select lives_ok($$ select pg_temp.flag('b1', 'co', 'deposit', 'Two no-shows') $$, 'a manager sets one');
-select lives_ok($$ select pg_temp.flag('a0', 'co', 'blocked', 'Three no-shows') $$, 'the owner another');
-select is(pg_temp.flags('a0', 'co'), 'blocked:Three no-shows, deposit:Two no-shows', 'the owner reads both reasons');
-select is(pg_temp.flags('b1', 'co'), 'blocked:Three no-shows, deposit:Two no-shows', 'a manager too');
+select throws_ok($$ select pg_temp.flag('b1', 'co', 'blocked', 'Was rude') $$, '22023', 'reason_from_list', 'one from the list, no own words');
+select throws_ok($$ select pg_temp.flag('b1', 'co', 'banned', 'missed_visits') $$, '22023', 'invalid_input', 'only the two kinds');
+select lives_ok($$ select pg_temp.flag('b1', 'co', 'deposit', 'late_cancellation') $$, 'a manager sets one');
+select lives_ok($$ select pg_temp.flag('a0', 'co', 'blocked', 'missed_visits') $$, 'the owner another');
+select is(pg_temp.flags('a0', 'co'), 'blocked:missed_visits, deposit:late_cancellation', 'the owner reads both reasons');
+select is(pg_temp.flags('b1', 'co'), 'blocked:missed_visits, deposit:late_cancellation', 'a manager too');
 select is(pg_temp.flags('b2', 'co'), 'blocked:-, deposit:-', 'the front desk sees the flags, not the reasons');
 select throws_ok($$ select pg_temp.flags('b3', 'co') $$, '42501', 'not_allowed', 'a stylist nothing');
 select throws_ok($$ select pg_temp.flags('c0', 'co') $$, '42501', 'not_allowed', 'another salon nothing');
 select pg_temp.as_user('c0');
 select is((select jsonb_array_length(customer_flags_of(pg_temp.s('br2'), array[pg_temp.s('co')]))), 0, 'also not through its own branch');
 select is((select count(*)::int from customer_flags), 0, 'nor from the table');
-select throws_ok($$ select set_customer_flag(pg_temp.s('br2'), pg_temp.s('co'), 'blocked', 'Not mine') $$, 'P0002', 'not_found', 'and cannot flag this salon''s customer');
+select throws_ok($$ select set_customer_flag(pg_temp.s('br2'), pg_temp.s('co'), 'blocked', 'other') $$, 'P0002', 'not_found', 'and cannot flag this salon''s customer');
 select pg_temp.as_user('b2');
 select is((select count(*)::int from customer_flags), 0, 'the table shows the front desk nothing');
 select is((select count(*)::int from audit_log where entity_type = 'customer_flag'), 0, 'nor the history');
@@ -141,18 +141,18 @@ select throws_ok($$ delete from customer_flags $$, '42501', null, 'or empties it
 select pg_temp.as_anon();
 select throws_ok($$ select count(*) from customer_flags $$, '42501', null, 'a visitor reads nothing');
 select throws_ok($$ select phone_flag(pg_temp.s('b'), '+971501700001', 'blocked') $$, '42501', null, 'and cannot ask about a number');
-select throws_ok($$ select set_customer_flag(pg_temp.s('br'), pg_temp.s('co'), 'blocked', 'A visitor') $$, '42501', null, 'or set one');
+select throws_ok($$ select set_customer_flag(pg_temp.s('br'), pg_temp.s('co'), 'blocked', 'other') $$, '42501', null, 'or set one');
 
 -- The live signal: it says that a list changed, and nothing about whom, which flag or why.
 select pg_temp.as_admin();
 select pg_temp.put('sent', (select count(*)::text from realtime.messages where payload ->> 'table' = 'customer_flags'));
-select pg_temp.flag('b1', 'ct', 'blocked', 'Secret words 170'), pg_temp.flag('b1', 'ct', 'blocked', 'Other secret words 170'), pg_temp.unflag('b1', 'ct', 'blocked');
+select pg_temp.flag('b1', 'ct', 'blocked', 'missed_visits'), pg_temp.flag('b1', 'ct', 'blocked', 'late_cancellation'), pg_temp.unflag('b1', 'ct', 'blocked');
 select pg_temp.as_admin();
 select is((select count(*)::int from realtime.messages where payload ->> 'table' = 'customer_flags') - pg_temp.g('sent')::int, 3, 'setting, changing and removing a flag each send one signal');
 select is((select array_agg(distinct k order by k) from realtime.messages m, jsonb_object_keys(m.payload - 'id') k where m.payload ->> 'table' = 'customer_flags'), array['op', 'table'],
   'a signal has the list''s name and what happened, nothing else');
 select is((select array_agg(distinct m.topic || ' ' || m.private) from realtime.messages m where m.payload ->> 'table' = 'customer_flags'), array['business:' || pg_temp.g('b') || ' true'], 'only to this salon, on its private channel');
-select is((select count(*)::int from realtime.messages m where to_jsonb(m)::text ~* 'secret words|no-shows|blocked|deposit' or to_jsonb(m)::text like '%' || pg_temp.g('ct') || '%' or to_jsonb(m)::text like '%' || pg_temp.g('co') || '%'), 0,
+select is((select count(*)::int from realtime.messages m where to_jsonb(m)::text ~* 'missed.visits|late.cancellation|blocked|deposit' or to_jsonb(m)::text like '%' || pg_temp.g('ct') || '%' or to_jsonb(m)::text like '%' || pg_temp.g('co') || '%'), 0,
   'no signal at all has the reason, the kind of flag or the customer');
 select is((select count(*)::int from pg_publication_tables where tablename in ('customer_flags', 'audit_log', 'booking_policies')), 0, 'and no row of flags or history is sent live another way');
 -- What each login can really read from the channel, and from the list behind it.
@@ -196,14 +196,14 @@ select lives_ok($$ select create_appointment(jsonb_build_object('branch_id', pg_
   'employee_id', pg_temp.s('sami'), 'scheduled_at', pg_temp.at(6, '10:00'))) $$, 'the front desk books a blocked customer');
 -- "Deposit required" alone stops nothing online.
 select pg_temp.unflag('b1', 'co', 'blocked');
-select is(pg_temp.flags('a0', 'co'), 'deposit:Two no-shows', 'a manager takes the block off');
+select is(pg_temp.flags('a0', 'co'), 'deposit:late_cancellation', 'a manager takes the block off');
 select throws_ok($$ select pg_temp.unflag('b1', 'co', 'blocked') $$, 'P0002', 'not_found', 'once');
 select throws_ok($$ select pg_temp.unflag('b2', 'co', 'deposit') $$, '42501', 'not_allowed', 'the front desk does not');
 select lives_ok($$ select pg_temp.online('+971501700001', 7, '10:00') $$, 'and Omar books online again');
 select pg_temp.as_admin();
 select is((select string_agg(action || ' ' || summary, ' | ' order by created_at, action) from audit_log where entity_type = 'customer_flag' and before ->> 'kind' = 'blocked' and entity_id = pg_temp.s('co')),
   'delete No longer blocked from online booking: Omar', 'the history keeps when it ended');
-select is((select before ->> 'reason' from audit_log where entity_type = 'customer_flag' and action = 'delete' and entity_id = pg_temp.s('co')), 'Three no-shows', 'and why it was set');
+select is((select before ->> 'reason' from audit_log where entity_type = 'customer_flag' and action = 'delete' and entity_id = pg_temp.s('co')), 'missed_visits', 'and why it was set');
 
 -- 3. The policy ---------------------------------------------------------------------------------------------------------------
 select throws_ok($$ select pg_temp.rules('{"policy_on":true}') $$, '22023', 'policy_words_required', 'on needs words');
@@ -269,10 +269,10 @@ select pg_temp.as_admin();
 select throws_ok($$ update appointments set policy_at = now(), policy_id = null where id = pg_temp.s('d1') $$, '23514', null, 'a tick always has its words');
 
 -- 5. Merging, deleting, copies ------------------------------------------------------------------------------------------------------
-select pg_temp.flag('b1', 'ct', 'deposit', 'Second card reason'), pg_temp.flag('b1', 'ct', 'blocked', 'Rude to the team');
+select pg_temp.flag('b1', 'ct', 'deposit', 'missed_visits'), pg_temp.flag('b1', 'ct', 'blocked', 'other');
 select pg_temp.as_user('b1');
 select merge_customers(pg_temp.s('br'), pg_temp.s('co'), pg_temp.s('ct'));
-select is(pg_temp.flags('a0', 'co'), 'blocked:Rude to the team, deposit:Two no-shows', 'merged: the kept card has both flags, its own reason first');
+select is(pg_temp.flags('a0', 'co'), 'blocked:other, deposit:late_cancellation', 'merged: the kept card has both flags, its own reason first');
 select pg_temp.as_admin();
 select is(pg_temp.cnt('customer_flags'), 2, 'none twice');
 select is((select string_agg(file, ',' order by file) from export_files() where file in ('customer_flags', 'booking_policies')), 'booking_policies,customer_flags', 'both are in the salon''s copy');
@@ -282,9 +282,9 @@ select is(jsonb_array_length(admin_person_export(pg_temp.s('b'), 'customer', pg_
 select admin_person_erase(pg_temp.s('b'), 'customer', pg_temp.s('co'), 'Asked in writing', 'DELETE');
 select pg_temp.as_admin();
 select is(pg_temp.cnt('customer_flags'), 0, 'erased: the flags go');
-select is(pg_temp.cnt('audit_log where entity_type = ''customer_flag'' and (summary || coalesce(before::text, '''') || coalesce(after::text, '''')) ~ ''no-shows|Rude|Second'''), 0, 'and the reasons leave the history');
+select is(pg_temp.cnt('audit_log where entity_type = ''customer_flag'' and (summary || coalesce(before::text, '''') || coalesce(after::text, '''')) ~ ''missed.visits|late.cancellation|[(]other[)]'''), 0, 'and the reasons leave the history');
 select ok(pg_temp.cnt('audit_log where entity_type = ''customer_flag''') >= 5, 'the steps themselves stay');
-select pg_temp.flag('a0', 'cs', 'blocked', 'Asked to be deleted');
+select pg_temp.flag('a0', 'cs', 'blocked', 'other');
 select pg_temp.as_user('a0');
 select delete_customer(pg_temp.s('br'), pg_temp.s('cs'), 'Asked for it');
 select pg_temp.as_admin();

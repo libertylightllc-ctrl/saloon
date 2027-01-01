@@ -49,12 +49,12 @@ export const AR_REPORTS: HelpTexts = {
   compliance: {
     title: 'الامتثال: الرخص والمستندات وتواريخ انتهائها',
     short:
-      'احفظ رخصك وأوراق موظفيك مع تواريخ انتهائها ونسخة ممسوحة منها. ينبّهك Saloqo قبل انتهاء كل منها.',
+      'احفظ تواريخ انتهاء رخصك وأوراق موظفيك. احتفظ بالأوراق نفسها في محلك. ينبّهك Saloqo قبل انتهاء كل منها.',
     steps: [
       'افتح [[tabs.more]] واضغط [[more.rows.compliance]].',
       'في [[compliance.tabs.register]]، اضغط على سجل، مثل رخصة أو بطاقة موظف.',
-      'اضغط [[compliance.addDetails]] واكتب [[compliance.fields.number]] وتاريخي [[compliance.fields.issued]] و[[compliance.fields.expires]].',
-      'حدّد [[compliance.fields.reminder]]، وأضف [[compliance.fields.evidence]] واضغط [[common.save]].',
+      'اضغط [[compliance.addDetails]] واختر التاريخين: [[compliance.fields.issued]] و[[compliance.fields.expires]].',
+      'حدّد [[compliance.fields.reminder]] واضغط [[common.save]].',
       'عندما تحصل على المستند الجديد، افتح السجل واضغط [[compliance.renew]]. تبقى النسخة القديمة في السجل.',
       'للمفتش، افتح [[compliance.tabs.binder]] واضغط [[compliance.binder.export]].',
     ],
@@ -68,8 +68,8 @@ export const AR_REPORTS: HelpTexts = {
         a: 'المالك والمديرون يحفظون السجلات. المحاسب يستطيع الاطلاع عليها فقط.',
       },
       {
-        q: 'لماذا يظهر على سجل «النسخة مفقودة»؟',
-        a: 'فيه تواريخ لكن بلا صورة أو نسخة ممسوحة. افتحه وأضف واحدة: [[compliance.status.evidence_missing]] لا يُحسب ضمن [[compliance.readiness]].',
+        q: 'أين أحتفظ بنسخة من ورقة؟',
+        a: 'في محلك. يحتفظ Saloqo بالتواريخ فقط، بلا نسخ ولا أرقام. إذا كانت لديك نسخ قديمة هنا، يرى المالك [[compliance.old.see]] ويمكنه تنزيلها.',
       },
       {
         q: 'حذفت سجلًا بالخطأ.',
@@ -98,14 +98,13 @@ export const AR_REPORTS: HelpTexts = {
       'افتح [[tabs.more]] واضغط [[more.rows.hygiene]]. يضغط المالك والمديرون [[more.rows.compliance]]، ثم [[compliance.tabs.hygiene]].',
       'تحت [[compliance.hygiene.today]]، ضع علامة على كل مهمة تمت.',
       'أضف [[compliance.hygiene.note]] إذا أردت.',
-      'أضف صورة إذا كانت مطلوبة.',
       'اضغط [[compliance.hygiene.sign]].',
       'شاهد الأيام السابقة تحت [[compliance.hygiene.history]].',
     ],
     problems: [
       {
         q: 'لماذا لا أستطيع توقيع السجل؟',
-        a: 'سجل اليوم موقّع بالفعل، أو أن الصورة مطلوبة. يختار المالك ذلك من [[more.rows.branch]] ← [[branch.fields.hygienePhoto]].',
+        a: 'سجل اليوم موقّع بالفعل. يمكنك التوقيع مرة أخرى غدًا.',
       },
       {
         q: 'لماذا لا يستطيع المحاسب توقيعه؟',

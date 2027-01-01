@@ -28,18 +28,18 @@ create function pg_temp.n(k text) returns int language sql as $$ select (pg_temp
 select is(pg_temp.n('expired'), 0, 'nothing entered is not "expired"');
 select is(pg_temp.n('missing'), pg_temp.n('attention'), 'every record that needs attention is missing');
 
--- 3–5. The licence entered, expiring in 2 days, no scan yet.
+-- 3–5. The licence entered, expiring in 2 days.
 select save_document(jsonb_build_object('business_id', current_setting('t.b'), 'branch_id', current_setting('t.br'),
-  'doc_type', 'trade_licence', 'holder_type', 'company', 'number', 'CN-1', 'expires_on', pg_temp.today() + 2));
-select is(pg_temp.n('evidence_missing'), 1, 'the licence: scan missing');
+  'doc_type', 'trade_licence', 'holder_type', 'company', 'expires_on', pg_temp.today() + 2));
+select is(pg_temp.n('due_soon'), 1, 'the licence: due soon');
 select is(pg_temp.n('soonest_days'), 2, 'and it expires in 2 days');
 select is(pg_temp.n('expired'), 0, 'still nothing expired');
 
 -- 6–8. Another record whose date passed yesterday: now one is expired; the groups add up.
 select save_document(jsonb_build_object('business_id', current_setting('t.b'), 'branch_id', current_setting('t.br'),
-  'doc_type', 'ejari', 'holder_type', 'premises', 'number', 'EJ-1', 'expires_on', pg_temp.today() - 1));
+  'doc_type', 'ejari', 'holder_type', 'premises', 'expires_on', pg_temp.today() - 1));
 select is(pg_temp.n('expired'), 1, 'a date that has passed is expired');
-select is(pg_temp.n('expired') + pg_temp.n('missing') + pg_temp.n('missing_date') + pg_temp.n('evidence_missing')
+select is(pg_temp.n('expired') + pg_temp.n('missing') + pg_temp.n('missing_date')
           + pg_temp.n('due_soon'), pg_temp.n('attention'), 'the statuses add up to the records needing attention');
 select is(pg_temp.n('soonest_days'), 2, 'the expired one is not "expires in"');
 

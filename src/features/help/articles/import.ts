@@ -229,31 +229,31 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
     related: ['add-customer', 'customer-history', 'import-file'],
     text: {
       en: {
-        title: 'Email, birthday, allergies and tags on a customer',
+        title: 'Email, birthday, products to avoid and tags on a customer',
         short:
           'Open the customer, tap [[common.edit]], and fill in the boxes you need. All of them are optional.',
         steps: [
           'Open [[tabs.customers]], tap the customer, then [[common.edit]].',
           'Type the [[customers.fields.email]]. For the [[customers.fields.birthday]], day and month are enough.',
-          'Write [[customers.fields.allergies]] in your own words. The allergy alert goes on by itself.',
+          'In [[customers.fields.avoid]], write only the product, not the reason. The warning shows on the customer’s page.',
           'Under [[customers.fields.tags]], write short words with a comma between them, such as VIP, Bride.',
           'Tap [[common.save]]. The boxes show on the customer’s page.',
         ],
         problems: [
           {
             q: 'Can a stylist see these?',
-            a: 'Allergies and tags, yes, for their own clients. The email only if the owner lets stylists see phone numbers. The birthday, no.',
+            a: 'Products to avoid and tags, yes, for their own clients. The email only if the owner lets stylists see phone numbers. The birthday, no.',
           },
           {
-            q: 'Why is there no box for allergies?',
-            a: 'Salons in Qatar don’t have it for now, because the rules for health details are stricter there. You can still use the alert under [[customers.fields.risk]].',
+            q: 'I have an old allergy note. What now?',
+            a: 'Your team still sees it. Tap [[customers.oldAllergy.write]], save the product, then tap [[customers.oldAllergy.remove]]. Salons in Qatar have no [[customers.fields.avoid]] box for now.',
           },
           {
             q: 'Does the customer get an email or a birthday message?',
             a: 'No. Saloqo only keeps these details for you.',
           },
         ],
-        searchWords: ['birthday', 'date of birth', 'allergy', 'allergic', 'tag', 'label customers', 'vip', 'customer email'],
+        searchWords: ['birthday', 'date of birth', 'products to avoid', 'allergy', 'tag', 'label customers', 'vip', 'customer email'],
       },
     },
   },

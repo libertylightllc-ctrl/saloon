@@ -81,6 +81,27 @@ $$;
 create trigger customers_safe_way before insert or update of avoid_products, birthday, marketing_opt_in on public.customers
   for each row execute function public.customer_safe_way();
 
+-- "They Said Yes" and "Stop Offers" on the customer's page. A yes saved before without its day can be asked and saved again.
+create function public.set_offers(p_branch uuid, p_customer uuid, p_yes boolean) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  m members := public.require_can(p_branch, 'manageCustomers');
+  c customers;
+begin
+  select * into c from customers where id = p_customer and business_id = m.business_id and merged_into is null and deleted_at is null for update;
+  if c.id is null then
+    raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  if p_yes is null or not (select offers_day_on from platform_settings where id) then
+    raise exception 'invalid_input' using errcode = '22023';
+  end if;
+  if p_yes and c.marketing_opt_in and c.offers_yes_on is null then
+    update customers set marketing_opt_in = false where id = c.id;   -- so the day is written now
+  end if;
+  update customers set marketing_opt_in = p_yes where id = c.id and marketing_opt_in is distinct from p_yes;
+end;
+$$;
+
 -- An old allergy text goes only after the product to avoid is written, one customer at a time, by the salon itself.
 create function public.remove_old_allergy(p_branch uuid, p_customer uuid) returns void
 language plpgsql security definer set search_path = public as $$
@@ -106,11 +127,12 @@ select pg_temp.patch('public.client_card(uuid,uuid)',
 
 -- Two customers into one: products to avoid of both stay. A "no" to offers is never lost, and the yes keeps its own day.
 select pg_temp.patch('public.merge_customers(uuid,uuid,uuid)',
-  $o$  update customers set
-    phone = coalesce(k.phone, d.phone),
-$o$, $n$  perform set_config('saloqo.keep_customer', '1', true);
-  update customers set
-    avoid_products = case when k.avoid_products is null or d.avoid_products is null or lower(k.avoid_products) = lower(d.avoid_products)
+  $o$  update gift_cards set customer_id = k.id where customer_id = d.id;
+$o$, $n$  update gift_cards set customer_id = k.id where customer_id = d.id;
+  perform set_config('saloqo.keep_customer', '1', true);
+$n$,
+  $o$    phone = coalesce(k.phone, d.phone),
+$o$, $n$    avoid_products = case when k.avoid_products is null or d.avoid_products is null or lower(k.avoid_products) = lower(d.avoid_products)
                           then coalesce(k.avoid_products, d.avoid_products) else left(k.avoid_products || '; ' || d.avoid_products, 300) end,
     offers_yes_on = coalesce(k.offers_yes_on, d.offers_yes_on),
     offers_yes_by = case when k.offers_yes_on is null then d.offers_yes_by else k.offers_yes_by end,
@@ -223,5 +245,5 @@ end;
 $$;
 
 revoke execute on function public.customer_safe_way() from public, anon, authenticated;
-revoke execute on function public.remove_old_allergy(uuid, uuid), public.mark_wps_sent(uuid, boolean), public.old_papers(uuid) from public, anon;
-grant execute on function public.remove_old_allergy(uuid, uuid), public.mark_wps_sent(uuid, boolean), public.old_papers(uuid) to authenticated;
+revoke execute on function public.set_offers(uuid, uuid, boolean), public.remove_old_allergy(uuid, uuid), public.mark_wps_sent(uuid, boolean), public.old_papers(uuid) from public, anon;
+grant execute on function public.set_offers(uuid, uuid, boolean), public.remove_old_allergy(uuid, uuid), public.mark_wps_sent(uuid, boolean), public.old_papers(uuid) to authenticated;

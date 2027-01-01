@@ -165,30 +165,30 @@ export const ES_IMPORT: HelpTexts = {
     searchWords: ['archivo equivocado', 'borrar importación', 'quitar importación', 'importé por error', 'revertir importación'],
   },
   'customer-details': {
-    title: 'Correo, cumpleaños, alergias y etiquetas de un cliente',
+    title: 'Correo, cumpleaños, productos que evitar y etiquetas de un cliente',
     short:
       'Abre el cliente, toca [[common.edit]] y rellena los campos que necesites. Todos son opcionales.',
     steps: [
       'Abre [[tabs.customers]], toca el cliente y luego [[common.edit]].',
       'Escribe el [[customers.fields.email]]. Para el [[customers.fields.birthday]] bastan el día y el mes.',
-      'Escribe las [[customers.fields.allergies]] con tus palabras. La alerta de alergia se activa sola.',
+      'En [[customers.fields.avoid]] escribe solo el producto, no el motivo. El aviso sale en la página del cliente.',
       'En [[customers.fields.tags]], escribe palabras cortas separadas por comas, como VIP, Novia.',
       'Toca [[common.save]]. Los datos aparecen en la página del cliente.',
     ],
     problems: [
       {
         q: '¿Los ve quien atiende al cliente?',
-        a: 'Las alergias y etiquetas, sí, de sus propios clientes. El correo solo si el dueño permite ver los teléfonos. El cumpleaños, no.',
+        a: 'Los productos que evitar y las etiquetas, sí, de sus propios clientes. El correo solo si el dueño permite ver los teléfonos. El cumpleaños, no.',
       },
       {
-        q: '¿Por qué no hay un campo de alergias?',
-        a: 'Los salones en Catar no lo tienen por ahora, porque allí las normas sobre datos de salud son más estrictas. Puedes usar la alerta en [[customers.fields.risk]].',
+        q: 'Tengo una nota de alergia antigua. ¿Qué hago?',
+        a: 'Tu equipo todavía la ve. Toca [[customers.oldAllergy.write]], guarda el producto y después toca [[customers.oldAllergy.remove]]. Los salones en Catar no tienen por ahora el campo [[customers.fields.avoid]].',
       },
       {
         q: '¿El cliente recibe un correo o una felicitación?',
         a: 'No. Saloqo solo guarda estos datos para ti.',
       },
     ],
-    searchWords: ['cumpleaños', 'fecha de nacimiento', 'alergia', 'etiqueta', 'cliente vip', 'correo del cliente'],
+    searchWords: ['cumpleaños', 'fecha de nacimiento', 'productos que evitar', 'alergia', 'etiqueta', 'cliente vip', 'correo del cliente'],
   },
 };

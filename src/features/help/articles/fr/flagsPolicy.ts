@@ -8,7 +8,7 @@ export const FR_FLAGS: HelpTexts = {
     steps: [
       'Ouvrez [[tabs.customers]] et touchez le client.',
       'Sous [[customers.selling]] → [[flags.title]], touchez [[flags.set.deposit]] ou [[flags.set.blocked]].',
-      'Écrivez un motif court et enregistrez.',
+      'Choisissez un motif et enregistrez.',
       'Pour le retirer, ouvrez de nouveau le client et touchez [[common.remove]].',
     ],
     problems: [
@@ -22,7 +22,7 @@ export const FR_FLAGS: HelpTexts = {
       },
       {
         q: 'Qui voit le motif ?',
-        a: 'Seuls le propriétaire et les gérants. N’écrivez que des faits, car le client peut demander à lire ce que vous gardez sur lui.',
+        a: 'Seuls le propriétaire et les gérants. Vous le choisissez dans une courte liste : personne n’écrit rien de blessant.',
       },
       {
         q: 'Que fait [[flags.deposit]] ?',

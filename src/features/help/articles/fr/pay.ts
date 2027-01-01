@@ -5,7 +5,7 @@ export const FR_PAY: HelpTexts = {
   payroll: {
     title: 'Faire la paie',
     short:
-      'Une fois par mois : calculez la paie, vérifiez-la, validez-la, puis payez chaque personne en espèces ou par virement. Aux Émirats, l’équipe payée via le WPS demande aussi la preuve du virement bancaire.',
+      'Une fois par mois : calculez la paie, vérifiez-la, validez-la, puis payez chaque personne en espèces ou par virement. Aux Émirats, pour l’équipe payée via le WPS, vous cochez aussi quand la banque l’a envoyé.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.payroll]]. Choisissez le mois en haut.',
       'Pour ajouter d’abord une prime, une retenue ou une avance, touchez [[payroll.adjustments]], puis [[common.new]].',
@@ -13,7 +13,7 @@ export const FR_PAY: HelpTexts = {
       'Vérifiez chaque personne. Si quelque chose a changé depuis, touchez [[payroll.regenerate]]. Quand la paie n’est plus à jour, un avertissement en haut montre la commission actuelle et celle de cette paie.',
       'Le propriétaire touche [[payroll.approve]]. Rien n’entre dans les livres avant cela.',
       'Touchez une personne, puis [[payroll.payBy.cash]] ou [[payroll.payBy.bank]]. Pour un virement, vous pouvez choisir le jour où il est parti.',
-      'Émirats seulement : pour une personne marquée [[staff.wpsYes]], ajoutez la capture d’écran ou le PDF du virement sur sa fiche de paie, jusqu’à ce qu’elle affiche [[payroll.wps.proven]].',
+      'Émirats seulement : pour une personne marquée [[staff.wpsYes]], ouvrez sa fiche de paie et touchez [[payroll.wpsMark]] quand la banque a envoyé le salaire. La fiche affiche alors [[payroll.wps.proven]].',
     ],
     problems: [
       {
@@ -30,7 +30,7 @@ export const FR_PAY: HelpTexts = {
       },
       {
         q: 'Y a-t-il un fichier WPS à envoyer à la banque ?',
-        a: 'Non. Saloqo garde la preuve de chaque virement de salaire WPS. Le WPS n’apparaît que pour les salons aux Émirats ; ailleurs, vous payez et téléchargez chaque fiche de paie en PDF.',
+        a: 'Non. Vous cochez seulement chaque salaire WPS quand la banque l’a envoyé. Gardez le papier de la banque chez vous. Le WPS n’apparaît que pour les salons aux Émirats ; ailleurs, vous payez et téléchargez chaque fiche de paie en PDF.',
       },
       {
         q: 'Pourquoi la commission est-elle différente sur d’autres écrans ?',

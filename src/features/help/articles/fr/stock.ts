@@ -114,6 +114,7 @@ export const FR_STOCK: HelpTexts = {
     searchWords: [
       'inventaire',
       'faire l’inventaire',
+      'inventaire des produits',
       'ecart de stock',
       'stock faux',
       'perime',

@@ -8,7 +8,7 @@ export const AR_FLAGS: HelpTexts = {
     steps: [
       'افتح [[tabs.customers]] واضغط على العميل.',
       'تحت [[customers.selling]] ← [[flags.title]]، اضغط [[flags.set.deposit]] أو [[flags.set.blocked]].',
-      'اكتب سببًا قصيرًا واحفظ.',
+      'اختر سببًا واحفظ.',
       'لإزالتها، افتح العميل مرة أخرى واضغط [[common.remove]].',
     ],
     problems: [
@@ -22,7 +22,7 @@ export const AR_FLAGS: HelpTexts = {
       },
       {
         q: 'من يرى السبب؟',
-        a: 'المالك والمديرون فقط. اكتب الوقائع فقط، لأن العميل قد يطلب قراءة ما تحتفظ به عنه.',
+        a: 'المالك والمديرون فقط. تختاره من قائمة قصيرة، فلا يكتب أحد كلامًا جارحًا.',
       },
       {
         q: 'ماذا تفعل علامة [[flags.deposit]]؟',

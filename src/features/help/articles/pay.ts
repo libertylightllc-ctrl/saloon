@@ -14,7 +14,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Run payroll',
         short:
-          'Once a month: work out the payroll, check it, approve it, then pay each person in cash or by bank. In the UAE, staff paid through WPS also need the bank transfer proof.',
+          'Once a month: work out the payroll, check it, approve it, then pay each person in cash or by bank. In the UAE, for staff paid through WPS you also tick when the bank has sent it.',
         steps: [
           'Open [[tabs.more]] and tap [[more.rows.payroll]]. Pick the month at the top.',
           'To add a bonus, deduction or advance first, tap [[payroll.adjustments]], then [[common.new]].',
@@ -22,7 +22,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
           'Check each person. If something changed since, tap [[payroll.regenerate]]. When the payroll is out of date, a warning on top shows the commission now and in this payroll.',
           'The owner taps [[payroll.approve]]. Nothing is in the books until then.',
           'Tap a person, then [[payroll.payBy.cash]] or [[payroll.payBy.bank]]. For a bank transfer you can pick the day it went out.',
-          'UAE only: for someone marked [[staff.wpsYes]], add the bank transfer screenshot or PDF on their payslip, until it shows [[payroll.wps.proven]].',
+          'UAE only: for someone marked [[staff.wpsYes]], open their payslip and tap [[payroll.wpsMark]] when the bank has sent the salary. It then shows [[payroll.wps.proven]].',
         ],
         problems: [
           {
@@ -39,7 +39,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Is there a WPS file to upload to the bank?',
-            a: 'No. Saloqo keeps the proof of each WPS salary transfer. WPS shows only for salons in the UAE; elsewhere you pay and download each payslip as a PDF.',
+            a: 'No. You only tick each WPS salary when the bank has sent it. Keep the bank’s paper in your shop. WPS shows only for salons in the UAE; elsewhere you pay and download each payslip as a PDF.',
           },
           {
             q: 'Why is the commission different on other screens?',

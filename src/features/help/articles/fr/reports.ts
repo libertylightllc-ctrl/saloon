@@ -50,12 +50,12 @@ export const FR_REPORTS: HelpTexts = {
   compliance: {
     title: 'Conformité : licences et documents avec dates d’expiration',
     short:
-      'Gardez vos licences et les papiers de l’équipe avec leurs dates d’expiration et un scan. Saloqo vous prévient avant chaque expiration.',
+      'Notez les dates d’expiration de vos licences et des papiers de l’équipe. Les papiers restent chez vous. Saloqo vous prévient avant chaque expiration.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.compliance]].',
       'Dans [[compliance.tabs.register]], touchez un document, par exemple une licence ou la carte d’un membre de l’équipe.',
-      'Touchez [[compliance.addDetails]] et tapez le [[compliance.fields.number]], et les dates [[compliance.fields.issued]] et [[compliance.fields.expires]].',
-      'Réglez [[compliance.fields.reminder]], ajoutez le [[compliance.fields.evidence]] et touchez [[common.save]].',
+      'Touchez [[compliance.addDetails]] et choisissez les dates : [[compliance.fields.issued]] et [[compliance.fields.expires]].',
+      'Réglez [[compliance.fields.reminder]] et touchez [[common.save]].',
       'Quand vous recevez le nouveau, ouvrez le document et touchez [[compliance.renew]]. L’ancienne version reste dans l’historique.',
       'Pour un inspecteur, ouvrez [[compliance.tabs.binder]] et touchez [[compliance.binder.export]].',
     ],
@@ -69,8 +69,8 @@ export const FR_REPORTS: HelpTexts = {
         a: 'Le propriétaire et les gérants tiennent les documents. Le comptable peut seulement les consulter.',
       },
       {
-        q: 'Pourquoi un document affiche Scan manquant ?',
-        a: 'Il a des dates mais pas de photo ni de scan. Ouvrez-le et ajoutez-en un : [[compliance.status.evidence_missing]] ne compte pas pour la [[compliance.readiness]].',
+        q: 'Où garder une copie d’un papier ?',
+        a: 'Chez vous. Saloqo ne garde que les dates, sans copies ni numéros. Si vous avez d’anciennes copies ici, le propriétaire voit [[compliance.old.see]] et peut les télécharger.',
       },
       {
         q: 'J’ai supprimé un document par erreur.',
@@ -98,14 +98,13 @@ export const FR_REPORTS: HelpTexts = {
       'Ouvrez [[tabs.more]] et touchez [[more.rows.hygiene]]. Le propriétaire et les gérants touchent [[more.rows.compliance]], puis [[compliance.tabs.hygiene]].',
       'Sous [[compliance.hygiene.today]], cochez chaque tâche faite.',
       'Ajoutez une [[compliance.hygiene.note]] si vous voulez.',
-      'Ajoutez une photo si elle est demandée.',
       'Touchez [[compliance.hygiene.sign]].',
       'Voyez les jours passés sous [[compliance.hygiene.history]].',
     ],
     problems: [
       {
         q: 'Pourquoi je ne peux pas signer le registre ?',
-        a: 'Le registre du jour est déjà signé, ou une photo est demandée. Le propriétaire choisit cela dans [[more.rows.branch]] → [[branch.fields.hygienePhoto]].',
+        a: 'Le registre du jour est déjà signé. Vous pourrez signer de nouveau demain.',
       },
       {
         q: 'Pourquoi le comptable ne peut pas le signer ?',

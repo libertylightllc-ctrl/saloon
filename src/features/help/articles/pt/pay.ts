@@ -5,7 +5,7 @@ export const PT_PAY: HelpTexts = {
   payroll: {
     title: 'Fazer a folha de pagamento',
     short:
-      'Uma vez por mês: calcule a folha, confira, aprove e pague cada pessoa em dinheiro ou por transferência. Nos Emirados Árabes, quem recebe pelo WPS também precisa do comprovante da transferência bancária.',
+      'Uma vez por mês: calcule a folha, confira, aprove e pague cada pessoa em dinheiro ou por transferência. Nos Emirados Árabes, para quem recebe pelo WPS você também marca quando o banco enviou.',
     steps: [
       'Abra [[tabs.more]] e toque em [[more.rows.payroll]]. Escolha o mês no topo.',
       'Para lançar antes um bônus, desconto ou adiantamento, toque em [[payroll.adjustments]] e depois em [[common.new]].',
@@ -13,7 +13,7 @@ export const PT_PAY: HelpTexts = {
       'Confira cada pessoa. Se algo mudou desde então, toque em [[payroll.regenerate]]. Quando a folha está desatualizada, um aviso no topo mostra a comissão de agora e a desta folha.',
       'O proprietário toca em [[payroll.approve]]. Nada entra nos livros antes disso.',
       'Toque em uma pessoa e depois em [[payroll.payBy.cash]] ou [[payroll.payBy.bank]]. Para uma transferência, você pode escolher o dia em que ela saiu.',
-      'Só nos Emirados Árabes: para quem está marcado como [[staff.wpsYes]], adicione o print ou o PDF da transferência bancária no holerite, até aparecer [[payroll.wps.proven]].',
+      'Só nos Emirados Árabes: para quem está marcado como [[staff.wpsYes]], abra o holerite e toque em [[payroll.wpsMark]] quando o banco tiver enviado o salário. Aí aparece [[payroll.wps.proven]].',
     ],
     problems: [
       {
@@ -30,7 +30,7 @@ export const PT_PAY: HelpTexts = {
       },
       {
         q: 'Existe um arquivo WPS para enviar ao banco?',
-        a: 'Não. O Saloqo guarda o comprovante de cada transferência de salário pelo WPS. O WPS só aparece para salões nos Emirados Árabes; nos outros lugares, você paga e baixa cada holerite em PDF.',
+        a: 'Não. Você só marca cada salário pelo WPS quando o banco enviou. Guarde o papel do banco na sua loja. O WPS só aparece para salões nos Emirados Árabes; nos outros lugares, você paga e baixa cada holerite em PDF.',
       },
       {
         q: 'Por que a comissão é diferente em outras telas?',

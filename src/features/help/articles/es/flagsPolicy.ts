@@ -8,7 +8,7 @@ export const ES_FLAGS: HelpTexts = {
     steps: [
       'Abre [[tabs.customers]] y toca al cliente.',
       'En [[customers.selling]] → [[flags.title]], toca [[flags.set.deposit]] o [[flags.set.blocked]].',
-      'Escribe un motivo corto y guarda.',
+      'Elige un motivo y guarda.',
       'Para quitarlo, abre otra vez al cliente y toca [[common.remove]].',
     ],
     problems: [
@@ -22,7 +22,7 @@ export const ES_FLAGS: HelpTexts = {
       },
       {
         q: '¿Quién ve el motivo?',
-        a: 'Solo el dueño y los gerentes. Escribe solo hechos, porque el cliente puede pedir leer lo que guardas.',
+        a: 'Solo el dueño y los gerentes. Lo eliges de una lista corta, así nadie escribe nada feo.',
       },
       {
         q: '¿Qué hace [[flags.deposit]]?',

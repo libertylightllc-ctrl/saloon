@@ -165,30 +165,30 @@ export const FR_IMPORT: HelpTexts = {
     searchWords: ['mauvais fichier', "supprimer l'import", "retirer l'import", 'importé par erreur', 'revenir en arrière import'],
   },
   'customer-details': {
-    title: "E-mail, anniversaire, allergies et étiquettes d'un client",
+    title: "E-mail, anniversaire, produits à éviter et étiquettes d'un client",
     short:
       'Ouvrez le client, touchez [[common.edit]] et remplissez les cases utiles. Toutes sont facultatives.',
     steps: [
       'Ouvrez [[tabs.customers]], touchez le client, puis [[common.edit]].',
       "Saisissez l'[[customers.fields.email]]. Pour l'[[customers.fields.birthday]], le jour et le mois suffisent.",
-      "Écrivez les [[customers.fields.allergies]] avec vos mots. L'alerte allergie s'active toute seule.",
+      'Dans [[customers.fields.avoid]], écrivez seulement le produit, pas la raison. L’avertissement s’affiche sur la page du client.',
       'Sous [[customers.fields.tags]], écrivez des mots courts séparés par des virgules, comme VIP, Mariée.',
       'Touchez [[common.save]]. Les cases apparaissent sur la page du client.',
     ],
     problems: [
       {
         q: 'Qui coiffe le client voit-il ces informations ?',
-        a: "Les allergies et étiquettes, oui, pour ses propres clients. L'e-mail seulement si le propriétaire laisse voir les numéros de téléphone. L'anniversaire, non.",
+        a: "Les produits à éviter et les étiquettes, oui, pour ses propres clients. L'e-mail seulement si le propriétaire laisse voir les numéros de téléphone. L'anniversaire, non.",
       },
       {
-        q: "Pourquoi n'y a-t-il pas de case pour les allergies ?",
-        a: "Les salons au Qatar ne l'ont pas pour l'instant, car les règles sur les données de santé y sont plus strictes. Vous pouvez utiliser l'alerte sous [[customers.fields.risk]].",
+        q: 'J’ai une ancienne note d’allergie. Que faire ?',
+        a: 'Votre équipe la voit encore. Touchez [[customers.oldAllergy.write]], enregistrez le produit, puis touchez [[customers.oldAllergy.remove]]. Les salons au Qatar n’ont pas la case [[customers.fields.avoid]] pour l’instant.',
       },
       {
         q: "Le client reçoit-il un e-mail ou un message d'anniversaire ?",
         a: 'Non. Saloqo garde simplement ces informations pour vous.',
       },
     ],
-    searchWords: ['anniversaire', 'date de naissance', 'allergie', 'étiquette', 'client vip', 'e-mail du client'],
+    searchWords: ['anniversaire', 'date de naissance', 'à éviter', 'allergie', 'étiquette', 'client vip', 'e-mail du client'],
   },
 };

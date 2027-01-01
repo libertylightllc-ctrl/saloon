@@ -17,6 +17,9 @@ insert into reviewed values
     -- Release 7 C-1 (migration 240): the owner and managers set and take off a flag; who keeps the customer book sees it, the
     -- reason only the owner and managers.
     ('set_customer_flag'), ('drop_customer_flag'), ('customer_flags_of'),
+    -- The Safe Way (migration 251): offers and old allergy notes for who keeps the customer book, the WPS tick for who pays, and
+    -- the list of old copies for the owner.
+    ('set_offers'), ('remove_old_allergy'), ('mark_wps_sent'), ('old_papers'),
     -- Release 7 A-1 (migrations 231 to 234): booking rules, add-ons and prices by person for the owner; a request is answered, and
     -- the waitlist run, by the owner, managers and the front desk; the public_ ones need the booking page to be on (and the
     -- waitlist switched on), or the entry's own secret link.

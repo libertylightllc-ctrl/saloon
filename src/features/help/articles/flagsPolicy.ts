@@ -16,7 +16,7 @@ export const FLAGS_ARTICLES: HelpArticle[] = [
         steps: [
           'Open [[tabs.customers]] and tap the customer.',
           'Under [[customers.selling]] → [[flags.title]], tap [[flags.set.deposit]] or [[flags.set.blocked]].',
-          'Write a short reason and save.',
+          'Choose a reason and save.',
           'To take it off, open the customer again and tap [[common.remove]].',
         ],
         problems: [
@@ -30,7 +30,7 @@ export const FLAGS_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Who sees the reason?',
-            a: 'Only the owner and managers. Write facts only, because the customer may ask to read what you keep about them.',
+            a: 'Only the owner and managers. You choose it from a short list, so nobody writes anything unkind.',
           },
           {
             q: 'What does [[flags.deposit]] do?',

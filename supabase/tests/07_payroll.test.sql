@@ -174,11 +174,8 @@ select is((select status from payroll_runs where id = current_setting('t.run')::
 select throws_ok(format($$ select pay_payroll_line('%s', 'cash') $$, (pg_temp.line(current_setting('t.imran'))).id), '22023',
   'invalid_status', 'nobody is paid twice');
 
--- ── WPS proof ────────────────────────────────────────────────────────────────────────────
-insert into storage.objects (bucket_id, name, owner, metadata)
-values ('documents', current_setting('t.b') || '/wps/rafiq.pdf', auth.uid(), '{"mimetype":"application/pdf","size":2000}');
-select lives_ok(format($$ select attach_wps_evidence('%s', '%s/wps/rafiq.pdf') $$, (pg_temp.line(current_setting('t.rafiq'))).id,
-  current_setting('t.b')), 'the bank transfer proof is attached');
+-- ── WPS transfer sent ────────────────────────────────────────────────────────────────────────────
+select lives_ok(format($$ select mark_wps_sent('%s', true) $$, (pg_temp.line(current_setting('t.rafiq'))).id), 'the owner ticks that the bank sent it');
 select is((pg_temp.line(current_setting('t.rafiq'))).wps_status, 'proven', 'Rafiq''s WPS is proven');
 select is((dashboard_today(current_setting('t.br')::uuid) -> 'payroll' ->> 'wps_missing')::int, 0, 'and Home stops asking');
 select ok(pg_temp.balanced(), 'every journal entry balances');

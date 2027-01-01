@@ -183,12 +183,12 @@ select throws_ok($$ select pg_temp.doc('t.br2') $$, '42501', null, 'but not anot
 select is((select count(*)::int from compliance_status(current_setting('t.b')::uuid)
            where branch_id = current_setting('t.br2')::uuid), 0, 'and sees only their branches'' records');
 select is((select count(*)::int from compliance_documents), 1, 'their branch''s documents');
-select lives_ok($$ select pg_temp.upload('compliance') $$, 'and uploads a scan');
+select throws_ok($$ select pg_temp.upload('compliance') $$, '42501', null, 'and uploads no copy: only dates are kept');
 select pg_temp.as_user('b4');
 select throws_ok($$ select pg_temp.doc('t.br') $$, '42501', null, 'the accountant views but does not change records');
 select ok((select count(*) from compliance_status(current_setting('t.b')::uuid)
            where branch_id = current_setting('t.br2')::uuid) > 0, 'and sees every branch''s');
-select lives_ok($$ select pg_temp.upload('wps') $$, 'the accountant uploads salary transfer proof');
+select throws_ok($$ select pg_temp.upload('wps') $$, '42501', null, 'and uploads no salary paper');
 select pg_temp.as_user('b2');
 select throws_ok(format($$ select * from compliance_status('%s') $$, current_setting('t.b')), '42501', null,
   'the front desk has no compliance records');
@@ -202,9 +202,8 @@ select pg_temp.as_user('b4');
 select throws_ok(format($$ select sign_hygiene_log('{"branch_id":"%s","checklist":{}}') $$, current_setting('t.br')), '42501',
   null, 'the accountant does not sign the hygiene log');
 select pg_temp.as_user('b3');
-select set_config('t.photo', pg_temp.upload('hygiene'), false);
-select lives_ok(format($$ select sign_hygiene_log('{"branch_id":"%s","checklist":{"tools_sterilised":true},"evidence_path":"%s"}') $$,
-  current_setting('t.br'), current_setting('t.photo')), 'a stylist signs it, with a photo');
+select lives_ok(format($$ select sign_hygiene_log('{"branch_id":"%s","checklist":{"tools_sterilised":true}}') $$,
+  current_setting('t.br')), 'a stylist signs it');
 select is((select count(*)::int from hygiene_logs), 1, 'and sees it');
 select pg_temp.as_user('b1');
 select is((select count(*)::int from hygiene_logs), 1, 'so does the manager');
