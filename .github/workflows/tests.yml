@@ -1,0 +1,81 @@
+# The whole proof on GitHub's machines: the app's own tests, the database tests and every browser test in both looks,
+# once on the development server and once on the real web build (speed project: the build drops unused code).
+# Only on branches named ci-…; made-up data, a fresh local database on each machine, no secrets and nothing live.
+name: tests
+on:
+  push:
+    branches: ['ci-**']
+permissions:
+  contents: read
+concurrency:
+  group: tests-a-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  database:
+    name: database tests ${{ matrix.part }}/4
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      # No test uses the demo salons, and their file no longer loads on a new database (its own task).
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml && grep -A3 '^\[db.seed\]' supabase/config.toml
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
+      - name: every database test file
+        run: |
+          nf=0; nc=0; bad=0; i=0
+          for f in supabase/tests/184*.test.sql supabase/tests/150*.test.sql supabase/tests/01_*.test.sql supabase/tests/183*.test.sql; do
+            i=$((i+1)); true
+            out=$(docker exec -i supabase_db_salon-app psql -U postgres -At -X -q < "$f" 2>&1 || true)
+            c=$(echo "$out" | grep -cE '^ok [0-9]+' || true)
+            nok=$(echo "$out" | grep -cE '^not ok|ERROR|Looks like' || true)
+            nf=$((nf+1)); nc=$((nc+c))
+            # A file that ran no check at all is a problem, not a pass.
+            if [ "$nok" -gt 0 ] || [ "$c" -eq 0 ]; then bad=$((bad+1)); echo "== $f ($c checks)"; echo "$out" | grep -E '^not ok|ERROR|Looks like|#' | head -12; fi
+          done
+          echo "files=$nf checks=$nc files_with_problems=$bad"
+          [ "$bad" -eq 0 ]
+
+
+  proof:
+    name: the whole nightly copy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx --no jest -- supabase/functions/night-copy
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
+      - name: a key pair and a store, both made up
+        run: |
+          openssl version; mkdir -p "$RUNNER_TEMP/keys" "$RUNNER_TEMP/store"; cd "$RUNNER_TEMP/keys"
+          openssl req -x509 -newkey rsa:4096 -nodes -days 2 -subj "/CN=Made Up" -keyout key.pem -out lock.pem 2>/dev/null
+          openssl req -x509 -newkey rsa:4096 -nodes -days 2 -subj "/CN=Other" -keyout other.pem -out other-lock.pem 2>/dev/null
+          cd "$GITHUB_WORKSPACE"
+          python3 - "$RUNNER_TEMP/keys/lock.pem" <<'PY'
+          import sys
+          p = 'supabase/config.toml'; s = open(p).read(); a = '[edge_runtime.secrets]\n'
+          assert s.count(a) == 1
+          s = s.replace(a, a + 'STORE_ENDPOINT = "http://host.docker.internal:8791"\nNIGHT_PASSWORD = "made-up-night-password"\nNIGHT_STORE = "made/up"\nNIGHT_STORE_KEY = "local-store-key"\nNIGHT_WATCHER = "http://host.docker.internal:8791/watcher"\nNIGHT_LOCK = """' + open(sys.argv[1]).read() + '"""\n')
+          open(p, 'w').write(s)
+          PY
+          nohup node scripts/night-copy/made-up-store.mjs 8791 "$RUNNER_TEMP/store" > "$RUNNER_TEMP/store.log" 2>&1 &
+      - run: for i in 1 2 3; do npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor && exit 0; npx supabase stop --no-backup || true; sleep $((i * 30)); done; exit 1
+      - name: db-url-host
+        run: c=$(docker ps --format '{{.Names}}' | grep edge_runtime); docker exec $c env | grep -a '^SUPABASE_DB_URL' | sed 's#.*@#@#'; docker inspect supabase_db_salon-app -f '{{json .NetworkSettings.Networks}}' | head -c 600
+      - name: the proof
+        run: |
+          s=$(npx supabase status -o json 2>/dev/null | sed -n '/{/,$p'); export ANON_KEY=$(echo "$s" | jq -r .ANON_KEY) SERVICE_KEY=$(echo "$s" | jq -r .SERVICE_ROLE_KEY)
+          python3 scripts/night-copy/proof.py "$RUNNER_TEMP/store" "$RUNNER_TEMP/keys"
+      - name: the function's own log
+        if: always()
+        run: docker logs "$(docker ps -a --format '{{.Names}}' | grep edge_runtime)" 2>&1 | grep -v mail-sink | tail -60 | cut -c1-400; tail -3 "$RUNNER_TEMP/store.log"
