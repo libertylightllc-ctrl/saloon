@@ -46,7 +46,7 @@ select is((select row(rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolb
 -- Everything this sign-in can do in the whole database, also what Supabase opens to everybody.
 select is(array(select n.nspname::text from pg_namespace n where has_schema_privilege('saloqo_night', n.oid, 'usage') and n.nspname !~ '^pg_(toast|temp)' order by 1),
   array['extensions', 'information_schema', 'net', 'night', 'pg_catalog', 'public'], 'the places it can open (extensions only in this test)');
-select is(array(select n.nspname::text from pg_namespace n where has_schema_privilege('saloqo_night', n.oid, 'create')), array[]::text[], 'it can make nothing that stays');
+select is(array(select n.nspname::text from pg_namespace n where has_schema_privilege('saloqo_night', n.oid, 'create') and n.nspname !~ '^pg_temp'), array[]::text[], 'it can make nothing that stays');
 select is(array(select c.relname::text from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p', 'v', 'm', 'S')
                 and (case when c.relkind = 'S' then has_sequence_privilege('saloqo_night', c.oid, 'usage, select, update')
                           else has_table_privilege('saloqo_night', c.oid, 'select, insert, update, delete, truncate') or has_any_column_privilege('saloqo_night', c.oid, 'select, insert, update') end)),
