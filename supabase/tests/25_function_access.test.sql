@@ -8,6 +8,8 @@ select plan(3);
 
 create temp table reviewed (name text primary key) on commit drop;
 insert into reviewed values
+    -- The nightly locked copy (migration 257): the Console's card; each refuses anybody who is not a platform owner.
+    ('admin_night_copies'), ('admin_night_pause'), ('admin_night_key'), ('admin_night_now'),
     -- New salon alert (migration 244): the Console's list and its phones; each checks that the caller is a platform owner.
     ('console_door'), ('console_check_code'), ('console_allow'), ('console_new_codes'), ('console_use_backup_code'), -- the Console's own login
     ('admin_console_alerts'), ('admin_console_news'), ('admin_console_seen'), ('admin_console_phone_on'), ('admin_console_phone_off'),
