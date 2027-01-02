@@ -6706,18 +6706,14 @@
       "again": "Pour continuer après ce jour, choisissez une formule dans {{path}}. Si vous choisissez aujourd’hui, vous gardez tous vos jours gratuits.",
       "keep": "Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé."
     },
-    "daysLeft": {
-      "one": "Il reste 1 jour",
-      "two": "Il reste 2 jours",
-      "three": "Il reste 3 jours"
-    },
+    "choose": "Choisir une formule\u00a0: {{link}}/plan",
     "inDays": {
       "one": "dans 1 jour",
       "two": "dans 2 jours",
       "three": "dans 3 jours"
     },
     "freeEnding3": {
-      "subject": "{{left}}\u00a0: votre période gratuite se termine le {{until}}",
+      "subject": "Votre période gratuite se termine le {{until}}",
       "body": "La période gratuite de {{salon}} sur {{app}} se termine le {{until}}, {{inDays}}.",
       "again": "Après ce jour, vous pourrez toujours tout consulter, mais les nouveaux rendez-vous, ventes et autres saisies ne pourront pas être enregistrés tant qu’une formule n’est pas active. Choisissez-en une dans {{path}}.",
       "keep": "Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé."
@@ -6729,7 +6725,7 @@
       "keep": "Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé."
     },
     "planEnding3": {
-      "subject": "{{left}}\u00a0: votre formule se termine le {{until}}",
+      "subject": "Votre formule se termine le {{until}}",
       "body": "La formule de {{salon}} sur {{app}} se termine le {{until}}, {{inDays}}. Elle ne se renouvelle pas automatiquement.",
       "again": "Après ce jour, vous pourrez toujours tout consulter, mais les nouveaux rendez-vous, ventes et autres saisies ne pourront pas être enregistrés tant qu’une formule n’est pas active. Choisissez-en une dans {{path}}. Si vous payez en avance, vous ne perdez rien.",
       "keep": "Tout ce que vous avez enregistré est conservé."

@@ -6706,18 +6706,14 @@
       "again": "Para continuar depois desse dia, escolha um plano em {{path}}. Se escolher hoje, você mantém todos os dias grátis.",
       "keep": "Nada é cobrado automaticamente. Tudo o que você salvou continua guardado."
     },
-    "daysLeft": {
-      "one": "Falta 1 dia",
-      "two": "Faltam 2 dias",
-      "three": "Faltam 3 dias"
-    },
+    "choose": "Escolher um plano: {{link}}/plan",
     "inDays": {
       "one": "daqui a 1 dia",
       "two": "daqui a 2 dias",
       "three": "daqui a 3 dias"
     },
     "freeEnding3": {
-      "subject": "{{left}}: seu período grátis termina em {{until}}",
+      "subject": "Seu período grátis termina em {{until}}",
       "body": "O período grátis de {{salon}} no {{app}} termina em {{until}}, {{inDays}}.",
       "again": "Depois desse dia, você ainda poderá ver tudo, mas novos agendamentos, vendas e outros registros não poderão ser salvos até que um plano esteja ativo. Escolha um em {{path}}.",
       "keep": "Nada é cobrado automaticamente. Tudo o que você salvou continua guardado."
@@ -6729,7 +6725,7 @@
       "keep": "Nada é cobrado automaticamente. Tudo o que você salvou continua guardado."
     },
     "planEnding3": {
-      "subject": "{{left}}: seu plano termina em {{until}}",
+      "subject": "Seu plano termina em {{until}}",
       "body": "O plano de {{salon}} no {{app}} termina em {{until}}, {{inDays}}. Ele não se renova automaticamente.",
       "again": "Depois desse dia, você ainda poderá ver tudo, mas novos agendamentos, vendas e outros registros não poderão ser salvos até que um plano esteja ativo. Escolha um em {{path}}. Se pagar antes, você não perde nada.",
       "keep": "Tudo o que você salvou continua guardado."
