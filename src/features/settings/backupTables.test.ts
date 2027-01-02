@@ -17,7 +17,8 @@ const migrations = readdirSync(folder)
 function tables(): string[] {
   const all = new Set<string>();
   for (const sql of migrations) {
-    for (const m of sql.matchAll(/^create table (?:if not exists )?(?:public\.)?(\w+)/gim)) all.add(m[1]!);
+    // The closed place "night" (migration 257) holds no salon's record, only the numbers of the nightly copies.
+    for (const m of sql.matchAll(/^create table (?:if not exists )?(?:public\.)?(\w+)\b(?!\.)/gim)) all.add(m[1]!);
     for (const m of sql.matchAll(/^drop table (?:if exists )?(?:public\.)?(\w+)/gim)) all.delete(m[1]!);
   }
   return [...all].sort();
