@@ -60,6 +60,8 @@ export function Button({
   // In the header bar the main button is white with the look's colour ("+ New"), so it stands out on every colour.
   const onBand = useOnBand();
   const inactive = disabled || loading;
+  // While it works it keeps its own colour, so the turning sign is easy to see (on grey, the white one was not).
+  const grey = inactive && !loading;
   const look: Exclude<ButtonVariant, 'row'> =
     variant === 'row'
       ? theme.variants.listAction === 'tinted'
@@ -95,7 +97,7 @@ export function Button({
         ? theme.radius.sm
         : theme.radius.button;
   const textVariant: TypeVariant = size === 'lg' ? 'h4' : size === 'md' ? 'bodyStrong' : 'small';
-  const fg = inactive ? colors.textDisabled : palette.fg;
+  const fg = grey ? colors.textDisabled : palette.fg;
 
   return (
     <Pressable
@@ -118,7 +120,7 @@ export function Button({
           ...(wrap ? { paddingVertical: spacing.xs } : null),
           borderRadius: radius,
           paddingHorizontal: wrap ? 0 : size === 'sm' ? spacing.md : spacing.xl,
-          backgroundColor: inactive
+          backgroundColor: grey
             ? look === 'ghost' || look === 'outline'
               ? 'transparent'
               : colors.inputFill
@@ -129,7 +131,7 @@ export function Button({
         size === 'lg' && styles.full,
         look === 'outline' && {
           borderWidth: 1,
-          borderColor: inactive ? colors.neutral.n50 : colors.text,
+          borderColor: grey ? colors.neutral.n50 : colors.text,
         },
         pressed && styles.pressed,
       ]}

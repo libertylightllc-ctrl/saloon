@@ -30,6 +30,8 @@ async function usualDeposit(s: Salon7) {
   const now = ok(await admin.from('branches').select('settings').eq('id', s.owner.branchId).single());
   ok(await admin.from('branches').update({ settings: { ...(now!.settings as object), default_deposit_minor: 2000 } }).eq('id', s.owner.branchId).select('id').single());
 }
+/** The end of the form, where the advance payment stands (or not). */
+const toEnd = (page: Page) => page.getByRole('textbox').filter({ visible: true }).last().evaluate((el) => el.scrollIntoView({ block: 'end' }));
 const visits = async (s: Salon7) => ok(await admin.from('appointments').select('id, status, deposit_minor').eq('branch_id', s.owner.branchId))!;
 
 test.describe('on a phone', () => {
@@ -45,6 +47,7 @@ test.describe('on a phone', () => {
     await id(page, `date-${dubaiDate(1)}`).click();
     await id(page, 'slot-12:00').click();
     await expect(id(page, 'deposit')).toHaveCount(0);
+    await toEnd(page);
     await shot(page, `stylist-${mode}`);
 
     await page.route('**/rest/v1/rpc/create_appointment*', (r) =>
@@ -75,6 +78,7 @@ test.describe('on a phone', () => {
     await id(page, `date-${dubaiDate(1)}`).click();
     await id(page, 'slot-12:00').click();
     await expect(id(page, 'deposit')).toHaveValue('20.00');
+    await toEnd(page);
     await shot(page, `desk-${mode}`);
     await id(page, 'appointment-submit').click();
     await id(page, 'booking-saved-done').click();
