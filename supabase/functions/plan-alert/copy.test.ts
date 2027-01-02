@@ -2,7 +2,7 @@ import { copyMessage, type CopyWarning } from './copy';
 
 const w = (kind: CopyWarning['kind'], data: Partial<CopyWarning['data']> = {}): CopyWarning => ({
   kind,
-  data: { last_good: '2027-01-05T01:16:00Z', since: '2027-01-04T10:00:00Z', why: null, key_ends_on: null, mb: 77, ...data },
+  data: { last_good: '2027-01-05T01:16:00Z', since: '2027-01-04T10:00:00Z', why: null, key_ends_on: null, mb: 77, top_mb: 90, stop_mb: 400, traffic_mb: 350, ...data },
   admin_emails: ['a@test.local'],
 });
 
@@ -19,5 +19,13 @@ it('none at all yet', () => {
 
 it('the key and the space', () => {
   expect(copyMessage(w('key', { key_ends_on: '2028-01-04' })).subject).toBe('The key for the nightly copies ends on 4 Jan 2028');
-  expect(copyMessage(w('space', { mb: 214 })).text).toContain('holds 214 MB');
+  const space = copyMessage(w('space', { mb: 140, top_mb: 214 }));
+  expect(space.subject).toBe('The database reached 214 MB');
+  expect(space.text).toContain('holds 140 MB. Its highest size, for a moment during the nightly copy, was 214 MB.');
+  expect(space.text).toContain('could pass 400 MB does not start');
+});
+
+it('the traffic, and an old copy', () => {
+  expect(copyMessage(w('traffic', { traffic_mb: 2600 })).text).toContain('about 2600 MB of traffic');
+  expect(copyMessage(w('old')).text).toContain('older than 30 days');
 });

@@ -1,6 +1,7 @@
 // A made-up private store for the proof on a test machine: answers like the parts of GitHub that the nightly copy uses,
 // and like the watcher outside. Saved files lie in the folder given. POST /_mode changes how it behaves.
 //   node made-up-store.mjs <port> <folder>
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -58,7 +59,7 @@ createServer((req, res) => {
       if (req.method === 'GET') {
         const page = Number(url.searchParams.get('page'));
         const files = mode.lose ? c.files.slice(1) : c.files;
-        return say(200, files.slice((page - 1) * 100, page * 100).map((f) => ({ id: f.id, name: f.name, size: f.data.length })));
+        return say(200, files.slice((page - 1) * 100, page * 100).map((f) => ({ id: f.id, name: f.name, size: f.data.length, digest: `sha256:${createHash('sha256').update(mode.swap ? 'other' : f.data).digest('hex')}` })));
       }
       if (mode.spoil) body[body.length - 5] ^= 1;
       const f = { id: next++, name: url.searchParams.get('name'), data: body };

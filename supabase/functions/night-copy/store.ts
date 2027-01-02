@@ -7,7 +7,8 @@ export interface Store {
   open(tag: string): Promise<number>;
   save(copy: number, name: string, file: Uint8Array<ArrayBuffer>): Promise<{ asset: number; size: number }>;
   read(asset: number): Promise<Uint8Array<ArrayBuffer>>;
-  list(copy: number): Promise<{ asset: number; size: number }[]>;
+  /** With the SHA-256 fingerprint the store made of each file. */
+  list(copy: number): Promise<{ asset: number; size: number; print: string | null }[]>;
   /** Deletes a copy and looks: missing in the list and at the old addresses. */
   remove(copy: number, tag: string): Promise<void>;
 }
@@ -30,7 +31,7 @@ export function githubStore(name: string, key: string, get: Get = fetch, api = '
   };
   /** The attached files, all pages. */
   const files = async (copy: number) => {
-    const out: { id: number; name: string; size: number }[] = [];
+    const out: { id: number; name: string; size: number; digest?: string | null }[] = [];
     for (let page = 1; ; page++) {
       const some = (await (await ok('list', await call(`${api}${repo}/releases/${copy}/assets?per_page=100&page=${page}`))).json()) as typeof out;
       out.push(...some);
@@ -71,7 +72,7 @@ export function githubStore(name: string, key: string, get: Get = fetch, api = '
       return new Uint8Array(await r.arrayBuffer());
     },
     async list(copy) {
-      return (await files(copy)).map((f) => ({ asset: f.id, size: f.size }));
+      return (await files(copy)).map((f) => ({ asset: f.id, size: f.size, print: f.digest?.startsWith('sha256:') ? f.digest.slice(7) : null }));
     },
     async remove(copy, tag) {
       const there = (await missing(`/releases/${copy}`)) ? [] : await files(copy);

@@ -56,7 +56,7 @@ function madeUpStore() {
       if (!copy) return answer(404, {});
       if (method === 'GET') {
         const page = Number(url.searchParams.get('page'));
-        return answer(200, copy.files.slice((page - 1) * 100, page * 100).map((f) => ({ id: f.id, name: f.name, size: f.data.length })));
+        return answer(200, copy.files.slice((page - 1) * 100, page * 100).map((f) => ({ id: f.id, name: f.name, size: f.data.length, digest: `sha256:${createHash('sha256').update(f.data).digest('hex')}` })));
       }
       const data = Buffer.from(init.body as Uint8Array);
       if (s.spoil) data[10]! ^= 1;
@@ -164,14 +164,19 @@ describe('the nightly copy, step by step', () => {
   it('notices a missing part, a part of another size and one too many', async () => {
     const { s, tools } = setUp();
     const { store } = (await step({ do: 'open', tag: 'x' }, tools)) as { store: number };
-    const files: [number, number][] = [];
+    const files: [number, number, string][] = [];
     for (let n = 1; n <= 130; n++) {
-      const did = (await step(rows(store, n), tools)) as { asset: number; size: number };
-      files.push([did.asset, did.size]);
+      const did = (await step(rows(store, n), tools)) as { asset: number; size: number; locked: string };
+      files.push([did.asset, did.size, did.locked]);
     }
     expect(await step({ do: 'check', store, files }, tools)).toEqual({ do: 'check' });
     await expect(step({ do: 'check', store, files: files.slice(1) }, tools)).rejects.toThrow('a part is missing');
-    await expect(step({ do: 'check', store, files: files.map(([a, b], i) => [a, i ? b : b + 1]) }, tools)).rejects.toThrow('a part is missing');
+    await expect(step({ do: 'check', store, files: files.map(([a, b, c], i) => [a, i ? b : b + 1, c]) }, tools)).rejects.toThrow('a part is missing');
+    // The same size, another content: the store's own fingerprint tells.
+    const last = s.copies.get(store)!.files.at(-1)!;
+    const was = last.data;
+    last.data = Buffer.from(was.map((b, i) => (i === was.length - 5 ? b ^ 1 : b)));
+    await expect(step({ do: 'check', store, files }, tools)).rejects.toThrow('a saved part is not the same');
     s.copies.get(store)!.files.pop();
     await expect(step({ do: 'check', store, files }, tools)).rejects.toThrow('a part is missing');
   }, 60_000);

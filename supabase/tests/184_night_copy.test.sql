@@ -43,6 +43,19 @@ select is(array(select r || ' ' || p.proname from unnest(array['anon', 'authenti
 select ok(not coalesce(current_setting('pgrst.db_schemas', true), '') like '%night%', 'not part of the public address');
 select is((select row(rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls, rolcanlogin, rolconnlimit)::text from pg_roles where rolname = 'saloqo_night'),
   '(f,f,f,f,f,f,2)', 'the job''s sign-in has no power, and no password yet');
+-- Everything this sign-in can do in the whole database, also what is open to everybody.
+select is(array(select n.nspname || '.' || p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                where n.nspname not in ('pg_catalog', 'information_schema', 'net') and has_schema_privilege('saloqo_night', n.oid, 'usage')
+                  and n.nspname <> 'extensions' and has_function_privilege('saloqo_night', p.oid, 'execute') order by 1),
+  array['night.done', 'night.failed', 'night.next'], 'of all functions of the app only next, done and failed');
+select is(array(select n.nspname::text from pg_namespace n where has_schema_privilege('saloqo_night', n.oid, 'usage') and n.nspname !~ '^pg_(toast|temp)' order by 1),
+  array['extensions', 'information_schema', 'net', 'night', 'pg_catalog'], 'it can open no other place (extensions only in this test; net belongs to Supabase)');
+select is(array(select n.nspname::text from pg_namespace n where has_schema_privilege('saloqo_night', n.oid, 'create')), array[]::text[], 'it can make nothing anywhere');
+select ok(not has_database_privilege('saloqo_night', current_database(), 'temporary'), 'temporary tables neither');
+select is(array(select p.proname::text from pg_proc p where p.prosecdef and (p.pronamespace = 'night'::regnamespace or p.proname in ('claim_copy_warnings', 'unclaim_copy_warning', 'copy_warning_due') or p.proname like 'admin_night%')
+                and not exists (select 1 from unnest(p.proconfig) x where x ~ '^search_path=.*, pg_temp$')), array[]::text[], 'every function with its owner''s rights looks at temporary tables last');
+select is(array(select r.rolname::text from pg_roles r where r.rolname !~ '^pg_' and r.rolname <> 'saloqo_night'
+                and not (has_schema_privilege(r.oid, 'public', 'usage') and has_database_privilege(r.oid, current_database(), 'temporary'))), array[]::text[], 'every other login keeps what it had');
 select is(array(select m.roleid::regrole::text from pg_auth_members m where m.member = 'saloqo_night'::regrole), array[]::text[], 'it is in no group');
 select is(array(select c.oid::regclass::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
                 where c.relkind in ('r', 'p', 'v', 'm') and n.nspname !~ '^pg_' and n.nspname not in ('information_schema', 'cron', 'net', 'extensions')
@@ -63,6 +76,7 @@ select throws_ok('select * from claim_copy_warnings()', '42501', null, 'and the 
 select pg_temp.as_role('service_role');
 select throws_ok('select count(*) from night.parts', '42501', null, 'the service key tries to read the parts: refused');
 select pg_temp.as_role('saloqo_night');
+select throws_ok('create temp table copies (id uuid)', '42501', null, 'the job''s sign-in tries to make a temporary table: refused');
 select throws_ok('select count(*) from night.parts', '42501', null, 'the job''s own sign-in too');
 select throws_ok('select count(*) from public.customers', '42501', null, 'and the customers');
 select pg_temp.as_role('postgres');
@@ -70,7 +84,7 @@ select pg_temp.as_role('postgres');
 -- ── When it starts ──────────────────────────────────────────────────────────────────────────────────────────────────
 select is(night.begin(), 'off', 'nothing before the owner makes the password');
 select matches(night.new_password(), '^[0-9a-f]{48}$', 'the password is made in the database');
-select ok((select rolcanlogin from pg_roles where rolname = 'saloqo_night'), 'now the job can sign in');
+select ok(not (select rolcanlogin from pg_roles where rolname = 'saloqo_night'), 'the sign-in stays closed until a copy is at work');
 select set_config('t.now', '2027-03-10 07:20', false);
 select is(night.begin(), 'quiet', 'not from 7:20 AM');
 select set_config('t.now', '2027-03-10 07:59', false);
@@ -88,7 +102,9 @@ select is((select count(*) from night.copies), 0::bigint, 'nothing was made so f
 -- ── A good night ────────────────────────────────────────────────────────────────────────────────────────────────────
 insert into storage.objects (bucket_id, name, metadata) values ('logos', 'n184/a.png', '{"size": 3, "mimetype": "image/png"}');
 select is(night.begin(), 'started', '5:15 AM: it starts');
+select ok((select rolcanlogin from pg_roles where rolname = 'saloqo_night'), 'now the job can sign in');
 select is(night.begin(), 'working', 'never two at the same time');
+select ok((select peak_bytes > before_bytes and data_bytes > 0 and traffic = 0 from night.copies), 'the highest size is saved: with the tables and the parts both there');
 create temp table c as select * from night.copies;
 grant select on c to saloqo_night;
 select is((select count(*) from night.raw), 0::bigint, 'the first table is empty again');
@@ -110,6 +126,25 @@ select is(night.next((select id from c), (select pass from c)) ->> 'do', 'open',
 select night.done((select id from c), gen_random_uuid(), '{"do":"open","store":999}');
 select night.done((select id from c), (select pass from c), '{"do":"open","store":71}');
 -- The function's work, part after part.
+-- The attack: temporary tables with the same names, found first if the functions looked there first. (The right to make
+-- them is given here for a moment: this tests the second wall.)
+select pg_temp.as_role('postgres');
+do $$ begin execute format('grant temporary on database %I to saloqo_night', current_database()); end $$;
+select pg_temp.as_role('saloqo_night');
+create temp table copies (like c);
+insert into copies select * from c;
+update copies set pass = '00000000-0000-4000-8000-00000000dead', step = 'ping', state = 'good';
+create temp table parts (n int, kind text, body text, print text, rows int, asset bigint, size bigint, locked text);
+create temp table settings (id boolean, stop_mb int);
+select is(night.next((select id from c), '00000000-0000-4000-8000-00000000dead'), null, 'the attack: the false table "copies" is not looked at');
+select night.done((select id from c), '00000000-0000-4000-8000-00000000dead', '{"do":"ping","told":true}');
+select night.failed((select id from c), '00000000-0000-4000-8000-00000000dead', 'attack');
+select is((select row(step, tries, outside)::text from copies), '(ping,0,)', 'and not changed');
+select is(night.next((select id from c), (select pass from c)) ->> 'do', 'rows', 'the real one goes on, with the real parts');
+drop table copies, parts, settings;
+select pg_temp.as_role('postgres');
+do $$ begin execute format('revoke temporary on database %I from saloqo_night', current_database()); end $$;
+select is((select row(state, step, tries)::text from night.copies), '(working,parts,0)', 'the real copy did not notice anything');
 create function pg_temp.work(p_id uuid, p_pass uuid) returns text[] language plpgsql as $$
 declare
   a jsonb;
@@ -128,9 +163,12 @@ begin
   end loop;
   return array(select distinct x from unnest(v_did) x order by 1);
 end $$;
+select pg_temp.as_role('saloqo_night');
 select is(pg_temp.work((select id from c), (select pass from c)), array['check', 'pictures', 'ping', 'rows', 'seal'], 'every part, the list of all, the check, the watcher');
 select pg_temp.as_role('postgres');
 select is((select row(state, step, store_id, outside)::text from night.copies), '(good,end,71,told)', 'only then it is good');
+select ok(not (select rolcanlogin from pg_roles where rolname = 'saloqo_night'), 'and the sign-in is closed again');
+select ok((select traffic > 2 * bytes and bytes > 0 from night.copies), 'its traffic is counted');
 select is((select count(*) from night.parts) + (select count(*) from night.counts) + (select count(*) from night.sequences), 0::bigint, 'the parts are gone from the database');
 select is((select sum(pg_relation_size(x::regclass)) from unnest(array['night.raw', 'night.parts', 'night.counts', 'night.sequences']) x), 0::numeric, 'and their space is free again');
 select ok((select ok and detail ~ '^[\d.]+ MB, \d+ rows, \d+ files$' from health_log where kind = 'backup' order by created_at desc limit 1), 'System Health knows it');
@@ -163,7 +201,6 @@ select is(admin_night_copies() ->> 'oldest', '2027-04-07', 'and names the oldest
 select pg_temp.as_role('postgres');
 
 -- ── Bad nights ──────────────────────────────────────────────────────────────────────────────────────────────────────
--- After 29 days without a good new one, the old ones stay.
 select set_config('t.now', '2027-05-20 05:15', false);
 select is(night.begin(), 'started', 'a night where the store does not answer');
 update c set id = x.id, pass = x.pass from night.copies x where x.state = 'working';
@@ -200,9 +237,48 @@ select ok('remove' = any(pg_temp.night('2027-05-22')), 'the next good night clea
 select is((select count(*) from night.copies where state = 'failed' and store_id is not null and deleted_at is null), 0::bigint, 'nothing of a failed try is left in the store');
 select is((select count(*) from night.copies where state = 'good' and deleted_at is null), 1::bigint, 'and the copies older than 29 days are gone now');
 
+-- ── The room ────────────────────────────────────────────────────────────────────────────────────────────────────────
+update night.copies set started_at = now() - interval '4 days';
+update night.settings set stop_mb = ceil(night.size() / 1048576.0) + 1;
+select set_config('t.now', '2027-05-23 05:15', false);
+select is(night.begin(), 'failed', 'a copy that could pass the limit does not start');
+select matches((select why from night.copies order by started_at desc limit 1), '^not enough room: \d+ MB now, a copy needs about \d+ MB more for a moment, the safe limit is \d+ MB$', 'and says why');
+select is((select count(*) from night.parts) + (select count(*) from night.raw), 0::bigint, 'nothing was put aside');
+update night.settings set stop_mb = 400;
+update night.copies set step = 'end' where step <> 'end';
+-- The peak counts for the warning, not only what is there at rest.
+update night.copies set peak_bytes = 201 * 1048576::bigint, started_at = now() - interval '5 hours' where state = 'good' and deleted_at is null;
+select ok(night.size() < 200 * 1048576::bigint and 'space' = any(array(select night.warnings())), 'the database is small at rest, its highest size warns');
+update night.copies set peak_bytes = null where state = 'good';
+select ok(not 'space' = any(array(select night.warnings())), 'without it: no warning');
+-- The time limit is caught, too.
+create or replace function night.data_size() returns bigint language sql volatile as $$ select 1000000::bigint $$;
+create or replace function night.take(p_copy uuid) returns void language plpgsql as $$ begin raise exception using errcode = 'query_canceled'; end $$;
+select is(night.begin(true), 'failed', 'a copy stopped by the time limit is not lost');
+select is((select why from night.copies order by started_at desc limit 1), 'putting the tables aside took too long', 'it says so');
+update night.copies set step = 'end' where step <> 'end';
+-- By hand: only asked for; the timed job makes it.
+select pg_temp.as_user('a0');
+select is(admin_night_now(), 'started', '"Make A Copy Now" answers at once');
+select pg_temp.as_role('postgres');
+select ok(not exists (select 1 from night.copies where step <> 'end') and (select asked_at is not null from night.settings), 'nothing runs in the Console''s own call');
+select night.watch();
+select ok((select count(*) from night.copies where by_hand) = 2 and (select asked_at is null from night.settings), 'the timed job takes it');
+delete from night.copies where state <> 'good';
+
 -- ── Warnings ────────────────────────────────────────────────────────────────────────────────────────────────────────
 update night.copies set done_at = now() - interval '2 hours' where state = 'good' and deleted_at is null;
 select is(array(select night.warnings()), array[]::text[], 'all is well: no email');
+-- 7:30 AM and nothing good today: warned the same morning, also when no try left a trace.
+update night.settings set on_since = '2027-05-20';
+select set_config('t.now', '2027-05-23 07:30', false);
+select is(array(select night.warnings()), array['missed'], 'no good copy by 7:30 AM');
+select set_config('t.now', '2027-05-22 07:30', false);
+select is(array(select night.warnings()), array[]::text[], 'a good one of today: no email');
+update night.settings set on_since = now();
+-- One email for one night: the older check is silent while the nightly copy is on.
+update backup_state set last_copy_at = now() - interval '30 hours', told_at = null;
+select ok(exists (select 1 from backup_state) and not backup_missed(), 'the older check says nothing');
 update night.copies set done_at = now() - interval '27 hours' where state = 'good' and deleted_at is null;
 select is(array(select night.warnings()), array['missed'], '26 hours without a good copy');
 select pg_temp.as_role('service_role');
@@ -217,15 +293,45 @@ select pg_temp.as_role('postgres');
 select is(array(select night.warnings()), array['key'], '14 days before the key ends');
 select claim_copy_warnings() is not null;
 select is(array(select night.warnings()), array[]::text[], 'once');
-select is((select array_agg(action order by action) from (select distinct action from platform_audit where action like 'night_copy:%') x), array['night_copy:key', 'night_copy:pause', 'night_copy:resume'], 'all of it stands in Changes');
+select is((select array_agg(action order by action) from (select distinct action from platform_audit where action like 'night_copy:%') x), array['night_copy:key', 'night_copy:now', 'night_copy:pause', 'night_copy:resume'], 'all of it stands in Changes');
+
+-- ── Nothing older than 30 days ──────────────────────────────────────────────────────────────────────────────────────
+update night.settings set cleaned_at = null, missed_told_at = now();
+update night.copies set day = '2027-05-22', started_at = now() - interval '5 hours' where state = 'good' and deleted_at is null;
+select set_config('t.now', '2027-06-20 23:50', false);
+select night.watch();
+select is((select count(*) from night.copies where step <> 'end'), 0::bigint, 'day 29 without a newer one: it stays');
+select set_config('t.now', '2027-06-21 00:05', false);
+select night.watch();
+update c set id = x.id, pass = x.pass from night.copies x where x.step = 'clean';
+select pg_temp.as_role('saloqo_night');
+select is(pg_temp.work((select id from c), (select pass from c)), array['remove'], 'day 30: the last one goes as well');
+select pg_temp.as_role('postgres');
+select is((select count(*) from night.copies where store_id is not null and deleted_at is null), 0::bigint, 'nothing is left');
 
 -- ── Stop ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-select set_config('t.now', '2027-05-23 05:15', false);
-select night.begin();
+update night.copies set deleted_at = null, day = '2027-06-10' where id = (select id from c);
+select set_config('t.now', '2027-06-21 05:15', false);
+create or replace function night.take(p_copy uuid) returns void language sql as $$ select null::void $$;
+select is(night.begin(), 'started', 'a copy is at work');
 select night.stop();
 select is((select row(rolcanlogin, (select count(*) from night.copies where state = 'working'), (select count(*) from night.parts))::text from pg_roles where rolname = 'saloqo_night'), '(f,0,0)', 'stopped: no sign-in, no try, no parts');
 select is(night.begin(), 'off', 'and no more copies');
+select night.watch();
+select ok((select has_password from night.settings), 'the password stays while something is in the store');
+select is((select count(*) from night.copies where step <> 'end'), 0::bigint, 'day 11: nothing to delete yet');
+select set_config('t.now', '2027-07-12 00:05', false);
+select is(array(select night.warnings()), array['old'], 'a copy older than 30 days that is still there: a warning, also when stopped');
+update night.settings set cleaned_at = null;
+select night.watch();
+update c set id = x.id, pass = x.pass from night.copies x where x.step = 'clean';
+select pg_temp.as_role('saloqo_night');
+select is(pg_temp.work((select id from c), (select pass from c)), array['remove'], 'after the stop it is deleted as promised');
+select pg_temp.as_role('postgres');
+select night.watch();
+select ok((select not has_password from night.settings) and not (select rolcanlogin from pg_roles where rolname = 'saloqo_night'), 'then the password is gone too');
 select is(array(select jobname::text || ' ' || schedule from cron.job where jobname like 'night%' order by 1), array['night-copy 15 1-3 * * *', 'night-copy-watch */5 * * * *'], '5:15, 6:15 and 7:15 AM in Dubai');
+select ok((select bool_and(command like 'set statement_timeout%') from cron.job where jobname like 'night%'), 'each with its own time limit');
 
 select * from finish();
 rollback;

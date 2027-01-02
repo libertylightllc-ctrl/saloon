@@ -73,12 +73,24 @@ sql("alter role saloqo_night password 'made-up-night-password'")
 size = int(sql('select pg_database_size(current_database())'))
 print('database: %.0f MB' % (size / 1048576))
 
-p = subprocess.run(['docker', 'exec', '-e', 'PGPASSWORD=made-up-night-password', 'supabase_db_salon-app', 'psql', '-U', 'saloqo_night', '-h', '127.0.0.1', '-d', 'postgres', '-X', '-At', '-c', 'select night.next(gen_random_uuid(), gen_random_uuid()) is null'], capture_output=True, text=True)
-check('the job can sign in and ask', p.stdout.strip() == 't', p.stderr.strip()[:300])
+
+
+def sign_in(q):
+    p = subprocess.run(['docker', 'exec', '-e', 'PGPASSWORD=made-up-night-password', 'supabase_db_salon-app', 'psql', '-U', 'saloqo_night', '-h', '127.0.0.1', '-d', 'postgres', '-X', '-At', '-c', q], capture_output=True, text=True)
+    return p.stdout.strip() or p.stderr.strip()[:200]
+
+
+check('the sign-in is closed while no copy is at work', 'not permitted to log in' in sign_in('select 1'), sign_in('select 1'))
+sql('alter role saloqo_night login')
+check('a real sign-in: no temporary table', 'permission denied' in sign_in('create temp table copies (id uuid)'), sign_in('create temp table copies (id uuid)'))
+check('a real sign-in: no function of the app', 'permission denied' in sign_in("select public.help_mask('x')"), sign_in("select public.help_mask('x')"))
+sql('alter role saloqo_night nologin')
 
 # ── A good copy ──
 one, secs = copy()
 check('a good copy', one['state'] == 'good', f"{secs} s, {one['tables']} tables, {one['rows']} rows, {one['parts']} parts, {(one['bytes'] or 0) / 1048576:.1f} MB, {one['why'] or ''}")
+check('the highest size was measured', one['peak_bytes'] > one['before_bytes'] + 5000000, f"{one['before_bytes'] >> 20} MB before, {one['peak_bytes'] >> 20} MB at the highest, {one['data_bytes'] >> 20} MB of tables")
+check('its traffic was counted', one['traffic'] > one['bytes'], f"{one['traffic'] / 1048576:.1f} MB")
 check('more than two parts', (one['parts'] or 0) > 2)
 check('the watcher outside was told', one['outside'] == 'told' and http('/_seen')['pings'] == ['good'])
 check('the parts are gone from the database', left() == '0 rows, 0 bytes', left())
@@ -103,11 +115,11 @@ for path in ('rest/v1/parts?select=*', 'rest/v1/copies?select=*'):
 
 # ── Bad nights ──
 for name, mode, why in (('a damaged file', {'spoil': 1}, 'a saved part is not the same'), ('a missing part', {'lose': 1}, 'a part is missing in the store'),
-                        ('the store does not answer', {'down': 1}, 'the store answered 503 (open)'), ('the store is open to the public', {'open': 1}, 'the store is not private')):
+                        ('a file swapped after saving', {'swap': 1}, 'a saved part is not the same'), ('the store does not answer', {'down': 1}, 'the store answered 503 (open)'), ('the store is open to the public', {'open': 1}, 'the store is not private')):
     c, secs = copy(mode)
     check(f'{name}: not good', c['state'] == 'failed' and c['why'] == why and c['outside'] == 'told', f"{secs} s, {c['why']}")
     check('  nothing left in the database', left() == '0 rows, 0 bytes', left())
-check('the watcher heard of each', http('/_seen')['pings'] == ['good'] + ['fail'] * 4, http('/_seen')['pings'])
+check('the watcher heard of each', http('/_seen')['pings'] == ['good'] + ['fail'] * 5, http('/_seen')['pings'])
 
 # ── Day 29, and what failed tries had saved ──
 sql(f"update night.copies set day = day - 29, started_at = started_at - interval '29 days' where id = '{one['id']}'")
@@ -115,6 +127,25 @@ two, secs = copy()
 seen = http('/_seen')['copies']
 check('a new good copy; the 29 days old one and the failed ones are gone', two['state'] == 'good' and [c['tag'] for c in seen] == [two['tag']], seen)
 check('the database did not grow', int(sql('select pg_database_size(current_database())')) - size < 3 * 1048576, sql('select pg_database_size(current_database())'))
+
+# ── A big database, made up ──
+check('the sign-in is closed again', sql("select not rolcanlogin from pg_roles where rolname = 'saloqo_night'") == 't')
+sql("create table public.zz_big (id int, x text); insert into public.zz_big select i, encode(extensions.gen_random_bytes(900 + i * 0), 'base64') from generate_series(1, 60000) i;")
+rest = int(sql('select pg_database_size(current_database())'))
+big, secs = copy()
+check('a big copy is good', big['state'] == 'good', f"{secs} s, {big['parts']} parts, {(big['bytes'] or 0) >> 20} MB, {big['why'] or ''}")
+check('at rest under 200 MB, at the highest over it', rest < 200 << 20 < big['peak_bytes'], f"{rest >> 20} MB at rest, {big['peak_bytes'] >> 20} MB at the highest, {big['traffic'] >> 20} MB traffic")
+check('the warning comes from the highest size', 'space' in sql('select string_agg(w, \',\') from night.warnings() w'), sql('select string_agg(w, \',\') from night.warnings() w'))
+sql("insert into public.zz_big select id + 60000, x from public.zz_big")
+late, secs = copy()
+check('too big: it does not start, and says why', late['state'] == 'failed' and late['why'].startswith('not enough room'), late['why'])
+check('  nothing was put aside', left() == '0 rows, 0 bytes', left())
+sql("update night.copies set peak_bytes = null; update night.settings set stop_mb = 300")
+# Without the look before: the guard in the middle stops it.
+sql("create or replace function night.needs() returns bigint language sql stable security definer set search_path = night, pg_temp as 'select 1::bigint'")
+late, secs = copy()
+check('the second guard stops it in the middle', late['state'] == 'failed' and late['why'].startswith('not enough room: stopped'), late['why'])
+check('  and the space is free again', left() == '0 rows, 0 bytes', left())
 
 # ── Built up again ──
 subprocess.run(['npx', 'supabase', 'db', 'reset', '--no-seed'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

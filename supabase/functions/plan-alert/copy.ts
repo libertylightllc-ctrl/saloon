@@ -1,10 +1,10 @@
 // Warnings about the nightly locked copy (owner, 2 Jan 2027; migration 257, claim_copy_warnings): no good copy, the
-// store's key ends soon, the database is filling up. To every platform owner. English, as the console; no data, no name
+// store's key ends soon, the database is filling up, a lot of traffic, an old copy that could not be deleted. To every platform owner. English, as the console; no data, no name
 // of the store. No imports, so the app's tests can check it too (copy.test.ts).
 
 export interface CopyWarning {
-  kind: 'missed' | 'key' | 'space';
-  data: { last_good: string | null; since: string; why: string | null; key_ends_on: string | null; mb: number };
+  kind: 'missed' | 'key' | 'space' | 'traffic' | 'old';
+  data: { last_good: string | null; since: string; why: string | null; key_ends_on: string | null; mb: number; top_mb: number; stop_mb: number; traffic_mb: number };
   admin_emails: string[] | null;
 }
 
@@ -29,11 +29,29 @@ export function copyMessage(w: CopyWarning): { subject: string; text: string } {
     };
   if (w.kind === 'space')
     return {
-      subject: `The database holds ${d.mb} MB`,
+      subject: `The database reached ${d.top_mb} MB`,
       text: [
-        `Saloqo's database holds ${d.mb} MB, the nightly copy's parts included. The Free plan ends at 500 MB.`,
+        `Saloqo's database holds ${d.mb} MB. Its highest size, for a moment during the nightly copy, was ${d.top_mb} MB. The Free plan ends at 500 MB.`,
         '',
-        'Nothing is broken. It is time to plan the next step. You get this email once a week from 200 MB on.',
+        `Nothing is broken. It is time to plan the next step: a copy that could pass ${d.stop_mb} MB does not start. You get this email once a week from 200 MB on.`,
+      ].join('\n'),
+    };
+  if (w.kind === 'traffic')
+    return {
+      subject: `The nightly copies used ${d.traffic_mb} MB of traffic`,
+      text: [
+        `In the last 30 days the nightly copies used about ${d.traffic_mb} MB of traffic. The Free plan has 5,000 MB a month for everything, the app included.`,
+        '',
+        'Nothing is broken. Look in Supabase under Usage how much the app uses. You get this email once a week from 2,500 MB on.',
+      ].join('\n'),
+    };
+  if (w.kind === 'old')
+    return {
+      subject: 'An old copy could not be deleted',
+      text: [
+        'A nightly copy in the private store is older than 30 days and could not be deleted. The Privacy text promises at most 30 days.',
+        '',
+        "Look first if the store's key still works. Else delete the old copies in the store by hand. You get this email once a day until they are gone.",
       ].join('\n'),
     };
   return {
@@ -42,7 +60,7 @@ export function copyMessage(w: CopyWarning): { subject: string; text: string } {
       d.last_good ? `The last good copy of Saloqo's data is from ${when(d.last_good)} (Dubai time).` : `There is no good copy yet. The nightly copy was switched on ${when(d.since)} (Dubai time).`,
       ...(d.why ? [`What went wrong last: ${d.why}.`] : []),
       '',
-      'The app works as always, and the older copies are still there. Look in the Console: Overview, "Nightly Copy".',
+      'The app works as always. Older copies stay until day 30, then they are deleted even if no new one is good. Look in the Console: Overview, "Nightly Copy".',
       'You get this email once a day until a good copy is there.',
     ].join('\n'),
   };

@@ -6,7 +6,7 @@ import type { Store } from './store.ts';
 export type Ask =
   | { do: 'open'; tag: string }
   | { do: 'rows' | 'pictures' | 'seal'; store: number; n: number; body: string; print?: string }
-  | { do: 'check'; store: number; files: [number, number][] }
+  | { do: 'check'; store: number; files: [asset: number, size: number, print: string][] }
   | { do: 'ping'; good: boolean }
   | { do: 'remove'; id: string; store: number; tag: string };
 
@@ -37,8 +37,10 @@ export async function step(ask: Ask, tools: Tools): Promise<Record<string, unkno
     return { do: 'remove', id: ask.id };
   }
   if (ask.do === 'check') {
-    const there = new Map((await tools.store.list(ask.store)).map((f) => [f.asset, f.size]));
-    if (there.size !== ask.files.length || ask.files.some(([asset, size]) => there.get(asset) !== size)) throw new Error('a part is missing in the store');
+    // Every part was read back when it was saved. Here once more all together, with the fingerprint the store itself gives.
+    const there = new Map((await tools.store.list(ask.store)).map((f) => [f.asset, f]));
+    if (there.size !== ask.files.length || ask.files.some(([asset, size]) => there.get(asset)?.size !== size)) throw new Error('a part is missing in the store');
+    if (ask.files.some(([asset, , print]) => (there.get(asset)!.print ?? print) !== print)) throw new Error('a saved part is not the same');
     return { do: 'check' };
   }
   let plain = new TextEncoder().encode(ask.body);

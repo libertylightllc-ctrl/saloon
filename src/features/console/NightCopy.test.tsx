@@ -19,6 +19,10 @@ const good: NightCopies = {
   used_mb: 77,
   warn_mb: 200,
   limit_mb: 500,
+  stop_mb: 400,
+  peak_mb: 96,
+  traffic_mb: 340,
+  traffic_limit_mb: 5000,
   stored: 28,
   oldest: '2027-01-05',
   last: { at: '2027-02-01T01:16:00Z', tables: 208, rows: 14121, parts: 3, mb: 2.3, outside: 'told' },
@@ -40,8 +44,10 @@ it('shows the last good copy, what is stored, the space and the key', async () =
   await show({});
   expect(screen.getByTestId('console-night-last')).toHaveTextContent('Last good copy: at 2027-02-01 · 14,121 rows · 2.3 MB');
   expect(screen.getByText('Every part was read back and is the same.')).toBeTruthy();
-  expect(screen.getByText('In the store: 28, the oldest from 5 Jan 2027. Each is deleted on day 29.')).toBeTruthy();
+  expect(screen.getByText('In the store: 28, the oldest from 5 Jan 2027. Each is deleted after 29 days, at the latest after 30.')).toBeTruthy();
   expect(screen.getByTestId('console-night-space')).toHaveTextContent('Database: 77 of 500 MB');
+  expect(screen.getByText('Highest during the last copy: 96 MB. You get an email from 200 MB on. A copy that could pass 400 MB does not start.')).toBeTruthy();
+  expect(screen.getByText('Traffic of the copies in 30 days: about 340 of 5,000 MB')).toBeTruthy();
   expect(screen.getByTestId('console-night-key')).toHaveTextContent("Last day of the store's key: 4 Jan 2099");
   expect(screen.queryByText(/Make a new key soon/)).toBeNull();
 });

@@ -24,6 +24,12 @@ export interface NightCopies {
   used_mb: number;
   warn_mb: number;
   limit_mb: number;
+  /** A copy that could pass this does not start. */
+  stop_mb: number;
+  /** The highest size during the last copy. */
+  peak_mb: number | null;
+  traffic_mb: number;
+  traffic_limit_mb: number;
   stored: number;
   oldest: string | null;
   last: { at: string; tables: number; rows: number; parts: number; mb: number; outside: 'told' | 'not_told' | null } | null;
@@ -117,7 +123,10 @@ function Body({ n }: { n: NightCopies }) {
           {t('console.night.space', { used: n.used_mb, limit: n.limit_mb })}
         </Text>
         <Text variant="small" color="textSecondary">
-          {t('console.night.spaceNote', { warn: n.warn_mb })}
+          {[n.peak_mb === null ? null : t('console.night.peak', { mb: n.peak_mb }), t('console.night.spaceNote', { warn: n.warn_mb, stop: n.stop_mb })].filter(Boolean).join(' ')}
+        </Text>
+        <Text variant="small" color="textSecondary">
+          {t('console.night.traffic', { used: number(n.traffic_mb), limit: number(n.traffic_limit_mb) })}
         </Text>
       </View>
       <StoreKey ends={n.key_ends_on} />

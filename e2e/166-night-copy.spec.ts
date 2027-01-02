@@ -21,7 +21,7 @@ const at = (back: number) => new Date(first - back * DAY).toISOString();
 const day = (from: number) => new Date(Date.now() + from * DAY).toISOString().slice(0, 10);
 const nights = Array.from({ length: 31 }, (_, i) => ({ id: `n${i}`, started_at: at(i), state: 'good', by_hand: i === 30, why: null as string | null, deleted_at: i > 28 ? at(i - 29) : null }));
 const GOOD = {
-  on: true, paused_until: null as string | null, key_ends_on: day(340), used_mb: 84, warn_mb: 200, limit_mb: 500, stored: 29, oldest: at(28).slice(0, 10),
+  on: true, paused_until: null as string | null, key_ends_on: day(340), used_mb: 84, warn_mb: 200, limit_mb: 500, stop_mb: 400, peak_mb: 101, traffic_mb: 352, traffic_limit_mb: 5000, stored: 29, oldest: at(28).slice(0, 10),
   last: { at: at(0).replace('01:15', '01:16'), tables: 208, rows: 15840, parts: 3, mb: 2.6, outside: 'told' }, nights,
 };
 const STATES = {
