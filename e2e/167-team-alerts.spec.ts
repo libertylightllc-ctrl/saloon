@@ -30,6 +30,9 @@ async function seen(page: Page, name: string, focus?: string) {
   await page.setViewportSize({ width: 390, height });
 }
 
+/** The switch itself, inside what carries the test id. */
+const toggle = (page: Page, name: string) => id(page, `team-alerts-${name}`).locator('xpath=descendant-or-self::input');
+
 const today = dubaiDate(0);
 const at = (time: string, date = today) => `${date}T${time}:00+04:00`;
 /** The job looks at the salons; here at a time of our own. */
@@ -76,10 +79,10 @@ test('the owner is told once, chooses, and hears who is not in yet and who came'
   for (const lang of LANGS) {
     await speak(page, lang);
     await page.goto('/notification-settings');
-    await expect(id(page, 'team-alerts-not-in')).toBeChecked();
-    await expect(id(page, 'team-alerts-clocked-in')).not.toBeChecked();
-    await expect(id(page, 'team-alerts-clocked-out')).not.toBeChecked();
-    await expect(id(page, 'team-alerts-new-device')).toBeChecked();
+    await expect(toggle(page, 'not-in')).toBeChecked();
+    await expect(toggle(page, 'clocked-in')).not.toBeChecked();
+    await expect(toggle(page, 'clocked-out')).not.toBeChecked();
+    await expect(toggle(page, 'new-device')).toBeChecked();
     await seen(page, `switches-${mode}-${lang}`, 'team-alerts');
   }
   await speak(page, 'en');
