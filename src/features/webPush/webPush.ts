@@ -38,6 +38,8 @@ let leaving = false;
 let left: Promise<void> = Promise.resolve();
 /** Counts sign-outs: what was started before one is not finished after it. */
 let round = 0;
+/** The address of a sign-up the server has not answered yet: signing out takes that one back too. */
+let sending: string | null = null;
 /** Who is signed in now (their login's id). */
 let me: string | null = null;
 /** Told to the page when this browser was signed up again without a tap. */
@@ -186,8 +188,10 @@ export async function subscribeForBooking(ask: boolean): Promise<PushSubscriptio
   return subscribed(await navigator.serviceWorker.ready);
 }
 
-async function register(sub: PushSubscription, place: PushPlace): Promise<void> {
+/** False when the person signed out before the server answered: nothing of it is kept for whoever comes next. */
+async function register(sub: PushSubscription, place: PushPlace, mine: number): Promise<boolean> {
   const keys = sub.toJSON().keys ?? {};
+  sending = sub.endpoint;
   const { error } = await supabase.rpc('register_web_push', {
     p_business: place.businessId,
     p_branch: place.branchId,
@@ -197,8 +201,16 @@ async function register(sub: PushSubscription, place: PushPlace): Promise<void> 
     p_language: place.language,
     p_label: deviceLabel(navigator.userAgent, navigator.maxTouchPoints ?? 0),
   });
+  if (mine !== round) return false;
+  sending = null;
   if (error) throw error;
   remember(sub.endpoint);
+  return true;
+}
+
+/** Signed out while the browser was making its sign-up: it is dropped, unless somebody has turned alerts on since. */
+async function dropLate(sub: PushSubscription): Promise<void> {
+  if (remembered() === null) await sub.unsubscribe().catch(() => false);
 }
 
 /**
@@ -207,6 +219,8 @@ async function register(sub: PushSubscription, place: PushPlace): Promise<void> 
  */
 export async function turnOn(place: PushPlace): Promise<PushState> {
   leaving = false;
+  const mine = round;
+  const who = me;
   await left;
   if (Notification.permission !== 'granted') {
     const answer = await Notification.requestPermission();
@@ -215,12 +229,20 @@ export async function turnOn(place: PushPlace): Promise<PushState> {
   }
   await navigator.serviceWorker.register('/sw.js', { scope: '/' });
   const registration = await navigator.serviceWorker.ready;
-  await register(await subscribed(registration), place);
-  choose(me, true);
-  return 'on';
+  const sub = await subscribed(registration);
+  // They tapped Turn On, also when they signed out before it was ready: theirs come back with them.
+  if (mine !== round) {
+    await dropLate(sub);
+    choose(who, true);
+    return 'off';
+  }
+  const on = await register(sub, place, mine);
+  choose(who, true);
+  return on ? 'on' : 'off';
 }
 
 export async function turnOff(): Promise<PushState> {
+  const who = me;
   const sub = await subscription();
   const endpoint = sub?.endpoint ?? remembered();
   if (endpoint) {
@@ -229,7 +251,7 @@ export async function turnOff(): Promise<PushState> {
   }
   await sub?.unsubscribe();
   remember(null);
-  choose(me, false);
+  choose(who, false);
   return 'off';
 }
 
@@ -283,8 +305,11 @@ async function signUpAgain(place: PushPlace): Promise<void> {
   if (over()) return;
   const sub = await subscribed(registration);
   // Checked again just before sending: signing out may have started while the browser answered.
-  if (over()) return;
-  await register(sub, place);
+  if (over()) {
+    if (mine !== round) await dropLate(sub);
+    return;
+  }
+  if (!(await register(sub, place, mine))) return;
   // Alerts from before people's choices were kept: whoever has them on now chose them.
   if (wasHere && Object.keys(people()).length === 0) choose(me, true);
   if (dropped || !wasHere) window.dispatchEvent(new Event(PUSH_CHANGED));
@@ -302,7 +327,8 @@ export function leaveOnSignOut(forGood = false): Promise<void> {
   if (remembered() !== null && Object.keys(people()).length === 0) choose(me, true);
   if (forGood) choose(me, null);
   me = null;
-  const endpoint = remembered();
+  const endpoint = remembered() ?? sending;
+  sending = null;
   remember(null);
   const unregistered = endpoint
     ? supabase.rpc('unregister_web_push', { p_endpoint: endpoint }).then(
