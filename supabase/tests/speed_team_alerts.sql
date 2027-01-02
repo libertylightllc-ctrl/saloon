@@ -4,8 +4,8 @@
 set session_replication_role = replica;
 insert into businesses (id, name, code, timezone) select md5('b' || n)::uuid, 'Speed ' || n, 'spd' || (1000 + n), 'Asia/Dubai' from generate_series(1, 300) n;
 insert into branches (id, business_id, name, mode, opening_hours) select md5('r' || n)::uuid, md5('b' || n)::uuid, 'Branch ' || n, 'gents', '{"days":[0,1,2,3,4,5,6],"open":"08:00","close":"23:00"}' from generate_series(1, 300) n;
-insert into members (id, business_id, role, display_name, username) select md5('o' || n)::uuid, md5('b' || n)::uuid, 'owner', 'Owner ' || n, 'owner-s' || n from generate_series(1, 300) n;
-insert into members (id, business_id, role, display_name, username) select md5('g' || n)::uuid, md5('b' || n)::uuid, 'manager', 'Manager ' || n, 'manager-s' || n from generate_series(1, 300) n;
+insert into members (id, user_id, business_id, role, display_name, username) select md5('o' || n)::uuid, gen_random_uuid(), md5('b' || n)::uuid, 'owner', 'Owner ' || n, 'owner-s' || n from generate_series(1, 300) n;
+insert into members (id, user_id, business_id, role, display_name, username) select md5('g' || n)::uuid, gen_random_uuid(), md5('b' || n)::uuid, 'manager', 'Manager ' || n, 'manager-s' || n from generate_series(1, 300) n;
 insert into member_branches (member_id, branch_id) select md5('g' || n)::uuid, md5('r' || n)::uuid from generate_series(1, 300) n;
 insert into employees (id, business_id, branch_id, full_name, role_title, started_on)
 select md5('e' || n)::uuid, md5('b' || (n % 300 + 1))::uuid, md5('r' || (n % 300 + 1))::uuid, 'Person ' || n, 'staff', '2026-01-01' from generate_series(1, 3000) n;

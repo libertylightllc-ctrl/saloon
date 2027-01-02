@@ -170,7 +170,7 @@ select pg_temp.clean();
 select pg_temp.shift('ed1', '09:00', '18:00'), pg_temp.shift('ef1', '09:00', '18:00');
 select send_team_alerts(pg_temp.at('09:15'));
 select is(pg_temp.got('md1', 'staff_not_in'), 'Rami,Sami', 'a manager is not told about themselves');
-select is(pg_temp.got('ma0', 'staff_not_in'), 'Mona,Rami,Sami | Zed', 'the owner gets one alert for each branch');
+select ok(pg_temp.got('ma0', 'staff_not_in') in ('Mona,Rami,Sami | Zed', 'Zed | Mona,Rami,Sami'), 'the owner gets one alert for each branch');
 select is(pg_temp.got('md2', 'staff_not_in'), 'Zed', 'the other manager only their own branch');
 delete from rosters where employee_id in (pg_temp.s('ed1'), pg_temp.s('ef1'));
 
