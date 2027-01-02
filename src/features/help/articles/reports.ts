@@ -243,7 +243,7 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'What does New Device mean?',
-            a: 'A staff member signed in on a phone or computer your salon has not used before. If nobody knows about it, change that person’s password.',
+            a: 'A staff member signed in on a phone or computer your salon has not used before. If nobody knows about it, change that person’s password. In the first days, staff you know can bring one such alert each when they sign in again. That is normal.',
           },
           {
             q: 'Which plans have them?',

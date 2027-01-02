@@ -205,7 +205,7 @@ export const PT_REPORTS: HelpTexts = {
       },
       {
         q: 'O que significa Novo dispositivo?',
-        a: 'Alguém da equipe entrou em um celular ou computador que seu salão ainda não tinha usado. Se ninguém souber disso, troque a senha dessa pessoa.',
+        a: 'Alguém da equipe entrou em um celular ou computador que seu salão ainda não tinha usado. Se ninguém souber disso, troque a senha dessa pessoa. Nos primeiros dias, cada pessoa conhecida da equipe pode gerar um alerta assim ao entrar de novo. Isso é normal.',
       },
       {
         q: 'Em quais planos eles estão?',

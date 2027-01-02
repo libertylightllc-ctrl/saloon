@@ -201,6 +201,73 @@ select throws_ok(format('select team_alerts(%L)', pg_temp.s('br')), '42501', 'no
 select pg_temp.as_admin();
 
 -- ── Clocked in, clocked out ─────────────────────────────────────────────────────────────────────────────────────────
+-- Only what happens now, by the real clock (Sami for these checks).
+create function pg_temp.waiting() returns text language sql as $$
+  select coalesce(string_agg(q.kind, ',' order by q.kind), '') from team_alert_queue q where q.business_id = pg_temp.s('b') and q.told is null $$;
+create function pg_temp.outs() returns int language sql as $$ select count(*)::int from notifications where member_id = pg_temp.s('md1') and type = 'staff_clocked_out' $$;
+create function pg_temp.out(p_at timestamptz) returns void language sql as $$
+  update attendance set clock_out = p_at, clock_out_by = case when p_at is not null then pg_temp.s('me1') end where id = pg_temp.s('a1') $$;
+select pg_temp.came('ee1', now() - interval '26 hours');
+select pg_temp.put('a1', (select id::text from attendance where employee_id = pg_temp.s('ee1') order by created_at desc, clock_in desc limit 1));
+select is(pg_temp.waiting(), '', 'an old day added by hand brings no "clocked in"');
+select pg_temp.as_user('a0');
+select lives_ok(format('select fix_clock_out(%L, %L)', pg_temp.s('a1'), now() - interval '18 hours'), 'the owner sets the clock-out somebody forgot yesterday');
+select pg_temp.as_admin();
+select is(pg_temp.waiting(), '', 'and nobody hears "clocked out"');
+select pg_temp.as_user('a0');
+select lives_ok(format('select fix_clock_out(%L, %L)', pg_temp.s('a1'), now() - interval '5 minutes'), 'a time that was there is corrected, even to one of just now');
+select pg_temp.as_admin();
+select is(pg_temp.waiting(), '', 'a corrected time is never news');
+select pg_temp.clean(); delete from attendance where id = pg_temp.s('a1');
+-- A shift closed by itself overnight, and its real time set the next day.
+select pg_temp.came('ee1', now() - interval '20 hours');
+select pg_temp.put('a1', (select id::text from attendance where employee_id = pg_temp.s('ee1') order by clock_in desc limit 1));
+update attendance set clock_out = now() - interval '1 minute', no_clock_out = true where id = pg_temp.s('a1');
+select is(pg_temp.waiting(), '', 'a shift closed by itself is not a clock-out');
+update attendance set clock_out = now() - interval '10 hours', no_clock_out = false, clock_out_by = pg_temp.s('ma0') where id = pg_temp.s('a1');
+select is(pg_temp.waiting(), '', 'nor is the real time set later');
+delete from attendance where id = pg_temp.s('a1');
+-- Where the line is: 30 minutes.
+select pg_temp.came('ee1', now() - interval '31 minutes'); select is(pg_temp.waiting(), '', '31 minutes ago: not now');
+delete from attendance where employee_id = pg_temp.s('ee1') and clock_in > now() - interval '1 day';
+select pg_temp.came('ee1', now() - interval '29 minutes'); select is(pg_temp.waiting(), 'in', '29 minutes ago: now');
+delete from attendance where employee_id = pg_temp.s('ee1') and clock_in > now() - interval '1 day';
+-- Clocked out now, told once; then corrected, taken back, set again.
+select pg_temp.came('ee1', now() - interval '8 hours');
+select pg_temp.put('a1', (select id::text from attendance where employee_id = pg_temp.s('ee1') order by clock_in desc limit 1));
+select pg_temp.out(now() - interval '20 minutes'); select is(pg_temp.waiting(), 'out', 'clocked out now: waits for the job');
+select pg_temp.out(now() - interval '3 hours'); select is(pg_temp.waiting(), '', 'corrected to an old time before the job looked: nothing to tell');
+select pg_temp.out(null); select pg_temp.out(now() - interval '20 minutes');
+select send_team_alerts(now()); select is(pg_temp.outs(), 1, 'told once');
+select pg_temp.out(now() - interval '10 minutes'); select send_team_alerts(now() + interval '20 minutes');
+select is(pg_temp.outs(), 1, 'a corrected time brings no second alert');
+select pg_temp.out(null); select pg_temp.out(now() - interval '2 minutes'); select send_team_alerts(now() + interval '40 minutes');
+select is(pg_temp.outs(), 1, 'nor does taking it back and setting it again');
+update team_alert_queue set told = now() - interval '2 hours' where attendance_id = pg_temp.s('a1') and kind = 'out';
+select pg_temp.out(null); select pg_temp.out(now()); select send_team_alerts(now() + interval '60 minutes');
+select is(pg_temp.outs(), 2, 'but who came back and worked on is told when they really leave');
+select pg_temp.clean(); delete from attendance where id = pg_temp.s('a1');
+
+-- Two managers in one branch: about a manager only the owner hears, of all three kinds.
+insert into member_branches (member_id, branch_id) values (pg_temp.s('md2'), pg_temp.s('br'));
+update team_alert_prefs set clocked_in = true, clocked_out = true where business_id = pg_temp.s('b');
+insert into team_alert_prefs (member_id, business_id, clocked_in, clocked_out) values (pg_temp.s('md2'), pg_temp.s('b'), true, true)
+  on conflict (member_id) do update set clocked_in = true, clocked_out = true;
+create or replace function public.is_now(p_at timestamptz) returns boolean language sql stable as $$ select true $$; -- From here on the tests have their own clock.
+select pg_temp.shift('ed1', '09:00', '18:00'), pg_temp.came('ee1', pg_temp.at('08:50')), pg_temp.came('ee2', pg_temp.at('08:50'));
+select send_team_alerts(pg_temp.at('09:15'));
+select is(array[pg_temp.got('ma0', 'staff_not_in'), pg_temp.got('md1', 'staff_not_in'), pg_temp.got('md2', 'staff_not_in')], array['Mona', '', ''], 'a manager not in yet: only the owner hears it');
+select is(array[pg_temp.got('md1', 'staff_clocked_in'), pg_temp.got('md2', 'staff_clocked_in')], array['Rami,Sami', 'Rami,Sami'], 'about the team both managers hear');
+select pg_temp.came('ed1', pg_temp.at('09:30')); select send_team_alerts(pg_temp.at('09:40'));
+select is(array[pg_temp.got('ma0', 'staff_clocked_in'), pg_temp.got('md2', 'staff_clocked_in')], array['Rami,Sami | Mona', 'Rami,Sami'], 'a manager clocked in: only the owner');
+update attendance set clock_out = pg_temp.at('18:00'), clock_out_by = pg_temp.s('md1') where employee_id = pg_temp.s('ed1') and business_date = pg_temp.day();
+select send_team_alerts(pg_temp.at('18:05'));
+select is(array[pg_temp.got('ma0', 'staff_clocked_out'), pg_temp.got('md2', 'staff_clocked_out')], array['Mona', ''], 'a manager clocked out: only the owner');
+delete from member_branches where member_id = pg_temp.s('md2') and branch_id = pg_temp.s('br');
+delete from team_alert_prefs where member_id = pg_temp.s('md2'); delete from rosters where employee_id = pg_temp.s('ed1');
+update team_alert_prefs set clocked_out = false where member_id = pg_temp.s('ma0');
+select pg_temp.clean();
+
 select pg_temp.came('ee1', pg_temp.at('09:00'));
 select is((select count(*)::int from notifications where type = 'staff_clocked_in'), 0, 'clocking in itself sends nothing');
 select send_team_alerts(pg_temp.at('09:05'));

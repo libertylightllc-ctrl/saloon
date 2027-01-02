@@ -194,19 +194,19 @@ export const FR_REPORTS: HelpTexts = {
       },
       {
         q: 'Pourquoi n’ai-je pas reçu d’alerte alors que quelqu’un n’était pas là ?',
-        a: 'La personne doit avoir un horaire dans Présences et votre équipe doit pointer. Aucune alerte un jour de repos, en congé ou quand le salon est fermé, et jamais avant l’heure que votre agence compte comme un retard.',
+        a: 'La personne doit avoir un horaire dans Présences et votre équipe doit pointer. Aucune alerte un jour de repos, en congé ou quand le salon est fermé, et jamais avant l’heure que votre établissement compte comme un retard.',
       },
       {
         q: 'Qui reçoit ces alertes ?',
-        a: 'Les propriétaires et les responsables de cette agence. Chacun a ses propres réglages. L’accueil et le reste de l’équipe ne les reçoivent jamais.',
+        a: 'Les propriétaires et les responsables de cet établissement. Chacun a ses propres réglages. L’accueil et le reste de l’équipe ne les reçoivent jamais.',
       },
       {
         q: 'Mon équipe est grande. Vais-je recevoir une alerte par personne ?',
-        a: 'Non. Toutes les personnes du même moment figurent dans une seule alerte, et il y a au plus une alerte de chaque type en 15 minutes par agence.',
+        a: 'Non. Toutes les personnes du même moment figurent dans une seule alerte, et il y a au plus une alerte de chaque type en 15 minutes par établissement.',
       },
       {
         q: 'Que veut dire Nouvel appareil ?',
-        a: 'Un membre de l’équipe s’est connecté sur un téléphone ou un ordinateur que votre salon n’avait pas encore utilisé. Si personne n’est au courant, changez le mot de passe de cette personne.',
+        a: 'Un membre de l’équipe s’est connecté sur un téléphone ou un ordinateur que votre salon n’avait pas encore utilisé. Si personne n’est au courant, changez le mot de passe de cette personne. Les premiers jours, chaque membre de l’équipe que vous connaissez peut déclencher une alerte de ce type en se reconnectant. C’est normal.',
       },
       {
         q: 'Dans quels forfaits sont-elles ?',

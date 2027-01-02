@@ -207,7 +207,7 @@ export const ES_REPORTS: HelpTexts = {
       },
       {
         q: '¿Qué significa Dispositivo nuevo?',
-        a: 'Alguien del equipo inició sesión en un teléfono u ordenador que tu salón no había usado antes. Si nadie sabe nada, cambia la contraseña de esa persona.',
+        a: 'Alguien del equipo inició sesión en un teléfono u ordenador que tu salón no había usado antes. Si nadie sabe nada, cambia la contraseña de esa persona. En los primeros días, cada persona conocida del equipo puede generar un aviso así al volver a iniciar sesión. Es normal.',
       },
       {
         q: '¿En qué planes están?',

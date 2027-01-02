@@ -35,7 +35,8 @@ create table public.team_not_in (
 );
 create index team_not_in_open_idx on public.team_not_in (created_at) where came_at is null;
 
--- Clock-ins and clock-outs waiting for the next alert; only where somebody wants them. Empty again within 15 minutes.
+-- Clock-ins and clock-outs for the next alert; only where somebody wants them. Once told, the time stays here for 2 days,
+-- so that a corrected time brings no second alert.
 create table public.team_alert_queue (
   attendance_id uuid not null references public.attendance (id) on delete cascade,
   kind text not null check (kind in ('in', 'out')),
@@ -43,8 +44,10 @@ create table public.team_alert_queue (
   branch_id uuid not null references public.branches (id) on delete cascade,
   by_member uuid references public.members (id) on delete set null,
   created_at timestamptz not null default now(),
+  told timestamptz,
   primary key (attendance_id, kind)
 );
+create index team_alert_queue_waiting_idx on public.team_alert_queue (branch_id, kind) where told is null;
 create table public.team_alert_sent (
   branch_id uuid not null references public.branches (id) on delete cascade,
   kind text not null check (kind in ('in', 'out')),
@@ -146,19 +149,33 @@ end;
 $$;
 
 -- ── Clocking in and out: only a note for the job ────────────────────────────────────────────────────────────────────
+-- Only what happens now is told: not an old day added by hand, and not a clock-out somebody forgot yesterday.
+create function public.is_now(p_at timestamptz) returns boolean
+language sql stable set search_path = public as $$
+  select p_at between now() - interval '30 minutes' and now() + interval '5 minutes'
+$$;
+
 create function public.on_clock_for_alerts() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare
   v_kind text := case when tg_op = 'INSERT' then 'in' else 'out' end;
+  v_at timestamptz := case when tg_op = 'INSERT' then new.clock_in else new.clock_out end;
 begin
   -- Taken back before the job looked: nothing to tell.
   if tg_op = 'UPDATE' and new.clock_out is null then
-    delete from team_alert_queue q where q.attendance_id = new.id and q.kind = 'out';
-  elsif not (tg_op = 'UPDATE' and new.no_clock_out) and public.plan_has(new.business_id, 'attendance')
+    delete from team_alert_queue q where q.attendance_id = new.id and q.kind = 'out' and q.told is null;
+  -- A corrected time is never news. One that still waits is told with the corrected time, or not at all if that is old.
+  elsif tg_op = 'UPDATE' and old.clock_out is not null then
+    if not public.is_now(v_at) then
+      delete from team_alert_queue q where q.attendance_id = new.id and q.kind = 'out' and q.told is null;
+    end if;
+  elsif public.is_now(v_at) and not (tg_op = 'UPDATE' and new.no_clock_out) and public.plan_has(new.business_id, 'attendance')
         and exists (select 1 from public.team_alert_people(new.business_id, new.branch_id, v_kind)) then
     insert into team_alert_queue (attendance_id, kind, business_id, branch_id, by_member)
     values (new.id, v_kind, new.business_id, new.branch_id, case when v_kind = 'in' then new.clock_in_by else new.clock_out_by end)
-    on conflict (attendance_id, kind) do update set by_member = excluded.by_member, created_at = now();
+    -- Told, taken back and set again: news only when they really worked on, more than 30 minutes longer.
+    on conflict (attendance_id, kind) do update set by_member = excluded.by_member, created_at = now(), told = null
+      where team_alert_queue.told is null or v_at > team_alert_queue.told + interval '30 minutes';
   end if;
   return null;
 exception when others then
@@ -211,7 +228,8 @@ begin
   -- 2. Not in yet: the shift began long enough ago, and not more than 2 hours before that (a job that stood still does not
   --    wake anybody in the evening). shift_at knows days off, leave, closed days, Special Hours and breaks.
   for b in
-    select x.id, x.business_id, public.branch_tz(x.id) as tz, p_now at time zone public.branch_tz(x.id) as at, public.not_in_after(x.id) as after
+    select x.id, x.business_id, public.branch_tz(x.id) as tz, p_now at time zone public.branch_tz(x.id) as at, public.not_in_after(x.id) as after,
+           exists (select 1 from (values (0), (1)) v(n) where (public.special_on(x.id, (p_now at time zone public.branch_tz(x.id))::date - v.n)).id is not null) as special
     from branches x join businesses s on s.id = x.business_id
     where s.closed_at is null and public.clock_in_used(x.id) and public.plan_has(x.business_id, 'attendance')
       and exists (select 1 from public.team_alert_people(x.business_id, x.id, 'not_in'))
@@ -219,9 +237,20 @@ begin
     with late as (
       insert into team_not_in (employee_id, day, business_id, branch_id, created_at)
       select e.id, s.shift_start::date, b.business_id, b.id, p_now
-      from employees e left join members m on m.id = e.member_id cross join lateral public.shift_at(e.id, b.at) s
-      where e.branch_id = b.id and e.active and m.active is distinct from false and m.role is distinct from 'owner'
-        and b.at >= s.shift_start + make_interval(mins => b.after) and b.at < s.shift_end
+      from (
+        -- First the quick questions, so that only the few who could be missing are worked out: nobody who clocked in during
+        -- the last 6 hours, and only who has a shift at this hour (leave and breaks can only begin it later), or Special Hours.
+        select x.id from employees x left join members m on m.id = x.member_id
+        where x.branch_id = b.id and x.active and m.active is distinct from false and m.role is distinct from 'owner'
+          and not exists (select 1 from attendance a where a.employee_id = x.id and a.branch_id = b.id
+                            and a.business_date >= b.at::date - 1 and a.clock_in > p_now - interval '6 hours')
+          and (b.special or exists (
+            select 1 from (values (b.at::date), (b.at::date - 1)) d(day), rosters r, public.shift_minutes(r.start_time, r.end_time) t
+            where r.employee_id = x.id and r.weekday = extract(dow from d.day)::int
+              and b.at >= d.day + make_interval(mins => t.from_min) and b.at < d.day + make_interval(mins => t.to_min)))
+        offset 0
+      ) e cross join lateral public.shift_at(e.id, b.at) s
+      where b.at >= s.shift_start + make_interval(mins => b.after) and b.at < s.shift_end
         and b.at < s.shift_start + make_interval(mins => b.after + 120)
         -- By the shift, not by the date: a night shift goes on after midnight.
         and not exists (select 1 from attendance a where a.employee_id = e.id
@@ -241,10 +270,13 @@ begin
   -- 3. Clocked in, clocked out: at most one alert of a kind in 15 minutes for a branch.
   for b in
     select q.branch_id, q.business_id, q.kind from team_alert_queue q
-    where not exists (select 1 from team_alert_sent s where s.branch_id = q.branch_id and s.kind = q.kind and s.sent_at > p_now - interval '14 minutes 30 seconds')
+    where q.told is null and not exists (select 1 from team_alert_sent s where s.branch_id = q.branch_id and s.kind = q.kind and s.sent_at > p_now - interval '14 minutes 30 seconds')
     group by 1, 2, 3
   loop
-    with gone as (delete from team_alert_queue q where q.branch_id = b.branch_id and q.kind = b.kind returning q.attendance_id, q.by_member)
+    with gone as (
+      update team_alert_queue q set told = coalesce(case when b.kind = 'in' then a.clock_in else a.clock_out end, p_now)
+      from attendance a where a.id = q.attendance_id and q.branch_id = b.branch_id and q.kind = b.kind and q.told is null
+      returning q.attendance_id, q.by_member)
     select jsonb_agg(jsonb_build_object('id', e.id, 'name', e.full_name, 'member', e.member_id, 'by', g.by_member,
                        'at', case when b.kind = 'in' then a.clock_in else a.clock_out end)
                      || case when b.kind = 'in' then case when a.late then jsonb_build_object('late', a.late_minutes) else '{}' end
@@ -263,7 +295,8 @@ begin
 end;
 $$;
 
--- To everybody who wants this kind: never about themselves, and never what they recorded themselves.
+-- To everybody who wants this kind: never about themselves, and never what they recorded themselves. About a manager (or an
+-- owner who clocks in) only the owners hear.
 create function public.tell_team(p_business uuid, p_branch uuid, p_kind text, p_people jsonb, p_now timestamptz, p_data jsonb) returns int
 language plpgsql security definer set search_path = public as $$
 declare
@@ -274,7 +307,8 @@ begin
   for w in select * from public.team_alert_people(p_business, p_branch, p_kind) loop
     select jsonb_agg(y.p - 'member' - 'by' order by y.n) into v_mine
     from jsonb_array_elements(p_people) with ordinality y(p, n)
-    where y.p ->> 'member' is distinct from w.member_id::text and y.p ->> 'by' is distinct from w.member_id::text;
+    where y.p ->> 'member' is distinct from w.member_id::text and y.p ->> 'by' is distinct from w.member_id::text
+      and (w.role = 'owner' or not exists (select 1 from members m where m.id = (y.p ->> 'member')::uuid and m.role in ('owner', 'manager')));
     if v_mine is not null then
       perform public.tell_about_team(w.member_id, p_business, p_branch,
         case p_kind when 'not_in' then 'staff_not_in' when 'in' then 'staff_clocked_in' else 'staff_clocked_out' end, v_mine,
@@ -354,7 +388,7 @@ begin
     when 'staff_clocked_out' then 'attendance'$n$);
 end $$;
 
-revoke execute on function public.team_alert_people(uuid, uuid, text), public.not_in_after(uuid), public.clock_in_used(uuid), public.on_clock_for_alerts(),
+revoke execute on function public.team_alert_people(uuid, uuid, text), public.not_in_after(uuid), public.clock_in_used(uuid), public.is_now(timestamptz), public.on_clock_for_alerts(),
   public.tell_about_team(uuid, uuid, uuid, text, jsonb, text, jsonb), public.tell_team(uuid, uuid, text, jsonb, timestamptz, jsonb),
   public.send_team_alerts(timestamptz), public.team_alerts(uuid), public.save_team_alerts(uuid, jsonb), public.device_used(uuid, text, text)
   from public, anon, authenticated;
@@ -364,4 +398,5 @@ select cron.schedule('team-alerts', '*/5 * * * *', 'select public.send_team_aler
 select cron.schedule('team-alerts-clean-up', '50 3 * * *', $$
   delete from public.notifications where type in ('staff_not_in', 'staff_clocked_in', 'staff_clocked_out', 'staff_new_device') and created_at < now() - interval '14 days';
   delete from public.team_not_in where created_at < now() - interval '14 days';
+  delete from public.team_alert_queue where created_at < now() - interval '2 days';
   delete from public.salon_devices where last_used_at < now() - interval '12 months'$$);
