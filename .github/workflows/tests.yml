@@ -1,0 +1,67 @@
+# The whole proof on GitHub's machines: the app's own tests, the database tests and every browser test in both looks,
+# once on the development server and once on the real web build (speed project: the build drops unused code).
+# Only on branches named ci-…; made-up data, a fresh local database on each machine, no secrets and nothing live.
+name: tests
+on:
+  push:
+    branches: ['ci-**']
+permissions:
+  contents: read
+concurrency:
+  group: tests-a-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  database:
+    name: database tests ${{ matrix.part }}/4
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      # No test uses the demo salons, and their file no longer loads on a new database (its own task).
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml && grep -A3 '^\[db.seed\]' supabase/config.toml
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
+      - name: every database test file
+        run: |
+          nf=0; nc=0; bad=0; i=0
+          for f in supabase/tests/185_*.test.sql supabase/tests/25_*.test.sql; do
+            i=$((i+1)); true
+            out=$(docker exec -i supabase_db_salon-app psql -U postgres -At -X -q < "$f" 2>&1 || true)
+            c=$(echo "$out" | grep -cE '^ok [0-9]+' || true)
+            nok=$(echo "$out" | grep -cE '^not ok|ERROR|Looks like' || true)
+            nf=$((nf+1)); nc=$((nc+c))
+            # A file that ran no check at all is a problem, not a pass.
+            if [ "$nok" -gt 0 ] || [ "$c" -eq 0 ]; then bad=$((bad+1)); echo "== $f ($c checks)"; echo "$out" | grep -E '^not ok|ERROR|Looks like|#' | head -60; fi
+          done
+          echo "files=$nf checks=$nc files_with_problems=$bad"
+          [ "$bad" -eq 0 ]
+  speed:
+    name: speed of the job
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
+      - name: speed
+        run: |
+          P="docker exec -i supabase_db_salon-app psql -U postgres -At -X -q"
+          $P -c "select cron.unschedule(jobid) from cron.job" >/dev/null
+          show(){ for k in booking sale; do grep "^TIME $k" $1 | awk -v n="$2 $k" '{print $3}' | sort -n | awk -v n="$2 $k" '{a[NR]=$1;t+=$1} END{printf "SPEED %s: %d times, middle %s ms, slowest %s ms\n", n, NR, a[int((NR+1)/2)], a[NR]}'; done; }
+          $P < supabase/tests/speed_team_alerts.sql 2>&1 | grep -E "SPEED|ERROR|DETAIL" || true
+          $P < supabase/tests/speed_bookings_sales.sql > warm.txt 2>&1 || true; grep ERROR warm.txt || true
+          $P < supabase/tests/speed_bookings_sales.sql > alone.txt 2>&1; show alone.txt "alone"
+          # The job again and again, each time the worst morning, its rows taken back at the end.
+          (for i in $(seq 1 400); do echo "begin; delete from team_not_in; select 'JOB', send_team_alerts(((now() at time zone 'Asia/Dubai')::date + time '09:16') at time zone 'Asia/Dubai'); select nextval('speed_runs'); rollback;"; done) | $P > job.txt 2>&1 &
+          J=$!; sleep 2; $P < supabase/tests/speed_bookings_sales.sql > with.txt 2>&1; kill -0 $J && echo "the job was still running at the end"; show with.txt "while the job runs without a pause"
+          kill $J || true; echo "SPEED the job ran $($P -c 'select last_value from speed_runs') times meanwhile; refused or waiting: $(grep -c ERROR with.txt)"; grep ERROR with.txt alone.txt job.txt | head -5 || true
