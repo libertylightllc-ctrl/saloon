@@ -134,8 +134,9 @@ function UsualHome({ waiting }: { waiting: boolean }) {
             // One thing to do at a time (owner, 30 Dec 2026): the next one comes when this one is done or put off.
             const cards = (
               <>
-                <SetupCard otherwise={<HoursMissingCard otherwise={<AlertsCard otherwise={<PrepaidTipCard />} />} />} />
-                <TeamAlertsTip />
+                <TeamAlertsTip
+                  otherwise={<SetupCard otherwise={<HoursMissingCard otherwise={<AlertsCard otherwise={<PrepaidTipCard />} />} />} />}
+                />
                 <HoursAheadCard />
               </>
             );

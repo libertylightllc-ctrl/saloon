@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -9,14 +10,16 @@ import { Button, Card, Icon, Text } from '@/ui';
 import { useSaveTeamAlerts, useTeamAlerts } from './api';
 
 /** Home, once for each owner: "New: Alerts About Your Team". Kept with the account, so it is gone on every device. */
-export function TeamAlertsTip() {
+export function TeamAlertsTip({ otherwise = null }: { otherwise?: ReactNode }) {
   const { t } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
   const { role } = useWorkspace();
-  const { data } = useTeamAlerts(role === 'owner');
+  const { data, isPending } = useTeamAlerts(role === 'owner');
   const save = useSaveTeamAlerts();
-  if (!data?.tell) return null;
+  // Home shows one card at a time: the others come after this one, once it is known whether it is needed.
+  if (role === 'owner' && isPending) return null;
+  if (!data?.tell) return otherwise;
 
   return (
     <Card variant="tinted" testID="home-team-alerts">
