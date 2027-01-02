@@ -226,6 +226,10 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
+            q: 'Does my team know about these alerts?',
+            a: 'Yes, one line under Clock In says so. Please tell your team yourself too: in some countries an employer must do that.',
+          },
+          {
             q: 'Why did I get no alert although somebody was not there?',
             a: 'The person needs a shift in Attendance, and your team must use Clock In. No alert comes on a day off, on leave or when the salon is closed, and never before the time your branch counts as late.',
           },

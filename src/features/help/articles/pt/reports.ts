@@ -188,6 +188,10 @@ export const PT_REPORTS: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Minha equipe sabe destes alertas?',
+        a: 'Sim, uma linha abaixo do botão de entrada diz isso. Avise também você mesmo: em alguns países o empregador é obrigado a fazer isso.',
+      },
+      {
         q: 'Por que não recebi um alerta se alguém não veio?',
         a: 'A pessoa precisa de um turno em Frequência e sua equipe precisa registrar a entrada. Não chega alerta em dia de folga, de licença ou com o salão fechado, e nunca antes do horário que sua filial conta como atraso.',
       },

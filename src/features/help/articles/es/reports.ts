@@ -190,6 +190,10 @@ export const ES_REPORTS: HelpTexts = {
     ],
     problems: [
       {
+        q: '¿Sabe mi equipo que existen estos avisos?',
+        a: 'Sí, una línea debajo del botón de entrada lo dice. Díselo también tú: en algunos países el empleador está obligado a hacerlo.',
+      },
+      {
         q: '¿Por qué no recibí un aviso si alguien no vino?',
         a: 'La persona necesita un turno en Asistencia y tu equipo debe registrar la entrada. No llega ningún aviso en días libres, vacaciones ni con el salón cerrado, y nunca antes de la hora que tu sucursal cuenta como retraso.',
       },

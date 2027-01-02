@@ -189,6 +189,10 @@ export const FR_REPORTS: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Mon équipe est-elle au courant de ces alertes ?',
+        a: 'Oui, une ligne sous le bouton d’arrivée le dit. Prévenez aussi votre équipe vous-même : dans certains pays, l’employeur y est obligé.',
+      },
+      {
         q: 'Pourquoi n’ai-je pas reçu d’alerte alors que quelqu’un n’était pas là ?',
         a: 'La personne doit avoir un horaire dans Présences et votre équipe doit pointer. Aucune alerte un jour de repos, en congé ou quand le salon est fermé, et jamais avant l’heure que votre agence compte comme un retard.',
       },

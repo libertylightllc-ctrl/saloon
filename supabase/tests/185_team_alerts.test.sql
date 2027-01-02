@@ -137,6 +137,11 @@ update employees set active = false where id = pg_temp.s('ee2');
 select send_team_alerts(pg_temp.at('09:30'));
 select is(pg_temp.got('ma0', 'staff_not_in'), 'Sami', 'nobody who left the team');
 update employees set active = true where id = pg_temp.s('ee2');
+select pg_temp.clean();
+update members set active = false where id = pg_temp.s('me2');
+select send_team_alerts(pg_temp.at('09:30'));
+select is(pg_temp.got('ma0', 'staff_not_in'), 'Sami', 'nor anybody whose login is locked');
+update members set active = true where id = pg_temp.s('me2');
 
 -- A night shift goes on after midnight.
 select pg_temp.clean();

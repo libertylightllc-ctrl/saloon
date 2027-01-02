@@ -220,7 +220,7 @@ begin
       insert into team_not_in (employee_id, day, business_id, branch_id, created_at)
       select e.id, s.shift_start::date, b.business_id, b.id, p_now
       from employees e left join members m on m.id = e.member_id cross join lateral public.shift_at(e.id, b.at) s
-      where e.branch_id = b.id and e.active and m.role is distinct from 'owner'
+      where e.branch_id = b.id and e.active and m.active is distinct from false and m.role is distinct from 'owner'
         and b.at >= s.shift_start + make_interval(mins => b.after) and b.at < s.shift_end
         and b.at < s.shift_start + make_interval(mins => b.after + 120)
         -- By the shift, not by the date: a night shift goes on after midnight.
