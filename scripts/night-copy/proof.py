@@ -82,8 +82,10 @@ def sign_in(q):
 
 check('the sign-in is closed while no copy is at work', 'not permitted to log in' in sign_in('select 1'), sign_in('select 1'))
 sql('alter role saloqo_night login')
-check('a real sign-in: no temporary table', 'permission denied' in sign_in('create temp table copies (id uuid)'), sign_in('create temp table copies (id uuid)'))
-check('a real sign-in: no function of the app', 'permission denied' in sign_in("select public.help_mask('x')"), sign_in("select public.help_mask('x')"))
+attack = "create temp table copies (id uuid, pass uuid, step text, state text); insert into copies values ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002', 'ping', 'working'); select 'made'; select coalesce(night.next('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002')::text, 'nothing'); select step from copies"
+check('a real sign-in with false tables: not looked at', sign_in(attack).split('\n')[-3:] == ['made', 'nothing', 'ping'], sign_in(attack))
+for t in ('public.customers', 'public.sales', 'public.employees', 'auth.users', 'night.parts'):
+    check(f'a real sign-in: {t} is closed', 'permission denied' in sign_in(f'select count(*) from {t}'), sign_in(f'select count(*) from {t}'))
 sql('alter role saloqo_night nologin')
 
 # ── A good copy ──

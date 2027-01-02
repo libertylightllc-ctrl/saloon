@@ -2,7 +2,7 @@ import { copyMessage, type CopyWarning } from './copy';
 
 const w = (kind: CopyWarning['kind'], data: Partial<CopyWarning['data']> = {}): CopyWarning => ({
   kind,
-  data: { last_good: '2027-01-05T01:16:00Z', since: '2027-01-04T10:00:00Z', why: null, key_ends_on: null, mb: 77, top_mb: 90, stop_mb: 400, traffic_mb: 350, ...data },
+  data: { last_good: '2027-01-05T01:16:00Z', since: '2027-01-04T10:00:00Z', goes_on: null, why: null, key_ends_on: null, mb: 77, top_mb: 90, stop_mb: 400, traffic_mb: 350, ...data },
   admin_emails: ['a@test.local'],
 });
 
@@ -11,6 +11,11 @@ it('no good copy: since when and what went wrong', () => {
   expect(m.subject).toBe('No good nightly copy');
   expect(m.text).toContain('from 5 Jan 2027, 5:16 AM (Dubai time).');
   expect(m.text).toContain('What went wrong last: the store answered 401 (open).');
+});
+
+it('from day 20 on: the day the last good copy is deleted', () => {
+  expect(copyMessage(w('missed')).text).not.toContain('will be deleted');
+  expect(copyMessage(w('missed', { goes_on: '2027-02-04' })).text).toContain('Your last good copy will be deleted on 4 Feb 2027. Make a copy by hand before that');
 });
 
 it('none at all yet', () => {

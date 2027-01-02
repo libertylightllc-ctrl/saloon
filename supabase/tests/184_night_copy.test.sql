@@ -43,19 +43,26 @@ select is(array(select r || ' ' || p.proname from unnest(array['anon', 'authenti
 select ok(not coalesce(current_setting('pgrst.db_schemas', true), '') like '%night%', 'not part of the public address');
 select is((select row(rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls, rolcanlogin, rolconnlimit)::text from pg_roles where rolname = 'saloqo_night'),
   '(f,f,f,f,f,f,2)', 'the job''s sign-in has no power, and no password yet');
--- Everything this sign-in can do in the whole database, also what is open to everybody.
-select is(array(select n.nspname || '.' || p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-                where n.nspname not in ('pg_catalog', 'information_schema', 'net') and has_schema_privilege('saloqo_night', n.oid, 'usage')
-                  and n.nspname <> 'extensions' and n.nspname !~ '^pg_temp' and has_function_privilege('saloqo_night', p.oid, 'execute') order by 1),
-  array['night.done', 'night.failed', 'night.next'], 'of all functions of the app only next, done and failed');
+-- Everything this sign-in can do in the whole database, also what Supabase opens to everybody.
 select is(array(select n.nspname::text from pg_namespace n where has_schema_privilege('saloqo_night', n.oid, 'usage') and n.nspname !~ '^pg_(toast|temp)' order by 1),
-  array['extensions', 'information_schema', 'net', 'night', 'pg_catalog'], 'it can open no other place (extensions only in this test; net belongs to Supabase)');
-select is(array(select n.nspname::text from pg_namespace n where has_schema_privilege('saloqo_night', n.oid, 'create')), array[]::text[], 'it can make nothing anywhere');
-select ok(not has_database_privilege('saloqo_night', current_database(), 'temporary'), 'temporary tables neither');
+  array['extensions', 'information_schema', 'net', 'night', 'pg_catalog', 'public'], 'the places it can open (extensions only in this test)');
+select is(array(select n.nspname::text from pg_namespace n where has_schema_privilege('saloqo_night', n.oid, 'create')), array[]::text[], 'it can make nothing that stays');
+select is(array(select c.relname::text from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p', 'v', 'm', 'S')
+                and (case when c.relkind = 'S' then has_sequence_privilege('saloqo_night', c.oid, 'usage, select, update')
+                          else has_table_privilege('saloqo_night', c.oid, 'select, insert, update, delete, truncate') or has_any_column_privilege('saloqo_night', c.oid, 'select, insert, update') end)),
+  array[]::text[], 'no table of the app, and no column of one');
+-- The functions of "public" that are open to everybody: with the owner's rights only the date of the terms; the others run
+-- with the caller's rights, so those that look into tables are refused (below), and the rest only calculates.
+select is(array(select p.proname::text from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosecdef and has_function_privilege('saloqo_night', p.oid, 'execute')),
+  array['terms_version'], 'one open function has more rights than its caller: the date of the terms');
+select is(array(select p.proname::text from pg_proc p where p.pronamespace = 'public'::regnamespace and p.provolatile = 'v' and p.prorettype <> 'trigger'::regtype
+                and has_function_privilege('saloqo_night', p.oid, 'execute')), array[]::text[], 'none of them changes anything');
+select is(array(select p.proname::text from pg_proc p where p.pronamespace = 'public'::regnamespace and p.provolatile = 's' and has_function_privilege('saloqo_night', p.oid, 'execute') order by 1),
+  array['had_stock', 'is_service_done', 'sale_only_used', 'terms_version'], 'only these look into tables: a new one must be looked at first');
+-- Nothing was taken from anybody else: what is open to everybody is still open to everybody.
+select ok(has_schema_privilege('public', 'public', 'usage') and has_database_privilege('public', current_database(), 'temporary'), 'the rights of all other logins are not touched');
 select is(array(select p.proname::text from pg_proc p where p.prosecdef and (p.pronamespace = 'night'::regnamespace or p.proname in ('claim_copy_warnings', 'unclaim_copy_warning', 'copy_warning_due') or p.proname like 'admin_night%')
                 and not exists (select 1 from unnest(p.proconfig) x where x ~ '^search_path=.*, pg_temp$')), array[]::text[], 'every function with its owner''s rights looks at temporary tables last');
-select is(array(select r.rolname::text from pg_roles r where r.rolname !~ '^pg_' and r.rolname <> 'saloqo_night'
-                and not (has_schema_privilege(r.oid, 'public', 'usage') and has_database_privilege(r.oid, current_database(), 'temporary'))), array[]::text[], 'every other login keeps what it had');
 select is(array(select m.roleid::regrole::text from pg_auth_members m where m.member = 'saloqo_night'::regrole), array[]::text[], 'it is in no group');
 select is(array(select c.oid::regclass::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
                 where c.relkind in ('r', 'p', 'v', 'm') and n.nspname !~ '^pg_' and n.nspname not in ('information_schema', 'cron', 'net', 'extensions')
@@ -76,7 +83,9 @@ select throws_ok('select * from claim_copy_warnings()', '42501', null, 'and the 
 select pg_temp.as_role('service_role');
 select throws_ok('select count(*) from night.parts', '42501', null, 'the service key tries to read the parts: refused');
 select pg_temp.as_role('saloqo_night');
-select throws_ok('create temp table copies (id uuid)', '42501', null, 'the job''s sign-in tries to make a temporary table: refused');
+select throws_ok('select public.had_stock(gen_random_uuid(), gen_random_uuid())', '42501', null, 'an open function that looks at the stock: refused');
+select throws_ok($$select public.is_service_done('custom', gen_random_uuid())$$, '42501', null, 'one that looks at the staff: refused');
+select throws_ok('select public.sale_only_used(gen_random_uuid())', '42501', null, 'one that looks at a sale: refused');
 select throws_ok('select count(*) from night.parts', '42501', null, 'the job''s own sign-in too');
 select throws_ok('select count(*) from public.customers', '42501', null, 'and the customers');
 select pg_temp.as_role('postgres');
@@ -126,11 +135,10 @@ select is(night.next((select id from c), (select pass from c)) ->> 'do', 'open',
 select night.done((select id from c), gen_random_uuid(), '{"do":"open","store":999}');
 select night.done((select id from c), (select pass from c), '{"do":"open","store":71}');
 -- The function's work, part after part.
--- The attack: temporary tables with the same names, found first if the functions looked there first. (The right to make
--- them is given here for a moment: this tests the second wall.)
-select pg_temp.as_role('postgres');
-do $$ begin execute format('grant temporary on database %I to saloqo_night', current_database()); end $$;
+-- The attack: temporary tables with the same names, found first if the functions looked there first. This sign-in can
+-- make them, as every login in Supabase can.
 select pg_temp.as_role('saloqo_night');
+select ok(has_database_privilege(current_database(), 'temporary'), 'it can make temporary tables');
 create temp table copies (like c);
 insert into copies select * from c;
 update copies set pass = '00000000-0000-4000-8000-00000000dead', step = 'ping', state = 'good';
@@ -143,7 +151,6 @@ select is((select row(step, tries, outside)::text from copies), '(ping,0,)', 'an
 select is(night.next((select id from c), (select pass from c)) ->> 'do', 'rows', 'the real one goes on, with the real parts');
 drop table copies, parts, settings;
 select pg_temp.as_role('postgres');
-do $$ begin execute format('revoke temporary on database %I from saloqo_night', current_database()); end $$;
 select is((select row(state, step, tries)::text from night.copies), '(working,parts,0)', 'the real copy did not notice anything');
 create function pg_temp.work(p_id uuid, p_pass uuid) returns text[] language plpgsql as $$
 declare
@@ -301,6 +308,13 @@ select is((select array_agg(action order by action) from (select distinct action
 -- ── Nothing older than 30 days ──────────────────────────────────────────────────────────────────────────────────────
 update night.settings set cleaned_at = null, missed_told_at = now();
 update night.copies set day = '2027-05-22', started_at = now() - interval '5 hours' where state = 'good' and deleted_at is null;
+-- From day 20 the daily email names the day on which the last good copy goes.
+update night.settings set missed_told_at = null;
+select set_config('t.now', '2027-06-10 07:30', false);
+select is((select data ->> 'goes_on' from claim_copy_warnings() where kind = 'missed'), null, 'day 19: not yet');
+update night.settings set missed_told_at = null;
+select set_config('t.now', '2027-06-11 07:30', false);
+select is((select data ->> 'goes_on' from claim_copy_warnings() where kind = 'missed'), '2027-06-21', 'day 20: with the day it is deleted');
 select set_config('t.now', '2027-06-20 23:50', false);
 select night.watch();
 select is((select count(*) from night.copies where step <> 'end'), 0::bigint, 'day 29 without a newer one: it stays');

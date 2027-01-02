@@ -1,10 +1,11 @@
 // Warnings about the nightly locked copy (owner, 2 Jan 2027; migration 257, claim_copy_warnings): no good copy, the
-// store's key ends soon, the database is filling up, a lot of traffic, an old copy that could not be deleted. To every platform owner. English, as the console; no data, no name
-// of the store. No imports, so the app's tests can check it too (copy.test.ts).
+// store's key ends soon, the database is filling up, a lot of traffic, an old copy that could not be deleted. To every
+// platform owner. English, as the console; no data, no name of the store. No imports, so the app's tests can check it too
+// (copy.test.ts).
 
 export interface CopyWarning {
   kind: 'missed' | 'key' | 'space' | 'traffic' | 'old';
-  data: { last_good: string | null; since: string; why: string | null; key_ends_on: string | null; mb: number; top_mb: number; stop_mb: number; traffic_mb: number };
+  data: { last_good: string | null; since: string; goes_on: string | null; why: string | null; key_ends_on: string | null; mb: number; top_mb: number; stop_mb: number; traffic_mb: number };
   admin_emails: string[] | null;
 }
 
@@ -59,8 +60,9 @@ export function copyMessage(w: CopyWarning): { subject: string; text: string } {
     text: [
       d.last_good ? `The last good copy of Saloqo's data is from ${when(d.last_good)} (Dubai time).` : `There is no good copy yet. The nightly copy was switched on ${when(d.since)} (Dubai time).`,
       ...(d.why ? [`What went wrong last: ${d.why}.`] : []),
+      ...(d.goes_on ? ['', `Your last good copy will be deleted on ${day(d.goes_on)}. Make a copy by hand before that: Console, Overview, "Nightly Copy", "Make A Copy Now".`] : []),
       '',
-      'The app works as always. Older copies stay until day 30, then they are deleted even if no new one is good. Look in the Console: Overview, "Nightly Copy".',
+      d.goes_on ? 'The app works as always.' : 'The app works as always. Look in the Console: Overview, "Nightly Copy".',
       'You get this email once a day until a good copy is there.',
     ].join('\n'),
   };

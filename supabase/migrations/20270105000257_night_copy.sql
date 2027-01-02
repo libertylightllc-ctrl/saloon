@@ -20,20 +20,9 @@ do $$ begin
     create role saloqo_night nologin connection limit 2;
   end if;
 end $$;
--- What is open to everybody in Supabase is open to this sign-in too: closed here, and given to every other login by name,
--- so nothing changes for them: temporary tables, and the public schema with its functions. What cannot be closed (it
--- belongs to Supabase): the "net" schema and Postgres's own functions. So the sign-in works only while a copy is at work.
-do $$
-declare
-  v_role text;
-begin
-  for v_role in select rolname from pg_roles where rolname !~ '^pg_' and rolname <> 'saloqo_night' and not rolsuper loop
-    execute format('grant temporary on database %I to %I', current_database(), v_role);
-    execute format('grant usage on schema public to %I', v_role);
-  end loop;
-  execute format('revoke temporary on database %I from public', current_database());
-  revoke usage on schema public from public;
-end $$;
+-- What Supabase opens to everybody stays as it is for every login, this one too (owner, 2 Jan 2027): temporary tables, the
+-- small calculating functions of "public", and "net". So every function here looks at temporary tables last (pg_temp at the
+-- end of its search path), and the sign-in works only while a copy is at work.
 alter role saloqo_night set statement_timeout = '60s';
 alter role saloqo_night set lock_timeout = '5s';
 alter role saloqo_night set idle_in_transaction_session_timeout = '30s';
@@ -516,6 +505,8 @@ begin
     old_told_at = case when 'old' = any(w) then now() else old_told_at end where id;
   return query
   select k, jsonb_build_object('last_good', (select max(c.done_at) from night.copies c where c.state = 'good' and c.deleted_at is null), 'since', (select on_since from night.settings),
+      -- From day 20 without a newer one: the day the last good copy is deleted.
+      'goes_on', (select max(c.day) + 30 from night.copies c where c.state = 'good' and c.deleted_at is null having max(c.day) <= night.dubai()::date - 20),
       'why', (select c.why from night.copies c where c.state = 'failed' order by c.started_at desc limit 1),
       'key_ends_on', (select key_ends_on from night.settings), 'mb', round(night.size() / 1048576.0), 'top_mb', round(night.top() / 1048576.0), 'stop_mb', (select stop_mb from night.settings),
       'traffic_mb', round(night.traffic() / 1048576.0)),
