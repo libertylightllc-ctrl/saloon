@@ -245,8 +245,8 @@ begin
           and not exists (select 1 from attendance a where a.employee_id = x.id and a.branch_id = b.id
                             and a.business_date >= b.at::date - 1 and a.clock_in > p_now - interval '6 hours')
           and (b.special or exists (
-            select 1 from (values (b.at::date), (b.at::date - 1)) d(day), rosters r, public.shift_minutes(r.start_time, r.end_time) t
-            where r.employee_id = x.id and r.weekday = extract(dow from d.day)::int
+            select 1 from (values (b.at::date), (b.at::date - 1)) d(day), rosters h, public.shift_minutes(h.start_time, h.end_time) t
+            where h.employee_id = x.id and h.weekday = extract(dow from d.day)::int
               and b.at >= d.day + make_interval(mins => t.from_min) and b.at < d.day + make_interval(mins => t.to_min)))
         offset 0
       ) e cross join lateral public.shift_at(e.id, b.at) s
