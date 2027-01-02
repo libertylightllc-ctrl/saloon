@@ -7,7 +7,7 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
                         raw_app_meta_data, raw_user_meta_data)
 select ('00000000-0000-0000-0000-0000001850' || n)::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated',
        'authenticated', 'team-185-' || n || '@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{}', '{}'
-from unnest(array['a0', 'd1', 'd2', 'c1', 'e1', 'e2', 'f1', 'z0']) n;
+from unnest(array['a0', 'd1', 'd2', 'c1', 'e1', 'e2', 'f1', 'b0']) n;
 create function pg_temp.as_user(p text, p_session uuid default null) returns void language plpgsql as $$
 begin
   perform set_config('request.jwt.claims', json_build_object('sub', ('00000000-0000-0000-0000-0000001850' || p)::uuid,
@@ -21,7 +21,7 @@ begin
 end $$;
 create function pg_temp.s(p text) returns uuid language sql as $$ select nullif(current_setting('t.' || p, true), '')::uuid $$;
 create function pg_temp.put(p text, v text) returns void language sql as $$ select set_config('t.' || p, coalesce(v, ''), false) $$;
-select pg_temp.as_user('z0');
+select pg_temp.as_user('b0');
 select pg_temp.put('bz', create_business('{"business_name":"Elsewhere 185","owner_name":"Other","mode":"gents"}') ->> 'business_id');
 select pg_temp.as_user('a0');
 select pg_temp.put('b', create_business('{"business_name":"Alerts 185","owner_name":"Owner","mode":"gents"}') ->> 'business_id');
@@ -191,7 +191,7 @@ select throws_ok('select * from salon_devices', '42501', null, 'the devices are 
 select throws_ok('select send_team_alerts()', '42501', null, 'nobody starts the job');
 select pg_temp.as_user('e1');
 select throws_ok(format('select team_alerts(%L)', pg_temp.s('br')), '42501', 'not_allowed', 'a stylist sees no switches');
-select pg_temp.as_user('z0');
+select pg_temp.as_user('b0');
 select throws_ok(format('select team_alerts(%L)', pg_temp.s('br')), '42501', 'not_allowed', 'nor does another salon');
 select pg_temp.as_admin();
 
@@ -279,7 +279,7 @@ select is((select data ->> 'device' from notifications where member_id = pg_temp
 insert into auth.sessions (id, user_id, created_at, updated_at) values ('00000000-0000-0000-0000-00000018509a', '00000000-0000-0000-0000-0000001850c1', now() - interval '3 days', now());
 select pg_temp.device('c1', 9, 'Safari · iPhone', '00000000-0000-0000-0000-00000018509a');
 select is((select count(*)::int from notifications where type = 'staff_new_device' and data ->> 'who' = current_setting('t.mc1')), 0, 'who was signed in before is noted quietly');
-select pg_temp.as_user('z0');
+select pg_temp.as_user('b0');
 select lives_ok(format('select device_used(%L, %L)', pg_temp.s('br'), repeat('a', 32)), 'another salon''s owner gets no answer');
 select lives_ok(format('select device_used(%L, %L)', pg_temp.s('brz'), 'short'), 'nor does a wrong number');
 select pg_temp.as_admin();
@@ -314,7 +314,7 @@ select pg_temp.as_user('d1');
 select is(team_alerts(pg_temp.s('br')) ->> 'tell', 'false', 'never for a manager');
 select pg_temp.as_admin();
 update platform_settings set team_alerts_since = now() - interval '1 hour' where id;
-select pg_temp.as_user('z0');
+select pg_temp.as_user('b0');
 select is(team_alerts(pg_temp.s('brz')) ->> 'tell', 'false', 'nor for a salon made later');
 select pg_temp.as_admin();
 select is((select count(*)::int from cron.job where jobname = 'team-alerts' and schedule = '*/5 * * * *'), 1, 'the job looks every 5 minutes');
