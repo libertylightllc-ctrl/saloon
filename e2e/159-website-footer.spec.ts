@@ -69,7 +69,7 @@ test('the same footer on every page: the four buttons, the six cards and the lis
   await expect(page.locator('footer')).not.toContainText('Questions? Write to');
 });
 
-test('every size and language: nothing sticks out, big enough to tap and to read, two cards beside each other on a phone and one row on a computer', async ({ page }) => {
+test('every size and language: nothing sticks out, big enough to tap and to read, two cards beside each other on a phone, two rows of three on a computer', async ({ page }) => {
   for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1280, 860]] as const) {
     await page.setViewportSize({ width, height });
     for (const path of [...HOMES, '/barbershop-software']) {
@@ -92,7 +92,7 @@ test('every size and language: nothing sticks out, big enough to tap and to read
         const rows = (s: string) => new Set([...footer.querySelectorAll(s)].map((e) => Math.round(box(e).top))).size;
         return { out, cut, near, gaps, low, small, pair: [row('.talk'), row('.kind')], rows: [rows('.talk'), rows('.kind')], wide: document.documentElement.scrollWidth };
       });
-      expect(found, at).toMatchObject({ out: [], cut: [], near: [false, false], low: [], small: [], pair: [1, 1], rows: width >= 900 ? [1, 1] : [2, 3] });
+      expect(found, at).toMatchObject({ out: [], cut: [], near: [false, false], low: [], small: [], pair: [1, 1], rows: width >= 900 ? [1, 2] : [2, 3] });
       expect(found.wide, at).toBeLessThanOrEqual(width);
     }
   }
