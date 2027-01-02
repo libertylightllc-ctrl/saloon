@@ -4705,7 +4705,13 @@
       },
       "importOpened": "{{salon}}: archivo de importación abierto",
       "importDone": "{{salon}}: importación terminada",
-      "importReturned": "{{salon}}: archivo de importación devuelto"
+      "importReturned": "{{salon}}: archivo de importación devuelto",
+      "night": {
+        "pause": "Copia nocturna en pausa {{n}} horas",
+        "resume": "La copia nocturna sigue",
+        "now": "Se hizo una copia a mano",
+        "key": "Copia nocturna: el último día de la clave del almacén es {{date}}"
+      }
     },
     "contact": {
       "title": "Contacto",
@@ -5234,7 +5240,44 @@
       "closedToast": "Listo. Se avisó al dueño.",
       "closed": "Cerrados En Los Últimos 30 Días"
     },
-    "dubaiTime": "Todas las horas son hora de Dubái"
+    "dubaiTime": "Todas las horas son hora de Dubái",
+    "night": {
+      "title": "Copia nocturna",
+      "note": "Cada noche a las 5:15 todos los datos se cierran con tu candado y se guardan en tu almacén privado.",
+      "on": "Activa",
+      "off": "Inactiva",
+      "paused": "En pausa",
+      "problem": "Problema",
+      "offNote": "Aún no está activada.",
+      "pausedNote": "En pausa hasta {{when}}. Después sigue sola.",
+      "last": "Última copia correcta: {{when}} · {{rows}} filas · {{mb}} MB",
+      "none": "Aún no hay ninguna copia correcta.",
+      "safe": "Cada parte se volvió a leer y es igual.",
+      "outsideNo": "No se pudo avisar al vigilante externo.",
+      "stored": "En el almacén: {{n}}, la más antigua del {{date}}. Cada una se borra el día 29.",
+      "storedNone": "No hay copias en el almacén.",
+      "space": "Base de datos: {{used}} de {{limit}} MB",
+      "spaceNote": "Recibes un correo a partir de {{warn}} MB.",
+      "key": "Último día de la clave del almacén: {{date}}",
+      "keyNone": "El último día de la clave del almacén aún no está guardado.",
+      "keySoon": "Crea pronto una clave nueva. Sin ella no se puede guardar ninguna copia.",
+      "keyOver": "La clave ha caducado. No se puede guardar ninguna copia.",
+      "keyField": "Último día de la clave del almacén",
+      "keySave": "Guardar último día",
+      "keySaved": "Último día guardado",
+      "pause": "Pausar 3 horas",
+      "resume": "Seguir ahora",
+      "now": "Hacer una copia ahora",
+      "started": "La copia ha empezado. Tarda unos minutos.",
+      "notStarted": "No ha empezado: en pausa, ya en marcha o entre las 7:20 y las 8:00.",
+      "nights": "Últimas noches",
+      "showAll": "Mostrar todo ({{n}})",
+      "good": "Correcta",
+      "failed": "Fallida",
+      "working": "En marcha",
+      "gone": "Borrada",
+      "byHand": "a mano"
+    }
   },
   "profile": {
     "title": "Tu perfil",

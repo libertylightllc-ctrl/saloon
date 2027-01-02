@@ -64,6 +64,15 @@ export function privacySentence(r: AuditRow, t: Translate, long: (d: string) => 
       // "Terms: 29 Nov 2026 → 1 Dec 2026, every owner asked to accept again · New refunds section" (Part 3.4).
       if (!isDate(a.terms_version) || !isDate(b.terms_version)) return null;
       return t('console.audit.terms', { from: long(b.terms_version), to: long(a.terms_version), reason });
+    // "Nightly copy paused for 3 hours", "… last day of the store's key: 2 Jan 2028" (owner, 2 Jan 2027).
+    case 'night_copy:pause':
+      return t('console.audit.night.pause', { n: typeof a.hours === 'number' ? a.hours : '—' });
+    case 'night_copy:resume':
+      return t('console.audit.night.resume');
+    case 'night_copy:now':
+      return t('console.audit.night.now');
+    case 'night_copy:key':
+      return isDate(a.ends_on) ? t('console.audit.night.key', { date: long(a.ends_on) }) : null;
     default:
       return undefined;
   }

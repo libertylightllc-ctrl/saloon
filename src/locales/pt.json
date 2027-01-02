@@ -4705,7 +4705,13 @@
       },
       "importOpened": "{{salon}}: arquivo de importação aberto",
       "importDone": "{{salon}}: importação concluída",
-      "importReturned": "{{salon}}: arquivo de importação devolvido"
+      "importReturned": "{{salon}}: arquivo de importação devolvido",
+      "night": {
+        "pause": "Cópia noturna em pausa por {{n}} horas",
+        "resume": "A cópia noturna continua",
+        "now": "Foi feita uma cópia à mão",
+        "key": "Cópia noturna: o último dia da chave do armazém é {{date}}"
+      }
     },
     "contact": {
       "title": "Contato",
@@ -5234,7 +5240,44 @@
       "closedToast": "Pronto. O proprietário foi avisado.",
       "closed": "Fechados Nos Últimos 30 Dias"
     },
-    "dubaiTime": "Todos os horários são de Dubai"
+    "dubaiTime": "Todos os horários são de Dubai",
+    "night": {
+      "title": "Cópia noturna",
+      "note": "Todas as noites às 5:15 todos os dados são trancados com o seu cadeado e guardados no seu armazém privado.",
+      "on": "Ativa",
+      "off": "Inativa",
+      "paused": "Em pausa",
+      "problem": "Problema",
+      "offNote": "Ainda não foi ativada.",
+      "pausedNote": "Em pausa até {{when}}. Depois continua sozinha.",
+      "last": "Última cópia boa: {{when}} · {{rows}} linhas · {{mb}} MB",
+      "none": "Ainda não há nenhuma cópia boa.",
+      "safe": "Cada parte foi lida de volta e é igual.",
+      "outsideNo": "Não foi possível avisar o vigia externo.",
+      "stored": "No armazém: {{n}}, a mais antiga de {{date}}. Cada uma é apagada no dia 29.",
+      "storedNone": "Nenhuma cópia no armazém.",
+      "space": "Base de dados: {{used}} de {{limit}} MB",
+      "spaceNote": "Recebe um e-mail a partir de {{warn}} MB.",
+      "key": "Último dia da chave do armazém: {{date}}",
+      "keyNone": "O último dia da chave do armazém ainda não está guardado.",
+      "keySoon": "Crie em breve uma nova chave. Sem ela não é possível guardar nenhuma cópia.",
+      "keyOver": "A chave expirou. Não é possível guardar nenhuma cópia.",
+      "keyField": "Último dia da chave do armazém",
+      "keySave": "Guardar último dia",
+      "keySaved": "Último dia guardado",
+      "pause": "Pausar 3 horas",
+      "resume": "Continuar agora",
+      "now": "Fazer uma cópia agora",
+      "started": "A cópia começou. Demora alguns minutos.",
+      "notStarted": "Não começou: em pausa, já em curso ou entre as 7:20 e as 8:00.",
+      "nights": "Últimas noites",
+      "showAll": "Mostrar tudo ({{n}})",
+      "good": "Boa",
+      "failed": "Falhou",
+      "working": "Em curso",
+      "gone": "Apagada",
+      "byHand": "à mão"
+    }
   },
   "profile": {
     "title": "Seu perfil",

@@ -35,6 +35,7 @@ import { consoleMessage, type ConsoleEmail } from './console.ts';
 import { consoleSite, setOwnAddress } from './consoleSite.ts';
 import { byInbox, loginMessage, type LoginEvent } from './login.ts';
 import { backupMessage, type BackupAlert } from './backup.ts';
+import { copyMessage, type CopyWarning } from './copy.ts';
 import { licenceMessage, type LicenceReminder } from './licence.ts';
 import { fromTeam, limitReached, neverArrived, ownerEmailMessage, tryNumber, type OwnerEmail } from './owner.ts';
 import { pilotMessage, type PilotAlert } from './pilot.ts';
@@ -353,6 +354,17 @@ Deno.serve(async (req) => {
       await admin.rpc('unclaim_backup_alert');
     }
   }
+  // The nightly locked copy (migration 257): no good one, the store's key ends soon, or the database is filling up.
+  const copyCheck = await admin.rpc('claim_copy_warnings');
+  if (copyCheck.error) console.error(`plan-alert: could not check the nightly copy: ${copyCheck.error.message}`);
+  const copies = (copyCheck.error ? [] : (copyCheck.data ?? [])) as CopyWarning[];
+  for (const c of copies) {
+    if (await send('Nightly copy warning', c.admin_emails ?? [], copyMessage(c))) sent++;
+    else {
+      console.error('plan-alert: could not email the nightly copy warning; it is tried again');
+      await admin.rpc('unclaim_copy_warning', { p_kind: c.kind });
+    }
+  }
   // Still-open brief, Part 3.2: stored files of a privacy request (a staff member's documents); a failure stays queued.
   const filesRemoved = await removeQueuedFiles({
     queued: async (limit) => {
@@ -426,7 +438,8 @@ Deno.serve(async (req) => {
       consoleEmails.length +
       ownerEmails.length +
       reminders.length +
-      backups.length -
+      backups.length +
+      copies.length -
       sent,
   });
 });

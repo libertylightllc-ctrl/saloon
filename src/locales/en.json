@@ -4703,7 +4703,13 @@
       },
       "importOpened": "{{salon}}: import file opened",
       "importDone": "{{salon}}: import done",
-      "importReturned": "{{salon}}: import file given back"
+      "importReturned": "{{salon}}: import file given back",
+      "night": {
+        "pause": "Nightly copy paused for {{n}} hours",
+        "resume": "Nightly copy goes on",
+        "now": "A copy was made by hand",
+        "key": "Nightly copy: last day of the store's key is {{date}}"
+      }
     },
     "contact": {
       "title": "Contact",
@@ -5232,7 +5238,44 @@
       "closedToast": "Done. The owner was told.",
       "closed": "Closed In The Last 30 Days"
     },
-    "dubaiTime": "All times are Dubai time"
+    "dubaiTime": "All times are Dubai time",
+    "night": {
+      "title": "Nightly Copy",
+      "note": "Every night at 5:15 AM all data is locked with your lock and saved in your private store.",
+      "on": "On",
+      "off": "Off",
+      "paused": "Paused",
+      "problem": "Problem",
+      "offNote": "Not switched on yet.",
+      "pausedNote": "Paused until {{when}}. It goes on by itself.",
+      "last": "Last good copy: {{when}} · {{rows}} rows · {{mb}} MB",
+      "none": "No good copy yet.",
+      "safe": "Every part was read back and is the same.",
+      "outsideNo": "The watcher outside was not reached.",
+      "stored": "In the store: {{n}}, the oldest from {{date}}. Each is deleted on day 29.",
+      "storedNone": "No copy in the store.",
+      "space": "Database: {{used}} of {{limit}} MB",
+      "spaceNote": "You get an email from {{warn}} MB on.",
+      "key": "Last day of the store's key: {{date}}",
+      "keyNone": "The last day of the store's key is not saved yet.",
+      "keySoon": "Make a new key soon. Without it no copy can be saved.",
+      "keyOver": "The key has ended. No copy can be saved.",
+      "keyField": "Last Day Of The Store's Key",
+      "keySave": "Save Last Day",
+      "keySaved": "Last day saved",
+      "pause": "Pause For 3 Hours",
+      "resume": "Go On Now",
+      "now": "Make A Copy Now",
+      "started": "The copy has started. It takes a few minutes.",
+      "notStarted": "Not started: paused, already working, or between 7:20 and 8:00 AM.",
+      "nights": "Last Nights",
+      "showAll": "Show All ({{n}})",
+      "good": "Good",
+      "failed": "Failed",
+      "working": "Working",
+      "gone": "Deleted",
+      "byHand": "by hand"
+    }
   },
   "profile": {
     "title": "Your Profile",

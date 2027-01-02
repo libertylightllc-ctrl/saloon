@@ -6,6 +6,7 @@ import { spacing } from '@/theme';
 import { KpiCard, KpiGrid, QueryState, SectionHeader } from '@/ui';
 
 import { HealthCard } from './HealthCard';
+import { NightCopy } from './NightCopy';
 import { OwnerEmails } from './OwnerEmails';
 import { useHealth, useSupportStats, type SupportStats } from './overviewApi';
 
@@ -23,6 +24,7 @@ export function ServiceSection({ onOpenSupport }: { onOpenSupport: () => void })
       <SectionHeader title={t('console.service.title')} />
       <QueryState query={support}>{(s) => <SupportCard s={s} onPress={onOpenSupport} />}</QueryState>
       <QueryState query={health}>{(h) => <HealthCard health={h} />}</QueryState>
+      <NightCopy />
       <OwnerEmails />
     </View>
   );

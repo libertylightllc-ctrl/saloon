@@ -10291,6 +10291,10 @@ export type Database = {
       admin_export_start: { Args: { p_business: string; p_reason: string }; Returns: Json };
       admin_fx_rates: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_owner_emails: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_night_copies: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_night_key: { Args: { p_ends_on: string }; Returns: undefined };
+      admin_night_now: { Args: Record<PropertyKey, never>; Returns: string };
+      admin_night_pause: { Args: { p_hours: number }; Returns: undefined };
       admin_health: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_help_stats: { Args: { p_days?: number }; Returns: Json };
       admin_import_requests: { Args: Record<PropertyKey, never>; Returns: Json };
