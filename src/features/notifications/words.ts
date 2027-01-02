@@ -356,10 +356,8 @@ export function notificationWords(
     case 'staff_new_device':
       return {
         title: words('title'),
-        body: joined([
-          str(d.device) ?? words('other'),
-          str(d.at) ? f.time(d.at as string, str(d.tz) ?? 'UTC') : null,
-        ]),
+        // The bell shows the time itself, and a phone rings at once.
+        body: str(d.device) ?? words('other'),
       };
     case 'import_done':
     case 'import_returned':

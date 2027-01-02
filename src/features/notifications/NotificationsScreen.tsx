@@ -186,7 +186,7 @@ export function NotificationsScreen() {
 }
 
 const styles = StyleSheet.create({
-  readAll: { alignItems: 'center' },
+  readAll: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, alignItems: 'center' },
   list: { gap: spacing.sm },
   // A new one: a coloured edge at the start of the row.
   unread: { borderStartWidth: 4 },

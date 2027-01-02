@@ -82,9 +82,9 @@ describe('the words', () => {
   it('a new device', () => {
     expect(words('staff_new_device', { name: 'Omar', device: 'Chrome · Android', at: at('09:00') })).toEqual({
       title: 'Omar signed in on a new device',
-      body: 'Chrome · Android · 09:00',
+      body: 'Chrome · Android',
     });
-    expect(words('staff_new_device', { name: 'Omar', at: at('09:00') }).body).toBe('Another device · 09:00');
+    expect(words('staff_new_device', { name: 'Omar', at: at('09:00') }).body).toBe('Another device');
   });
 });
 
