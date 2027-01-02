@@ -25,6 +25,7 @@ select md5('b' || n)::uuid, md5('r' || n)::uuid, gen_random_uuid(), 'closed', 'H
 insert into branch_breaks (business_id, branch_id, key, weekdays, from_min, to_min) select md5('b' || n)::uuid, md5('r' || n)::uuid, 'lunch', '{0,1,2,3,4,5,6}', 530, 570 from generate_series(2, 300, 10) n;
 set session_replication_role = origin;
 analyze;
+create sequence public.speed_runs;
 create function pg_temp.at(p text) returns timestamptz language sql as $$ select ((now() at time zone 'Asia/Dubai')::date + p::time) at time zone 'Asia/Dubai' $$;
 -- Every person worked out, without the quick questions first.
 create function pg_temp.slow(p_now timestamptz) returns table (employee_id uuid, day date) language sql as $$
@@ -46,6 +47,7 @@ begin
 end $$;
 -- Nobody came at all: the worst morning.
 select pg_temp.measure('9:16 AM, nobody came', pg_temp.at('09:16'));
+do $$ declare t timestamptz := clock_timestamp(); begin perform send_team_alerts(pg_temp.at('09:21')); raise notice 'SPEED 9:21 AM, the next look, still nobody came: % ms', round(extract(epoch from clock_timestamp() - t) * 1000); end $$;
 -- Now nine of ten came.
 set session_replication_role = replica;
 insert into attendance (business_id, branch_id, employee_id, business_date, clock_in)

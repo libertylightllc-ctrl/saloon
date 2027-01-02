@@ -247,7 +247,10 @@ begin
           and (b.special or exists (
             select 1 from (values (b.at::date), (b.at::date - 1)) d(day), rosters h, public.shift_minutes(h.start_time, h.end_time) t
             where h.employee_id = x.id and h.weekday = extract(dow from d.day)::int
-              and b.at >= d.day + make_interval(mins => t.from_min) and b.at < d.day + make_interval(mins => t.to_min)))
+              and b.at >= d.day + make_interval(mins => t.from_min) and b.at < d.day + make_interval(mins => t.to_min)
+              -- Came for this shift, or told already.
+              and not exists (select 1 from attendance a where a.employee_id = x.id and a.business_date = d.day)
+              and not exists (select 1 from team_not_in n where n.employee_id = x.id and n.day = d.day)))
         offset 0
       ) e cross join lateral public.shift_at(e.id, b.at) s
       where b.at >= s.shift_start + make_interval(mins => b.after) and b.at < s.shift_end
