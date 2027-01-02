@@ -458,6 +458,83 @@ describe('alerts stay on for the same person (owner, 2 Jan 2027)', () => {
     expect(signedUp()).toHaveLength(1);
   });
 
+  /** The server answers the next sign-up only when `answer` is called; everything else at once. */
+  const slowSignUp = () => {
+    let answer: () => void = () => undefined;
+    const gate = new Promise<void>((r) => (answer = r));
+    const sent = new Promise<void>((seen) => {
+      mockRpc.mockImplementation(async (name: string) => {
+        if (name === 'register_web_push') {
+          seen();
+          await gate;
+        }
+        return { data: null, error: null };
+      });
+    });
+    return { answer, sent };
+  };
+
+  it('signing out while the sign-up is still being answered: the next person is not turned on (complete run, 2 Jan 2027)', async () => {
+    await inAs('layla');
+    const { answer, sent } = slowSignUp();
+    const opening = refresh(place);
+    await sent;
+    const leaving = leaveOnSignOut();
+    answer();
+    await Promise.all([opening, leaving]);
+    expect(store.has('sq_web_push_endpoint')).toBe(false);
+    mockRpc.mockClear();
+    await inAs('omar');
+    expect(signedUp()).toHaveLength(0);
+    expect(await currentState()).toBe('off');
+    await leaveOnSignOut();
+    await inAs('layla');
+    expect(await currentState()).toBe('on');
+  });
+
+  it('signing out right after Turn On: it is kept for that person only', async () => {
+    await inAs('omar');
+    const { answer, sent } = slowSignUp();
+    const turning = turnOn(place);
+    await sent;
+    const leaving = leaveOnSignOut();
+    arrived('sara');
+    answer();
+    await Promise.all([turning, leaving]);
+    mockRpc.mockClear();
+    await refresh(place);
+    expect(signedUp()).toHaveLength(0);
+    expect(await currentState()).toBe('off');
+    await leaveOnSignOut();
+    await inAs('omar');
+    expect(await currentState()).toBe('on');
+  });
+
+  it('signing out while the browser is still making the sign-up: nothing of it stays behind', async () => {
+    const { registration } = browser(CHROME);
+    let answer: () => void = () => undefined;
+    const gate = new Promise<void>((r) => (answer = r));
+    const make = registration.pushManager.subscribe;
+    let asking: () => void = () => undefined;
+    const asked = new Promise<void>((r) => (asking = r));
+    registration.pushManager.subscribe = async (options) => {
+      asking();
+      await gate;
+      return make(options);
+    };
+    arrived('layla');
+    const opening = refresh(place);
+    await asked;
+    const leaving = leaveOnSignOut();
+    await leaving;
+    answer();
+    await opening;
+    expect(sub).toBeNull();
+    await inAs('omar');
+    expect(signedUp()).toHaveLength(0);
+    expect(await currentState()).toBe('off');
+  });
+
   it('the phone does not allow it any more: no question, and Home says they are off', async () => {
     permission = 'denied';
     await inAs('layla');

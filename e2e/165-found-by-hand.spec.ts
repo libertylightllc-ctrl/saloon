@@ -129,6 +129,19 @@ test.describe('on a phone', () => {
     const ownerId = ok(await admin.from('members').select('id').eq('business_id', s.owner.businessId).eq('role', 'owner').single())!.id as string;
     const signOut = async () => {
       await website(page);
+      // Opening the page signs this device up again. Its answer comes only when the person is already signing out: it must
+      // not stay behind for whoever comes next (complete run, 2 Jan 2027).
+      let goes: () => void = () => undefined;
+      const going = new Promise<void>((r) => (goes = r));
+      await page.route('**/rest/v1/rpc/unregister_web_push*', async (r) => {
+        goes();
+        await r.continue();
+      });
+      await page.route('**/rest/v1/rpc/register_web_push*', async (r) => {
+        const response = await r.fetch();
+        await going;
+        await r.fulfill({ response }).catch(() => undefined);
+      });
       await page.goto('/more');
       await id(page, 'sign-out').click();
       await expect(page.locator('#hero-title')).toBeVisible();
