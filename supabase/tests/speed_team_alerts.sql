@@ -2,7 +2,7 @@
 -- Made-up rows, written without triggers. OLD = every person is worked out; NEW = the file as it is. Both must say the same.
 \set ON_ERROR_STOP on
 set session_replication_role = replica;
-insert into businesses (id, name, code, timezone) select md5('b' || n)::uuid, 'Speed ' || n, 'SPD' || (1000 + n), 'Asia/Dubai' from generate_series(1, 300) n;
+insert into businesses (id, name, code, timezone) select md5('b' || n)::uuid, 'Speed ' || n, 'spd' || (1000 + n), 'Asia/Dubai' from generate_series(1, 300) n;
 insert into branches (id, business_id, name, mode, opening_hours) select md5('r' || n)::uuid, md5('b' || n)::uuid, 'Branch ' || n, 'gents', '{"days":[0,1,2,3,4,5,6],"open":"08:00","close":"23:00"}' from generate_series(1, 300) n;
 insert into members (id, business_id, role, display_name, username) select md5('o' || n)::uuid, md5('b' || n)::uuid, 'owner', 'Owner ' || n, 'owner-s' || n from generate_series(1, 300) n;
 insert into members (id, business_id, role, display_name, username) select md5('g' || n)::uuid, md5('b' || n)::uuid, 'manager', 'Manager ' || n, 'manager-s' || n from generate_series(1, 300) n;
