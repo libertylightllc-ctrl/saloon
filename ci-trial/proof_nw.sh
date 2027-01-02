@@ -13,7 +13,7 @@ values ('d2600000-0000-4000-8000-0000000000f1', '00000000-0000-0000-0000-0000000
 update platform_settings set terms_version='2026-12-29', billing_enabled=true;
 insert into owner_emails (user_id, kind, language, claimed_at, created_at) values ('d2600000-0000-4000-8000-0000000000f1','account_delete_warning','en',now()-interval '9 days',now()-interval '9 days');
 insert into account_deletions (user_id, who, reason, warning_email, delete_after) select user_id,'Made Up','Never used',id,now()+interval '20 days' from owner_emails limit 1;
-insert into consents (user_id, kind, granted, version, source) select user_id,'terms',true,'2026-12-29',(select min(source) from consents) from members where role='owner';
+insert into consents (user_id, kind, granted, version, source) select user_id,'terms',true,'2026-12-29','sign_in' from members where role='owner';
 insert into test_salons (business_id, test) select id, true from businesses where name = 'Made Up 1';
 with m as (insert into members (business_id, user_id, role, display_name, username) select id, 'd2600000-0000-4000-8000-0000000000f1', 'cashier', 'Desk', 'desk1' from businesses where name = 'Made Up 1' returning id, business_id)
 insert into member_branches (member_id, branch_id) select m.id, b.id from m join branches b on b.business_id = m.business_id;
