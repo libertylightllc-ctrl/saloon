@@ -201,6 +201,6 @@ export const FR_IMPORT: HelpTexts = {
         a: 'Au Qatar, cette case est désactivée. Partout ailleurs, le propriétaire, les gérants et l’accueil la voient en modifiant un client.',
       },
     ],
-    searchWords: ['anniversaire', 'date de naissance', 'à éviter', 'allergie', 'étiquette', 'client vip', 'e-mail du client'],
+    searchWords: ['rien à éviter', 'ancienne alerte', 'anniversaire', 'date de naissance', 'à éviter', 'allergie', 'étiquette', 'client vip', 'e-mail du client'],
   },
 };

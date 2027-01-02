@@ -174,10 +174,11 @@ test('unisex salon', async ({ browser }) => {
     ...usd.salons.unisex, branch: 'Harbor Lane', staff: ['Lucas', 'Nadia', 'Omar'],
     visits: [
       { name: 'Ben Carter', services: ["Men's Haircut", 'Beard Trim'], wait: 6 },
-      { name: 'Ella Novak', services: ['Blow-dry'], staff: 'Nadia', wait: 2 },
+      { name: 'Ella Novak', services: ['Blow-dry'], wait: 2 },
       { name: 'Grace Lee', services: ['Hair Color'], staff: 'Nadia', started: 20 },
       { name: 'Marco Silva', services: ["Men's Haircut"], staff: 'Lucas', in: 30 },
-      { name: 'Hana Ito', services: ["Women's Haircut"], staff: 'Omar', in: 45 },
+      { name: 'Leo Park', services: ['Beard Trim'], staff: 'Omar', in: 45 },
+      { name: 'Hana Ito', services: ["Women's Haircut"], staff: 'Nadia', in: 70 },
     ],
   }, zone, set.day.opening);
   const { owner } = made;
@@ -189,6 +190,9 @@ test('unisex salon', async ({ browser }) => {
   await page.waitForTimeout(1500);
   await page.screenshot({ path: `${OUT}/unisex-visits.png` });
   await queueView(page, 'calendar');
+  // A phone shows one stylist's day at a time: the one with a color now and a haircut later.
+  const nadia = (await employees(made)).find((e) => e.full_name === 'Nadia')!;
+  await id(page, `calendar-who-${nadia.id}`).click();
   await page.waitForTimeout(1500);
   await page.screenshot({ path: `${OUT}/unisex-calendar.png` });
   await take(page, '/cash-closing', 'unisex-closing', (p) => p.getByText(/\d/).first());

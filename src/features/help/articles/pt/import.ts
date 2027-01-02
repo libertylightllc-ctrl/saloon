@@ -201,6 +201,6 @@ export const PT_IMPORT: HelpTexts = {
         a: 'No Catar esse campo está desligado. Nos outros lugares, o proprietário, os gerentes e a recepção o veem ao editar um cliente.',
       },
     ],
-    searchWords: ['aniversário', 'data de nascimento', 'produtos a evitar', 'alergia', 'etiqueta', 'cliente vip', 'e-mail do cliente'],
+    searchWords: ['nada a evitar', 'alerta antigo', 'aniversário', 'data de nascimento', 'produtos a evitar', 'alergia', 'etiqueta', 'cliente vip', 'e-mail do cliente'],
   },
 };

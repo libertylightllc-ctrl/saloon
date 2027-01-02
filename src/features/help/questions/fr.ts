@@ -73,7 +73,7 @@ export const FR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'annuler un solde importé', id: 'cancel-balance' },
   { q: "comment est comptabilisé le solde d'ouverture", id: 'opening-balances' },
   { q: "comment noter l'anniversaire d'un client", id: 'customer-details' },
-  { q: 'que veut dire rien à éviter', id: 'customer-details' },
+  { q: 'à quoi sert le bouton rien à éviter', id: 'customer-details' },
   // Pet Grooming (Release 6A).
   { q: 'comment ajouter le chien d’un client', id: 'pet-records' },
   { q: 'enregistrer le carnet de vaccination du chat', id: 'pet-records' },

@@ -173,9 +173,9 @@ export const TOPICS = [
       },
       {
         h: 'Walk-ins Fit Between The Bookings',
-        p: 'The barber’s chair fills from the door, the color chair by appointment. Both are on the same day. The calendar gives each stylist a column, so your front desk sees who is free before saying yes.',
+        p: 'The barber’s chair fills from the door, the color chair by appointment. Both are in the same day. The calendar shows each stylist’s visits, so your front desk sees who is free before saying yes.',
         ticks: ['See the day as a list or as a calendar', 'A stylist by name, or Any Stylist', 'Every phone in the salon shows the same day'],
-        shot: ['unisex-calendar', 'The day of a unisex salon as a calendar, with a column for each stylist.'],
+        shot: ['unisex-calendar', 'The calendar of a unisex salon: one stylist’s day, with a color now and a haircut after it.'],
       },
       {
         h: 'Fair Pay For A Mixed Team',

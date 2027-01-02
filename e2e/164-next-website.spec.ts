@@ -5,7 +5,7 @@
  */
 import type { Page } from '@playwright/test';
 
-import { admin, dubaiDate } from './support/api';
+import { admin, dubaiDate, makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
 import { expectFits, ok } from './support/petSalon';
 import { salon7 } from './support/salon7';
@@ -21,6 +21,15 @@ const CASH: Record<(typeof LANGS)[number], string> = {
   fr: 'puis annulez à nouveau',
   es: 'vuelve a cancelar',
   pt: 'cancele de novo',
+};
+const CANCEL: Record<(typeof LANGS)[number], string> = {
+  en: 'Cancel Booking',
+  ar: 'إلغاء الحجز',
+  hi: 'बुकिंग रद्द करें',
+  ur: 'بکنگ منسوخ کریں',
+  fr: 'Annuler la réservation',
+  es: 'Cancelar reserva',
+  pt: 'Cancelar reserva',
 };
 const height = 844;
 test.use({ viewport: { width: 390, height } });
@@ -100,11 +109,54 @@ test('too little cash in the drawer for a cancelled visit: add cash, then cancel
     await queueView(page, 'list');
     await id(page, 'queue-day-tomorrow').click();
     await id(page, `queue-more-${visit}`).click();
+    // The menu's last button says what it starts (owner, 2 Jan 2027).
+    await expect(id(page, 'action-cancel')).toHaveText(CANCEL[lang]);
+    await seen(page, `menu-${mode}-${lang}`);
     await id(page, 'action-cancel').click();
     await id(page, 'who-cancels-salon').click();
     await id(page, 'cancel-reason').fill('Chair is broken');
     await id(page, 'confirm-cancel').click();
     await expect(id(page, 'form-error')).toContainText(CASH[lang]);
     await seen(page, `cash-${mode}-${lang}`);
+  }
+});
+
+/** What the database answers for the Console's list: one of each, with made-up salons. */
+const ago = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
+const EMAILS = [
+  { salon: 'Cedar Barbers', code: 'CB-1042', kind: 'plan_ending', days: 3, status: 'not_sent', reason: 'unclear', tries: 1, why: 'The mail service did not answer in time', created_at: ago(20), sent_at: null },
+  { salon: 'Studio Nine', code: 'SN-1107', kind: 'plan_ending', days: 14, status: 'trying', reason: null, tries: 2, why: 'The mail service answered 500', created_at: ago(2), sent_at: null },
+  { salon: 'Willow Hair', code: 'WH-1090', kind: 'free_ending', days: 2, status: 'sent', reason: null, tries: 3, why: null, created_at: ago(26), sent_at: ago(3) },
+  { salon: 'Maple Pet Grooming', code: 'MP-1121', kind: 'plan_activated', days: null, status: 'sent', reason: null, tries: 1, why: null, created_at: ago(30), sent_at: ago(30) },
+  { salon: 'Juniper Studio', code: 'JS-1133', kind: 'plan_ending', days: 3, status: 'not_needed', reason: 'changed', tries: 0, why: null, created_at: ago(40), sent_at: null },
+  { salon: 'Harbor Lane', code: 'HL-1140', kind: 'free_ending', days: 14, status: 'waiting', reason: null, tries: 0, why: null, created_at: ago(0.2), sent_at: null },
+].map((r, i) => ({ id: `00000000-0000-4000-8000-00000000000${i}`, ...r }));
+
+test('the Console shows the emails to owners and what became of them', async ({ page, mode }) => {
+  const s = await salon7(mode);
+  await makePlatformAdmin(s.owner.email);
+  await ownerOn(page, mode, s.owner.email, s.owner.password);
+  // The real answer first: the list opens for the Console's own people.
+  const real = page.waitForResponse('**/rest/v1/rpc/admin_owner_emails*');
+  await page.goto('/console');
+  expect((await real).status()).toBe(200);
+  await page.route('**/rest/v1/rpc/admin_owner_emails*', (r) => r.fulfill({ json: EMAILS }));
+  for (const lang of LANGS) {
+    await speak(page, lang);
+    for (const [size, width, tall] of [['phone', 390, 844], ['computer', 1280, 900]] as const) {
+      if (size === 'computer' && lang !== 'en' && lang !== 'ar') continue;
+      await page.setViewportSize({ width, height: tall });
+      await page.goto('/console');
+      const card = id(page, 'console-owner-emails');
+      await expect(card.getByText('Cedar Barbers')).toBeVisible({ timeout: 30_000 });
+      await id(page, 'console-owner-emails-all').click();
+      await expect(card.getByText('Harbor Lane')).toBeVisible();
+      await card.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await expectFits(page, `Emails To Owners ${lang} ${size}`);
+      if (shots) {
+        await page.waitForTimeout(500);
+        await card.screenshot({ path: `e2e-results/shots/nw-emails-${mode}-${lang}-${size}.png` });
+      }
+    }
   }
 });

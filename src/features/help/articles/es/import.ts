@@ -201,6 +201,6 @@ export const ES_IMPORT: HelpTexts = {
         a: 'En Catar esta casilla está desactivada. En los demás países la ven el dueño, los gerentes y la recepción al editar un cliente.',
       },
     ],
-    searchWords: ['cumpleaños', 'fecha de nacimiento', 'productos que evitar', 'alergia', 'etiqueta', 'cliente vip', 'correo del cliente'],
+    searchWords: ['nada que evitar', 'alerta antigua', 'cumpleaños', 'fecha de nacimiento', 'productos que evitar', 'alergia', 'etiqueta', 'cliente vip', 'correo del cliente'],
   },
 };

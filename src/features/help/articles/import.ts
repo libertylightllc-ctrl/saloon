@@ -265,7 +265,7 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
             a: 'In Qatar this box is off. Everywhere else the owner, managers and front desk see it when they edit a customer.',
           },
         ],
-        searchWords: ['birthday', 'date of birth', 'products to avoid', 'allergy', 'tag', 'label customers', 'vip', 'customer email'],
+        searchWords: ['nothing to avoid', 'old alert', 'birthday', 'date of birth', 'products to avoid', 'allergy', 'tag', 'label customers', 'vip', 'customer email'],
       },
     },
   },
