@@ -18,7 +18,8 @@ const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 function place(password: string) {
   const url = new URL(Deno.env.get('SUPABASE_DB_URL')!);
   return {
-    host: url.hostname,
+    // The test computer's own name for it has an underscore, which the lookup here does not take; its second name works.
+    host: LOCAL ? 'db.supabase.internal' : url.hostname,
     port: Number(url.port) || 5432,
     database: url.pathname.slice(1) || 'postgres',
     username: decodeURIComponent(url.username).replace(/^[^.]+/, 'saloqo_night'),
