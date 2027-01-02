@@ -242,7 +242,7 @@ select is((select count(*) from night.copies where state = 'good' and deleted_at
 
 -- ── The room ────────────────────────────────────────────────────────────────────────────────────────────────────────
 update night.copies set started_at = now() - interval '4 days';
-update night.settings set stop_mb = ceil(night.size() / 1048576.0) + 1;
+update night.settings set stop_mb = floor(night.size() / 1048576.0);
 select set_config('t.now', '2027-05-23 05:15', false);
 select is(night.begin(), 'failed', 'a copy that could pass the limit does not start');
 select matches((select why from night.copies order by started_at desc limit 1), '^not enough room: \d+ MB now, a copy needs about \d+ MB more for a moment, the safe limit is \d+ MB$', 'and says why');
