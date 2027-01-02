@@ -6661,12 +6661,12 @@
       "keep": "Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé."
     },
     "daysLeft": {
-      "one": "Plus que 1 jour",
+      "one": "Plus qu’un jour",
       "two": "Plus que 2 jours",
       "three": "Plus que 3 jours"
     },
     "inDays": {
-      "one": "dans 1 jour",
+      "one": "dans un jour",
       "two": "dans 2 jours",
       "three": "dans 3 jours"
     },
