@@ -3232,6 +3232,35 @@
         "title": "Départ non pointé",
         "body": "{{name}} · {{date}} · sans départ"
       },
+      "staff_not_in": {
+        "title": "{{name}} n’est pas encore là",
+        "titleMany_one": "{{count}} personne n’est pas encore là",
+        "titleMany_many": "{{count}} personnes ne sont pas encore là",
+        "titleMany_other": "{{count}} personnes ne sont pas encore là",
+        "body": "Le service a commencé à {{time}}",
+        "came": "Arrivée à {{time}}",
+        "cameMany": "Arrivées : {{names}}",
+        "comma": ", ",
+        "more": "{{names}} et {{count}} de plus"
+      },
+      "staff_clocked_in": {
+        "title": "Arrivée de {{name}}",
+        "titleMany_one": "{{count}} arrivée pointée",
+        "titleMany_many": "{{count}} arrivées pointées",
+        "titleMany_other": "{{count}} arrivées pointées",
+        "late": "{{minutes}} min de retard"
+      },
+      "staff_clocked_out": {
+        "title": "Départ de {{name}}",
+        "titleMany_one": "{{count}} départ pointé",
+        "titleMany_many": "{{count}} départs pointés",
+        "titleMany_other": "{{count}} départs pointés",
+        "worked": "{{hours}} h {{minutes}} min de travail"
+      },
+      "staff_new_device": {
+        "title": "Connexion de {{name}} sur un nouvel appareil",
+        "other": "Autre appareil"
+      },
       "bill_due": {
         "title": "Facture à payer le {{due}}",
         "body": "{{supplier}} · reste {{unpaid}}"
@@ -7328,6 +7357,35 @@
     "zoom": "Zoom",
     "zoomIn": "Zoom avant",
     "zoomOut": "Zoom arrière"
+  },
+  "teamAlerts": {
+    "settings": "Réglages des alertes",
+    "title": "Votre équipe",
+    "intro": "Dans la cloche et sur chaque appareil où les alertes sont activées.",
+    "notIn": "Pas encore là",
+    "notInHint": "Une fois par personne et par jour. Pas un jour de repos, en congé ou quand le salon est fermé.",
+    "after": "Combien de temps après le début du service",
+    "minutes": "{{count}} min",
+    "waitsLate": "Cette agence compte un retard après {{late}} minutes, l’alerte attend donc {{late}} minutes.",
+    "ownerSets": "Le propriétaire choisit les minutes : {{minutes}}.",
+    "notUsed": "Commence quand votre équipe pointe pour la première fois.",
+    "clockedIn": "Arrivée pointée",
+    "clockedInHint": "Quand quelqu’un commence le travail.",
+    "clockedOut": "Départ pointé",
+    "clockedOutHint": "Quand quelqu’un termine, avec les heures travaillées.",
+    "newDevice": "Nouvel appareil",
+    "newDeviceHint": "Quand un membre de l’équipe se connecte sur un téléphone ou un ordinateur que le salon n’a pas encore utilisé.",
+    "needsPlan": "Les alertes de pointage font partie des forfaits avec Présences.",
+    "deviceOff": "Les alertes sont désactivées sur cet appareil. Vous les voyez seulement dans la cloche.",
+    "deviceBlocked": "Les alertes sont bloquées sur cet appareil. Vous les voyez seulement dans la cloche.",
+    "deviceCannot": "Cet appareil ne peut pas afficher d’alertes. Vous les voyez seulement dans la cloche.",
+    "showHow": "Voir comment",
+    "staffNote": "Le propriétaire et le responsable de cette agence peuvent recevoir une alerte quand vous commencez, terminez ou n’êtes pas encore là.",
+    "newTitle": "Nouveau : alertes sur votre équipe",
+    "newBody": "Vous recevez une alerte si quelqu’un n’est pas là {{minutes}} minutes après le début du service. Vous pouvez aussi suivre chaque arrivée et chaque départ.",
+    "newBodyDevice": "Vous recevez une alerte quand un membre de l’équipe se connecte sur un nouveau téléphone ou ordinateur.",
+    "see": "Voir les options",
+    "gotIt": "Compris"
   },
   "webPush": {
     "title": "Notifications",

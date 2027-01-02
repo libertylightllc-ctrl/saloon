@@ -7,6 +7,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
+import { TeamAlertsCard } from '@/features/teamAlerts/TeamAlertsCard';
 import { spacing, useTheme, type Tone } from '@/theme';
 import { Button, Card, HeaderBand, Icon, MenuGroup, MenuRow, Screen, StatusPill, Text, useToast } from '@/ui';
 
@@ -87,6 +88,7 @@ export function NotificationSettingsScreen() {
             ) : null}
           </View>
         </Card>
+        <TeamAlertsCard push={push} onTurnOn={() => void turnOn()} />
         {state === 'iosInstall' ? <IphoneGuide kind={kind} /> : null}
         {state === 'blocked' ? <BlockedGuide kind={kind} onCheck={push.check} /> : null}
         <Text variant="small" color="textSecondary">

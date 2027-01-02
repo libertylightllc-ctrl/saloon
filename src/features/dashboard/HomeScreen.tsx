@@ -21,6 +21,7 @@ import { AlertsCard } from '@/features/webPush/AlertsCard';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useNow } from '@/lib/useNow';
+import { TeamAlertsTip } from '@/features/teamAlerts/TeamAlertsTip';
 import { spacing, useTheme } from '@/theme';
 import { EmptyState, HeaderBand, KpiGrid, QueryState, Screen, SectionHeader, Text, useToneColors, useTwoPane, type IconName } from '@/ui';
 
@@ -134,6 +135,7 @@ function UsualHome({ waiting }: { waiting: boolean }) {
             const cards = (
               <>
                 <SetupCard otherwise={<HoursMissingCard otherwise={<AlertsCard otherwise={<PrepaidTipCard />} />} />} />
+                <TeamAlertsTip />
                 <HoursAheadCard />
               </>
             );

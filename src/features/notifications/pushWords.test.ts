@@ -68,6 +68,7 @@ const flatten = (tree: Tree, path = '', out: Record<string, string> = {}) => {
 const f: Formats = {
   at: (iso) => `@${iso.slice(11, 16)}`,
   day: (date, pattern) => `${pattern}:${date}`,
+  time: (iso, zone) => `${iso.slice(11, 16)} ${zone}`,
 };
 const FULL = {
   customer: 'Amal',
@@ -111,9 +112,19 @@ const FULL = {
   type_key: 'annual',
   to: '2026-12-18',
 };
+const PERSON = { name: 'Omar', at: '2027-01-05T09:00:00Z' };
+const PEOPLE = ['Ali', 'Ben', 'Cem', 'Dia'].map((name) => ({ ...PERSON, name }));
 const VARIANTS: Record<string, Record<string, unknown>>[] = [
-  {},
   {
+    staff_not_in: { people: [PERSON] },
+    staff_clocked_in: { people: [{ ...PERSON, late: 12 }] },
+    staff_clocked_out: { people: [{ ...PERSON, worked: 515 }] },
+    staff_new_device: { device: 'Chrome · Android' },
+  },
+  {
+    staff_not_in: { people: [{ ...PERSON, came: '2027-01-05T09:25:00Z' }, ...PEOPLE] },
+    staff_clocked_in: { people: PEOPLE },
+    staff_clocked_out: { people: PEOPLE.slice(2) },
     low_stock: { out: true },
     document_due: { days: 0 },
     plan_ending: { days: 0, until: '2027-01-12' },

@@ -35,6 +35,10 @@ export const NOTIFICATION_ICON = {
   close_submitted: 'banknote',
   cash_difference: 'warning',
   missed_clock_out: 'clock',
+  staff_not_in: 'clock',
+  staff_clocked_in: 'userCheck',
+  staff_clocked_out: 'logOut',
+  staff_new_device: 'smartphone',
   low_stock: 'package',
   delivery_waiting: 'truck',
   bill_due: 'receipt',
@@ -88,6 +92,7 @@ export function useNotificationText() {
   const f: Formats = {
     at: (iso) => dates.at(iso, business.timezone, 'EEE d MMM · HH:mm'),
     day: dates.day,
+    time: (iso, zone) => dates.at(iso, zone, 'HH:mm'),
   };
   return (n: AppNotification) => notificationText(n, t, f);
 }

@@ -8,6 +8,9 @@ select plan(3);
 
 create temp table reviewed (name text primary key) on commit drop;
 insert into reviewed values
+    -- Alerts about the team (migration 258): the switches only for the branch's owner and managers (require_member); the
+    -- device only for a signed-in member in their own branch, and it answers nothing.
+    ('team_alerts'), ('save_team_alerts'), ('device_used'),
     -- New salon alert (migration 244): the Console's list and its phones; each checks that the caller is a platform owner.
     ('console_door'), ('console_check_code'), ('console_allow'), ('console_new_codes'), ('console_use_backup_code'), -- the Console's own login
     ('admin_console_alerts'), ('admin_console_news'), ('admin_console_seen'), ('admin_console_phone_on'), ('admin_console_phone_off'),

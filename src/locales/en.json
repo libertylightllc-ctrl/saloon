@@ -3231,6 +3231,32 @@
         "title": "Missed clock-out",
         "body": "{{name}} · {{date}} · no clock-out"
       },
+      "staff_not_in": {
+        "title": "{{name}} is not in yet",
+        "titleMany_one": "{{count}} person is not in yet",
+        "titleMany_other": "{{count}} people are not in yet",
+        "body": "The shift began at {{time}}",
+        "came": "Came at {{time}}",
+        "cameMany": "Came: {{names}}",
+        "comma": ", ",
+        "more": "{{names}} and {{count}} more"
+      },
+      "staff_clocked_in": {
+        "title": "{{name}} clocked in",
+        "titleMany_one": "{{count}} person clocked in",
+        "titleMany_other": "{{count}} people clocked in",
+        "late": "{{minutes}} min late"
+      },
+      "staff_clocked_out": {
+        "title": "{{name}} clocked out",
+        "titleMany_one": "{{count}} person clocked out",
+        "titleMany_other": "{{count}} people clocked out",
+        "worked": "worked {{hours}} h {{minutes}} min"
+      },
+      "staff_new_device": {
+        "title": "{{name}} signed in on a new device",
+        "other": "Another device"
+      },
       "bill_due": {
         "title": "Bill due {{due}}",
         "body": "{{supplier}} · {{unpaid}} left to pay"
@@ -7326,6 +7352,35 @@
     "zoom": "Zoom",
     "zoomIn": "Zoom In",
     "zoomOut": "Zoom Out"
+  },
+  "teamAlerts": {
+    "settings": "Alert Settings",
+    "title": "Your Team",
+    "intro": "In the bell, and on every device where alerts are on.",
+    "notIn": "Not In Yet",
+    "notInHint": "Once for each person and day. Not on a day off, on leave or when the salon is closed.",
+    "after": "How long after the shift began",
+    "minutes": "{{count}} min",
+    "waitsLate": "This branch counts late after {{late}} minutes, so the alert waits {{late}} minutes.",
+    "ownerSets": "The owner chooses the minutes: {{minutes}}.",
+    "notUsed": "Starts when your team clocks in for the first time.",
+    "clockedIn": "Clocked In",
+    "clockedInHint": "When somebody starts work.",
+    "clockedOut": "Clocked Out",
+    "clockedOutHint": "When somebody finishes, with the hours worked.",
+    "newDevice": "New Device",
+    "newDeviceHint": "When a staff member signs in on a phone or computer the salon has not used before.",
+    "needsPlan": "Alerts about clocking in are part of the plans with Attendance.",
+    "deviceOff": "Alerts are off on this device. You see them only in the bell.",
+    "deviceBlocked": "Alerts are blocked on this device. You see them only in the bell.",
+    "deviceCannot": "This device can’t show alerts. You see them only in the bell.",
+    "showHow": "Show Me How",
+    "staffNote": "The owner and the manager of this branch can get an alert when you start, finish or are not in yet.",
+    "newTitle": "New: Alerts About Your Team",
+    "newBody": "You get an alert when somebody is not in {{minutes}} minutes after the shift began. You can also hear about every clock-in and clock-out.",
+    "newBodyDevice": "You get an alert when a staff member signs in on a new phone or computer.",
+    "see": "See The Switches",
+    "gotIt": "Got It"
   },
   "webPush": {
     "title": "Notifications",

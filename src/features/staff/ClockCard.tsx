@@ -21,7 +21,7 @@ export function ClockCard() {
   const { t } = useTranslation();
   const toast = useToast();
   const dates = useDates();
-  const { business, branch, employeeId } = useWorkspace();
+  const { business, branch, employeeId, role } = useWorkspace();
   const board = useAttendanceDay(branch.id, branchToday(business.timezone));
   const clock = useClock(business.id, branch.id);
   const [confirmOut, setConfirmOut] = useState(false);
@@ -102,7 +102,14 @@ export function ClockCard() {
             <Button label={t('attendance.backToWork')} variant="ghost" size="sm" icon="repeat" loading={busy('resume')} onPress={() => run('resume')} testID="clock-resume" />
           </>
         ) : (
-          <Button label={t('attendance.clockIn')} icon="clock" loading={busy('in')} onPress={() => run('in')} testID="clock-in" />
+          <>
+            <Button label={t('attendance.clockIn')} icon="clock" loading={busy('in')} onPress={() => run('in')} testID="clock-in" />
+            {role === 'owner' ? null : (
+              <Text variant="small" color="textSecondary" testID="clock-team-note">
+                {t('teamAlerts.staffNote')}
+              </Text>
+            )}
+          </>
         )}
       </Card>
       <BottomSheet open={confirmOut} onClose={() => setConfirmOut(false)} title={t('attendance.confirmOutTitle')}>

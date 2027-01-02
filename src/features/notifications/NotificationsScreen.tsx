@@ -66,6 +66,18 @@ export function NotificationsScreen() {
     />
   );
 
+  // The owner and managers choose which alerts about the team they get, and everybody if this device rings.
+  const settings = (
+    <Button
+      label={t('teamAlerts.settings')}
+      size="sm"
+      variant="secondary"
+      icon="settings"
+      onPress={() => router.push('/notification-settings')}
+      testID="notifications-settings"
+    />
+  );
+
   return (
     <Screen
       refreshing={list.isRefetching && !list.isFetchingNextPage}
@@ -74,10 +86,22 @@ export function NotificationsScreen() {
         <HeaderBand
           title={t('notifications.title')}
           onBack
-          right={wide ? readAll : undefined}
+          right={
+            wide ? (
+              <View style={styles.readAll}>
+                {settings}
+                {readAll}
+              </View>
+            ) : undefined
+          }
         >
           {/* On a phone the button has a line of its own: beside the title it pushed Help off the screen. */}
-          {wide ? null : <View style={styles.readAll}>{readAll}</View>}
+          {wide ? null : (
+            <View style={styles.readAll}>
+              {settings}
+              {readAll}
+            </View>
+          )}
           <SegmentTabs<AlertKind>
             items={[
               { key: 'bookings', label: t('notifications.tabs.bookings'), badge: counts.bookings },

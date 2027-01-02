@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 
+import { tellDevice } from '@/features/teamAlerts/thisDevice';
 import { supabase } from '@/lib/supabase';
 
 import { useRememberLanguage } from './rememberLanguage';
@@ -16,11 +17,18 @@ const HOUR = 60 * 60 * 1000;
  * hour anyway.
  */
 export function useLastSeen(): void {
-  const { member } = useSession();
+  const { member, branch } = useSession();
   const { i18n } = useTranslation();
   const last = useRef<{ key: string; at: number } | null>(null);
   const business = member?.active ? member.business_id : null;
   const language = i18n.language;
+  const memberId = member?.active ? member.id : null;
+  const branchId = branch?.id ?? null;
+
+  // "New Device" for the owner and managers; beside the app, which never waits for it.
+  useEffect(() => {
+    if (memberId && branchId) void tellDevice(memberId, branchId);
+  }, [memberId, branchId]);
 
   useEffect(() => {
     if (!business) return;

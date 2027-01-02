@@ -3232,6 +3232,35 @@
         "title": "Falta la salida",
         "body": "{{name}} · {{date}} · sin salida"
       },
+      "staff_not_in": {
+        "title": "{{name}} aún no ha llegado",
+        "titleMany_one": "{{count}} persona aún no ha llegado",
+        "titleMany_many": "{{count}} personas aún no han llegado",
+        "titleMany_other": "{{count}} personas aún no han llegado",
+        "body": "El turno empezó a las {{time}}",
+        "came": "Llegó a las {{time}}",
+        "cameMany": "Llegaron: {{names}}",
+        "comma": ", ",
+        "more": "{{names}} y {{count}} más"
+      },
+      "staff_clocked_in": {
+        "title": "{{name}} registró su entrada",
+        "titleMany_one": "{{count}} persona registró su entrada",
+        "titleMany_many": "{{count}} personas registraron su entrada",
+        "titleMany_other": "{{count}} personas registraron su entrada",
+        "late": "{{minutes}} min tarde"
+      },
+      "staff_clocked_out": {
+        "title": "{{name}} registró su salida",
+        "titleMany_one": "{{count}} persona registró su salida",
+        "titleMany_many": "{{count}} personas registraron su salida",
+        "titleMany_other": "{{count}} personas registraron su salida",
+        "worked": "trabajó {{hours}} h {{minutes}} min"
+      },
+      "staff_new_device": {
+        "title": "{{name}} inició sesión en un dispositivo nuevo",
+        "other": "Otro dispositivo"
+      },
       "bill_due": {
         "title": "Factura vence el {{due}}",
         "body": "{{supplier}} · quedan {{unpaid}}"
@@ -7328,6 +7357,35 @@
     "zoom": "Zoom",
     "zoomIn": "Acercar",
     "zoomOut": "Alejar"
+  },
+  "teamAlerts": {
+    "settings": "Ajustes de avisos",
+    "title": "Tu equipo",
+    "intro": "En la campana y en cada dispositivo con los avisos activados.",
+    "notIn": "Aún no ha llegado",
+    "notInHint": "Una vez por persona y día. No en días libres, vacaciones ni cuando el salón está cerrado.",
+    "after": "Cuánto después de empezar el turno",
+    "minutes": "{{count}} min",
+    "waitsLate": "Esta sucursal cuenta retraso a partir de {{late}} minutos, por eso el aviso espera {{late}} minutos.",
+    "ownerSets": "El propietario elige los minutos: {{minutes}}.",
+    "notUsed": "Empieza cuando tu equipo registre la entrada por primera vez.",
+    "clockedIn": "Entrada registrada",
+    "clockedInHint": "Cuando alguien empieza a trabajar.",
+    "clockedOut": "Salida registrada",
+    "clockedOutHint": "Cuando alguien termina, con las horas trabajadas.",
+    "newDevice": "Dispositivo nuevo",
+    "newDeviceHint": "Cuando alguien del equipo inicia sesión en un teléfono u ordenador que el salón no ha usado antes.",
+    "needsPlan": "Los avisos de entradas y salidas forman parte de los planes con Asistencia.",
+    "deviceOff": "Los avisos están desactivados en este dispositivo. Solo los ves en la campana.",
+    "deviceBlocked": "Los avisos están bloqueados en este dispositivo. Solo los ves en la campana.",
+    "deviceCannot": "Este dispositivo no puede mostrar avisos. Solo los ves en la campana.",
+    "showHow": "Ver cómo",
+    "staffNote": "El propietario y el encargado de esta sucursal pueden recibir un aviso cuando empiezas, terminas o aún no has llegado.",
+    "newTitle": "Nuevo: avisos sobre tu equipo",
+    "newBody": "Recibes un aviso si alguien no ha llegado {{minutes}} minutos después de empezar el turno. También puedes enterarte de cada entrada y salida.",
+    "newBodyDevice": "Recibes un aviso cuando alguien del equipo inicia sesión en un teléfono u ordenador nuevo.",
+    "see": "Ver las opciones",
+    "gotIt": "Entendido"
   },
   "webPush": {
     "title": "Notificaciones",

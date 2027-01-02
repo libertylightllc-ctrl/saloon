@@ -10,6 +10,10 @@ export function notificationHref(n: { type: string; entity_type: string | null; 
       return '/approvals';
     case 'attendance':
       return '/attendance';
+    case 'employee':
+      return n.entity_id ? { pathname: '/staff/[id]', params: { id: n.entity_id } } : '/staff';
+    case 'team':
+      return '/staff/logins';
     case 'cash_closing':
       return typeof n.data.date === 'string' ? { pathname: '/cash-closing/[date]', params: { date: n.data.date } } : '/cash-closing';
     case 'delivery':

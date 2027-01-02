@@ -4,7 +4,7 @@ import { setActiveCurrency } from '@/lib/money';
 
 import { notificationText, type Formats } from './text';
 
-const f: Formats = { at: (iso) => `@${iso.slice(11, 16)}`, day: (date, pattern) => `${pattern}:${date}` };
+const f: Formats = { at: (iso) => `@${iso.slice(11, 16)}`, day: (date, pattern) => `${pattern}:${date}`, time: (iso, zone) => `${iso.slice(11, 16)} ${zone}` };
 const words = (type: string, data: Record<string, unknown>) => notificationText({ type, title: 'stored', body: 'stored', data }, i18n.t, f);
 
 // A salon in the UAE: amounts in AED (the app's default before a salon is known is USD).

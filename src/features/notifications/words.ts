@@ -13,6 +13,8 @@ export interface Formats {
   at: (iso: string) => string;
   /** A business date with a date-fns pattern. */
   day: (date: string, pattern: string) => string;
+  /** Only the time of an instant, in a time zone: "9:02 AM". */
+  time: (iso: string, zone: string) => string;
 }
 
 export interface Money {
@@ -43,6 +45,11 @@ export const NOTIFICATION_TYPES = [
   'close_submitted',
   'cash_difference',
   'missed_clock_out',
+  // About the team (2 Jan 2027): the owners and the branch's managers, each with switches of their own.
+  'staff_not_in',
+  'staff_clocked_in',
+  'staff_clocked_out',
+  'staff_new_device',
   'low_stock',
   'delivery_waiting',
   'bill_due',
@@ -120,6 +127,71 @@ export interface AlertText {
   title: string;
   body: string;
   data: Record<string, unknown>;
+}
+
+interface TeamPerson {
+  name: string;
+  /** Not in yet: when the shift began; else when they clocked in or out. */
+  at: string;
+  /** Not in yet, but came after all. */
+  came?: string;
+  /** Minutes. */
+  late?: number;
+  worked?: number;
+}
+
+/** So many names stand in an alert; the page behind it has everybody. */
+const NAMES = 3;
+
+/** Who is not in yet, clocked in or clocked out: one person with the details, several with their names. */
+function teamWords(
+  type: 'staff_not_in' | 'staff_clocked_in' | 'staff_clocked_out',
+  d: Record<string, unknown>,
+  t: Words,
+  f: Formats,
+): { title: string; body: string } {
+  const people = (Array.isArray(d.people) ? d.people : []) as TeamPerson[];
+  const words = (key: string, values?: Record<string, unknown>) =>
+    t(`notifications.types.${type}.${key}`, values);
+  const time = (iso: string) => f.time(iso, str(d.tz) ?? 'UTC');
+  const list = (parts: string[]) => parts.join(t('notifications.types.staff_not_in.comma'));
+  const branch = str(d.branch);
+  const [one] = people;
+  if (!one) return { title: '', body: '' };
+  const came = people.filter((p) => p.came);
+  if (people.length === 1) {
+    const worked = num(one.worked);
+    return {
+      title: words('title', { name: one.name }),
+      body: joined([
+        type === 'staff_not_in' ? words('body', { time: time(one.at) }) : time(one.at),
+        num(one.late) ? words('late', { minutes: one.late }) : null,
+        worked !== null
+          ? words('worked', { hours: Math.floor(worked / 60), minutes: worked % 60 })
+          : null,
+        branch,
+        one.came ? words('came', { time: time(one.came) }) : null,
+      ]),
+    };
+  }
+  const shown = people
+    .slice(0, NAMES)
+    .map((p) => (type === 'staff_not_in' ? p.name : `${p.name} ${time(p.at)}`));
+  const rest = people.length - shown.length;
+  return {
+    title: words('titleMany', { count: people.length }),
+    body: joined([
+      rest > 0
+        ? t('notifications.types.staff_not_in.more', { names: list(shown), count: rest })
+        : list(shown),
+      branch,
+      came.length
+        ? words('cameMany', {
+            names: list(came.slice(0, NAMES).map((p) => `${p.name} ${time(p.came!)}`)),
+          })
+        : null,
+    ]),
+  };
 }
 
 /** The title and body of an alert in the language `t` speaks; an unknown type keeps its stored English text. */
@@ -277,6 +349,18 @@ export function notificationWords(
         ]),
       };
     }
+    case 'staff_not_in':
+    case 'staff_clocked_in':
+    case 'staff_clocked_out':
+      return teamWords(type, d, t, f);
+    case 'staff_new_device':
+      return {
+        title: words('title'),
+        body: joined([
+          str(d.device) ?? words('other'),
+          str(d.at) ? f.time(d.at as string, str(d.tz) ?? 'UTC') : null,
+        ]),
+      };
     case 'import_done':
     case 'import_returned':
       // The team's own words, when it wrote any.

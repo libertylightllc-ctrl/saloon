@@ -7,7 +7,7 @@
 
 type Words = (key: string, values?: Record<string, unknown>) => string;
 type Money = { amount: (minor: number) => string; bps: (bps: number) => string };
-type Formats = { at: (iso: string) => string; day: (date: string, pattern: string) => string };
+type Formats = { at: (iso: string) => string; day: (date: string, pattern: string) => string; time: (iso: string, zone: string) => string };
 
 export const LANGUAGES = ['en', 'ar', 'hi', 'ur', 'es', 'fr', 'pt'];
 const RTL = new Set(['ar', 'ur']);
@@ -106,6 +106,7 @@ export function formats(language: string, timeZone: string): Formats {
       const zone = safeZone(timeZone);
       return `${dayOf(date, zone, 'EEE d MMM')} · ${clock(date, zone, LANGUAGES.includes(language) ? language : 'en')}`;
     },
+    time: (iso, zone) => clock(new Date(iso), safeZone(zone), LANGUAGES.includes(language) ? language : 'en'),
     day: (date, pattern) => dayOf(new Date(`${date}T12:00:00Z`), 'UTC', pattern),
   };
 }

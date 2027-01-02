@@ -13470,6 +13470,9 @@ export type Database = {
           staff_name: string;
         }[];
       };
+      team_alerts: { Args: { p_branch: string }; Returns: Json };
+      save_team_alerts: { Args: { p_branch: string; p: Json }; Returns: Json };
+      device_used: { Args: { p_branch: string; p_device: string; p_label?: string }; Returns: undefined };
       touch_seen: { Args: { p_business: string; p_language?: string }; Returns: undefined };
       travel_after: { Args: { p_appointment: string }; Returns: number };
       travel_before: { Args: { p_appointment: string }; Returns: number };
