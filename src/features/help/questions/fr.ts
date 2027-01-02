@@ -129,4 +129,7 @@ export const FR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'envoyer une copie de ma licence', id: 'compliance' },
   { q: 'noter les allergies d’un client', id: 'customer-details' },
   { q: 'le salon annule, rendre l’acompte', id: 'queue' },
+  { q: 'alerte quand un employé est en retard', id: 'team-alerts' },
+  { q: 'alerte quand mon équipe pointe', id: 'team-alerts' },
+  { q: 'Pourquoi cette alerte sur un nouvel appareil ?', id: 'team-alerts' },
 ];

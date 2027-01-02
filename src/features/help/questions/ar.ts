@@ -129,4 +129,7 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'هل أرفع نسخة من الرخصة', id: 'compliance' },
   { q: 'كتابة حساسية العميل', id: 'customer-details' },
   { q: 'الصالون يلغي هل يعود العربون للعميل', id: 'queue' },
+  { q: 'نبهني عندما يتأخر الموظف', id: 'team-alerts' },
+  { q: 'تنبيه عندما يسجل فريقي الحضور', id: 'team-alerts' },
+  { q: 'ما معنى تسجيل دخول من جهاز جديد', id: 'team-alerts' },
 ];

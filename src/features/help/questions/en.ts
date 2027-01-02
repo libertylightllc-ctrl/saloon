@@ -148,4 +148,8 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'can i upload a copy of my licence', id: 'compliance' },
   { q: 'write down a customer allergy', id: 'customer-details' },
   { q: 'salon cancels does customer get the deposit back', id: 'queue' },
+  { q: 'tell me when a stylist is late', id: 'team-alerts' },
+  { q: 'alert when my staff clocks in', id: 'team-alerts' },
+  { q: 'somebody signed in on a new device', id: 'team-alerts' },
+  { q: 'turn off alerts about the team', id: 'team-alerts' },
 ];

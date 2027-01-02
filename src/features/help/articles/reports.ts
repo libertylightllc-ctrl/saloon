@@ -206,6 +206,63 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
     },
   },
   {
+    id: 'team-alerts',
+    group: 'staff',
+    roles: ['owner', 'manager'],
+    route: '/notification-settings',
+    screens: [],
+    related: ['notifications', 'attendance'],
+    text: {
+      en: {
+        title: 'Alerts about your team',
+        short:
+          'The owner and the managers can hear when somebody is not in yet, when people clock in or out, and when a staff member signs in on a new device.',
+        steps: [
+          'Open [[tabs.more]] → [[more.yourAccount]] and tap [[webPush.title]]. Or tap the bell on [[tabs.home]], then [[teamAlerts.settings]].',
+          'Under [[teamAlerts.title]], turn each alert on or off.',
+          '[[teamAlerts.notIn]] is on from the start. The owner chooses how many minutes after the shift began.',
+          '[[teamAlerts.clockedIn]] and [[teamAlerts.clockedOut]] are off until you turn them on.',
+          'To hear them on a phone, tap [[webPush.turnOn]] on that phone too. Otherwise you see them only in the bell.',
+        ],
+        problems: [
+          {
+            q: 'Why did I get no alert although somebody was not there?',
+            a: 'The person needs a shift in Attendance, and your team must use Clock In. No alert comes on a day off, on leave or when the salon is closed, and never before the time your branch counts as late.',
+          },
+          {
+            q: 'Who gets these alerts?',
+            a: 'The owners, and the managers of that branch. Each of them has their own switches. The front desk and other staff never get them.',
+          },
+          {
+            q: 'I have a big team. Will I get an alert for everybody?',
+            a: 'No. Everybody from the same time stands in one alert, and there is at most one alert of a kind in 15 minutes for each branch.',
+          },
+          {
+            q: 'What does New Device mean?',
+            a: 'A staff member signed in on a phone or computer your salon has not used before. If nobody knows about it, change that person’s password.',
+          },
+          {
+            q: 'Which plans have them?',
+            a: 'New Device is in every plan. The alerts about clocking in are in the plans with Attendance.',
+          },
+        ],
+        searchWords: [
+          'not in yet',
+          'staff late alert',
+          'tell me when somebody is late',
+          'stylist is late',
+          'who clocked in',
+          'alert clock in',
+          'alert clock out',
+          'new device',
+          'staff did not come',
+          'no show staff',
+          'attendance alert',
+        ],
+      },
+    },
+  },
+  {
     id: 'backup',
     group: 'reports',
     roles: ['owner'],

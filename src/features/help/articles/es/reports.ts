@@ -177,6 +177,51 @@ export const ES_REPORTS: HelpTexts = {
       'activar avisos',
     ],
   },
+  'team-alerts': {
+    title: 'Avisos sobre tu equipo',
+    short:
+      'El propietario y los encargados pueden saber quién aún no ha llegado, cuándo alguien registra su entrada o salida y cuándo alguien del equipo inicia sesión en un dispositivo nuevo.',
+    steps: [
+      'Abre [[tabs.more]] → [[more.yourAccount]] y toca [[webPush.title]]. O toca la campana en [[tabs.home]] y luego [[teamAlerts.settings]].',
+      'En [[teamAlerts.title]], activa o desactiva cada aviso.',
+      '[[teamAlerts.notIn]] está activado desde el principio. El propietario elige cuántos minutos después de empezar el turno.',
+      '[[teamAlerts.clockedIn]] y [[teamAlerts.clockedOut]] están desactivados hasta que los actives.',
+      'Para recibirlos en un teléfono, toca también allí [[webPush.turnOn]]. Si no, solo los ves en la campana.',
+    ],
+    problems: [
+      {
+        q: '¿Por qué no recibí un aviso si alguien no vino?',
+        a: 'La persona necesita un turno en Asistencia y tu equipo debe registrar la entrada. No llega ningún aviso en días libres, vacaciones ni con el salón cerrado, y nunca antes de la hora que tu sucursal cuenta como retraso.',
+      },
+      {
+        q: '¿Quién recibe estos avisos?',
+        a: 'Los propietarios y los encargados de esa sucursal. Cada uno tiene sus propias opciones. La recepción y el resto del equipo nunca los reciben.',
+      },
+      {
+        q: 'Mi equipo es grande. ¿Recibiré un aviso por cada persona?',
+        a: 'No. Todas las personas del mismo momento van en un solo aviso, y hay como máximo un aviso de cada tipo cada 15 minutos por sucursal.',
+      },
+      {
+        q: '¿Qué significa Dispositivo nuevo?',
+        a: 'Alguien del equipo inició sesión en un teléfono u ordenador que tu salón no había usado antes. Si nadie sabe nada, cambia la contraseña de esa persona.',
+      },
+      {
+        q: '¿En qué planes están?',
+        a: 'Dispositivo nuevo está en todos los planes. Los avisos de entradas y salidas están en los planes con Asistencia.',
+      },
+    ],
+    searchWords: [
+      'aún no ha llegado',
+      'aviso empleado tarde',
+      'quién registró entrada',
+      'aviso de entrada',
+      'aviso de salida',
+      'dispositivo nuevo',
+      'empleado no vino',
+      'falta de un empleado',
+      'aviso de asistencia',
+    ],
+  },
   backup: {
     title: 'Copia de seguridad y recuperación',
     short:

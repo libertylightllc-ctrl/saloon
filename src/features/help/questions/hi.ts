@@ -130,4 +130,7 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'लाइसेंस की कॉपी अपलोड करना', id: 'compliance' },
   { q: 'ग्राहक की एलर्जी लिखना', id: 'customer-details' },
   { q: 'सैलून रद्द करे तो एडवांस वापस मिलता है', id: 'queue' },
+  { q: 'स्टाफ़ देर से आए तो अलर्ट', id: 'team-alerts' },
+  { q: 'टीम की हाज़िरी का अलर्ट कैसे चालू करें', id: 'team-alerts' },
+  { q: 'नया डिवाइस अलर्ट क्या है', id: 'team-alerts' },
 ];

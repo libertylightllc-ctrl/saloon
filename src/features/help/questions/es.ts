@@ -128,4 +128,7 @@ export const ES_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'subir una copia de mi licencia', id: 'compliance' },
   { q: 'anotar alergias de un cliente', id: 'customer-details' },
   { q: 'el salón cancela, devolver el anticipo', id: 'queue' },
+  { q: 'avísame cuando un empleado llega tarde', id: 'team-alerts' },
+  { q: 'aviso cuando mi equipo registra la entrada', id: 'team-alerts' },
+  { q: 'qué es el aviso de dispositivo nuevo', id: 'team-alerts' },
 ];

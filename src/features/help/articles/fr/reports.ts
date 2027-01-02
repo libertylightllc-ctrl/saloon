@@ -176,6 +176,51 @@ export const FR_REPORTS: HelpTexts = {
       'accueil',
     ],
   },
+  'team-alerts': {
+    title: 'Alertes sur votre équipe',
+    short:
+      'Le propriétaire et les responsables peuvent savoir qui n’est pas encore là, quand quelqu’un pointe son arrivée ou son départ, et quand un membre de l’équipe se connecte sur un nouvel appareil.',
+    steps: [
+      'Ouvrez [[tabs.more]] → [[more.yourAccount]] et touchez [[webPush.title]]. Ou touchez la cloche dans [[tabs.home]], puis [[teamAlerts.settings]].',
+      'Sous [[teamAlerts.title]], activez ou désactivez chaque alerte.',
+      '[[teamAlerts.notIn]] est activé dès le début. Le propriétaire choisit combien de minutes après le début du service.',
+      '[[teamAlerts.clockedIn]] et [[teamAlerts.clockedOut]] sont désactivés tant que vous ne les activez pas.',
+      'Pour les recevoir sur un téléphone, touchez aussi [[webPush.turnOn]] sur ce téléphone. Sinon, vous les voyez seulement dans la cloche.',
+    ],
+    problems: [
+      {
+        q: 'Pourquoi n’ai-je pas reçu d’alerte alors que quelqu’un n’était pas là ?',
+        a: 'La personne doit avoir un horaire dans Présences et votre équipe doit pointer. Aucune alerte un jour de repos, en congé ou quand le salon est fermé, et jamais avant l’heure que votre agence compte comme un retard.',
+      },
+      {
+        q: 'Qui reçoit ces alertes ?',
+        a: 'Les propriétaires et les responsables de cette agence. Chacun a ses propres réglages. L’accueil et le reste de l’équipe ne les reçoivent jamais.',
+      },
+      {
+        q: 'Mon équipe est grande. Vais-je recevoir une alerte par personne ?',
+        a: 'Non. Toutes les personnes du même moment figurent dans une seule alerte, et il y a au plus une alerte de chaque type en 15 minutes par agence.',
+      },
+      {
+        q: 'Que veut dire Nouvel appareil ?',
+        a: 'Un membre de l’équipe s’est connecté sur un téléphone ou un ordinateur que votre salon n’avait pas encore utilisé. Si personne n’est au courant, changez le mot de passe de cette personne.',
+      },
+      {
+        q: 'Dans quels forfaits sont-elles ?',
+        a: 'Nouvel appareil est dans tous les forfaits. Les alertes de pointage sont dans les forfaits avec Présences.',
+      },
+    ],
+    searchWords: [
+      'pas encore là',
+      'alerte retard employé',
+      'qui a pointé',
+      'alerte arrivée',
+      'alerte départ',
+      'nouvel appareil',
+      'employé absent',
+      'absence employé',
+      'alerte présence',
+    ],
+  },
   backup: {
     title: 'Sauvegarde et restauration',
     short:

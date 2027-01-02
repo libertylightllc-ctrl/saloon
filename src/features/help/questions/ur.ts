@@ -128,4 +128,7 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'لائسنس کی کاپی اپ لوڈ کرنا', id: 'compliance' },
   { q: 'گاہک کی الرجی لکھنا', id: 'customer-details' },
   { q: 'سیلون منسوخ کرے تو پیشگی رقم واپس ملتی ہے', id: 'queue' },
+  { q: 'اسٹاف دیر سے آئے تو الرٹ', id: 'team-alerts' },
+  { q: 'ٹیم کی حاضری کا الرٹ کیسے آن کریں', id: 'team-alerts' },
+  { q: 'نیا ڈیوائس الرٹ کیا ہے', id: 'team-alerts' },
 ];

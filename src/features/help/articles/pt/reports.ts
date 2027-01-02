@@ -175,6 +175,51 @@ export const PT_REPORTS: HelpTexts = {
       'nao recebo aviso',
     ],
   },
+  'team-alerts': {
+    title: 'Alertas sobre sua equipe',
+    short:
+      'O proprietário e os gerentes podem saber quem ainda não chegou, quando alguém registra a entrada ou a saída e quando alguém da equipe entra em um dispositivo novo.',
+    steps: [
+      'Abra [[tabs.more]] → [[more.yourAccount]] e toque em [[webPush.title]]. Ou toque no sino em [[tabs.home]] e depois em [[teamAlerts.settings]].',
+      'Em [[teamAlerts.title]], ative ou desative cada alerta.',
+      '[[teamAlerts.notIn]] já vem ativado. O proprietário escolhe quantos minutos depois do início do turno.',
+      '[[teamAlerts.clockedIn]] e [[teamAlerts.clockedOut]] ficam desativados até você ativar.',
+      'Para receber em um celular, toque também nele em [[webPush.turnOn]]. Senão, você só os vê no sino.',
+    ],
+    problems: [
+      {
+        q: 'Por que não recebi um alerta se alguém não veio?',
+        a: 'A pessoa precisa de um turno em Frequência e sua equipe precisa registrar a entrada. Não chega alerta em dia de folga, de licença ou com o salão fechado, e nunca antes do horário que sua filial conta como atraso.',
+      },
+      {
+        q: 'Quem recebe estes alertas?',
+        a: 'Os proprietários e os gerentes daquela filial. Cada um tem suas próprias opções. A recepção e o resto da equipe nunca os recebem.',
+      },
+      {
+        q: 'Minha equipe é grande. Vou receber um alerta por pessoa?',
+        a: 'Não. Todos do mesmo momento ficam em um só alerta, e há no máximo um alerta de cada tipo a cada 15 minutos por filial.',
+      },
+      {
+        q: 'O que significa Novo dispositivo?',
+        a: 'Alguém da equipe entrou em um celular ou computador que seu salão ainda não tinha usado. Se ninguém souber disso, troque a senha dessa pessoa.',
+      },
+      {
+        q: 'Em quais planos eles estão?',
+        a: 'Novo dispositivo está em todos os planos. Os alertas de entrada e saída estão nos planos com Frequência.',
+      },
+    ],
+    searchWords: [
+      'ainda não chegou',
+      'alerta funcionário atrasado',
+      'quem registrou entrada',
+      'alerta de entrada',
+      'alerta de saída',
+      'novo dispositivo',
+      'funcionário não veio',
+      'falta de funcionário',
+      'alerta de frequência',
+    ],
+  },
   backup: {
     title: 'Backup e recuperação',
     short:

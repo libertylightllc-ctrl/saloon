@@ -130,4 +130,7 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'enviar cópia do alvará', id: 'compliance' },
   { q: 'anotar alergias de um cliente', id: 'customer-details' },
   { q: 'o salão cancela, devolver o pagamento antecipado', id: 'queue' },
+  { q: 'me avise quando um funcionário atrasar', id: 'team-alerts' },
+  { q: 'alerta quando minha equipe registra a entrada', id: 'team-alerts' },
+  { q: 'o que é o alerta de novo dispositivo', id: 'team-alerts' },
 ];

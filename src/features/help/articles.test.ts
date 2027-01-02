@@ -147,6 +147,7 @@ const PLANNED = [
   'group-booking',
   'repeat-booking',
   'free-time',
+  'team-alerts',
   'customer-flags',
   'cancellation-policy',
   'send-booking-link',
