@@ -361,7 +361,7 @@ select cron.schedule('night-copy-watch', '*/5 * * * *', $$select night.watch()$$
 create function night.warnings() returns setof text
 language sql stable security definer set search_path = night as $$
   with s as (select * from settings where on_since is not null),
-       g as (select max(done_at) as at from copies where state = 'good'),
+       g as (select max(done_at) as at from copies where state = 'good' and deleted_at is null),
        l as (select * from copies order by started_at desc limit 1)
   select 'missed' from s, g where (s.missed_told_at is null or s.missed_told_at < now() - interval '24 hours')
     and (coalesce(g.at + interval '26 hours', s.on_since + interval '48 hours') < now()

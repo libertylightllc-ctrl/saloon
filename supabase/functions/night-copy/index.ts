@@ -7,19 +7,24 @@
 // ever logged.
 import postgres from 'npm:postgres@3.4.7';
 
-import { localOnly } from '../_shared/env.ts';
+import { LOCAL, localOnly } from '../_shared/env.ts';
 import { cors, json } from '../_shared/staff.ts';
 import { step, type Ask, type Tools } from './step.ts';
 import { githubStore } from './store.ts';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
-/** The database's own address with the job's sign-in in place of the master one. */
-function address(password: string): string {
+/** Where the database is, with the job's sign-in in place of the master one (which is not used). */
+function place(password: string) {
   const url = new URL(Deno.env.get('SUPABASE_DB_URL')!);
-  url.username = url.username.replace(/^[^.]+/, 'saloqo_night');
-  url.password = password;
-  return url.toString();
+  return {
+    host: url.hostname,
+    port: Number(url.port) || 5432,
+    database: url.pathname.slice(1) || 'postgres',
+    username: decodeURIComponent(url.username).replace(/^[^.]+/, 'saloqo_night'),
+    password,
+    ssl: LOCAL ? (false as const) : ('require' as const),
+  };
 }
 
 Deno.serve(async (req) => {
@@ -28,7 +33,7 @@ Deno.serve(async (req) => {
   const body = (await req.json().catch(() => ({}))) as { copy?: string; pass?: string };
   if (!password || !UUID.test(body.copy ?? '') || !UUID.test(body.pass ?? '')) return json({ did: null });
 
-  const sql = postgres(address(password), { max: 1, prepare: false, connect_timeout: 10, idle_timeout: 5, onnotice: () => {} });
+  const sql = postgres({ ...place(password), max: 1, prepare: false, connect_timeout: 10, idle_timeout: 5, onnotice: () => {} });
   try {
     const [row] = await sql`select night.next(${body.copy!}::uuid, ${body.pass!}::uuid) as ask`;
     const ask = row?.ask as Ask | null;
@@ -64,7 +69,7 @@ Deno.serve(async (req) => {
     }
   } catch (e) {
     // Only the kind of fault (a code such as 28P01), never its text.
-    console.error(`night-copy: the database did not answer (${(e as { code?: string }).code ?? (e as Error).name})`);
+    console.error(`night-copy: the database did not answer (${(e as { code?: string }).code ?? (e as Error).name})${LOCAL ? ` at "${place('').host}"` : ''}`);
     return json({ did: null });
   } finally {
     await sql.end({ timeout: 2 }).catch(() => undefined);
