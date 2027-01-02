@@ -46,7 +46,7 @@ select is((select row(rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolb
 -- Everything this sign-in can do in the whole database, also what is open to everybody.
 select is(array(select n.nspname || '.' || p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
                 where n.nspname not in ('pg_catalog', 'information_schema', 'net') and has_schema_privilege('saloqo_night', n.oid, 'usage')
-                  and n.nspname <> 'extensions' and has_function_privilege('saloqo_night', p.oid, 'execute') order by 1),
+                  and n.nspname <> 'extensions' and n.nspname !~ '^pg_temp' and has_function_privilege('saloqo_night', p.oid, 'execute') order by 1),
   array['night.done', 'night.failed', 'night.next'], 'of all functions of the app only next, done and failed');
 select is(array(select n.nspname::text from pg_namespace n where has_schema_privilege('saloqo_night', n.oid, 'usage') and n.nspname !~ '^pg_(toast|temp)' order by 1),
   array['extensions', 'information_schema', 'net', 'night', 'pg_catalog'], 'it can open no other place (extensions only in this test; net belongs to Supabase)');
@@ -230,6 +230,9 @@ select is(night.begin(), 'started', 'a night where the function never answers');
 do $$ begin for i in 1..5 loop update night.copies set step_at = clock_timestamp() - interval '4 minutes' where step <> 'end'; perform night.watch(); end loop; end $$;
 select is((select row(state, why)::text from night.copies order by started_at desc limit 1), '(failed,"no answer at the step ""open""")', 'asked again three times, then it is over');
 select is((select count(*) from night.parts), 0::bigint, 'and nothing lies around');
+-- The timed job has begun to clean the store on its own (two copies are older than 30 days); here the night does it.
+select is((select count(*) from night.old() where state = 'good'), 2::bigint, 'two copies are too old now');
+update night.copies set step = 'end' where step <> 'end';
 -- What a failed try had saved goes with the next good copy.
 update night.copies set store_id = 500 where id = (select id from night.copies order by started_at desc limit 1);
 update night.copies set started_at = now() - interval '5 days' where state = 'failed';

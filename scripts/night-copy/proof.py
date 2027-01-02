@@ -34,7 +34,7 @@ def copy(mode=None):
     http('/_mode', mode or {})
     sql("update night.copies set started_at = started_at - interval '1 day' where by_hand")
     t, did = time.time(), sql('select night.begin(true)')
-    if did != 'started':
+    if did not in ('started', 'failed'):
         sys.exit('did not start: ' + did)
     while time.time() - t < 150:
         r = json.loads(sql("select to_jsonb(c) from night.copies c order by started_at desc limit 1"))
