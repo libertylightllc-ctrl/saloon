@@ -62,8 +62,9 @@ Deno.serve(async (req) => {
       await sql`select night.failed(${body.copy!}::uuid, ${body.pass!}::uuid, ${why})`;
       return json({ did: null });
     }
-  } catch {
-    console.error('night-copy: the database could not be reached');
+  } catch (e) {
+    // Only the kind of fault (a code such as 28P01), never its text.
+    console.error(`night-copy: the database did not answer (${(e as { code?: string }).code ?? (e as Error).name})`);
     return json({ did: null });
   } finally {
     await sql.end({ timeout: 2 }).catch(() => undefined);

@@ -20,6 +20,7 @@ begin
   perform set_config('role', p, true);
 end $$;
 grant saloqo_night to postgres with set true;
+grant usage on schema extensions to saloqo_night;
 delete from platform_admins;
 insert into platform_admins (user_id) values ('00000000-0000-0000-0000-0000001840a0');
 select pg_temp.as_user('b0');

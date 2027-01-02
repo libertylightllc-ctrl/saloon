@@ -42,6 +42,8 @@ def copy(mode=None):
             return r, round(time.time() - t, 1)
         time.sleep(1)
     check('came to an end', False, r['step'] + ' ' + str(r['why']))
+    print(sql("select left(string_agg(status_code || ' ' || coalesce(content, error_msg, ''), ' | '), 800) from net._http_response"))
+    sys.exit('stopped')
     return r, 150
 
 
@@ -70,6 +72,9 @@ sql('select night.new_password()')
 sql("alter role saloqo_night password 'made-up-night-password'")
 size = int(sql('select pg_database_size(current_database())'))
 print('database: %.0f MB' % (size / 1048576))
+
+p = subprocess.run(['docker', 'exec', '-e', 'PGPASSWORD=made-up-night-password', 'supabase_db_salon-app', 'psql', '-U', 'saloqo_night', '-h', '127.0.0.1', '-d', 'postgres', '-X', '-At', '-c', 'select night.next(gen_random_uuid(), gen_random_uuid()) is null'], capture_output=True, text=True)
+check('the job can sign in and ask', p.stdout.strip() == 't', p.stderr.strip()[:300])
 
 # ── A good copy ──
 one, secs = copy()
