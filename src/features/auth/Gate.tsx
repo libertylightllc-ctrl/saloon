@@ -2,16 +2,18 @@
  * Route guards. Each area of the app renders only in the session state it belongs to and
  * otherwise sends the user where they should be.
  */
-import { Redirect, usePathname } from 'expo-router';
+import { Redirect, usePathname, useRouter } from 'expo-router';
 import { useEffect, type ReactNode } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
 import { TermsCheck } from '@/features/legal/TermsCheck';
 import { isStandalone } from '@/features/webPush/webPush';
 import { onConsoleAddress } from '@/lib/consoleHost';
+import { can } from '@/lib/permissions';
 import { useTheme } from '@/theme';
 import { StarSparkle } from '@/ui';
 
+import { planOpened, planWaits } from './openPlan';
 import { useSalonType } from './salonType';
 import { useSession, type SessionStatus } from './session';
 import { signedInHome } from './signedInHome';
@@ -41,7 +43,8 @@ const opened = Platform.OS === 'web' && typeof window !== 'undefined' ? window.l
 const page = { openedAtSiteAddress: opened === '/', openedAtContact: opened === '/contact', wasSignedIn: false };
 
 function signedOutHome(salonType: unknown, notice: unknown): '/sign-in' | '/welcome' {
-  if (notice || isStandalone()) return '/sign-in';
+  // From an email's link to the plan page: the sign-in, not the website.
+  if (notice || isStandalone() || planWaits()) return '/sign-in';
   if (page.wasSignedIn && Platform.OS === 'web') return '/welcome';
   return salonType && !page.openedAtSiteAddress ? '/sign-in' : '/welcome';
 }
@@ -71,11 +74,32 @@ export function Gate({ area, children }: { area: Area; children: ReactNode }) {
   if (status === 'loading' || !loaded) return <Splash />;
   const target = HOME[status];
   // Signed in: new terms are accepted before carrying on (still-open brief, Part 3.4).
-  if (target === area) return area === 'auth' ? <>{children}</> : <TermsCheck>{children}</TermsCheck>;
+  if (target === area) {
+    if (area === 'auth') return <>{children}</>;
+    return (
+      <TermsCheck>
+        {children}
+        {area === 'app' ? <OpenPlan /> : null}
+      </TermsCheck>
+    );
+  }
   if (target === 'auth') return <Redirect href={signedOutHome(salonType, notice)} />;
   // A platform owner whose salon was closed has no salon to set up again: the console is their place.
   if (target === 'setup') return <Redirect href={platformOnly ? '/console' : '/setup'} />;
   return <Redirect href={area === 'auth' ? signedInHome(pathname, page.openedAtContact, platformOnly) : '/'} />;
+}
+
+/** After signing in from an email's link: on to Plan & Billing, once. Staff, who have no such page, stay on Home. */
+function OpenPlan() {
+  const { role } = useSession();
+  const router = useRouter();
+  const pathname = usePathname();
+  useEffect(() => {
+    if (!role || !planWaits()) return;
+    planOpened();
+    if (pathname !== '/plan' && can(role, 'viewPlan')) router.push('/plan');
+  }, [role, pathname, router]);
+  return null;
 }
 
 const styles = StyleSheet.create({

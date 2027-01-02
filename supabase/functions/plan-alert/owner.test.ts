@@ -118,12 +118,15 @@ it('before free time or a paid plan ends: 14 days and 3 days, from Team Saloqo (
       'Hello Layla,',
       'The free time of Palm Salon on Saloqo ends on 15 January 2027, in 14 days.',
       'To go on after that day, choose a plan in More → Settings → Plan & Billing. If you choose today, you keep every free day.',
+      'Choose A Plan: https://www.saloqo.com/plan',
       'Nothing is charged by itself. Everything you have saved stays.',
       'If you have any questions, just reply to this email.',
       'Team Saloqo',
     ].join('\n\n'),
   });
-  expect(ending('free_ending', 3).subject).toBe('3 days left: your free time ends on 15 January 2027');
+  // The calm subject of the first one; the days stand in the text (owner, 2 Jan 2027).
+  expect(ending('free_ending', 3).subject).toBe('Your free time ends on 15 January 2027');
+  expect(ending('free_ending', 3).text).toContain('ends on 15 January 2027, in 3 days.');
   const paid = ending('plan_ending', 14);
   expect(paid.subject).toBe('Your plan ends on 15 January 2027');
   expect(paid.text).toContain('After that day you can still see everything, but new work can’t be saved until a plan is on.');
@@ -139,16 +142,15 @@ it('no word is left open in any language', () => {
         expect(`${m.subject} ${m.text}`).not.toMatch(/\{\{|undefined/);
         expect(m.text).toMatch(language === 'ar' && days < 3 ? (days === 1 ? /بعد يوم واحد/ : /بعد يومين/) : new RegExp(`\\b${days}\\b`));
         expect(m.text).toContain('Palm Salon');
+        expect(m.text.match(/https:\S+/g)).toEqual(['https://www.saloqo.com/plan']);
       }
 });
 
 it('sent up to 2 days late, it says the days that are really left', () => {
   expect(ending('plan_ending', 13).text).toContain('ends on 15 January 2027, in 13 days.');
-  expect(ending('plan_ending', 2).subject).toBe('2 days left: your plan ends on 15 January 2027');
-  expect(ending('free_ending', 1).subject).toBe('1 day left: your free time ends on 15 January 2027');
+  expect(ending('plan_ending', 2).text).toContain('ends on 15 January 2027, in 2 days.');
   expect(ending('free_ending', 1).text).toContain('ends on 15 January 2027, in 1 day.');
-  expect(ending('plan_ending', 2, 'ar').subject).toMatch(/^بقي يومان: /);
-  expect(ending('plan_ending', 1, 'es').subject).toMatch(/^Queda 1 día: /);
+  expect(ending('plan_ending', 2, 'ar').text).toMatch(/بعد يومين/);
 });
 
 it('only a connection that was never made counts as surely not sent', () => {

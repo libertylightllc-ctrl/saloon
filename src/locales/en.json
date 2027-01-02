@@ -6659,18 +6659,14 @@
       "again": "To go on after that day, choose a plan in {{path}}. If you choose today, you keep every free day.",
       "keep": "Nothing is charged by itself. Everything you have saved stays."
     },
-    "daysLeft": {
-      "one": "1 day left",
-      "two": "2 days left",
-      "three": "3 days left"
-    },
+    "choose": "Choose A Plan: {{link}}/plan",
     "inDays": {
       "one": "in 1 day",
       "two": "in 2 days",
       "three": "in 3 days"
     },
     "freeEnding3": {
-      "subject": "{{left}}: your free time ends on {{until}}",
+      "subject": "Your free time ends on {{until}}",
       "body": "The free time of {{salon}} on {{app}} ends on {{until}}, {{inDays}}.",
       "again": "After that day you can still see everything, but new bookings, sales and other work can’t be saved until a plan is on. Choose one in {{path}}.",
       "keep": "Nothing is charged by itself. Everything you have saved stays."
@@ -6682,7 +6678,7 @@
       "keep": "Nothing is charged by itself. Everything you have saved stays."
     },
     "planEnding3": {
-      "subject": "{{left}}: your plan ends on {{until}}",
+      "subject": "Your plan ends on {{until}}",
       "body": "The plan of {{salon}} on {{app}} ends on {{until}}, {{inDays}}. It does not renew by itself.",
       "again": "After that day you can still see everything, but new bookings, sales and other work can’t be saved until a plan is on. Choose one in {{path}}. If you pay early, you lose nothing.",
       "keep": "Everything you have saved stays."

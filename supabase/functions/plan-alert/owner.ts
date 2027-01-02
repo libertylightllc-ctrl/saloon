@@ -74,7 +74,6 @@ export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = '
     name: plainName(e.owner_name),
     path: texts.path,
     days: String(e.data.days ?? ''),
-    left: texts.daysLeft[left],
     inDays: texts.inDays[left],
     until: date(e.data.until),
     joined: date(e.data.joined),
@@ -90,6 +89,8 @@ export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = '
       fill(which.body, vars),
       ...(message ? [message] : []),
       ...(which.again ? [fill(which.again, vars)] : []),
+      // Straight to Plan & Billing, after signing in (owner, 2 Jan 2027).
+      ...(fromTeam(e.kind) ? [fill(texts.choose, vars)] : []),
       ...(which.keep ? [fill(which.keep, vars)] : []),
       texts.reply,
       fill(fromTeam(e.kind) ? texts.team : texts.signOff, vars),
