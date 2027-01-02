@@ -190,6 +190,7 @@ test('console Part C7: no salon yet — a reminder in their language, and an old
       language: 'en',
       created_at: sentAt,
       claimed_at: sentAt,
+      sent_at: sentAt,
     })
     .select('id')
     .single();

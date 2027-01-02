@@ -134,7 +134,7 @@ test('Privacy, Terms and Contact end with the website’s footer, in every langu
         await expect(footer.locator('a[data-wa-link]').first(), at).toHaveAttribute('href', /^https:\/\/wa\.me\/971500000001\?text=/);
         await expect(footer.locator('[data-company-line]'), at).toContainText('Cedar Labs FZ-LLC');
         await expect(footer.locator('[data-support-email]').first(), at).toHaveAttribute('href', 'mailto:help@example.com');
-        await expect(footer.locator('.kind'), at).toHaveCount(5);
+        await expect(footer.locator('.kind'), at).toHaveCount(6);
         await footer.locator('.company').scrollIntoViewIfNeeded();
         const found = await footer.evaluate((f) => ({
           out: [...f.querySelectorAll('*')].map((e) => [e, e.getBoundingClientRect()] as const).filter(([, r]) => r.width > 0 && (r.left < -0.5 || r.right > innerWidth + 0.5)).map(([e]) => e.outerHTML.slice(0, 80)),
