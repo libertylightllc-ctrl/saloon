@@ -36,7 +36,7 @@ import { consoleSite, setOwnAddress } from './consoleSite.ts';
 import { byInbox, loginMessage, type LoginEvent } from './login.ts';
 import { backupMessage, type BackupAlert } from './backup.ts';
 import { licenceMessage, type LicenceReminder } from './licence.ts';
-import { fromTeam, neverArrived, ownerEmailMessage, type OwnerEmail } from './owner.ts';
+import { fromTeam, limitReached, neverArrived, ownerEmailMessage, tryNumber, type OwnerEmail } from './owner.ts';
 import { pilotMessage, type PilotAlert } from './pilot.ts';
 import { deleteDueSalons, removeQueuedFiles, type DueSalon, type QueuedFile } from './privacy.ts';
 
@@ -177,7 +177,7 @@ Deno.serve(async (req) => {
   if (pilot.error) return json({ error: pilot.error.message }, 500);
   const pilotAlerts = (pilot.data ?? []) as PilotAlert[];
 
-  const owners = await admin.rpc('claim_owner_emails');
+  const owners = await admin.rpc('claim_owner_emails', { p_tells: true });
   if (owners.error) return json({ error: owners.error.message }, 500);
   const ownerEmails = (owners.data ?? []) as OwnerEmail[];
 
@@ -190,6 +190,8 @@ Deno.serve(async (req) => {
   const endpoint = localOnly('EMAIL_ENDPOINT') || RESEND;
   // Why the last one was not sent, and whether the email service may still have taken it (for the emails to owners).
   let problem = { why: '', unclear: false };
+  // The email service's limit for the day is reached: the emails to owners wait 3 hours instead of being tried.
+  let limit = false;
   // Each email is written to the console's System health (B10): what it was, and sent or why not; never the address.
   const send = async (
     what: string,
@@ -227,13 +229,16 @@ Deno.serve(async (req) => {
         ...(replyTo ? { reply_to: replyTo } : {}),
       }),
     })
-      .then((r) => r.status)
+      .then(async (r) => {
+        if (r.status === 429) limit = limit || limitReached(await r.text().catch(() => ''));
+        return r.status;
+      })
       .catch((e) => (neverArrived(e) ? 0 : -1));
     const ok = status >= 200 && status < 300;
     const why = status > 0
       ? `the email service answered ${status}`
       : 'the email service could not be reached';
-    problem = { why, unclear: status === -1 || status === 502 || status === 504 };
+    problem = { why, unclear: status === -1 || status === 409 || (status >= 500 && status !== 503) };
     await logHealth(admin, 'email', ok, ok ? what : `${what}: ${why}`);
     return ok;
   };
@@ -301,24 +306,23 @@ Deno.serve(async (req) => {
     const texts =
       OWNER_EMAIL_TEXT[e.language as keyof typeof OWNER_EMAIL_TEXT] ?? OWNER_EMAIL_TEXT.en;
     const mail = ownerEmailMessage(e, texts, 'Saloqo', SITE);
-    const ok = await send(
+    const ok = !limit && (await send(
       'Owner email',
       e.email ? [e.email] : [],
       mail,
       replyAddress(company, HELLO),
       e.language,
-      // The words change with the days that are left, so the number does too.
-      fromTeam(e.kind) ? `owner-${e.id}-${e.data.days}` : undefined,
+      tryNumber(e),
       fromTeam(e.kind) ? `Team Saloqo <${HELLO}>` : undefined,
-    );
+    ));
     if (ok) sent++;
     else if (e.email)
       console.error(`plan-alert: could not email owner email ${e.id}; it goes back to the queue`);
-    const result = ok ? 'sent' : !e.email ? 'no_address' : problem.unclear ? 'unclear' : 'failed';
+    const result = ok ? 'sent' : !e.email ? 'no_address' : limit ? 'limit' : problem.unclear ? 'unclear' : 'failed';
     const saved = await admin.rpc('owner_email_result', {
       p_email: e.id,
       p_result: result,
-      p_why: ok ? null : e.email ? problem.why : null,
+      p_why: ok || !e.email ? null : limit ? 'the daily limit of the email service is reached' : problem.why,
     });
     if (saved.error)
       console.error(`plan-alert: could not save what became of owner email ${e.id}`);

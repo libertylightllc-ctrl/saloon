@@ -1,5 +1,4 @@
 /** Put a customer on the waitlist for a day (Release 7): the services, whom they want, the day and the part of it. */
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -24,7 +23,7 @@ import { takesClients } from '@/features/staff/roles';
 import { branchToday } from '@/lib/branchDay';
 import { shiftBusinessDate } from '@/lib/dates';
 import { spacing } from '@/theme';
-import { Button, Chip, DateStrip, FormError, HeaderBand, QueryState, Screen, Text, TextField, useToast } from '@/ui';
+import { Button, Chip, DateStrip, FormError, HeaderBand, QueryState, Screen, Text, TextField, useToast, useGoBack } from '@/ui';
 
 import { useAddWaiting } from './api';
 
@@ -35,7 +34,7 @@ export function AddToWaitlistScreen() {
   const { t } = useTranslation();
   const terms = useTerms();
   const toast = useToast();
-  const router = useRouter();
+  const goBack = useGoBack();
   const { business, branch } = useWorkspace();
   const isPets = branch.mode === 'pets';
   const today = branchToday(business.timezone);
@@ -78,7 +77,7 @@ export function AddToWaitlistScreen() {
       {
         onSuccess: () => {
           toast(t('waitlist.added', { name: customer!.name }));
-          router.back();
+          goBack();
         },
       },
     );

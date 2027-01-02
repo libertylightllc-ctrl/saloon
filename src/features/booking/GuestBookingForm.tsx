@@ -19,7 +19,7 @@ import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
 import { openMyBooking } from '@/lib/privatePages';
 import { spacing } from '@/theme';
-import { Button, HeaderBand, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { Button, HeaderBand, Screen, SectionHeader, SegmentTabs, Text, useCheckFields } from '@/ui';
 
 import type { BookingPage } from './api';
 import { BookingError } from './BookingError';
@@ -65,13 +65,14 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
     setGuests((all) => all.map((g) => (g.key === key ? { ...g, ...patch } : g)));
   };
   const toggle = (g: GuestDraft, id: string) => change(g.key, { serviceIds: g.serviceIds.includes(id) ? g.serviceIds.filter((x) => x !== id) : [...g.serviceIds, id] });
+  const checkFields = useCheckFields();
   const submit = form.handleSubmit((v) => {
     if (!time || !ready || !policy.ready) return;
     book.mutate(
       { ...input, starts_at: time, name: v.name, phone: phoneToSave(v.phone, page.salon.country_code) ?? v.phone, notes: v.notes, language: i18n.language, ...policy.input },
       { onSuccess: (r) => openMyBooking(r.token) },
     );
-  });
+  }, checkFields);
 
   return (
     <Screen

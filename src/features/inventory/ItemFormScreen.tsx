@@ -10,7 +10,7 @@ import { isUae } from '@/lib/countries';
 import type { BusinessDate } from '@/lib/dates';
 import { normalizeDigits } from '@/lib/money';
 import { spacing } from '@/theme';
-import { Button, Chip, DateField, FormError, HeaderBand, MoneyInput, QueryState, Screen, SegmentTabs, SwitchRow, Text, TextField, useToast } from '@/ui';
+import { Button, Chip, DateField, FormError, HeaderBand, MoneyInput, QueryState, Screen, SegmentTabs, SwitchRow, Text, TextField, useToast, useGoBack } from '@/ui';
 
 import { useInventory, useItemPackSize, useSaveItem, type ItemKind, type ItemUnit, type StockItem } from './api';
 
@@ -50,6 +50,7 @@ function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockIt
   const { t } = useTranslation();
   const toast = useToast();
   const router = useRouter();
+  const goBack = useGoBack();
   const { business, branch } = useWorkspace();
   const save = useSaveItem(branch.id, business.id);
   // Starter keeps a name and a price: a new item is always a product to sell, an old one keeps what it was.
@@ -101,7 +102,7 @@ function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockIt
               onSuccess: (id) => {
                 toast(t('inventory.saved'));
                 // Editing goes back to the item it came from; a new item opens its page.
-                if (item || simple) router.back();
+                if (item || simple) goBack();
                 else router.replace({ pathname: '/inventory/[id]', params: { id } });
               },
             },

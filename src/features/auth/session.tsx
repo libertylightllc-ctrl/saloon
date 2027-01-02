@@ -20,7 +20,7 @@ import { askEmailConfirmed } from './api';
 import { forget } from './quickSwitch';
 import { endedHere, rememberEnded, signedInHereBefore, useSiteCookie } from './siteCookie';
 import { registeredPushToken } from '@/features/notifications/pushToken';
-import { leaveOnSignOut } from '@/features/webPush/webPush';
+import { arrived, leaveOnSignOut } from '@/features/webPush/webPush';
 import { signOutHere, supabase } from '@/lib/supabase';
 
 export type Member = Tables<'members'>;
@@ -143,7 +143,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         )
       : Promise.resolve();
     // And this browser stops getting their website notifications (told to the server while still signed in).
-    const leftWeb = leaveOnSignOut();
+    const leftWeb = leaveOnSignOut(deleting.current);
     const told = Promise.all([logged, unregistered, leftWeb]);
     finishBeforeLeaving(told);
     // Signing out means leaving this device: it no longer offers a PIN switch to this person.
@@ -206,6 +206,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       if (user !== currentUser.current) {
         currentUser.current = user;
         generation.current++;
+        if (user) arrived(user);
       }
       setSession(next);
     };

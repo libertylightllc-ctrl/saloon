@@ -25,6 +25,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CAN_PAD, type Picture } from '@/features/settings/logo';
 import { brandPalette, DirectionView, neutrals, spacing, useIsRTL, useTheme } from '@/theme';
 import { Button, FormError, IconButton, Text } from '@/ui';
+import { FooterErrorContext } from '@/ui/layoutContext';
 
 import { centredView, clampView, dragView, MAX_ZOOM, shownSize, zoomView, type CropView } from './cropMath';
 
@@ -179,6 +180,8 @@ export function LogoCropper({
   const middle = stage / 2;
 
   return (
+    // Its own window: what went wrong shows in it, not over the button of the page behind.
+    <FooterErrorContext.Provider value={null}>
     <Modal visible transparent={false} animationType="fade" onRequestClose={onCancel}>
       <View
         style={[
@@ -270,6 +273,7 @@ export function LogoCropper({
         </View>
       </View>
     </Modal>
+    </FooterErrorContext.Provider>
   );
 }
 

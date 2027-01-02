@@ -191,7 +191,7 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Do alerts stop when I sign out?',
-            a: 'Yes. Signing out turns alerts off on that device. When you sign in again on the website, tap [[webPush.turnOn]].',
+            a: 'Yes, on that device, while you are signed out. When you sign in again on the same device, they come back by themselves. Turned them off yourself? Then they stay off. Another person who signs in there never gets your alerts, and your other devices stay as they are.',
           },
         ],
         searchWords: [

@@ -3,7 +3,7 @@
  * place, the time and the deposit; what is still missing; and saving it. The screen only shows it.
  */
 import { useQueryClient } from '@tanstack/react-query';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -15,15 +15,14 @@ import { useHomeSettings } from '@/features/home/api';
 import { useHomeChoice } from '@/features/home/HomeAddressFields';
 import type { Place } from '@/features/home/homeBooking';
 import { useCreateAppointment, useEmployees } from '@/features/queue/api';
-import type { DepositMethod } from '@/features/queue/DepositFields';
+import { useDeposit } from '@/features/queue/useDeposit';
 import { invalidateBookingLists } from '@/features/queue/messageApi';
 import { slotAt } from '@/features/queue/StaffSlots';
 import { useRepeat } from '@/features/repeats/useRepeat';
 import { branchToday } from '@/lib/branchDay';
 import { isBusinessDate } from '@/lib/dates';
-import type { Minor } from '@/lib/money';
 import { can } from '@/lib/permissions';
-import { useToast } from '@/ui';
+import { useToast, useGoBack } from '@/ui';
 
 import { useCustomerPets, usePetSettings } from './api';
 import { ANYONE, whoInput, type Who } from './pair';
@@ -35,14 +34,13 @@ export type VisitKind = 'walk_in' | 'booking';
 
 export function useNewPetVisit() {
   const { t } = useTranslation();
-  const router = useRouter();
+  const goBack = useGoBack();
   const toast = useToast();
   const qc = useQueryClient();
   const params = useLocalSearchParams<{ kind?: string; customer?: string; customerName?: string; employee?: string; date?: string; at?: string; place?: string }>();
   const { business, branch, role, rules } = useWorkspace();
   const canBook = can(role, 'book');
   const today = branchToday(business.timezone);
-  const defaultDeposit = Number((branch.settings as Record<string, unknown>).default_deposit_minor ?? 0) || null;
 
   const [kind, setKind] = useState<VisitKind>(params.kind === 'booking' && canBook ? 'booking' : 'walk_in');
   const [place, setPlace] = useState<Place>(params.place === 'home' ? 'home' : 'salon');
@@ -54,8 +52,7 @@ export function useNewPetVisit() {
   const [who, setWho] = useState<Who>({ ...ANYONE, employeeId: params.employee || null });
   const [date, setDate] = useState(params.date && isBusinessDate(params.date) && params.date >= today ? params.date : today);
   const [time, setTime] = useState<string | undefined>(params.at || undefined);
-  const [deposit, setDeposit] = useState<Minor | null>(defaultDeposit);
-  const [method, setMethod] = useState<DepositMethod>('cash');
+  const { takesDeposit, deposit, setDeposit, method, setMethod } = useDeposit();
   const [notes, setNotes] = useState('');
   const [reason, setReason] = useState('');
   const [saved, setSaved] = useState<{ id: string; name: string } | null>(null);
@@ -124,7 +121,7 @@ export function useNewPetVisit() {
     invalidateBookingLists(qc, branch.id);
     if (booking && can(role, 'customerContacts', rules)) return setSaved({ id, name });
     toast(t(booking ? 'queue.toast.booked' : 'queue.toast.walkIn', { name }));
-    router.back();
+    goBack();
   };
   const submit = () => {
     const note = notes.trim() || null;
@@ -210,8 +207,8 @@ export function useNewPetVisit() {
       setTime(undefined);
     },
     time, setTime, times, slot,
-    deposit, setDeposit, method, setMethod, notes, setNotes, reason, setReason, stopped, mayLetIn,
+    takesDeposit, deposit, setDeposit, method, setMethod, notes, setNotes, reason, setReason, stopped, mayLetIn,
     repeat, saved, ready, busy, submit, error: savePets.error ?? saveGuest.error,
-    close: () => router.back(),
+    close: goBack,
   };
 }

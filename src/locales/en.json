@@ -21,6 +21,7 @@
     "journal": "Every sale and every expense writes its own entry here."
   },
   "common": {
+    "checkFields": "Something is missing or not right. Look for the red text in the form.",
     "scrollMore": "Show More",
     "scrollBack": "Show Previous",
     "thisBranch": "This Branch",
@@ -7352,7 +7353,7 @@
     "turnedOff": "Notifications are off",
     "testSent": "Test sent. It should arrive in a few seconds.",
     "failed": "Couldn't turn on notifications. Please try again.",
-    "signOutNote": "Signing out turns alerts off on this device.",
+    "signOutNote": "While you are signed out, no alerts come to this device. When you sign in here again, they come back by themselves.",
     "whatYouGet": "You get the same alerts as the bell on Home, such as new online bookings and anything waiting for you.",
     "iphone": {
       "title": "Add Saloqo To Your Home Screen First",

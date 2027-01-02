@@ -8,7 +8,7 @@ import { useLocked } from '@/features/plan/locks';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { Button, Card, EmptyState, HeaderBand, QueryState, Screen, SectionHeader, StatusPill, Text } from '@/ui';
+import { Button, Card, EmptyState, HeaderBand, QueryState, Screen, SectionHeader, StatusPill, Text, useGoBack } from '@/ui';
 
 import { useCompliance, useVersions } from './api';
 import { DocumentActions, type DocumentStage } from './DocumentActions';
@@ -32,6 +32,7 @@ function Row({ label, value, testID }: { label: string; value: string; testID?: 
 export function DocumentScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const goBack = useGoBack();
   const dates = useDates();
   const docName = useDocName();
   const params = useLocalSearchParams<{ type?: string; branch?: string; employee?: string; new?: string }>();
@@ -51,7 +52,7 @@ export function DocumentScreen() {
     return (
       <Screen header={<HeaderBand title={t('compliance.addOther')} onBack />}>
         <View style={styles.body}>
-          <DocumentForm slot={null} onDone={() => router.back()} />
+          <DocumentForm slot={null} onDone={goBack} />
         </View>
       </Screen>
     );
@@ -125,7 +126,7 @@ export function DocumentScreen() {
         slot={sheet ? slot : null}
         start={sheet ?? 'menu'}
         onClose={() => setSheet(null)}
-        onDeleted={() => router.back()}
+        onDeleted={goBack}
         // A renamed record keeps its page.
         onSaved={(docType) => {
           if (docType !== params.type) router.setParams({ type: docType });

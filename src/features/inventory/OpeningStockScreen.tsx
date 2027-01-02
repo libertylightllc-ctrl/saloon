@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -6,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { formatMoney, multiply, normalizeDigits, sum } from '@/lib/money';
 import { spacing } from '@/theme';
-import { Button, FormError, HeaderBand, MoneyInput, QueryState, Screen, Text, TextField, useToast } from '@/ui';
+import { Button, FormError, HeaderBand, MoneyInput, QueryState, Screen, Text, TextField, useToast, useGoBack } from '@/ui';
 
 import { useInventory, useOpeningCounted, useOpeningStock } from './api';
 import { qtyText } from './labels';
@@ -20,7 +19,7 @@ interface Draft {
 export function OpeningStockScreen() {
   const { t } = useTranslation();
   const toast = useToast();
-  const router = useRouter();
+  const goBack = useGoBack();
   const { business, branch } = useWorkspace();
   const items = useInventory(branch.id);
   // Counted once per item (migration 177): saving again would add the same stock twice.
@@ -52,7 +51,7 @@ export function OpeningStockScreen() {
                 {
                   onSuccess: () => {
                     toast(t('inventory.opening.saved', { count: lines.length }));
-                    router.back();
+                    goBack();
                   },
                 },
               )

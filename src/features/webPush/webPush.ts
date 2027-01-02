@@ -10,6 +10,7 @@ import { vapidPublicKey } from '@/config/push';
 import { supabase, supabaseUrl } from '@/lib/supabase';
 
 import { deviceLabel, isIos } from './device';
+import { choice, choose, people } from './people';
 
 /**
  * - on / off / blocked: as the Notifications screen shows them;
@@ -33,13 +34,19 @@ const ENDPOINT_KEY = 'sq_web_push_endpoint';
  * 2026: a browser test caught it once).
  */
 let leaving = false;
+/** Signing out is not over before this: the browser drops the old sign-up, and only then a new one can be made. */
+let left: Promise<void> = Promise.resolve();
+/** Counts sign-outs: what was started before one is not finished after it. */
+let round = 0;
+/** Who is signed in now (their login's id). */
+let me: string | null = null;
 /** Told to the page when this browser was signed up again without a tap. */
 export const PUSH_CHANGED = 'sq-web-push';
 /** Settled once the app's first look at the sign-up is over: until then nobody is told that alerts stopped. */
 let lookedAt: () => void = () => undefined;
-const looked = new Promise<void>((resolve) => (lookedAt = resolve));
-/** This browser had the team's alerts on, and nobody turned them off or signed out. */
-export const wasOn = (): boolean => web() && remembered() !== null;
+let looked = new Promise<void>((resolve) => (lookedAt = resolve));
+/** This browser has the team's alerts on, or the person who is signed in had them on here and never turned them off. */
+export const wasOn = (): boolean => web() && (remembered() !== null || choice(me) === true);
 /** They stopped by themselves (the browser dropped the sign-up, or was set to block) and could not be started again. */
 export async function alertsStopped(): Promise<boolean> {
   if (!wasOn()) return false;
@@ -49,6 +56,15 @@ export async function alertsStopped(): Promise<boolean> {
   const state = await currentState();
   return (state === 'off' || state === 'blocked') && wasOn();
 }
+/** Somebody signed in here, or the page opened with them signed in. */
+export function arrived(userId: string): void {
+  if (!web() || (me === userId && !leaving)) return;
+  me = userId;
+  leaving = false;
+  // Until the first look is over, nobody is told that their alerts stopped.
+  looked = new Promise<void>((resolve) => (lookedAt = resolve));
+}
+
 /** Bookings this browser reminds a customer of (Remind Me, Release 7 B-1): the private link's token and the address used. */
 const BOOKINGS_KEY = 'sq_remind';
 const web = () =>
@@ -191,6 +207,7 @@ async function register(sub: PushSubscription, place: PushPlace): Promise<void> 
  */
 export async function turnOn(place: PushPlace): Promise<PushState> {
   leaving = false;
+  await left;
   if (Notification.permission !== 'granted') {
     const answer = await Notification.requestPermission();
     if (answer === 'denied') return 'blocked';
@@ -199,6 +216,7 @@ export async function turnOn(place: PushPlace): Promise<PushState> {
   await navigator.serviceWorker.register('/sw.js', { scope: '/' });
   const registration = await navigator.serviceWorker.ready;
   await register(await subscribed(registration), place);
+  choose(me, true);
   return 'on';
 }
 
@@ -211,6 +229,7 @@ export async function turnOff(): Promise<PushState> {
   }
   await sub?.unsubscribe();
   remember(null);
+  choose(me, false);
   return 'off';
 }
 
@@ -225,7 +244,8 @@ export async function sendTest(): Promise<void> {
 /**
  * Each time the app opens with notifications on: the newest service worker, the app's current key, and this device
  * signed up for whoever is signed in now, in their language and branch. A browser that dropped the sign-up by itself, and
- * still allows notifications, is signed up again (Alerts, 29 Dec 2026). Never asks the browser anything.
+ * still allows notifications, is signed up again (Alerts, 29 Dec 2026); so is someone who had alerts on here, signed out
+ * and came back (owner, 2 Jan 2027). Never asks the browser anything.
  */
 export async function refresh(place: PushPlace): Promise<void> {
   try {
@@ -236,8 +256,22 @@ export async function refresh(place: PushPlace): Promise<void> {
 }
 
 async function signUpAgain(place: PushPlace): Promise<void> {
-  if (leaving || !web() || !hasPush() || Notification.permission !== 'granted' || onlyForBookings()) return;
+  const mine = round;
+  const over = () => leaving || mine !== round;
+  await left;
+  if (over() || !web() || !hasPush() || Notification.permission !== 'granted') return;
+  const wants = choice(me);
+  // They turned their alerts off here. Another person's, still on after a PIN switch, don't come to their screen either.
+  if (wants === false) {
+    if (remembered() === null) return;
+    remember(null);
+    await (await subscription())?.unsubscribe().catch(() => false);
+    window.dispatchEvent(new Event(PUSH_CHANGED));
+    return;
+  }
+  if (onlyForBookings() && wants !== true) return;
   let registration = await navigator.serviceWorker.getRegistration('/');
+  const wasHere = remembered() !== null;
   const dropped = !(await registration?.pushManager.getSubscription());
   if (dropped) {
     if (!wasOn()) return;
@@ -246,21 +280,28 @@ async function signUpAgain(place: PushPlace): Promise<void> {
   }
   if (!registration) return;
   await registration.update().catch(() => undefined);
-  if (leaving) return;
+  if (over()) return;
   const sub = await subscribed(registration);
   // Checked again just before sending: signing out may have started while the browser answered.
-  if (leaving) return;
+  if (over()) return;
   await register(sub, place);
-  if (dropped) window.dispatchEvent(new Event(PUSH_CHANGED));
+  // Alerts from before people's choices were kept: whoever has them on now chose them.
+  if (wasHere && Object.keys(people()).length === 0) choose(me, true);
+  if (dropped || !wasHere) window.dispatchEvent(new Event(PUSH_CHANGED));
 }
 
 /**
  * Signing out: this device stops getting the person's alerts. The server is told at once (while still signed in),
- * then the browser drops the subscription.
+ * then the browser drops the subscription. Only this device; what they chose here is kept for when they come back,
+ * unless the account is deleted (`forGood`).
  */
-export function leaveOnSignOut(): Promise<void> {
+export function leaveOnSignOut(forGood = false): Promise<void> {
   if (!web()) return Promise.resolve();
   leaving = true;
+  round += 1;
+  if (remembered() !== null && Object.keys(people()).length === 0) choose(me, true);
+  if (forGood) choose(me, null);
+  me = null;
   const endpoint = remembered();
   remember(null);
   const unregistered = endpoint
@@ -277,5 +318,6 @@ export function leaveOnSignOut(): Promise<void> {
           () => undefined,
         )
     : Promise.resolve();
-  return Promise.all([unregistered, unsubscribed]).then(() => undefined);
+  left = Promise.all([unregistered, unsubscribed]).then(() => undefined);
+  return left;
 }

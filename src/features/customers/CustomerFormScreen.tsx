@@ -20,6 +20,8 @@ import {
   SwitchRow,
   Text,
   useToast,
+  useCheckFields,
+  useGoBack,
 } from '@/ui';
 
 import { useCustomer, useSaveCustomer } from './api';
@@ -54,6 +56,7 @@ export function CustomerFormScreen() {
   const { t } = useTranslation();
   const { mode } = useThemeMode();
   const router = useRouter();
+  const goBack = useGoBack();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { business } = useWorkspace();
@@ -133,12 +136,13 @@ export function CustomerFormScreen() {
       {
         onSuccess: (saved) => {
           toast(t('customers.saved', { context: mode }));
-          if (id) router.back();
+          if (id) goBack();
           else router.replace({ pathname: '/customers/[id]', params: { id: saved.id } });
         },
       },
     );
 
+  const checkFields = useCheckFields();
   const submitWith = (allowedKey: string | null) =>
     form.handleSubmit(async (v) => {
       setChecking(true);
@@ -154,7 +158,7 @@ export function CustomerFormScreen() {
         setChecking(false);
       }
       write(v);
-    });
+    }, checkFields);
   const submit = submitWith(allowed);
   const saveAnyway = () => {
     setAllowed(owners.key);

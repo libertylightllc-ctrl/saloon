@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DirectionView, screenPadding, spacing, useDirection, useTheme } from '@/theme';
 
 import type { BottomSheetProps } from './BottomSheet';
+import { FooterErrorContext } from './layoutContext';
 import { useWide } from './layoutSize';
 import { useReducedMotion } from './motion';
 import { Text } from './Text';
@@ -77,7 +78,8 @@ export function BottomSheet({ open, onClose, title, children, snapPoints }: Bott
                 {title}
               </Text>
             ) : null}
-            {children}
+            {/* What goes wrong in a sheet shows in the sheet, not on the page behind it. */}
+            <FooterErrorContext.Provider value={null}>{children}</FooterErrorContext.Provider>
           </ScrollView>
         </View>
       </DirectionView>

@@ -1,6 +1,6 @@
 /** What a group booking is made of: who books, each guest, the time and the deposit; what is missing; and saving it. */
 import { useQueryClient } from '@tanstack/react-query';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,27 +9,26 @@ import { useCatalog } from '@/features/catalog/api';
 import { withPerson } from '@/features/catalog/staffPrices';
 import type { PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useEmployees } from '@/features/queue/api';
-import type { DepositMethod } from '@/features/queue/DepositFields';
+import { useDeposit } from '@/features/queue/useDeposit';
 import { invalidateBookingLists } from '@/features/queue/messageApi';
 import { slotAt } from '@/features/queue/StaffSlots';
 import { branchToday } from '@/lib/branchDay';
 import { isBusinessDate } from '@/lib/dates';
-import { sum, type Minor } from '@/lib/money';
+import { sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
-import { useToast } from '@/ui';
+import { useToast, useGoBack } from '@/ui';
 
 import { useGuestTimes, useSaveGuests } from './api';
 import { firstName, groupMinutes, guestInput, guestsReady, guestVisit, newGuest, samePerson, TEAM_MOST, type GuestDraft, type GuestHow } from './guests';
 
 export function useGroupBooking() {
   const { t } = useTranslation();
-  const router = useRouter();
+  const goBack = useGoBack();
   const toast = useToast();
   const qc = useQueryClient();
   const params = useLocalSearchParams<{ customer?: string; customerName?: string; date?: string }>();
   const { business, branch, role, rules } = useWorkspace();
   const today = branchToday(business.timezone);
-  const settings = branch.settings as Record<string, unknown>;
 
   const [customer, setCustomer] = useState<PickedCustomer | null>(params.customer ? { id: params.customer, name: params.customerName ?? '' } : null);
   const [guests, setGuests] = useState<GuestDraft[]>([newGuest('1', firstName(params.customerName ?? '')), newGuest('2')]);
@@ -37,8 +36,7 @@ export function useGroupBooking() {
   const [how, setHow] = useState<GuestHow>('together');
   const [date, setDate] = useState(params.date && isBusinessDate(params.date) && params.date >= today ? params.date : today);
   const [time, setTime] = useState<string | undefined>();
-  const [deposit, setDeposit] = useState<Minor | null>(Number(settings.default_deposit_minor ?? 0) || null);
-  const [method, setMethod] = useState<DepositMethod>('cash');
+  const { takesDeposit, deposit, setDeposit, method, setMethod } = useDeposit();
   const [notes, setNotes] = useState('');
   const [saved, setSaved] = useState<{ id: string; name: string } | null>(null);
 
@@ -63,7 +61,7 @@ export function useGroupBooking() {
   };
   return {
     branch, today, catalog, employees, services, visits, how, same, complete, date, time, setTime, times, slot,
-    deposit, setDeposit, method, setMethod, notes, setNotes, saved, customer, change,
+    takesDeposit, deposit, setDeposit, method, setMethod, notes, setNotes, saved, customer, change,
     setCustomer: (c: PickedCustomer | null) => {
       setCustomer(c);
       // Who books is usually the first guest; the name can be changed.
@@ -97,7 +95,7 @@ export function useGroupBooking() {
     ready: Boolean(customer) && complete && !same && slot !== null,
     busy: save.isPending,
     error: save.error,
-    close: () => router.back(),
+    close: goBack,
     submit: () => {
       if (!customer || !slot) return;
       save.mutate(
@@ -107,7 +105,7 @@ export function useGroupBooking() {
             invalidateBookingLists(qc, branch.id);
             if (can(role, 'customerContacts', rules)) return setSaved({ id: ids[0]!, name: customer.name });
             toast(t('queue.toast.booked', { name: customer.name }));
-            router.back();
+            goBack();
           },
           onError: () => setTime(undefined),
         },

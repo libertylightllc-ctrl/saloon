@@ -22,7 +22,7 @@ import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
 import { openMyBooking } from '@/lib/privatePages';
 import { BrandLook, spacing, ThemeProvider } from '@/theme';
-import { EmptyState, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { EmptyState, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text, useCheckFields } from '@/ui';
 
 import { useBook, useBookingLinkStatus, useBookingPage, useBookingSlots, type BookingPage } from './api';
 import { BookHome, PlacePicker } from './BookHome';
@@ -149,6 +149,7 @@ function BookingForm({ slug, page, asked, choice = null }: { slug: string; page:
   };
 
   const optionInput = optionIds.length ? { option_ids: optionIds } : {};
+  const checkFields = useCheckFields();
   const submit = form.handleSubmit((v) => {
     const phone = phoneToSave(v.phone, page.salon.country_code) ?? v.phone;
     if (waitlist.offered && day) {
@@ -172,7 +173,7 @@ function BookingForm({ slug, page, asked, choice = null }: { slug: string; page:
       },
       { onSuccess: (r) => openMyBooking(r.token) },
     );
-  });
+  }, checkFields);
 
   return (
     <Screen

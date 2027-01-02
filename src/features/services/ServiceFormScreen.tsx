@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +25,8 @@ import {
   Text,
   useToast,
   type IconName,
+  useCheckFields,
+  useGoBack,
 } from '@/ui';
 
 import { AddOnFields } from './AddOnFields';
@@ -63,7 +65,7 @@ type Values = z.infer<typeof schema>;
 
 export function ServiceFormScreen() {
   const { t } = useTranslation();
-  const router = useRouter();
+  const goBack = useGoBack();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { business, branch } = useWorkspace();
@@ -141,7 +143,7 @@ export function ServiceFormScreen() {
     if ((forPets && (halfFilled(petPrices).length || !bathPartOk(bath))) || !extras.ok) return;
     const done = () => {
       toast(t(status === 'archived' ? 'services.archivedToast' : status === 'active' ? 'services.restoredToast' : 'services.saved'));
-      router.back();
+      goBack();
     };
     save.mutate(
       {
@@ -173,8 +175,9 @@ export function ServiceFormScreen() {
     );
   };
 
-  const submit = form.handleSubmit((v) => write(v));
-  const toggleArchive = form.handleSubmit((v) => write(v, existing?.status === 'archived' ? 'active' : 'archived'));
+  const checkFields = useCheckFields();
+  const submit = form.handleSubmit((v) => write(v), checkFields);
+  const toggleArchive = form.handleSubmit((v) => write(v, existing?.status === 'archived' ? 'active' : 'archived'), checkFields);
   // Types with treatment rooms (ladies salons, wellness studios) ask about rooms and patch tests (brief 5.4).
   const roomsAndPatchTests = modeConfig[branch.mode].usesRooms;
 
@@ -294,7 +297,7 @@ export function ServiceFormScreen() {
         service={existing}
         saving={save.isPending}
         onToggleArchive={() => void toggleArchive()}
-        onDeleted={() => router.back()}
+        onDeleted={goBack}
       />
     </View>
   );

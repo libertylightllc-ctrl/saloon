@@ -175,13 +175,15 @@ test('unisex salon', async ({ browser }) => {
     visits: [
       { name: 'Ben Carter', services: ["Men's Haircut", 'Beard Trim'], wait: 6 },
       { name: 'Ella Novak', services: ['Blow-dry'], wait: 2 },
-      { name: 'Grace Lee', services: ['Hair Color'], staff: 'Nadia', started: 20 },
+      { name: 'Grace Lee', services: ['Hair Color'], staff: 'Nadia', started: 45 },
       { name: 'Marco Silva', services: ["Men's Haircut"], staff: 'Lucas', in: 30 },
       { name: 'Leo Park', services: ['Beard Trim'], staff: 'Omar', in: 45 },
       { name: 'Hana Ito', services: ["Women's Haircut"], staff: 'Nadia', in: 70 },
     ],
   }, zone, set.day.opening);
   const { owner } = made;
+  // The service is called Hair Color, so its category is spelled the same way.
+  await ok(admin.from('service_categories').update({ name: 'Color' }).eq('business_id', owner.businessId).eq('name', 'Colour').select('id'));
   await makeDay(made, set, dateIn(zone, -1), dateIn(zone, -2));
   const page = await signedIn(browser, made);
   await page.goto('/queue');

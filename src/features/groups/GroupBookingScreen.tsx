@@ -89,7 +89,7 @@ export function GroupBookingScreen() {
             </QueryState>
           )}
         </Section>
-        <DepositFields value={v.deposit} onChange={v.setDeposit} method={v.method} onMethod={v.setMethod} hint={t('groups.oneDeposit')} />
+        {v.takesDeposit ? <DepositFields value={v.deposit} onChange={v.setDeposit} method={v.method} onMethod={v.setMethod} hint={t('groups.oneDeposit')} /> : null}
         <TextField label={t('queue.notes')} value={v.notes} onChangeText={v.setNotes} multiline />
         {v.complete ? (
           <Text variant="bodyStrong" testID="group-total">

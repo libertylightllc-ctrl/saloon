@@ -6,8 +6,11 @@
 --   When: on that day, from 9 in the morning in the salon's own time, or up to 2 days later when it could not be sent, with
 --   the days that are really left. Everything is looked at again when the email is taken: one that is no longer true (paid
 --   meanwhile, closed, too late, switched off) is never sent. Each step once per last day.
---   Never twice: if it is not clear whether the email service took it, it is tried again only on the same day, under the
---   same number (the service then sends it once), and after that no more.
+--   Never twice, for every kind of email to an owner: if it is not clear whether the email service took it, it is tried again
+--   only on the same day, under the same number (the service then sends it once), and after that no more. Until now, a
+--   second try of the older kinds had no number, so it could arrive twice.
+--   Tried again after 30 minutes, then 1 hour, then every 3 hours; 3 hours after the daily limit of the email service.
+-- An account is deleted only after its warning was really sent.
 -- The Console shows what became of each email to an owner ("Emails To Owners"): salon and kind, never the address.
 
 alter table public.platform_settings add column plan_emails_on boolean not null default false;
@@ -21,11 +24,23 @@ alter table public.owner_emails add constraint owner_emails_kind_check
 create unique index owner_emails_plan_end_once on public.owner_emails (business_id, user_id, kind, (data ->> 'until'), (data ->> 'step'))
   where kind in ('free_ending', 'plan_ending');
 alter table public.owner_emails add column sent_at timestamptz, add column tries int, add column why text,
-  add column unclear_on date,
+  add column unclear_on date, add column next_try_at timestamptz, add column answer_due boolean not null default false,
   add column stopped text check (stopped in ('changed', 'switched_off', 'too_late', 'unclear', 'no_address'));
 -- Emails from before this file stay empty here: what became of them was not written down.
 alter table public.owner_emails alter column tries set default 0;
 comment on column public.owner_emails.unclear_on is 'The day a try ended without a clear answer: no try on another day.';
+comment on column public.owner_emails.answer_due is 'Taken by a sender that says what became of it. Silence then means: not clear.';
+
+-- The day at the salon (an account without a salon: UTC), and how long to wait after that many tries.
+create function public.owner_email_day(p_business uuid, p_at timestamptz default now()) returns date
+language sql stable security definer set search_path = public as $$
+  select (p_at at time zone coalesce((select b.timezone from businesses b where b.id = p_business), 'UTC'))::date
+$$;
+create function public.owner_email_wait(p_tries int) returns interval
+language sql immutable set search_path = public as $$
+  select case when p_tries <= 1 then interval '30 minutes' when p_tries = 2 then interval '1 hour' else interval '3 hours' end
+$$;
+revoke all on function public.owner_email_day(uuid, timestamptz), public.owner_email_wait(int) from public, anon, authenticated;
 
 -- Who gets one at that moment (p_any_time: also before 9 in the morning). Also read for a later day, to show the owner the list before anything is switched on.
 create function public.plan_end_emails_due(p_now timestamptz default now(), p_any_time boolean default false)
@@ -67,25 +82,29 @@ revoke all on function public.queue_plan_end_emails(timestamptz) from public, an
 select cron.schedule('plan-end-emails', '27 * * * *', $$select public.queue_plan_end_emails()$$);
 
 -- plan-alert takes the waiting emails here. First, those that are no longer true are put aside, unsent.
-create or replace function public.claim_owner_emails()
+-- p_tells: this sender says afterwards what became of each one (owner_email_result). The one from before this file does not.
+drop function public.claim_owner_emails();
+create function public.claim_owner_emails(p_tells boolean default false)
 returns table (id uuid, kind text, data jsonb, language text, salon text, owner_name text, email text)
 language plpgsql security definer set search_path = public as $$
 begin
   -- Taken, and no answer came back (the sender was cut off): not clear whether it was sent.
   update owner_emails o set claimed_at = null, tries = coalesce(o.tries, 0) + 1, why = 'no answer',
-         unclear_on = (o.claimed_at at time zone (select b.timezone from businesses b where b.id = o.business_id))::date
-  where o.kind in ('free_ending', 'plan_ending') and o.sent_at is null and o.stopped is null
+         next_try_at = o.claimed_at + public.owner_email_wait(coalesce(o.tries, 0) + 1),
+         unclear_on = coalesce(o.unclear_on, public.owner_email_day(o.business_id, o.claimed_at))
+  where o.answer_due and o.sent_at is null and o.stopped is null
     and o.claimed_at < clock_timestamp() - interval '15 minutes';
+
+  -- Not clear on an earlier day: never again, whatever kind it is.
+  update owner_emails o set claimed_at = clock_timestamp(), stopped = 'unclear'
+  where o.claimed_at is null and o.unclear_on < public.owner_email_day(o.business_id);
 
   update owner_emails o set claimed_at = clock_timestamp(), stopped = case
       when not (select plan_emails_on from platform_settings) then 'switched_off'
-      when o.unclear_on < x.today then 'unclear'
-      when (o.data ->> 'until')::date - x.today < (o.data ->> 'step')::int - 2 then 'too_late'
+      when (o.data ->> 'until')::date - public.owner_email_day(o.business_id) < (o.data ->> 'step')::int - 2 then 'too_late'
       else 'changed' end
-  from (select b.id, (now() at time zone b.timezone)::date as today from businesses b) x
-  where x.id = o.business_id and o.claimed_at is null and o.kind in ('free_ending', 'plan_ending')
+  where o.claimed_at is null and o.kind in ('free_ending', 'plan_ending')
     and (not (select plan_emails_on from platform_settings)
-         or o.unclear_on < x.today
          or not exists (select 1 from plan_end_emails_due(now(), true) d
                         where d.business_id = o.business_id and d.user_id = o.user_id and d.kind = o.kind
                           and d.until::text = o.data ->> 'until' and d.step::text = o.data ->> 'step'));
@@ -96,8 +115,9 @@ begin
     and d.until::text = o.data ->> 'until' and d.step::text = o.data ->> 'step' and o.data ->> 'days' <> d.days::text;
   return query
     with claimed as (
-      update owner_emails o set claimed_at = clock_timestamp()
+      update owner_emails o set claimed_at = clock_timestamp(), answer_due = p_tells
       where o.claimed_at is null and o.created_at > now() - interval '7 days'
+        and (o.next_try_at is null or o.next_try_at <= clock_timestamp())
         -- Not at night: from 9 in the morning in the salon's time.
         and (o.kind not in ('free_ending', 'plan_ending')
              or exists (select 1 from plan_end_emails_due() d
@@ -117,29 +137,45 @@ begin
     join auth.users u on u.id = c.user_id;
 end;
 $$;
-revoke execute on function public.claim_owner_emails() from public, anon, authenticated;
-grant execute on function public.claim_owner_emails() to service_role;
+revoke execute on function public.claim_owner_emails(boolean) from public, anon, authenticated;
+grant execute on function public.claim_owner_emails(boolean) to service_role;
 
--- What became of a try: sent; failed (not taken by the email service) or unclear, which wait for the next try; no address.
+-- What became of a try: sent; failed (not taken by the email service) or unclear, which wait for the next try; limit (the
+-- daily limit of the email service: not tried, so not counted); no address.
 create function public.owner_email_result(p_email uuid, p_result text, p_why text default null) returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  if p_result not in ('sent', 'failed', 'unclear', 'no_address') then
+  if p_result not in ('sent', 'failed', 'unclear', 'limit', 'no_address') then
     raise exception 'invalid_result' using errcode = '22023';
   end if;
   update owner_emails o set
-    tries = coalesce(o.tries, 0) + 1,
+    tries = coalesce(o.tries, 0) + (p_result <> 'limit')::int,
     sent_at = case when p_result = 'sent' then clock_timestamp() end,
     stopped = case when p_result = 'no_address' then 'no_address' end,
     claimed_at = case when p_result in ('sent', 'no_address') then o.claimed_at end,
-    unclear_on = case when p_result = 'unclear' and o.kind in ('free_ending', 'plan_ending')
-      then (coalesce(o.claimed_at, now()) at time zone (select b.timezone from businesses b where b.id = o.business_id))::date else o.unclear_on end,
+    next_try_at = case when p_result = 'limit' then clock_timestamp() + interval '3 hours'
+                       when p_result in ('failed', 'unclear') then clock_timestamp() + public.owner_email_wait(coalesce(o.tries, 0) + 1) end,
+    unclear_on = case when p_result = 'unclear' then coalesce(o.unclear_on, public.owner_email_day(o.business_id, coalesce(o.claimed_at, now()))) else o.unclear_on end,
     why = case when p_result <> 'sent' then left(p_why, 200) end
   where o.id = p_email and o.sent_at is null;
 end;
 $$;
 revoke execute on function public.owner_email_result(uuid, text, text) from public, anon, authenticated;
 grant execute on function public.owner_email_result(uuid, text, text) to service_role;
+
+-- Console → Accounts: an account is deleted 30 days after its warning. Not when the warning was never sent (or nobody
+-- knows); emails from before this file count as before.
+do $$
+declare
+  was text := pg_get_functiondef('public.claim_account_deletions()'::regprocedure);
+  old text := 'where x.ended_at is null and now() >= public.deletion_due_at(x)';
+begin
+  if (length(was) - length(replace(was, old, ''))) / length(old) <> 1 then
+    raise exception 'claim_account_deletions is not as expected';
+  end if;
+  execute replace(was, old, old || '
+        and exists (select 1 from owner_emails o where o.id = x.warning_email and o.claimed_at is not null and (o.sent_at is not null or o.tries is null))');
+end $$;
 
 -- Console → Service → "Emails To Owners": the last 30 days, at most 100, those with a problem first. Never an address.
 create function public.admin_owner_emails() returns jsonb
@@ -161,7 +197,8 @@ begin
                        or o.claimed_at < now() - interval '1 hour' then 'not_sent'
                   when o.tries = 0 then 'waiting' else 'trying' end as status
       from owner_emails o left join businesses b on b.id = o.business_id
-      where o.tries is not null and o.created_at > now() - interval '30 days') q
+      where o.tries is not null and o.created_at > now() - interval '30 days'
+        and (o.answer_due or o.claimed_at is null or o.stopped is not null)) q
     order by rank, q.created_at desc limit 100) r), '[]'::jsonb);
 end;
 $$;

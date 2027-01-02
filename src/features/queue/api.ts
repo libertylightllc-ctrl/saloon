@@ -11,7 +11,7 @@ import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { cancelError } from '@/lib/errors';
 import { asJson, supabase } from '@/lib/supabase';
 
-import { useShowAtOnce } from './shownAtOnce';
+import { STOPPED, useShowAtOnce, useShowStopped } from './shownAtOnce';
 import type { CancelledBy } from './WhoCancels';
 
 export type Appointment = Omit<Tables<'appointments'>, 'pet_size' | 'pet_coat'> & {
@@ -245,6 +245,7 @@ export type QueueInput = { action: QueueAction; id: string; reason?: string; gro
 export function useQueueAction(branchId: string) {
   const invalidate = useInvalidateQueue(branchId);
   const show = useShowAtOnce(branchId);
+  const stopped = useShowStopped(branchId);
   return useMutation({
     onMutate: ({ action, id }: QueueInput) =>
       action === 'checkIn' || action === 'start' ? show(id, action) : undefined,
@@ -271,6 +272,9 @@ export function useQueueAction(branchId: string) {
                 : await supabase.rpc('cancel_appointment', { p_id: id, p_reason: reason ?? '', p_by: by });
       if (result.error) throw action === 'cancel' ? cancelError(result.error) : result.error;
       return result.data;
+    },
+    onSuccess: (result, { action, id, group }) => {
+      if (action in STOPPED) stopped({ id, group }, STOPPED[action as keyof typeof STOPPED], result);
     },
     onError: (_error, _input, putBack) => putBack?.(),
     onSettled: invalidate,

@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(31);
+select plan(32);
 
 -- a0 platform owner; b1 has a salon; c1 (Arabic, 40 days), c2 (10 days), c3, c4, c5 (40 days) have none.
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
@@ -83,6 +83,8 @@ update owner_emails set claimed_at = now() - interval '8 days' where user_id = p
 update account_deletions set delete_after = now() - interval '1 day' where user_id = pg_temp.u('c1');
 select is((select count(*)::int from claim_account_deletions()), 0, 'a warning 8 days old is not enough');
 update owner_emails set claimed_at = now() - interval '31 days' where user_id = pg_temp.u('c1') and kind = 'account_delete_warning';
+select is((select count(*)::int from claim_account_deletions()), 0, 'not when nobody knows if the warning was sent');
+update owner_emails set sent_at = claimed_at where user_id = pg_temp.u('c1') and kind = 'account_delete_warning';
 select is((select array_agg(user_id) from claim_account_deletions()), array[pg_temp.u('c1')], '30 days after the warning, it is due');
 select is((select count(*)::int from claim_account_deletions()), 0, 'taken once (again only after an hour)');
 select finish_account_deletion(pg_temp.u('c1'));

@@ -263,8 +263,8 @@ export const OWNER_EMAIL_TEXT = {
         'Pour continuer après ce jour, choisissez une formule dans {{path}}. Si vous choisissez aujourd’hui, vous gardez tous vos jours gratuits.',
       keep: 'Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé.',
     },
-    daysLeft: { one: 'Plus qu’un jour', two: 'Plus que 2 jours', three: 'Plus que 3 jours' },
-    inDays: { one: 'dans un jour', two: 'dans 2 jours', three: 'dans 3 jours' },
+    daysLeft: { one: 'Il reste 1 jour', two: 'Il reste 2 jours', three: 'Il reste 3 jours' },
+    inDays: { one: 'dans 1 jour', two: 'dans 2 jours', three: 'dans 3 jours' },
     freeEnding3: {
       subject: '{{left}} : votre période gratuite se termine le {{until}}',
       body: 'La période gratuite de {{salon}} sur {{app}} se termine le {{until}}, {{inDays}}.',

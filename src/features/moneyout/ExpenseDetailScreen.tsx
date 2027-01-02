@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -8,7 +8,7 @@ import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { BottomSheet, Button, Card, FormError, HeaderBand, QueryState, Screen, StatusPill, Text, TextField, useToast } from '@/ui';
+import { BottomSheet, Button, Card, FormError, HeaderBand, QueryState, Screen, StatusPill, Text, TextField, useToast, useGoBack } from '@/ui';
 
 import { useExpense, useReverseExpense } from './api';
 import { useCategoryName } from './labels';
@@ -28,7 +28,7 @@ function Row({ label, value }: { label: string; value: string }) {
 /** One expense; the owner can reverse it with a reason (it stays on record, marked reversed). */
 export function ExpenseDetailScreen() {
   const { t } = useTranslation();
-  const router = useRouter();
+  const goBack = useGoBack();
   const toast = useToast();
   const dates = useDates();
   const name = useCategoryName();
@@ -82,7 +82,7 @@ export function ExpenseDetailScreen() {
                 onSuccess: () => {
                   toast(t('expenses.reversed'));
                   setReversing(false);
-                  router.back();
+                  goBack();
                 },
               },
             )

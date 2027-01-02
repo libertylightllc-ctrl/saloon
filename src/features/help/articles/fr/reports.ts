@@ -160,7 +160,7 @@ export const FR_REPORTS: HelpTexts = {
       },
       {
         q: 'Les alertes s’arrêtent-elles quand je me déconnecte ?',
-        a: 'Oui. Se déconnecter désactive les alertes sur cet appareil. Quand vous vous reconnectez sur le site web, touchez [[webPush.turnOn]].',
+        a: 'Oui, sur cet appareil, tant que vous êtes déconnecté. Quand vous vous reconnectez sur le même appareil, elles reviennent toutes seules. Vous les avez désactivées vous-même ? Alors elles restent désactivées. Une autre personne qui s’y connecte ne reçoit jamais vos alertes, et vos autres appareils ne changent pas.',
       },
     ],
     searchWords: [

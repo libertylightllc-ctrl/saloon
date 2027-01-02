@@ -85,11 +85,34 @@ describe('Start', () => {
     expect(result.current.error).toBeTruthy();
   });
 
-  it('a cancel or a no-show waits for the server', async () => {
+  it('a cancel or a no-show waits for the server, then shows at once, before the list is read again', async () => {
     const { result } = await renderHook(() => useQueueAction('br'), { wrapper });
     await act(async () => { result.current.mutate({ action: 'noShow', id: 'v2' }); await pause(); });
     expect(status()).toEqual(['waiting', 'booked']);
+    expect(result.current.isPending).toBe(true);
     await act(async () => { mockGo(); await pause(); });
+    expect(status()).toEqual(['waiting', 'no_show']);
+
+    client.setQueryData(key, [visit(), visit({ id: 'v2', status: 'booked', deposit_status: 'held' })]);
+    mockAnswer = { data: 'refund', error: null };
+    await act(async () => { result.current.mutate({ action: 'cancel', id: 'v2', reason: 'Ill' }); await pause(); });
+    expect(status()).toEqual(['waiting', 'booked']);
+    await act(async () => { mockGo(); await pause(); });
+    expect(client.getQueryData(key)).toMatchObject([{ status: 'waiting' }, { status: 'cancelled', deposit_status: 'refunded' }]);
+  });
+
+  it('a whole group: everyone who has not started, nobody else', async () => {
+    client.setQueryData(key, [visit({ group_id: 'g' }), visit({ id: 'v2', status: 'booked', group_id: 'g' }), visit({ id: 'v3', status: 'in_progress', group_id: 'g' }), visit({ id: 'v4' })]);
+    const { result } = await renderHook(() => useQueueAction('br'), { wrapper });
+    await act(async () => { result.current.mutate({ action: 'cancel', id: 'v1', group: 'g', reason: 'Ill' }); await pause(); mockGo(); await pause(); });
+    expect(status()).toEqual(['cancelled', 'cancelled', 'in_progress', 'waiting']);
+  });
+
+  it('a cancel that could not be saved changes nothing', async () => {
+    mockAnswer = { data: null, error: { message: 'not_allowed' } };
+    const { result } = await renderHook(() => useQueueAction('br'), { wrapper });
+    await act(async () => { result.current.mutate({ action: 'cancel', id: 'v2', reason: 'Ill' }); await pause(); mockGo(); await pause(); });
+    expect(status()).toEqual(['waiting', 'booked']);
   });
 });
 

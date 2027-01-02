@@ -9,6 +9,7 @@ import { LOCAL_VAPID_PUBLIC_KEY } from '@/config/push';
 
 import {
   alertsStopped,
+  arrived,
   bookingEndpoint,
   currentState,
   forgetBooking,
@@ -214,6 +215,8 @@ describe('Turn On', () => {
   });
 });
 
+const signedUp = () => mockRpc.mock.calls.filter(([name]) => name === 'register_web_push');
+
 describe('On', () => {
   it('Send Me A Test goes to this device', async () => {
     browser(CHROME);
@@ -267,21 +270,35 @@ describe('On', () => {
     expect(await alertsStopped()).toBe(true);
   });
 
-  it.each([
-    ['Turn Off', () => turnOff()],
-    ['signing out', () => leaveOnSignOut()],
-  ])('after %s nobody is signed up again and nothing says they stopped', async (_, stop) => {
+  it('after Turn Off nobody is signed up again and nothing says they stopped, also after signing out and in', async () => {
     browser(CHROME);
     permission = 'granted';
+    arrived('layla');
     await turnOn(place);
-    await stop();
-    expect(wasOn()).toBe(false);
+    await turnOff();
     mockRpc.mockClear();
     subscribe.mockClear();
     await refresh(place);
+    await leaveOnSignOut();
+    arrived('layla');
+    await refresh(place);
     expect(subscribe).not.toHaveBeenCalled();
-    expect(mockRpc).not.toHaveBeenCalled();
+    expect(signedUp()).toHaveLength(0);
+    expect(wasOn()).toBe(false);
     expect(await alertsStopped()).toBe(false);
+  });
+
+  it('while signing out nobody is signed up again', async () => {
+    browser(CHROME);
+    permission = 'granted';
+    arrived('layla');
+    await turnOn(place);
+    mockRpc.mockClear();
+    const going = leaveOnSignOut();
+    await Promise.all([going, refresh(place)]);
+    expect(signedUp()).toHaveLength(0);
+    expect(mockRpc).toHaveBeenCalledWith('unregister_web_push', { p_endpoint: 'https://fcm.googleapis.com/fcm/send/new-device' });
+    expect(sub).toBeNull();
   });
 
   it('opening the app with notifications off does nothing', async () => {
@@ -310,8 +327,6 @@ describe('On', () => {
 
 describe("a customer's reminders on a browser that also opens the app (live check, 28 Dec 2026)", () => {
   const remind = async (token: string) => markBooking(token, (await subscribeForBooking(true))!.endpoint);
-  const signedUp = () => mockRpc.mock.calls.filter(([name]) => name === 'register_web_push');
-
   it("turned off again: the browser is signed up for nothing, and opening the app does not turn the team's alerts on", async () => {
     browser(CHROME);
     permission = 'granted';
@@ -398,5 +413,87 @@ describe('signing out', () => {
     store.set('sq_web_push_endpoint', 'https://fcm.googleapis.com/fcm/send/abc');
     mockRpc.mockRejectedValue(new Error('offline'));
     await expect(leaveOnSignOut()).resolves.toBeUndefined();
+  });
+});
+
+describe('alerts stay on for the same person (owner, 2 Jan 2027)', () => {
+  const inAs = async (who: string) => {
+    arrived(who);
+    await refresh(place);
+  };
+  beforeEach(async () => {
+    browser(CHROME);
+    permission = 'granted';
+    arrived('layla');
+    await turnOn(place);
+    await leaveOnSignOut();
+    mockRpc.mockClear();
+    asked.mockClear();
+  });
+
+  it('signed out: nothing is signed up, and the browser dropped it', async () => {
+    expect(sub).toBeNull();
+    expect(store.get('sq_web_push_endpoint')).toBeUndefined();
+  });
+
+  it('the same person comes back: on again by itself, without a question', async () => {
+    await inAs('layla');
+    expect(signedUp()).toHaveLength(1);
+    expect(asked).not.toHaveBeenCalled();
+    expect(told).toHaveBeenCalledWith('sq-web-push');
+    expect(await currentState()).toBe('on');
+    // And once more.
+    await leaveOnSignOut();
+    await inAs('layla');
+    expect(signedUp()).toHaveLength(2);
+  });
+
+  it('another person signs in: nothing is turned on; the first one still finds theirs afterwards', async () => {
+    await inAs('omar');
+    expect(signedUp()).toHaveLength(0);
+    expect(await currentState()).toBe('off');
+    expect(await alertsStopped()).toBe(false);
+    await leaveOnSignOut();
+    await inAs('layla');
+    expect(signedUp()).toHaveLength(1);
+  });
+
+  it('the phone does not allow it any more: no question, and Home says they are off', async () => {
+    permission = 'denied';
+    await inAs('layla');
+    expect(signedUp()).toHaveLength(0);
+    expect(asked).not.toHaveBeenCalled();
+    expect(await alertsStopped()).toBe(true);
+  });
+
+  it('a PIN switch to someone who turned theirs off: the first person’s alerts do not come to their screen', async () => {
+    arrived('omar');
+    await turnOn(place);
+    await turnOff();
+    arrived('layla');
+    await refresh(place);
+    mockRpc.mockClear();
+    await inAs('omar');
+    expect(signedUp()).toHaveLength(0);
+    expect(sub).toBeNull();
+    await inAs('layla');
+    expect(signedUp()).toHaveLength(1);
+  });
+
+  it('an account that is deleted leaves no choice behind', async () => {
+    await inAs('layla');
+    await leaveOnSignOut(true);
+    expect(store.get('sq_web_push_people')).toBe('{}');
+  });
+
+  it('alerts from before this update are remembered too', async () => {
+    store.clear();
+    store.set('sq_web_push_endpoint', 'https://fcm.googleapis.com/fcm/send/abc');
+    sub = fakeSub('https://fcm.googleapis.com/fcm/send/abc', keyBytes(LOCAL_VAPID_PUBLIC_KEY));
+    await inAs('layla');
+    await leaveOnSignOut();
+    mockRpc.mockClear();
+    await inAs('layla');
+    expect(signedUp()).toHaveLength(1);
   });
 });

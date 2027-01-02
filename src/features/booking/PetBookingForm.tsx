@@ -18,7 +18,7 @@ import { usePageMeta } from '@/lib/pageMeta';
 import { phoneToSave } from '@/lib/phone';
 import { openMyBooking } from '@/lib/privatePages';
 import { spacing } from '@/theme';
-import { Card, HeaderBand, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { Card, HeaderBand, Screen, SectionHeader, SegmentTabs, Text, useCheckFields } from '@/ui';
 
 import type { BookingPage } from './api';
 import { BookHome, PlacePicker } from './BookHome';
@@ -88,6 +88,7 @@ export function PetBookingForm({ slug, page, info, link, asked }: { slug: string
   };
   const names = [...new Set([...info.required_dog, ...info.required_cat])].join(', ');
 
+  const checkFields = useCheckFields();
   const submit = form.handleSubmit((v) => {
     const phone = phoneToSave(v.phone, page.salon.country_code) ?? v.phone;
     if (waitlist.offered && day) {
@@ -111,7 +112,7 @@ export function PetBookingForm({ slug, page, info, link, asked }: { slug: string
       },
       { onSuccess: (r) => openMyBooking(r.token) },
     );
-  });
+  }, checkFields);
 
   return (
     <Screen

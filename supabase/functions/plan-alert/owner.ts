@@ -100,3 +100,12 @@ export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = '
 /** The connection was never made, so the email service cannot have taken the email: it may be sent again later. */
 export const neverArrived = (e: unknown) =>
   /dns|resolve|refused|unreachable|tcp connect/i.test(`${e instanceof Error ? `${e.message} ${String(e.cause ?? '')}` : e}`);
+
+/**
+ * The number of an email to an owner: with a second try under the same number the email service sends it only once (it
+ * remembers a number for 24 hours). The words change with the days that are left, so the number does too.
+ */
+export const tryNumber = (e: OwnerEmail) => `owner-${e.id}-${e.data.days ?? e.data.delete_on ?? 0}`;
+
+/** The email service's own limit for the day or the month, not its "too many at once". */
+export const limitReached = (answer: string) => /(daily|monthly)_quota_exceeded/.test(answer);

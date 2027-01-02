@@ -34,6 +34,7 @@ import {
   Screen,
   SwitchRow,
   Text,
+  useCheckFields,
 } from '@/ui';
 
 import { CountryStep, startingCountry } from './CountryStep';
@@ -178,9 +179,10 @@ export function SetupWizard() {
 
   const current = STEPS[step]!;
   const last = step === STEPS.length - 1;
+  const checkFields = useCheckFields();
   const next = async () => {
-    if (!(await form.trigger(current.fields))) return;
-    if (last) form.handleSubmit((v) => create.mutate(v))();
+    if (!(await form.trigger(current.fields))) return checkFields();
+    if (last) form.handleSubmit((v) => create.mutate(v), checkFields)();
     else setStep(step + 1);
   };
   const vat = useWatch({ control: form.control, name: 'vat' });

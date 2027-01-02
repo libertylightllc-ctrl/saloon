@@ -21,6 +21,7 @@
     "journal": "Cada venda e cada despesa grava aqui o seu próprio lançamento."
   },
   "common": {
+    "checkFields": "Falta algo ou há um dado incorreto. Procure o texto vermelho no formulário.",
     "scrollMore": "Ver mais",
     "scrollBack": "Ver anteriores",
     "thisBranch": "Esta filial",
@@ -7354,7 +7355,7 @@
     "turnedOff": "Notificações desativadas",
     "testSent": "Teste enviado. Deve chegar em alguns segundos.",
     "failed": "Não foi possível ativar as notificações. Tente de novo.",
-    "signOutNote": "Ao sair, os alertas são desativados neste aparelho.",
+    "signOutNote": "Enquanto você estiver fora da conta, nenhum alerta chega a este aparelho. Quando entrar aqui de novo, eles voltam sozinhos.",
     "whatYouGet": "Você recebe os mesmos alertas do sino no Início, como novas reservas online e o que estiver esperando por você.",
     "iphone": {
       "title": "Primeiro adicione o Saloqo à Tela de Início",

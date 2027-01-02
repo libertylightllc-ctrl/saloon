@@ -105,6 +105,7 @@ jest.mock('@/lib/supabase', () => ({
 
 // Website notifications: this browser's subscription is dropped on sign-out (Web Push brief, 16 Dec 2026).
 jest.mock('@/features/webPush/webPush', () => ({
+  arrived: () => undefined,
   leaveOnSignOut: () => {
     mock.steps.push('leaveOnSignOut');
     return Promise.resolve();

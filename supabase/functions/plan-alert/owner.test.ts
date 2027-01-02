@@ -3,7 +3,7 @@
  * the salon, the date and the team's message.
  */
 import { OWNER_EMAIL_TEXT } from '../_shared/ownerEmailText';
-import { neverArrived, ownerEmailMessage, type OwnerEmail } from './owner';
+import { limitReached, neverArrived, ownerEmailMessage, tryNumber, type OwnerEmail } from './owner';
 
 const base: OwnerEmail = {
   id: 'e1',
@@ -156,4 +156,16 @@ it('only a connection that was never made counts as surely not sent', () => {
   expect(neverArrived(new TypeError('tcp connect error: Connection refused (os error 111)'))).toBe(true);
   expect(neverArrived(new TypeError('error sending request: connection closed before message completed'))).toBe(false);
   expect(neverArrived(new Error('The signal has been aborted'))).toBe(false);
+});
+
+it('a second try has the same number, for every kind of email', () => {
+  expect(tryNumber(base)).toBe('owner-e1-0');
+  expect(tryNumber({ ...base, kind: 'plan_ending', data: { days: 14 } })).toBe('owner-e1-14');
+  expect(tryNumber({ ...base, kind: 'account_delete_warning', data: { delete_on: '2027-02-01' } })).toBe('owner-e1-2027-02-01');
+});
+
+it('the limit for the day is not the same as too many at once', () => {
+  expect(limitReached('{"name":"daily_quota_exceeded"}')).toBe(true);
+  expect(limitReached('{"name":"monthly_quota_exceeded"}')).toBe(true);
+  expect(limitReached('{"name":"rate_limit_exceeded"}')).toBe(false);
 });

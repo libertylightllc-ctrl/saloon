@@ -26,7 +26,7 @@ import { AddTeam } from '@/features/staff/AddTeam';
 import { can } from '@/lib/permissions';
 import { branchToday } from '@/lib/branchDay';
 import { isBusinessDate, shiftBusinessDate } from '@/lib/dates';
-import { formatMoney, sum, type Minor } from '@/lib/money';
+import { formatMoney, sum } from '@/lib/money';
 import { spacing } from '@/theme';
 import {
   Button,
@@ -40,14 +40,16 @@ import {
   Text,
   TextField,
   useToast,
+  useGoBack,
 } from '@/ui';
 
 import { useAvailableSlots, useCreateAppointment, useEmployees, useRooms } from './api';
 import { BookingSavedSheet } from './BookingSavedSheet';
-import { DepositFields, type DepositMethod } from './DepositFields';
+import { DepositFields } from './DepositFields';
 import { invalidateBookingLists } from './messageApi';
 import { slotAt, StaffSlots } from './StaffSlots';
 import { StaffDayNotice, useStaffDay } from './StaffDayNotice';
+import { useDeposit } from './useDeposit';
 
 type Kind = 'walk_in' | 'booking';
 
@@ -55,6 +57,7 @@ export function NewAppointmentScreen() {
   const { t } = useTranslation();
   const terms = useTerms();
   const router = useRouter();
+  const goBack = useGoBack();
   const toast = useToast();
   // From the calendar (Release 1): a tap on an empty slot brings the person, the day and the time.
   const params = useLocalSearchParams<{
@@ -73,7 +76,6 @@ export function NewAppointmentScreen() {
   const { business, branch, role, rules } = useWorkspace();
   const qc = useQueryClient();
   const canBook = can(role, 'book');
-  const settings = branch.settings as Record<string, unknown>;
   const today = branchToday(business.timezone);
 
   const [kind, setKind] = useState<Kind>(params.kind === 'booking' && canBook ? 'booking' : 'walk_in');
@@ -89,8 +91,7 @@ export function NewAppointmentScreen() {
   const [time, setTime] = useState<string | undefined>(params.at || undefined);
   const [saved, setSaved] = useState<{ id: string; name: string } | null>(null);
   const [roomId, setRoomId] = useState<string | null>(null);
-  const [deposit, setDeposit] = useState<Minor | null>(Number(settings.default_deposit_minor ?? 0) || null);
-  const [method, setMethod] = useState<DepositMethod>('cash');
+  const { takesDeposit, deposit, setDeposit, method, setMethod } = useDeposit();
   const [notes, setNotes] = useState('');
   // A Day Off warned about and booked anyway (Release 2), for this person and day only.
   const [bookAnyway, setBookAnyway] = useState<string | null>(null);
@@ -156,7 +157,7 @@ export function NewAppointmentScreen() {
         return;
       }
       toast(t(booking ? 'queue.toast.booked' : 'queue.toast.walkIn', { name }));
-      router.back();
+      goBack();
     };
     if (repeat.active && repeat.chosen) {
       repeat.save.mutate({ booking: booked, every_weeks: repeat.every, dates: repeat.chosen, ...more }, { onSuccess: ({ ids }) => done(ids[0]) });
@@ -303,7 +304,7 @@ export function NewAppointmentScreen() {
             </Section>
             {/* A repeat: the same visit every few weeks (Release 7). */}
             <RepeatFields repeat={repeat} />
-            <DepositFields value={deposit} onChange={setDeposit} method={method} onMethod={setMethod} />
+            {takesDeposit ? <DepositFields value={deposit} onChange={setDeposit} method={method} onMethod={setMethod} /> : null}
           </>
         ) : null}
 
@@ -315,7 +316,7 @@ export function NewAppointmentScreen() {
         ) : null}
         <FormError error={create.error} />
       </View>
-      <BookingSavedSheet saved={saved} onDone={() => router.back()} />
+      <BookingSavedSheet saved={saved} onDone={goBack} />
     </Screen>
   );
 }

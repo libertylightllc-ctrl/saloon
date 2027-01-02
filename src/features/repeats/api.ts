@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { keys } from '@/features/live/useLiveSync';
 import type { NewAppointment } from '@/features/queue/api';
 import type { DepositMethod } from '@/features/queue/DepositFields';
+import { useShowStopped } from '@/features/queue/shownAtOnce';
 import { cancelError } from '@/lib/errors';
 import { asJson, supabase } from '@/lib/supabase';
 
@@ -64,12 +65,15 @@ export function useSaveRepeat(branchId: string) {
 /** Cancel This And All After It. */
 export function useCancelSeries(branchId: string) {
   const client = useQueryClient();
+  const stopped = useShowStopped(branchId);
   return useMutation({
     mutationFn: async ({ id, reason, by }: { id: string; reason: string; by?: 'customer' | 'salon' }) => {
       const { data, error } = await supabase.rpc('cancel_series', { p_id: id, p_reason: reason, p_by: by });
       if (error) throw cancelError(error);
       return data as unknown as { cancelled: number; deposit: 'refund' | 'forfeit' | 'none' };
     },
+    // The one it was asked for; the later ones with the list that is read again.
+    onSuccess: ({ deposit }, { id }) => stopped({ id }, 'cancelled', deposit),
     onSettled: () => {
       for (const queryKey of [keys.appointments(branchId), keys.dashboard(branchId), ['slots', branchId]]) void client.invalidateQueries({ queryKey });
     },

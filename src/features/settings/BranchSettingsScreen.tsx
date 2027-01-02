@@ -27,6 +27,7 @@ import {
   SectionHeader,
   SwitchRow,
   Text,
+  useCheckFields,
   useToast,
 } from '@/ui';
 
@@ -109,6 +110,7 @@ export function BranchSettingsScreen() {
     },
   });
 
+  const checkFields = useCheckFields();
   const submit = form.handleSubmit((v) =>
     update.mutate(
       {
@@ -140,6 +142,7 @@ export function BranchSettingsScreen() {
         },
       },
     ),
+    checkFields,
   );
 
   const switchMode = () =>

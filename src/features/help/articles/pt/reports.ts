@@ -160,7 +160,7 @@ export const PT_REPORTS: HelpTexts = {
       },
       {
         q: 'Os alertas param quando eu saio?',
-        a: 'Sim. Ao sair, os alertas são desativados naquele aparelho. Quando entrar de novo no site, toque em [[webPush.turnOn]].',
+        a: 'Sim, naquele aparelho, enquanto você estiver fora da conta. Quando entrar de novo no mesmo aparelho, eles voltam sozinhos. Você mesmo desativou? Então continuam desativados. Outra pessoa que entre ali nunca recebe os seus alertas, e os seus outros aparelhos ficam como estão.',
       },
     ],
     searchWords: [

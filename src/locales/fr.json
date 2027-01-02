@@ -21,6 +21,7 @@
     "journal": "Chaque vente et chaque dépense écrit ici sa propre écriture."
   },
   "common": {
+    "checkFields": "Il manque quelque chose ou une information est incorrecte. Cherchez le texte rouge dans le formulaire.",
     "scrollMore": "Voir plus",
     "scrollBack": "Voir les précédents",
     "thisBranch": "Cet établissement",
@@ -6661,12 +6662,12 @@
       "keep": "Rien n’est débité automatiquement. Tout ce que vous avez enregistré est conservé."
     },
     "daysLeft": {
-      "one": "Plus qu’un jour",
-      "two": "Plus que 2 jours",
-      "three": "Plus que 3 jours"
+      "one": "Il reste 1 jour",
+      "two": "Il reste 2 jours",
+      "three": "Il reste 3 jours"
     },
     "inDays": {
-      "one": "dans un jour",
+      "one": "dans 1 jour",
       "two": "dans 2 jours",
       "three": "dans 3 jours"
     },
@@ -7354,7 +7355,7 @@
     "turnedOff": "Notifications désactivées",
     "testSent": "Test envoyé. Il devrait arriver dans quelques secondes.",
     "failed": "Impossible d’activer les notifications. Veuillez réessayer.",
-    "signOutNote": "Se déconnecter désactive les alertes sur cet appareil.",
+    "signOutNote": "Tant que vous êtes déconnecté, aucune alerte n’arrive sur cet appareil. Quand vous vous reconnectez ici, elles reviennent toutes seules.",
     "whatYouGet": "Vous recevez les mêmes alertes que la cloche de l’accueil, comme les nouvelles réservations en ligne et ce qui vous attend.",
     "iphone": {
       "title": "Ajoutez d’abord Saloqo à votre écran d’accueil",

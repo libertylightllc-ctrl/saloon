@@ -41,3 +41,9 @@ export const HeaderOverlapContext = createContext(0);
 export function useHeaderOverlap(): number {
   return useContext(HeaderOverlapContext);
 }
+
+/**
+ * Over the fixed button of a <Screen> with a footer: what went wrong is shown there, where it is always in view, not at
+ * the end of a long form under the button (owner, 2 Jan 2027). Null: there is no fixed button, or this is a sheet.
+ */
+export const FooterErrorContext = createContext<((id: string, error: ReactNode) => void) | null>(null);

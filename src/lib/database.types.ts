@@ -5491,6 +5491,8 @@ export type Database = {
       };
       owner_emails: {
         Row: {
+          answer_due: boolean;
+          next_try_at: string | null;
           sent_at: string | null;
           stopped: string | null;
           tries: number | null;
@@ -5507,6 +5509,8 @@ export type Database = {
           user_id: string;
         };
         Insert: {
+          answer_due?: boolean;
+          next_try_at?: string | null;
           sent_at?: string | null;
           stopped?: string | null;
           tries?: number | null;
@@ -5523,6 +5527,8 @@ export type Database = {
           user_id: string;
         };
         Update: {
+          answer_due?: boolean;
+          next_try_at?: string | null;
           sent_at?: string | null;
           stopped?: string | null;
           tries?: number | null;
@@ -11094,7 +11100,7 @@ export type Database = {
         }[];
       };
       claim_owner_emails: {
-        Args: Record<PropertyKey, never>;
+        Args: { p_tells?: boolean };
         Returns: {
           data: Json;
           email: string;

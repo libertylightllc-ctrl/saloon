@@ -62,6 +62,29 @@ export function useShowAtOnce(branchId: string) {
   };
 }
 
+/** Cancel, No-show: what they make of a visit. */
+export const STOPPED = { cancel: 'cancelled', cancelStarted: 'cancelled', noShow: 'no_show' } as const;
+const DEPOSIT_AFTER = { refund: 'refunded', forfeit: 'forfeited' } as const;
+
+/**
+ * Cancelled (or a no-show) shows the moment it is saved, not only once the list is read again (owner, 2 Jan 2027): the
+ * visit, or everyone in its group who has not started. `outcome`: what became of an advance payment.
+ */
+export function useShowStopped(branchId: string) {
+  const client = useQueryClient();
+  return (what: { id: string; group?: string }, status: 'cancelled' | 'no_show', outcome?: unknown) => {
+    const deposit = DEPOSIT_AFTER[outcome as keyof typeof DEPOSIT_AFTER];
+    const stop = (a: Appointment): Appointment => ({ ...a, status, deposit_status: deposit && a.deposit_status === 'held' ? deposit : a.deposit_status });
+    const mine = (row: unknown): row is Appointment =>
+      typeof row === 'object' && row !== null && 'appointment_services' in row &&
+      (what.group ? (row as Appointment).group_id === what.group && ['booked', 'waiting'].includes((row as Appointment).status) : (row as Appointment).id === what.id);
+    for (const [key, data] of client.getQueriesData<unknown>({ queryKey: keys.appointments(branchId) })) {
+      if (Array.isArray(data) ? data.some(mine) : mine(data))
+        client.setQueryData(key, Array.isArray(data) ? data.map((row: unknown) => (mine(row) ? stop(row) : row)) : stop(data as Appointment));
+    }
+  };
+}
+
 /** How long after a tap the next button in the same place is not taken: a double tap on Start never opens checkout. */
 export const DOUBLE_TAP_MS = 700;
 

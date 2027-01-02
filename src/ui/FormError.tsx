@@ -1,4 +1,6 @@
+import { useContext, useEffect, useId } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { CurrencyCode } from '@/lib/currencies';
@@ -7,10 +9,12 @@ import { formatMoney } from '@/lib/money';
 import { semantic, spacing, useTheme } from '@/theme';
 
 import { Icon } from './Icon';
+import { FooterErrorContext } from './layoutContext';
 import { Text } from './Text';
 
 /** What went wrong and what to do, from an error thrown by an RPC, Auth or an Edge Function. `values` fills the
- *  message's {{…}} when the screen knows them (a membership's visits a day, the date a pause ends). */
+ *  message's {{…}} when the screen knows them (a membership's visits a day, the date a pause ends).
+ *  In a form with a fixed button it shows right over that button. */
 export function FormError({
   error,
   testID,
@@ -24,8 +28,18 @@ export function FormError({
   currency?: CurrencyCode;
 }) {
   const { t } = useTranslation();
-  const theme = useTheme();
-  if (!error) return null;
+  const inFooter = useContext(FooterErrorContext);
+  const id = useId();
+  const text = error ? errorText(t, error, values, currency) : null;
+  useEffect(() => {
+    if (!inFooter) return;
+    inFooter(id, text === null ? null : <ErrorBox text={text} testID={testID} />);
+    return () => inFooter(id, null);
+  }, [inFooter, id, text, testID]);
+  return text === null || inFooter ? null : <ErrorBox text={text} testID={testID} />;
+}
+
+function errorText(t: TFunction, error: unknown, values?: Record<string, string | number>, currency?: CurrencyCode): string {
   const code = errorCode(error);
   const detail = errorDetail(error);
   const message = t(`errors.${code}`, values ?? {});
@@ -45,6 +59,11 @@ export function FormError({
               code === 'too_much_given_back' && detail && /^\d+$/.test(detail)
               ? t('errors.mostBackIs', { amount: formatMoney(Number(detail)) })
               : null;
+  return extra ? `${message} ${extra}` : message;
+}
+
+function ErrorBox({ text, testID }: { text: string; testID?: string }) {
+  const theme = useTheme();
   return (
     <View
       testID={testID ?? 'form-error'}
@@ -57,7 +76,7 @@ export function FormError({
     >
       <Icon name="alert" size={18} color={semantic.error.pressed} />
       <Text variant="small" style={[styles.text, { color: semantic.error.pressed }]}>
-        {extra ? `${message} ${extra}` : message}
+        {text}
       </Text>
     </View>
   );

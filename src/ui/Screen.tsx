@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
-import { useContext, type ReactNode } from 'react';
+import { Fragment, useCallback, useContext, useState, type ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { screenPadding, spacing, useTheme } from '@/theme';
 
-import { HeaderOverlapContext, PageWidthContext, ScreenNoticeContext } from './layoutContext';
+import { FooterErrorContext, HeaderOverlapContext, PageWidthContext, ScreenNoticeContext } from './layoutContext';
 import { PAGE_MAX_WIDTH, useWide } from './layoutSize';
 
 export interface ScreenProps {
@@ -64,6 +64,16 @@ export function Screen({
 }: ScreenProps) {
   const theme = useTheme();
   const notice = useContext(ScreenNoticeContext);
+  const [errors, setErrors] = useState<Record<string, ReactNode>>({});
+  const showError = useCallback(
+    (id: string, error: ReactNode) =>
+      setErrors((all) => {
+        if (!error && !(id in all)) return all;
+        const { [id]: _old, ...others } = all;
+        return error ? { ...others, [id]: error } : others;
+      }),
+    [],
+  );
   const insets = useSafeAreaInsets();
   const wide = useWide();
   const gradient = background === 'gradient' ? theme.backgroundGradient : null;
@@ -101,7 +111,7 @@ export function Screen({
     <HeaderOverlapContext.Provider value={overlap}>
       <PageWidthContext.Provider value={maxWidth}>
         {header}
-        {body}
+        <FooterErrorContext.Provider value={footer ? showError : null}>{body}</FooterErrorContext.Provider>
         {pageEnd}
       </PageWidthContext.Provider>
     </HeaderOverlapContext.Provider>
@@ -162,7 +172,10 @@ export function Screen({
               wide && styles.wideFooter,
             ]}
           >
-            <View style={wide ? [styles.wideBody, maxWidth !== null && { maxWidth, width: '100%' }] : undefined}>{footer}</View>
+            <View style={wide ? [styles.wideBody, maxWidth !== null && { maxWidth, width: '100%' }] : undefined}>
+              {Object.keys(errors).length ? <View style={styles.errors}>{Object.entries(errors).map(([id, error]) => <Fragment key={id}>{error}</Fragment>)}</View> : null}
+              {footer}
+            </View>
           </View>
         ) : null}
       </KeyboardAvoidingView>
@@ -178,6 +191,7 @@ const styles = StyleSheet.create({
   wideBody: { paddingHorizontal: spacing['3xl'] },
   wideFooter: { paddingHorizontal: 0 },
   fill: { flex: 1, minHeight: 0 },
+  errors: { gap: spacing.sm, marginBottom: spacing.md },
   footer: {
     paddingHorizontal: screenPadding,
     paddingTop: spacing.md,

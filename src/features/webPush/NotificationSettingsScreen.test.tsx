@@ -80,7 +80,7 @@ it('On: Send Me A Test and Turn Off', async () => {
   await open();
   expect(screen.getByTestId('push-state-on')).toBeTruthy();
   expect(screen.queryByTestId('push-turn-on')).toBeNull();
-  expect(screen.getByText('Signing out turns alerts off on this device.')).toBeTruthy();
+  expect(screen.getByText('While you are signed out, no alerts come to this device. When you sign in here again, they come back by themselves.')).toBeTruthy();
   await press('push-send-test');
   expect(screen.getByText('Test sent. It should arrive in a few seconds.')).toBeTruthy();
   expect(mockSendTest).toHaveBeenCalledTimes(1);

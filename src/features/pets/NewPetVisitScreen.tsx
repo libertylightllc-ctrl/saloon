@@ -177,7 +177,7 @@ export function NewPetVisitScreen() {
             </Section>
             {/* One pet's booking can repeat (Release 7). */}
             {chosen.length === 1 ? <RepeatFields repeat={v.repeat} /> : null}
-            <DepositFields value={v.deposit} onChange={v.setDeposit} method={v.method} onMethod={v.setMethod} hint={several ? t('pets.visit.oneDeposit') : undefined} />
+            {v.takesDeposit ? <DepositFields value={v.deposit} onChange={v.setDeposit} method={v.method} onMethod={v.setMethod} hint={several ? t('pets.visit.oneDeposit') : undefined} /> : null}
           </>
         ) : null}
 

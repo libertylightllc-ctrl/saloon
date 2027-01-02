@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { screenPadding, spacing, useTheme } from '@/theme';
 
+import { FooterErrorContext } from './layoutContext';
 import { useWide } from './layoutSize';
 import { Text } from './Text';
 
@@ -83,7 +84,8 @@ export function BottomSheet({ open, onClose, title, children, snapPoints }: Bott
             {title}
           </Text>
         ) : null}
-        {children}
+        {/* What goes wrong in a sheet shows in the sheet, not on the page behind it. */}
+        <FooterErrorContext.Provider value={null}>{children}</FooterErrorContext.Provider>
       </BottomSheetScrollView>
     </BottomSheetModal>
   );

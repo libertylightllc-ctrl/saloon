@@ -162,7 +162,7 @@ export const ES_REPORTS: HelpTexts = {
       },
       {
         q: '¿Se detienen los avisos al cerrar sesión?',
-        a: 'Sí. Al cerrar sesión, los avisos se desactivan en ese dispositivo. Cuando vuelvas a iniciar sesión en la web, toca [[webPush.turnOn]].',
+        a: 'Sí, en ese dispositivo, mientras tengas la sesión cerrada. Cuando vuelvas a iniciar sesión en el mismo dispositivo, vuelven solos. ¿Los desactivaste tú? Entonces siguen desactivados. Otra persona que inicie sesión ahí nunca recibe tus avisos, y tus otros dispositivos siguen igual.',
       },
     ],
     searchWords: [
